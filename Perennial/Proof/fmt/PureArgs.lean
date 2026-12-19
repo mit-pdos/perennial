@@ -23,24 +23,30 @@ namespace fmt
 section defs
 variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
 
-/-- The Go values `xs` are the arguments `args`, none of which calls a method: `nil`, a `bool`, a
-value of a predeclared integer type (`IntArg`) or a `string`. -/
+/-- The Go values `xs` are the arguments `args`, none of which calls a method: `nil`, a `bool`
+(`BoolArg`), an integer (`IntArg`) or a `string` (`StrArg`), predeclared or named without
+formatting methods. -/
 inductive PureArgs : List GoInterface → List Arg → Prop
   | nil : PureArgs [] []
   | nil_ (xs : List GoInterface) (args : List Arg) :
       PureArgs xs args → PureArgs (interface.nil :: xs) (.nil :: args)
   | bool (b : Bool) (xs : List GoInterface) (args : List Arg) :
       PureArgs xs args → PureArgs (interface.mkOk go.bool #b :: xs) (.bool b :: args)
+  | boolArg (x : GoInterface) (b : Bool) (xs : List GoInterface) (args : List Arg) :
+      BoolArg x b → PureArgs xs args → PureArgs (x :: xs) (.bool b :: args)
   | int (x : GoInterface) (z : Int) (xs : List GoInterface) (args : List Arg) :
       IntArg x z → PureArgs xs args → PureArgs (x :: xs) (.int z :: args)
   | str (s : GoString) (xs : List GoInterface) (args : List Arg) :
       PureArgs xs args → PureArgs (interface.mkOk go.string #s :: xs) (.str s :: args)
+  | strArg (x : GoInterface) (s : GoString) (xs : List GoInterface) (args : List Arg) :
+      StrArg x s → PureArgs xs args → PureArgs (x :: xs) (.str s :: args)
 
 theorem PureArgs.noMethod {xs : List GoInterface} {args : List Arg} (h : PureArgs xs args) :
     ∀ a ∈ args, a.NoMethod := by
   induction h with
   | nil => simp
-  | nil_ _ _ _ ih | bool _ _ _ _ ih | int _ _ _ _ _ _ ih | str _ _ _ _ ih =>
+  | nil_ _ _ _ ih | bool _ _ _ _ ih | boolArg _ _ _ _ _ _ ih | int _ _ _ _ _ _ ih
+  | str _ _ _ _ ih | strArg _ _ _ _ _ _ ih =>
     simp only [List.mem_cons, forall_eq_or_imp]
     exact ⟨trivial, ih⟩
 
@@ -84,7 +90,7 @@ macro "fmt_pure" : tactic => `(tactic| (repeat' (first
   | refine _root_.Perennial.fmt.PureArgs.str _ _ _ ?_
   | refine _root_.Perennial.fmt.PureArgs.bool _ _ _ ?_
   | refine _root_.Perennial.fmt.PureArgs.nil_ _ _ ?_
-  | refine _root_.Perennial.fmt.PureArgs.int _ _ _ _ (by constructor) ?_)))
+  | refine _root_.Perennial.fmt.PureArgs.int _ _ _ _ (by constructor!) ?_)))
 
 /-- `fmt.NoQuote ps` for literal pieces. -/
 macro "fmt_noquote" : tactic => `(tactic| (intro _ h; simp [_root_.Perennial.fmt.verb_d,
@@ -111,7 +117,12 @@ theorem PureArgs.isArgs {xs : List GoInterface} {args : List Arg} (h : PureArgs 
   | bool _ _ _ _ ih =>
     iapply BigSepL2.bigSepL2_cons.2
     isplitr
-    · simp only [isArg]; ipureintro; trivial
+    · simp only [isArg]; ipureintro; exact BoolArg.bool _
+    · iapply ih
+  | boolArg _ _ _ _ hx _ ih =>
+    iapply BigSepL2.bigSepL2_cons.2
+    isplitr
+    · simp only [isArg]; ipureintro; exact hx
     · iapply ih
   | int _ _ _ _ hx _ ih =>
     iapply BigSepL2.bigSepL2_cons.2
@@ -121,7 +132,12 @@ theorem PureArgs.isArgs {xs : List GoInterface} {args : List Arg} (h : PureArgs 
   | str _ _ _ _ ih =>
     iapply BigSepL2.bigSepL2_cons.2
     isplitr
-    · simp only [isArg]; ipureintro; trivial
+    · simp only [isArg]; ipureintro; exact StrArg.str _
+    · iapply ih
+  | strArg _ _ _ _ hx _ ih =>
+    iapply BigSepL2.bigSepL2_cons.2
+    isplitr
+    · simp only [isArg]; ipureintro; exact hx
     · iapply ih
 
 /-- **`fmt.Sprintf(format, args...)` of arguments that call no method** (`PureArgs`), the format

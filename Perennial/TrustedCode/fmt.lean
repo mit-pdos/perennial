@@ -1,10 +1,10 @@
 /-
 Trusted code for the Go `fmt` package, in namespace `fmt` (as the generated package): the two
 primitive stubs of its Go model (`goose/model/overlay/fmt/print.go`, `Perennial/Code/fmt.toml`),
-`Printf` (as on lean: its write to standard output is not modelled), the stuck `pp.printValue` and
-`pp.fmtComplex`, and the opaque `Sscanf` and `Println`. Everything else of `fmt` is
-goose's translation: the real print path, and the models of `errorf`, `Fprintf`, `pp.doPrint` and
-`printfFormat` (`Printf`'s formatting) with their model printer.
+`Printf` (as on lean: its write to standard output is not modelled), the stuck `pp.fmtComplex`,
+and the opaque `Sscanf` and `Println`. Everything else of `fmt` is goose's translation: the real
+print path, and the models of `errorf`, `Fprintf`, `pp.doPrint` and `printfFormat` (`Printf`'s
+formatting) with their model printer.
 -/
 module
 
@@ -110,26 +110,12 @@ noncomputable def Printf.impl : val :=
   (App (App (App (Val (GoInstruction (FuncResolve go!"fmt.printfFormat" []))) (Val #())) (Var "$a0")) (Var "$a1")))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
 
-/-- `(*pp).printValue(value reflect.Value, verb rune, depth int)` (go1.26.11 `fmt/print.go:767`)
-formats a `reflect.Value` by reflection: it switches on `value.Kind()` and walks maps (sorted by
-`internal/fmtsort`), structs, pointers, arrays and slices, calling itself on their elements and
-`handleMethods` on the extractable ones. `printArg` calls it for an operand with no simple case
-and no formatting method, for a `reflect.Value` operand, and for a `[]byte` under a verb `fmtBytes`
-does not take (`print.go:546`, `:754`, `:760`); `badVerb` for a `reflect.Value` (`:395`). **Stuck**
-(`Panic`, the stuck primitive): no behaviour, so a verified program never reaches it. Less defined
-than Go, never more. Trusted rather than a Go model (`gomodel.Stuck` in
-`goose/model/overlay/fmt`) so that gc keeps the real body: an overlay model would block the
-`syscall` and `os` tests of `etc/model-tests.sh`, which print named types through the real
-`Sprintf`. -/
-def pp.printValue.impl : val :=
-  λ: "p" "value" "verb" "depth", Panic "fmt: printValue is not modelled"
-
 /-- `(*pp).fmtComplex(v complex128, size int, verb rune)` (go1.26.11 `fmt/print.go:471`) formats
 a complex number as two `fmtFloat` calls on `real(v)` and `imag(v)`, built-ins goose does not
 translate. `printArg` calls it for a `complex64` or `complex128` operand (`print.go:716`, `:718`),
 `printValue` for a value of complex kind. **Stuck** (`Panic`, the stuck primitive): no behaviour,
 so a verified program never reaches it. Less defined than Go, never more (trusted rather than a Go
-model, as `pp.printValue`). -/
+model so that gc keeps the real body in `etc/model-tests.sh`). -/
 def pp.fmtComplex.impl : val :=
   λ: "p" "v" "size" "verb", Panic "fmt: fmtComplex is not modelled"
 

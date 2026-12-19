@@ -9,7 +9,9 @@ public import Perennial.Spec.fmt.pp__fmtInteger
 public import Perennial.Spec.fmt.pp__fmtString
 public import Perennial.Spec.fmt.pp__fmtBytes
 public import Perennial.Spec.fmt.pp__handleMethods
+public import Perennial.Spec.fmt.pp__printValue
 public import Perennial.Spec.fmt.fmt__padString
+public import Perennial.Spec.reflect.ValueOf
 public import Perennial.Proof.fmt.OutLemmas
 
 @[expose] public section
@@ -79,6 +81,11 @@ theorem StrOut.dirOut_method {v : w8} {P : GoString → Prop} {s o : GoString} (
     · exact DirOut.method_x _ _ hs
   · exact DirOut.method_q _ _ _ hs
 
+theorem Mod.flags_sharpV [GooseExts] (md : Mod) : md.flags.sharpV' = false := by
+  cases md with
+  | width zw => cases zw <;> rfl
+  | prec _ => rfl
+
 end fmt
 
 section proof
@@ -89,12 +96,140 @@ variable [sem : go.Semantics]
 variable [package_sem : fmt.Assumptions]
 
 set_option maxHeartbeats 4000000 in
+/-- Named signed integer argument formatted via `handleMethods = false` -> `reflect.ValueOf` ->
+`printValue`. -/
+private theorem wp_printArg_named_signed
+    [go.IsUnderlying go.complex64 go.complex64] [go.IsUnderlying go.complex128 go.complex128]
+    {z64 z128 : val} [go.IsGoStepPureDet (GoZeroVal go.complex64) #() (Val z64)]
+    [go.IsGoStepPureDet (GoZeroVal go.complex128) #() (Val z128)]
+    (hz64 : z64.isPanic = false) (hz128 : z128.isPanic = false)
+    (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
+    (wp_ValueOf : reflect.ValueOf.spec (GF := GF) (hG := hG))
+    (wp_printValue : fmt.pp.printValue.spec (GF := GF) (hG := hG))
+    {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {T u : go.GoType} [T ↓u u]
+    [IntoValTyped (GF := GF) V T] (k : Nat) (x : V) (y : w64)
+    [go.IsGoStepPureDet (Convert T go.int64) #x (Val #y)]
+    (hnm : fmt.NoMethodType T) (hk : go.kindOf u = some k)
+    (hkmem : W64 k ∈ [W64 2, W64 3, W64 4, W64 5, W64 6])
+    (hk17 : k ≠ 17) (hk25 : k ≠ 25) (hdir : reflect.directKind k = false)
+    (hk31 : (W64 k ||| W64 128) &&& W64 31 = W64 k)
+    (hni : go.isInterfaceType u = false) (hnn : go.isUntypedNil u = false)
+    (heT : go.convertExposed T = false)
+    (p : Loc) (bs : GoString) (md : fmt.Mod) (verb : w8) (hio : md.IntOk verb) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
+        fmt.isPrinter p bs md.flags md.wid md.precW }}
+      (App (App (Val (p @!! go.GoType.PointerType fmt.pp.ty @!! go!"printArg"))
+        (Val #(interface.mkOk T #x))) (Val #(W32 (uint.nat verb))))
+    {{ RET #(); fmt.isPrinter p (bs ++ md.intOut verb (sint.Z y)) md.flags md.wid md.precW }} := by
+  haveI : go.NotLayoutModelled T := ⟨hnm.2.1⟩
+  have hverb : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by
+    have hv4 : verb = fmt.verb_d ∨ verb = fmt.verb_v ∨ verb = fmt.verb_x ∨ verb = fmt.verb_X := by
+      cases md with
+      | width zw => rcases hio.1 with h | h | h <;> simp [h]
+      | prec pr => exact hio.1
+    rcases hv4 with rfl | rfl | rfl | rfl <;> decide
+  have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hverb.1; word
+  have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hverb.2.1; word
+  have hsw := hnm.1
+  simp only [fmt.SwitchType, not_or] at hsw
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
+  wp_start as Hp
+  iunfold fmt.isPrinter at Hp
+  icases Hp with ⟨%x0, Hp⟩
+  iunfold fmt.isPrinterA at Hp
+  icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+  wp_auto
+  rw [decide_eq_false hne84]
+  wp_auto
+  rw [decide_eq_false hne112]
+  repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
+    h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
+  wp_apply (wp_handleMethods.2 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
+    rfl hnm md.flags_sharpV hverb.2.2) $$
+    [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
+  · unfold fmt.isPrinterA; iframe
+  have hdi : reflect.directIfaceN 1 T = some false := by
+    rw [← hdir]
+    exact reflect.directIfaceN_of_kind (t := T) (u := u) 0 hk hk17 hk25
+  wp_apply (wp_ValueOf.2.1 (V := V) (t := T) (u := u) k 1 x hk hdi hni) as %q Hq
+  try wp_auto
+  wp_apply (wp_printValue.2.1 (V := V) (T := T) (u := u) p q (DFrac.own 1) x y _ bs md verb
+    hni hnn heT rfl (by dsimp only; rw [hk31]; exact hkmem) hio) $$ [Hp Hq] as ⟨Hp, -⟩
+  · iframe Hq; unfold fmt.isPrinter; iexists _; iexact Hp
+  iapply HΦ
+  unfold fmt.isPrinter; iexists _; iexact Hp
+
+set_option maxHeartbeats 4000000 in
+/-- Named unsigned integer argument formatted via `handleMethods = false` -> `reflect.ValueOf` ->
+`printValue`. -/
+private theorem wp_printArg_named_unsigned
+    [go.IsUnderlying go.complex64 go.complex64] [go.IsUnderlying go.complex128 go.complex128]
+    {z64 z128 : val} [go.IsGoStepPureDet (GoZeroVal go.complex64) #() (Val z64)]
+    [go.IsGoStepPureDet (GoZeroVal go.complex128) #() (Val z128)]
+    (hz64 : z64.isPanic = false) (hz128 : z128.isPanic = false)
+    (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
+    (wp_ValueOf : reflect.ValueOf.spec (GF := GF) (hG := hG))
+    (wp_printValue : fmt.pp.printValue.spec (GF := GF) (hG := hG))
+    {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {T u : go.GoType} [T ↓u u]
+    [IntoValTyped (GF := GF) V T] (k : Nat) (x : V) (y : w64)
+    [go.IsGoStepPureDet (Convert T go.uint64) #x (Val #y)]
+    (hnm : fmt.NoMethodType T) (hk : go.kindOf u = some k)
+    (hkmem : W64 k ∈ [W64 7, W64 8, W64 9, W64 10, W64 11, W64 12])
+    (hk17 : k ≠ 17) (hk25 : k ≠ 25) (hdir : reflect.directKind k = false)
+    (hk31 : (W64 k ||| W64 128) &&& W64 31 = W64 k)
+    (hni : go.isInterfaceType u = false) (hnn : go.isUntypedNil u = false)
+    (heT : go.convertExposed T = false)
+    (p : Loc) (bs : GoString) (md : fmt.Mod) (verb : w8) (hio : md.IntOk verb) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
+        fmt.isPrinter p bs md.flags md.wid md.precW }}
+      (App (App (Val (p @!! go.GoType.PointerType fmt.pp.ty @!! go!"printArg"))
+        (Val #(interface.mkOk T #x))) (Val #(W32 (uint.nat verb))))
+    {{ RET #(); fmt.isPrinter p (bs ++ md.intOut verb (uint.Z y)) md.flags md.wid md.precW }} := by
+  haveI : go.NotLayoutModelled T := ⟨hnm.2.1⟩
+  have hverb : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by
+    have hv4 : verb = fmt.verb_d ∨ verb = fmt.verb_v ∨ verb = fmt.verb_x ∨ verb = fmt.verb_X := by
+      cases md with
+      | width zw => rcases hio.1 with h | h | h <;> simp [h]
+      | prec pr => exact hio.1
+    rcases hv4 with rfl | rfl | rfl | rfl <;> decide
+  have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hverb.1; word
+  have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hverb.2.1; word
+  have hsw := hnm.1
+  simp only [fmt.SwitchType, not_or] at hsw
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
+  wp_start as Hp
+  iunfold fmt.isPrinter at Hp
+  icases Hp with ⟨%x0, Hp⟩
+  iunfold fmt.isPrinterA at Hp
+  icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+  wp_auto
+  rw [decide_eq_false hne84]
+  wp_auto
+  rw [decide_eq_false hne112]
+  repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
+    h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
+  wp_apply (wp_handleMethods.2 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
+    rfl hnm md.flags_sharpV hverb.2.2) $$
+    [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
+  · unfold fmt.isPrinterA; iframe
+  have hdi : reflect.directIfaceN 1 T = some false := by
+    rw [← hdir]
+    exact reflect.directIfaceN_of_kind (t := T) (u := u) 0 hk hk17 hk25
+  wp_apply (wp_ValueOf.2.1 (V := V) (t := T) (u := u) k 1 x hk hdi hni) as %q Hq
+  try wp_auto
+  wp_apply (wp_printValue.2.2.1 (V := V) (T := T) (u := u) p q (DFrac.own 1) x y _ bs md verb
+    hni hnn heT rfl (by dsimp only; rw [hk31]; exact hkmem) hio) $$ [Hp Hq] as ⟨Hp, -⟩
+  · iframe Hq; unfold fmt.isPrinter; iexists _; iexact Hp
+  iapply HΦ
+  unfold fmt.isPrinter; iexists _; iexact Hp
+
+set_option maxHeartbeats 4000000 in
 /-- `printArg`'s spec, given what the semantics lacks for `complex64` and `complex128`: their
 underlying types and zero values, without which `arg.(complex64)` (`TypeAssert2 go.complex64`,
 `type_assert2_interface_step`) does not step, so the type switch is stuck for every argument
-whose case comes after `float64`'s (integers, strings, `[]byte`, methods). Only the failing
-assertion is used (the zero value `z64`/`z128` is discarded), so any such rules discharge the
-premises. -/
+whose case comes after `float64`'s (integers, strings, `[]byte`, methods, named primitives). Only
+the failing assertion is used (the zero value `z64`/`z128` is discarded), so any such rules
+discharge the premises. -/
 theorem fmt.pp.printArg.wp_proof_of_complex
     [go.IsUnderlying go.complex64 go.complex64] [go.IsUnderlying go.complex128 go.complex128]
     {z64 z128 : val} [go.IsGoStepPureDet (GoZeroVal go.complex64) #() (Val z64)]
@@ -105,7 +240,9 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     (wp_fmtString : fmt.pp.fmtString.spec (GF := GF) (hG := hG))
     (wp_fmtBytes : fmt.pp.fmtBytes.spec (GF := GF) (hG := hG))
     (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
-    (wp_padString : fmt.fmt.padString.spec (GF := GF) (hG := hG)) :
+    (wp_printValue : fmt.pp.printValue.spec (GF := GF) (hG := hG))
+    (wp_padString : fmt.fmt.padString.spec (GF := GF) (hG := hG))
+    (wp_ValueOf : reflect.ValueOf.spec (GF := GF) (hG := hG)) :
     fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
     fun p arg a bs md verb hok => by
   cases a with
@@ -131,8 +268,8 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     iexists nilAngle
     isplitr
     · ipureintro; exact DirOut.nil_v
-    unfold isPrinterA
-    iframe
+    isplitl
+    · unfold isPrinter isPrinterA; iexists _; iframe
     simp only [isArg]
     itrivial
   | bool b =>
@@ -141,68 +278,266 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     · simp [Mod.Ok, DirOk] at hok
     · simp [Mod.Ok, PrecOk] at hok
     simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
-    have hfb := wp_fmtBool p arg bs (dirWid none) (W64 0) b verb hok
-    rcases hok with rfl | rfl
-    all_goals
-      first
-        | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfb ⊢
-        | rw [show (W32 (uint.nat verb_t : Int) : w32) = W32 116 from rfl] at hfb ⊢
-      wp_start as ⟨Hp, Ha⟩
-      iunfold isArg at Ha
-      icases Ha with %Ha
-      subst Ha
+    iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
+    iunfold isArg at Ha
+    icases Ha with %Ha
+    cases Ha with
+    | bool =>
+      have hfb := wp_fmtBool p (interface.mkOk go.bool #b) bs (dirWid none) (W64 0) b verb hok
+      rcases hok with rfl | rfl
+      all_goals
+        first
+          | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfb ⊢
+          | rw [show (W32 (uint.nat verb_t : Int) : w32) = W32 116 from rfl] at hfb ⊢
+        rw [show dirFlags none = noFlags from rfl]
+        wp_method_call; wp_call
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x0, Hp⟩
+        iunfold isPrinterA at Hp
+        icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+        wp_auto
+        wp_apply hfb $$
+          [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
+        · unfold isPrinterA; iframe
+        iapply HΦ
+        iexists _
+        isplitr
+        · ipureintro; first | exact DirOut.bool_v b | exact DirOut.bool_t b
+        isplitl [Hp]
+        · unfold isPrinter; iexists _; iexact Hp
+        simp only [isArg]; ipureintro; exact BoolArg.bool b
+    | @named T hTu _ hnm =>
+      haveI : go.NotLayoutModelled T := ⟨hnm.2.1⟩
+      have hne : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by
+        rcases hok with rfl | rfl <;> decide
+      have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hne.1; word
+      have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hne.2.1; word
+      have hsw := hnm.1
+      simp only [SwitchType, not_or] at hsw
+      obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
+      rw [show dirFlags none = noFlags from rfl]
+      wp_method_call; wp_call
       iunfold isPrinter at Hp
       icases Hp with ⟨%x0, Hp⟩
       iunfold isPrinterA at Hp
       icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
       wp_auto
-      wp_apply hfb $$
+      rw [decide_eq_false hne84]
+      wp_auto
+      rw [decide_eq_false hne112]
+      repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
+        h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
+      wp_apply (wp_handleMethods.2 p (interface.mkOk T #b) ⟨T, #b⟩ bs noFlags (dirWid none)
+        (W64 0) verb rfl hnm rfl hne.2.2) $$
         [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
+      have hkb : go.kindOf go.bool = some 1 := by simp [go.kindOf, go.bool]
+      have hdi : reflect.directIfaceN 1 T = some false :=
+        reflect.directIfaceN_of_kind (t := T) (u := go.bool) 0 hkb (by omega) (by omega)
+      wp_apply (wp_ValueOf.2.1 (V := Bool) (t := T) (u := go.bool) 1 1 b hkb hdi rfl) as %q Hq
+      try wp_auto
+      wp_apply (wp_printValue.1 (T := T) p q (DFrac.own 1) b _ bs (dirWid none) (W64 0) verb
+        rfl (by dsimp only; exact (by decide : (W64 (1 : Nat) ||| W64 128) &&& W64 31 = W64 1)) hok) $$ [Hp Hq] as ⟨Hp, -⟩
+      · iframe Hq; unfold isPrinter; iexists _; iexact Hp
       iapply HΦ
       iexists _
       isplitr
-      · ipureintro; first | exact DirOut.bool_v b | exact DirOut.bool_t b
-      iframe
-      simp only [isArg]
-      itrivial
+      · ipureintro; rcases hok with rfl | rfl; exact DirOut.bool_v b; exact DirOut.bool_t b
+      isplitl [Hp]
+      · unfold isPrinter; iexists _; iexact Hp
+      simp only [isArg]; ipureintro; exact BoolArg.named T b hnm
   | int z =>
     have hio : md.IntOk verb := by cases md <;> exact hok
-    have hfi := fun v s => wp_fmtInteger p arg bs md v s verb hio
-    have hv4 : verb = verb_d ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_X := by
-      cases md with
-      | width zw => rcases hio.1 with h | h | h <;> simp [h]
-      | prec pr => exact hio.1
-    rcases hv4 with rfl | rfl | rfl | rfl <;>
-    · first
-        | rw [show (W32 (uint.nat verb_d : Int) : w32) = W32 100 from rfl] at hfi ⊢
-        | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfi ⊢
-        | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfi ⊢
-        | rw [show (W32 (uint.nat verb_X : Int) : w32) = W32 88 from rfl] at hfi ⊢
-      wp_start as ⟨Hp, Ha⟩
-      iunfold isArg at Ha
-      icases Ha with %Ha
-      iunfold isPrinter at Hp
-      icases Hp with ⟨%x0, Hp⟩
-      iunfold isPrinterA at Hp
-      icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
-      cases Ha <;>
-      · wp_auto
+    iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
+    iunfold isArg at Ha
+    icases Ha with %Ha
+    cases Ha with
+    | int n | int64 n | int32 n | int16 n | int8 n
+    | uint n | uint64 n | uint32 n | uint16 n | uint8 n | uintptr n =>
+      have hfi := fun x v s => wp_fmtInteger p x bs md v s verb hio
+      have hv4 : verb = verb_d ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_X := by
+        cases md with
+        | width zw => rcases hio.1 with h | h | h <;> simp [h]
+        | prec pr => exact hio.1
+      rcases hv4 with rfl | rfl | rfl | rfl <;>
+      · first
+          | rw [show (W32 (uint.nat verb_d : Int) : w32) = W32 100 from rfl] at hfi ⊢
+          | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfi ⊢
+          | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfi ⊢
+          | rw [show (W32 (uint.nat verb_X : Int) : w32) = W32 88 from rfl] at hfi ⊢
+        wp_method_call; wp_call
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x0, Hp⟩
+        iunfold isPrinterA at Hp
+        icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+        wp_auto
         simp only [signed, unsigned]
-        wp_apply (hfi _ _) $$ [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
+        wp_apply (hfi _ _ _) $$ [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
         · unfold isPrinterA; iframe
         iapply HΦ
         iexists _
-        iframe Hp
-        isplitl
+        isplitr
         · ipureintro
+          exact fmt.Mod.Out_int _ hio
+        isplitl [Hp]
+        · unfold isPrinter; iexists _
+          iExactEq Hp
           try simp only [fmt.sint_Z_W64_sint_Z_w8, fmt.sint_Z_W64_sint_Z_w16,
             fmt.sint_Z_W64_sint_Z_w32, fmt.uint_Z_W64_uint_Z_w8, fmt.uint_Z_W64_uint_Z_w16,
             fmt.uint_Z_W64_uint_Z_w32]
-          exact fmt.Mod.Out_int _ hio
+          rfl
         simp only [isArg]
         ipureintro
-        constructor
+        constructor!
+    | @named_int T hTu n hnm =>
+      haveI : go.NotInterface go.int64 := ⟨by simp [go.int64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.int := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_signed hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w64) (T := T) (u := go.int) 2 n n hnm
+        (by simp [go.kindOf, go.bool, go.int]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      iframe; simp only [isArg]; ipureintro; exact IntArg.named_int T n hnm
+    | @named_int64 T hTu n hnm =>
+      haveI : go.NotInterface go.int64 := ⟨by simp [go.int64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.int64 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_signed hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w64) (T := T) (u := go.int64) 6 n n hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      iframe; simp only [isArg]; ipureintro; exact IntArg.named_int64 T n hnm
+    | @named_int32 T hTu n hnm =>
+      haveI : go.NotInterface go.int64 := ⟨by simp [go.int64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.int32 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_signed hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w32) (T := T) (u := go.int32) 5 n (W64 (sint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.sint_Z_W64_sint_Z_w32]
+      simp only [isArg]; ipureintro; exact IntArg.named_int32 T n hnm
+    | @named_int16 T hTu n hnm =>
+      haveI : go.NotInterface go.int64 := ⟨by simp [go.int64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.int16 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_signed hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w16) (T := T) (u := go.int16) 4 n (W64 (sint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.sint_Z_W64_sint_Z_w16]
+      simp only [isArg]; ipureintro; exact IntArg.named_int16 T n hnm
+    | @named_int8 T hTu n hnm =>
+      haveI : go.NotInterface go.int64 := ⟨by simp [go.int64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.int8 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_signed hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w8) (T := T) (u := go.int8) 3 n (W64 (sint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.sint_Z_W64_sint_Z_w8]
+      simp only [isArg]; ipureintro; exact IntArg.named_int8 T n hnm
+    | @named_uint T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uint := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w64) (T := T) (u := go.uint) 7 n n hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64, go.uint]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      iframe; simp only [isArg]; ipureintro; exact IntArg.named_uint T n hnm
+    | @named_uint64 T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uint64 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w64) (T := T) (u := go.uint64) 11 n n hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8, go.uint16, go.uint32, go.uint64]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      iframe; simp only [isArg]; ipureintro; exact IntArg.named_uint64 T n hnm
+    | @named_uint32 T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uint32 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w32) (T := T) (u := go.uint32) 10 n (W64 (uint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8, go.uint16, go.uint32]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.uint_Z_W64_uint_Z_w32]
+      simp only [isArg]; ipureintro; exact IntArg.named_uint32 T n hnm
+    | @named_uint16 T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uint16 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w16) (T := T) (u := go.uint16) 9 n (W64 (uint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8, go.uint16]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.uint_Z_W64_uint_Z_w16]
+      simp only [isArg]; ipureintro; exact IntArg.named_uint16 T n hnm
+    | @named_uint8 T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uint8 := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w8) (T := T) (u := go.uint8) 8 n (W64 (uint.Z n)) hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      isplitl [Hp]
+      · iExactEq Hp; rw [fmt.uint_Z_W64_uint_Z_w8]
+      simp only [isArg]; ipureintro; exact IntArg.named_uint8 T n hnm
+    | @named_uintptr T hTu n hnm =>
+      haveI : go.NotInterface go.uint64 := ⟨by simp [go.uint64]⟩
+      have heT : go.convertExposed T = false := by
+        have hT : _root_.Perennial.underlying T = go.uintptr := go.is_underlying
+        simp only [go.convertExposed, hT, hnm.2.1]; rfl
+      wp_apply (wp_printArg_named_unsigned hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue
+        (V := w64) (T := T) (u := go.uintptr) 12 n n hnm
+        (by simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8, go.uint16, go.uint32, go.uint64, go.uintptr]) (by decide)
+        (by omega) (by omega) rfl (by decide) rfl rfl heT p bs md verb hio) $$ [$Hp] as Hp
+      iapply HΦ; iexists _; isplitr
+      · ipureintro; exact fmt.Mod.Out_int _ hio
+      iframe; simp only [isArg]; ipureintro; exact IntArg.named_uintptr T n hnm
   | str t =>
     rcases md with (_ | N) | pr
     rotate_left
@@ -218,34 +553,78 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · exact absurd h (by decide)
       · exact hl
       · exact absurd h (by decide)
-    have hfs := wp_fmtString p arg bs (dirWid none) (W64 0) t verb hverb hlen
     have hverb' := hverb
-    rcases hverb with rfl | rfl | rfl | rfl <;>
-    · first
-        | rw [show (W32 (uint.nat verb_s : Int) : w32) = W32 115 from rfl] at hfs ⊢
-        | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfs ⊢
-        | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfs ⊢
-        | rw [show (W32 (uint.nat verb_q : Int) : w32) = W32 113 from rfl] at hfs ⊢
+    iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
+    iunfold isArg at Ha
+    icases Ha with %Ha
+    cases Ha with
+    | str =>
+      have hfs := wp_fmtString p (interface.mkOk go.string #t) bs (dirWid none) (W64 0) t verb hverb hlen
+      rcases hverb with rfl | rfl | rfl | rfl <;>
+      · first
+          | rw [show (W32 (uint.nat verb_s : Int) : w32) = W32 115 from rfl] at hfs ⊢
+          | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfs ⊢
+          | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfs ⊢
+          | rw [show (W32 (uint.nat verb_q : Int) : w32) = W32 113 from rfl] at hfs ⊢
+        rw [show dirFlags none = noFlags from rfl]
+        wp_method_call; wp_call
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x0, Hp⟩
+        iunfold isPrinterA at Hp
+        icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+        wp_auto
+        wp_apply hfs $$ [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as ⟨%o, %Ho, Hp⟩
+        · unfold isPrinterA; iframe
+        iapply HΦ
+        iexists o
+        isplitr
+        · ipureintro; exact Ho.dirOut_str hverb'
+        isplitl [Hp]
+        · unfold isPrinter; iexists _; iexact Hp
+        simp only [isArg]; ipureintro; exact StrArg.str t
+    | @named T hTu _ hnm =>
+      haveI : go.NotLayoutModelled T := ⟨hnm.2.1⟩
+      have hne : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by
+        rcases hverb with rfl | rfl | rfl | rfl <;> decide
+      have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hne.1; word
+      have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hne.2.1; word
+      have hsw := hnm.1
+      simp only [SwitchType, not_or] at hsw
+      obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
       rw [show dirFlags none = noFlags from rfl]
-      wp_start as ⟨Hp, Ha⟩
-      iunfold isArg at Ha
-      icases Ha with %Ha
-      subst Ha
+      wp_method_call; wp_call
       iunfold isPrinter at Hp
       icases Hp with ⟨%x0, Hp⟩
       iunfold isPrinterA at Hp
       icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
       wp_auto
-      wp_apply hfs $$ [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as ⟨%o, %Ho, Hp⟩
+      rw [decide_eq_false hne84]
+      wp_auto
+      rw [decide_eq_false hne112]
+      repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
+        h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
+      wp_apply (wp_handleMethods.2 p (interface.mkOk T #t) ⟨T, #t⟩ bs noFlags (dirWid none)
+        (W64 0) verb rfl hnm rfl hne.2.2) $$
+        [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
+      have hks : go.kindOf go.string = some 24 := by
+        simp [go.kindOf, go.bool, go.int, go.int8, go.int16, go.int32, go.int64,
+          go.uint, go.uint8, go.uint16, go.uint32, go.uint64, go.uintptr,
+          go.float32, go.float64, go.complex64, go.complex128, go.string]
+      have hdi : reflect.directIfaceN 1 T = some false :=
+        reflect.directIfaceN_of_kind (t := T) (u := go.string) 0 hks (by omega) (by omega)
+      wp_apply (wp_ValueOf.2.1 (V := GoString) (t := T) (u := go.string) 24 1 t hks hdi rfl) as %q Hq
+      try wp_auto
+      wp_apply (wp_printValue.2.2.2 (T := T) p q (DFrac.own 1) t _ bs (dirWid none) (W64 0) verb
+        rfl (by dsimp only; exact (by decide : (W64 (24 : Nat) ||| W64 128) &&& W64 31 = W64 24)) hverb hlen) $$ [Hp Hq] as ⟨%o, %Ho, Hp, -⟩
+      · iframe Hq; unfold isPrinter; iexists _; iexact Hp
       iapply HΦ
       iexists o
-      iframe Hp
-      isplitl
-      · ipureintro
-        exact Ho.dirOut_str hverb'
-      simp only [isArg]
-      itrivial
+      isplitr
+      · ipureintro; exact Ho.dirOut_str hverb'
+      isplitl [Hp]
+      · unfold isPrinter; iexists _; iexact Hp
+      simp only [isArg]; ipureintro; exact StrArg.named T t hnm
   | bytes ys dq =>
     rcases md with (_ | N) | pr
     rotate_left
@@ -282,7 +661,6 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · unfold isPrinterA; iframe
       iapply HΦ
       iexists _
-      iframe Hp
       isplitr
       · ipureintro
         first
@@ -290,6 +668,8 @@ theorem fmt.pp.printArg.wp_proof_of_complex
           | exact DirOut.bytes_v _ _
           | exact DirOut.bytes_d _ _
           | exact DirOut.bytes_x _ _
+      isplitl [Hp]
+      · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]
       iexists sl
       iframe
@@ -310,7 +690,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · exact hl
       · exact absurd h (by decide)
     have hhm := fun ii m hx hm =>
-      wp_handleMethods p arg ii m P bs (dirWid none) (W64 0) verb hx hm hverb hlen
+      wp_handleMethods.1 p arg ii m P bs (dirWid none) (W64 0) verb hx hm hverb hlen
     have hverb' := hverb
     rcases hverb with rfl | rfl | rfl | rfl <;>
     · first
@@ -336,10 +716,11 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · unfold isPrinterA; iframe; iexact Hm
       iapply HΦ
       iexists o
-      iframe Hp
       isplitr
       · ipureintro
         exact Ho.dirOut_method Hs hverb'
+      isplitl [Hp]
+      · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]
       iexists ii, m
       isplitr
@@ -354,11 +735,13 @@ theorem fmt.pp.printArg.wp_proof
     (wp_fmtString : fmt.pp.fmtString.spec (GF := GF) (hG := hG))
     (wp_fmtBytes : fmt.pp.fmtBytes.spec (GF := GF) (hG := hG))
     (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
-    (wp_padString : fmt.fmt.padString.spec (GF := GF) (hG := hG)) :
+    (wp_printValue : fmt.pp.printValue.spec (GF := GF) (hG := hG))
+    (wp_padString : fmt.fmt.padString.spec (GF := GF) (hG := hG))
+    (wp_ValueOf : reflect.ValueOf.spec (GF := GF) (hG := hG)) :
     fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
   fmt.pp.printArg.wp_proof_of_complex (z64 := #(_root_.Perennial.zero_val (w32 × w32)))
-    (z128 := #(_root_.Perennial.zero_val (w64 × w64))) (by simp) (by simp) wp_fmtBool wp_fmtInteger wp_fmtString
-    wp_fmtBytes wp_handleMethods wp_padString
+    (z128 := #(_root_.Perennial.zero_val (w64 × w64))) (by simp) (by simp) wp_fmtBool wp_fmtInteger
+    wp_fmtString wp_fmtBytes wp_handleMethods wp_printValue wp_padString wp_ValueOf
 
 end proof
 

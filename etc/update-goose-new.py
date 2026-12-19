@@ -407,6 +407,7 @@ def main():
             "internal/race",
             "internal/sync",
             "time",
+            "internal/fmtsort",
             "fmt",
             "log",
             "encoding/binary",

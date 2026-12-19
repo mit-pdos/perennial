@@ -23,7 +23,7 @@ variable [package_sem : fmt.Assumptions]
 /-- `p.printArg(arg, verb)` for the directive `%verb`, `%0Nverb` or `%.Pverb` (`md`: the flags,
 width and precision `doPrintf` sets for it, `Mod.flags`, `Mod.wid`, `Mod.precW`) of an argument
 `arg` that is `a` (`isArg`), in the verified subset (`Mod.Ok`): appends what Go writes for it
-(`Mod.Out`), leaving `arg` in `p.arg`. -/
+(`Mod.Out`). -/
 abbrev fmt.pp.printArg.spec : Prop :=
   ∀ (p : Loc) (arg : GoInterface) (a : Arg) (bs : GoString) (md : Mod) (verb : w8),
     md.Ok verb a →
@@ -31,7 +31,7 @@ abbrev fmt.pp.printArg.spec : Prop :=
         isArg arg a }}
       (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printArg")) (Val #arg)) (Val #(W32 (uint.nat verb))))
     {{ RET #(); ∃ o : GoString, ⌜md.Out verb a o⌝ ∗
-        isPrinterA p arg (bs ++ o) md.flags md.wid md.precW ∗ isArg arg a }}
+        isPrinter p (bs ++ o) md.flags md.wid md.precW ∗ isArg arg a }}
 
 end spec
 
