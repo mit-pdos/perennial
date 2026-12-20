@@ -281,7 +281,7 @@ theorem wp_doPrintfB
     obtain ⟨c, Hc, Hdrop⟩ : ∃ c, format[sint.nat n]? = some c ∧
         format.drop (sint.nat n) = c :: format.drop (sint.nat n + 1) :=
       ⟨_, List.getElem?_eq_getElem Hlt, List.drop_eq_getElem_cons Hlt⟩
-    rw [if_pos (show 0 ≤ sint.Z n by word), Hc]
+    rw [ite_eq_left (show 0 ≤ sint.Z n by word), Hc]
     wp_auto
     wp_if_destruct
     · -- `%`
@@ -295,7 +295,7 @@ theorem wp_doPrintfB
         obtain ⟨d, Hd, Hdrop1⟩ : ∃ d, format[sint.nat n + 1]? = some d ∧
             format.drop (sint.nat n + 1) = d :: format.drop (sint.nat n + 2) :=
           ⟨_, List.getElem?_eq_getElem Hlt1, List.drop_eq_getElem_cons Hlt1⟩
-        rw [if_pos (show 0 ≤ sint.Z (n + W64 1) by word),
+        rw [ite_eq_left (show 0 ≤ sint.Z (n + W64 1) by word),
           show sint.nat (n + W64 1) = sint.nat n + 1 by word, Hd]
         wp_auto
         wp_if_destruct
@@ -680,7 +680,7 @@ theorem wp_doPrintfB
           fmtDirectivesAux none (format.drop (sint.nat (n + W64 1))) := by
         rw [Hdrop, show sint.nat (n + W64 1) = sint.nat n + 1 by word]
         exact fmtDirectivesAux_lit _ Hif
-      rw [if_pos (show 0 ≤ sint.Z n by word), Hc]
+      rw [ite_eq_left (show 0 ≤ sint.Z n by word), Hc]
       wp_auto
       wp_bind (App (Val (GoInstruction (CompositeLiteral (go.SliceType go.byte))))
         (Val (LiteralValueV _)))

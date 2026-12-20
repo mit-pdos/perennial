@@ -1,10 +1,13 @@
 # SimpleFold (letter.go) with what it reads: the tables asciiFold, caseOrbit and CaseRanges
 # (= _CaseRanges, tables.go), lookupCaseRange and convertCase (letter.go), and the constants
-# (letter.go, tables.go). Every other package variable is skipped, below.
+# (letter.go, tables.go). IsSpace (graphic.go) with what it reads: isExcludingLatin, is16, is32 and
+# linearMax (letter.go), and the table White_Space (= _White_Space, tables.go), for strings.Fields.
+# Every other package variable is skipped, below.
 translate = ["SimpleFold", "lookupCaseRange", "convertCase",
   "asciiFold", "caseOrbit", "CaseRanges", "_CaseRanges",
   "MaxRune", "ReplacementChar", "MaxASCII", "MaxLatin1", "UpperCase", "LowerCase", "TitleCase",
-  "MaxCase", "UpperLower", "Version"]
+  "MaxCase", "UpperLower", "Version",
+  "IsSpace", "isExcludingLatin", "is16", "is32", "linearMax", "White_Space", "_White_Space"]
 imports = ["!*"]
 
 # translate the definitions of all type declarations goose supports
@@ -45,7 +48,7 @@ names = ["_C", "_Cc", "_Cf", "_Cn", "_Co", "_Cs", "_L", "_LC", "_Ll", "_Lm", "_L
   "_Other_ID_Start", "_Other_Lowercase", "_Other_Math", "_Other_Uppercase", "_Pattern_Syntax",
   "_Pattern_White_Space", "_Prepended_Concatenation_Mark", "_Quotation_Mark", "_Radical",
   "_Regional_Indicator", "_Sentence_Terminal", "_Soft_Dotted", "_Terminal_Punctuation",
-  "_Unified_Ideograph", "_Variation_Selector", "_White_Space", "foldL", "foldLl", "foldLt",
+  "_Unified_Ideograph", "_Variation_Selector", "foldL", "foldLl", "foldLt",
   "foldLu", "foldM", "foldMn", "foldCommon", "foldGreek", "foldInherited"]
 reason = """
 The range tables (tables.go): each initializer is `&RangeTable{...}`, a composite literal of
@@ -87,7 +90,7 @@ names = ["TurkishCase", "AzeriCase", "Cc", "Cf", "Cn", "Co", "Cs", "Digit", "Nd"
   "Other_ID_Start", "Other_Lowercase", "Other_Math", "Other_Uppercase", "Pattern_Syntax",
   "Pattern_White_Space", "Prepended_Concatenation_Mark", "Quotation_Mark", "Radical",
   "Regional_Indicator", "STerm", "Sentence_Terminal", "Soft_Dotted", "Terminal_Punctuation",
-  "Unified_Ideograph", "Variation_Selector", "White_Space"]
+  "Unified_Ideograph", "Variation_Selector"]
 reason = """
 Exported aliases of the tables (tables.go, casetables.go: `Upper = _Lu`, `TurkishCase =
 _TurkishCase`, ...): each initializer is a load of another, skipped, package variable, so it

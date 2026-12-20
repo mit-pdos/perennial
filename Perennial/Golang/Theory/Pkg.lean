@@ -280,7 +280,7 @@ def pkgInitOff (S : List GoString) (g : GoString → PROP) : GoString → PROP :
 
 theorem pkgInitOff_ne (S : List GoString) (g : GoString → PROP) (p : GoString) (h : p ∉ S) :
     pkgInitOff S g p = g p := by
-  unfold pkgInitOff; rw [if_neg h]
+  unfold pkgInitOff; rw [ite_eq_right h]
 
 theorem pkgInitOff_le (S : List GoString) (g : GoString → PROP) (p : GoString) :
     pkgInitOff S g p ⊢ g p := by
@@ -291,7 +291,7 @@ theorem pkgInitOff_le (S : List GoString) (g : GoString → PROP) (p : GoString)
 
 theorem pkgInitOff_mem (S : List GoString) (g : GoString → PROP) (p : GoString) (h : p ∈ S) :
     pkgInitOff S g p ⊢ iprop(False) := by
-  unfold pkgInitOff; rw [if_pos h]
+  unfold pkgInitOff; rw [ite_eq_left h]
 
 theorem pkgInitOff_nil (g : GoString → PROP) : pkgInitOff [] g = g := by
   funext p; unfold pkgInitOff; simp
@@ -692,7 +692,7 @@ theorem initsOff_not_inited (S : List GoString) (g : GoString → IProp GF) (σ 
       exact hn ⟨p, hp, hσ⟩
     obtain ⟨p, hp, hσ⟩ := this
     have hF : (if true = true then pkgInitOff S g p else iprop(True)) ⊢ iprop(False) := by
-      rw [if_pos rfl]; exact pkgInitOff_mem S g p hp
+      rw [ite_eq_left rfl]; exact pkgInitOff_mem S g p hp
     iintro H
     ihave Hx := BigSepM.bigSepM_lookup (Φ := fun k (b : Bool) =>
       if b then pkgInitOff S g k else iprop(True)) hσ $$ H

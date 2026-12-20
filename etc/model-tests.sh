@@ -43,14 +43,24 @@
 #                                     the GC clearing pools: the model of
 #                                     Pool has no GC, its Get may return a
 #                                     value Go's GC would have dropped
+#            TestIssue40999           a deleted key collected: the model of
+#                                     Map keeps every entry, a deletion is a
+#                                     tombstone over the old one, so the
+#                                     key's cleanup never runs (it hangs);
+#                                     memory, not behaviour
+#            TestMapRangeNoAllocations
+#                                     allocation counts: the model's
+#                                     mapGetRoot allocates a root before its
+#                                     compare-and-swap, on every call
 #   math     the tests of the functions over Exp or Log (TestExp, TestLog,
 #            TestLog10, TestLog2, TestPow, TestCosh, TestSinh, TestTanh,
-#            TestAcosh, TestAsinh, TestGamma, TestLgamma, TestErfinv,
-#            TestErfcinv, TestY0, TestY1, TestYn, ExampleExp, ExampleLog,
-#            ExampleLog10, ExampleCosh)  archExp's and archLog's models are
-#                                     some float64 (gomodel.ChooseUint64,
-#                                     which is 0 in gc); Floor, Ceil, Trunc
-#                                     and Modf run in full; their models are
+#            TestAcosh, TestGamma, TestLgamma, TestErfinv, TestErfcinv,
+#            ExampleExp, ExampleCosh)  archExp always chooses some float64,
+#                                     archLog does so outside the domain
+#                                     documented in arch.go (ChooseUint64
+#                                     returns 0 in gc). Floor, Ceil, Trunc
+#                                     and Modf run in full. The rounding
+#                                     models and archLog's precise branch are
 #                                     also compared with the real assembly
 #                                     and gc's ROUNDSD, without the overlay
 #                                     (goose/model/difftests)
@@ -144,12 +154,55 @@ drop_reflect "$OUT/ovc/overlay.json"
 run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags purego,goose "$@"; }
 run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
 run errors -skip '^TestIs$'
-run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease)$'
+run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease|TestIssue40999|TestMapRangeNoAllocations)$'
 # the models' own tests (goose/model/overlaytests: Cond.Wait without a signal blocks, ...)
 run ./model/overlaytests/
 run bytes internal/stringslite internal/bytealg internal/sync
+# internal/sync's reference implementation with lockSlow's read after runtime_SemacquireMutex made
+# arbitrary (a value the test chooses): two goroutines hold the mutex (why that read is an atomic
+# load, goose/model/overlay/internal/sync/mutex.go; goose/model/overlaytests/testdata/row4)
+python3 - "$(go env GOROOT)/src" "$OUT/ov/overlay.json" "$OUT" "$ROOT/goose/model/overlaytests/testdata/row4" <<'PY'
+import json, sys
+src, ov, out, tests = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/internal/sync/mutex.go"
+line = "old = atomic.LoadInt32(&m.state) // REFERENCE:"
+code = open(m[k]).read()
+assert code.count(line) == 1, k
+open(out + "/mutex_row4.go", "w").write(code.replace(line, "old = row4Read(m) //"))
+m[k] = out + "/mutex_row4.go"
+for f in ["row4_export_test.go", "row4_ext_test.go"]:
+    m[src + "/internal/sync/zz_" + f] = tests + "/" + f
+json.dump({"Replace": m}, open(out + "/ov-row4.json", "w"))
+PY
+go test -vet=off -timeout 120s -overlay "$OUT/ov-row4.json" -tags purego,goose -run '^TestRow4ArbitraryBreaksExclusion$' -v internal/sync
+# internal/sync's reference implementation under contention, with the models of runtime_canSpin and
+# runtime_nanotime driven at random within what they allow, so that it spins and reaches starvation
+# mode (goose/model/overlaytests/testdata/driven)
+python3 - "$(go env GOROOT)/src" "$OUT/ov/overlay.json" "$OUT" "$ROOT/goose/model/overlaytests/testdata/driven" <<'PY'
+import json, sys
+src, ov, out, tests = sys.argv[1:]
+m = json.load(open(ov))["Replace"]
+k = src + "/internal/sync/runtime.go"
+code = open(m[k]).read()
+subs = [("func runtime_canSpin(i int) bool {\n\treturn gomodel.Choose()\n}",
+         "func runtime_canSpin(i int) bool {\n\treturn drivenCanSpin(i)\n}"),
+        ("func runtime_nanotime() int64 {\n\treturn int64(gomodel.ChooseUint64())\n}",
+         "func runtime_nanotime() int64 {\n\treturn drivenNanotime()\n}"),
+        ("func runtime_Semrelease(s *uint32, handoff bool, skipframes int) {\n",
+         "func runtime_Semrelease(s *uint32, handoff bool, skipframes int) {\n\tif handoff {\n\t\tdrivenHandoffs.Add(1)\n\t}\n")]
+for a, b in subs:
+    assert code.count(a) == 1, (k, a)
+    code = code.replace(a, b)
+open(out + "/runtime_driven.go", "w").write(code)
+m[k] = out + "/runtime_driven.go"
+for f in ["driven_export_test.go", "driven_ext_test.go"]:
+    m[src + "/internal/sync/zz_" + f] = tests + "/" + f
+json.dump({"Replace": m}, open(out + "/ov-driven.json", "w"))
+PY
+go test -vet=off -timeout 300s -overlay "$OUT/ov-driven.json" -tags purego,goose -run '^TestMutexContentionDriven$' -v internal/sync
 run time -skip '^(TestAfterStop|TestTimerStopStress|TestChan|TestTicker|TestReset|TestTimerModifiedEarlier|TestAdjustTimers|TestTimerGC)$'
-run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestAsinh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|TestY0|TestY1|TestYn|ExampleExp|ExampleLog|ExampleLog10|ExampleCosh)$'
+run math -skip '^(TestExp|TestLog|TestLog10|TestLog2|TestPow|TestCosh|TestSinh|TestTanh|TestAcosh|TestGamma|TestLgamma|TestErfinv|TestErfcinv|ExampleExp|ExampleCosh)$'
 # the differential tests, without the overlay: the real assembly against the models' bodies
 # (math's internal symbols by linkname, which -checklinkname=0 allows)
 go test -vet=off -tags difftests -ldflags=-checklinkname=0 ./model/difftests/

@@ -139,7 +139,7 @@ theorem deleteL_sublist (k : K) (ps : List (K × V)) : (deleteL k ps).Sublist ps
   | cons p ps ih =>
     by_cases h : k = p.1
     · simp only [deleteL, h, ite_true]; exact List.sublist_cons_self _ _
-    · simp only [deleteL, h, ite_false]; exact ih.cons₂ _
+    · simp only [deleteL, h, ite_false]; exact ih.cons_cons _
 
 theorem nodup_deleteL (k : K) (ps : List (K × V)) (h : (ps.map Prod.fst).Nodup) :
     ((deleteL k ps).map Prod.fst).Nodup :=
@@ -291,7 +291,7 @@ instance safeMapKey_interface_pointer (key_type : go.GoType) {elems : List go.In
         rw [h]
         iintro HΦ
         wp_pures
-        rw [if_neg ht']
+        rw [ite_eq_right ht']
         wp_auto
         iapply HΦ
 
@@ -1204,13 +1204,13 @@ theorem wp_map_len_lt {t key_type elem_type : go.GoType} [t ↓u go.MapType key_
   wp_pures
   rw [Hlen]
   by_cases hb : GMap.size m < 2 ^ 63
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     wp_pures
     iapply HΦ
     isplitl
     · iexact Hm
     · ipureintro; exact hb
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     iapply wp_assume
     iintro %h
     cases h

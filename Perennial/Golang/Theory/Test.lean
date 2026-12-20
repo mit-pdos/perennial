@@ -463,6 +463,19 @@ example (l : Loc) (v : pt) :
   wp_auto
   iapply HΦ $$ Hl
 
+/-- `wp_load`/`wp_store` past hypotheses that cannot give the field (`accessFilter` skips
+them): a field of `l2` read, and a field of `l` written and read, through their structs'
+points-to, with a pure fact, an unrelated `P` and a points-to of another field of `l2`. -/
+example (l l2 : Loc) (v v2 : pt) (P : IProp GF) (w : w64) :
+    {{ P ∗ (l2 ↦ v2 : IProp GF) ∗ (l ↦ v : IProp GF) ∗
+        (structFieldRef pt go!"x" l2 ↦□ w : IProp GF) ∗ ⌜True⌝ }}
+      gl(let: "a" := ![go.uint64] (StructFieldRef pt.ty "y" #l2) in
+         StructFieldRef pt.ty "x" #l <-[go.uint64] "a" ;; ![go.uint64] (StructFieldRef pt.ty "x" #l))
+    {{ RET #v2.y'; P ∗ l2 ↦ v2 ∗ l ↦ ({ v with x' := v2.y' } : pt) }} := by
+  iintro %Φ ⟨HP, Hl2, Hl, #Hx, -⟩ HΦ
+  wp_auto
+  iapply HΦ; iframe
+
 /-- Projections of the zero value of a struct are reduced (extras). -/
 example (Φ : val → IProp GF) : Φ #(0 : w64) ⊢ WP (Val #((zero_val pt).x')) {{ Φ }} := by
   iintro H

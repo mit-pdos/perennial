@@ -122,7 +122,7 @@ theorem crypto.sha1.digest.checkSum.wp_proof
   generalize htN : (119 - m.length % 64) % 64 + 1 = tN at Ht htN1 htN64
   have htv8 : sint.Z (tv + W64 8) = ((tN + 8 : Nat) : Int) := by word
   have htvn : sint.nat (tv + W64 8) = tN + 8 := by word
-  rw [if_pos ⟨by decide, by omega, by omega⟩]
+  rw [ite_eq_left ⟨by decide, by omega, by omega⟩]
   have hsplit := array_split (V := w8) (GF := GF) (tv + W64 8) tmp_ptr (DFrac.own 1) 72
     (array.mk 72 ((List.replicate 72 (W8 0)).set 0 (W8 128))) ⟨by omega, by omega⟩
   icases hsplit.1 $$ tmp with ⟨tmp1, -⟩
@@ -142,7 +142,7 @@ theorem crypto.sha1.digest.checkSum.wp_proof
   have hPlen : P.len = tv + W64 8 - W64 0 := by rw [← hP]
   have htvZ : sint.Z tv = (tN : Int) := by word
   have hPZ : sint.Z P.len = ((tN + 8 : Nat) : Int) := by rw [hPlen]; word
-  rw [← hPlen, if_pos ⟨by omega, by omega,
+  rw [← hPlen, ite_eq_left ⟨by omega, by omega,
     by rw [hPZ, show sint.Z (W64 72 - W64 0) = 72 from rfl]; omega⟩]
   have hps := ownSlice_split_all (V := w8) (GF := GF) tv P (DFrac.own 1)
     (W8 128 :: List.replicate (tN + 7) (W8 0)) ⟨by omega, by omega⟩

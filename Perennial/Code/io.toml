@@ -30,6 +30,9 @@ translate = [
   "NewSectionReader",
   "SectionReader",
   "SectionReader.Read",
+  # `pipe.go` (etcd-grove#94): `Pipe`, the shared `pipe` and its `onceError`s, and the two ends' methods
+  "onceError", "onceError.*", "ErrClosedPipe", "pipe", "pipe.*",
+  "PipeReader", "PipeReader.*", "PipeWriter", "PipeWriter.*", "Pipe",
 ]
 
 # translate the definitions of all type declarations goose supports

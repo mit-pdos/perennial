@@ -62,7 +62,7 @@ def isJoinHandle (l : Loc) (P : IProp GF) : IProp GF :=
     "#mu" ∷ typedPointsto (structFieldRef JoinHandle go!"mu" l) mu_l DFrac.discard ∗
     "#cond" ∷ typedPointsto (structFieldRef JoinHandle go!"cond" l) cond_l DFrac.discard ∗
     "#Hcond" ∷ sync.isCond cond_l (interface.mk (go.GoType.PointerType sync.Mutex.ty) #mu_l) ∗
-    "#Hlock" ∷ sync.isMutex mu_l (jhInv l P))
+    "#Hlock" ∷ (∃ γm, sync.isMutex γm mu_l (jhInv l P)))
 
 instance isJoinHandle_persistent (l : Loc) (P : IProp GF) :
     Persistent (isJoinHandle (GF := GF) l P) := by
@@ -73,10 +73,10 @@ instance isJoinHandle_persistent (l : Loc) (P : IProp GF) :
 theorem Mutex_is_Locker_of
     (wp_Mutex_Lock : sync.Mutex.Lock.spec (GF := GF) (hG := hG))
     (wp_Mutex_Unlock : sync.Mutex.Unlock.spec (GF := GF) (hG := hG))
-    (m : Loc) (R : IProp GF) :
-    ⊢ isPkgInit (PROP := IProp GF) pkg_id.sync -∗ sync.isMutex m R -∗
+    (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF) :
+    ⊢ isPkgInit (PROP := IProp GF) pkg_id.sync -∗ sync.isMutex γ m R -∗
       sync.isLocker (interface.mk (go.GoType.PointerType sync.Mutex.ty) #m)
-        iprop(sync.ownMutex m ∗ R) := by
+        iprop(sync.ownMutex γ m ∗ R) := by
   iintro #Hi #Hm
   unfold sync.isLocker
   isplitl

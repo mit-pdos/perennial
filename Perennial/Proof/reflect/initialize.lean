@@ -39,9 +39,9 @@ theorem reflect.initialize'.wp_proof
   iintro Hown
   wp_auto
   wp_apply wp_GlobalAlloc (V := GoSlice) kindNames (go.GoType.SliceType go.string) as Hk
-  wp_apply wp_unsafe_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
-  wp_apply wp_strconv_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
-  wp_apply wp_iter_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_strconv_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_iter_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_unsafe_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_reflectcore_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #_⟩
   -- kindNames

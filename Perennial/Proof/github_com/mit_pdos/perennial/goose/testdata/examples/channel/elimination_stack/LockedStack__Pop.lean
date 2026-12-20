@@ -37,6 +37,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.eliminatio
   unfold isLockedStack
   iNamed His
   wp_auto
+  icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Mutex_Lock $$ [$Hmu] as ⟨Hlocked, Hi⟩
   iNamed Hi
   wp_auto

@@ -24,8 +24,8 @@ variable [package_sem : sync.Assumptions]
 
 /-- This form is useful for defer statements. -/
 abbrev sync.Mutex.Unlock.spec : Prop :=
-  ∀ (m : Loc) (R : IProp GF),
-    {{ isPkgInit (PROP := IProp GF) pkg_id.sync ∗ isMutex m R ∗ ownMutex m ∗ ▷ R }}
+  ∀ (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.sync ∗ isMutex γ m R ∗ ownMutex γ m ∗ ▷ R }}
       (App (Val (m @!! go.GoType.PointerType Mutex.ty @!! go!"Unlock")) (Val #()))
     {{ RET #(); True }}
 

@@ -27,14 +27,16 @@ theorem math.normalize.wp_proof
     math.normalize.spec (GF := GF) (hG := hG) := by
   intro x
   wp_start
-  (try wp_auto)
-  repeat' (first
-    | wp_end
-    | (wp_apply wp_Abs; (try wp_auto))
-    | (wp_apply wp_float64_mul as %_ -; (try wp_auto))
-    | wp_auto
-    | wp_if_destruct
-    | (wp_if_bool; wp_if_destruct))
+  wp_auto
+  wp_apply wp_Abs
+  generalize h : (float64Leb (x &&& ~~~W64 9223372036854775808) (W64 4503599627370496) &&
+      !float64Eq (x &&& ~~~W64 9223372036854775808) (W64 4503599627370496)) = b
+  change math.needsNormalization x = b at h
+  cases b
+  · wp_auto; iapply HΦ; ipureintro; exact fun _ => ⟨rfl, rfl⟩
+  wp_auto
+  wp_apply wp_float64_mul as %_ -
+  iapply HΦ; ipureintro; simp [h]
 
 end proof
 

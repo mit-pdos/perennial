@@ -53,7 +53,10 @@ theorem sync.Once.Do.wp_proof
   cases done
   · (try wp_auto)
     wp_apply wp_Once_doSlow o P Q f $$ [] with HQ'
-    · rw [isOnce_unseal]; unfold isOnceDef; iframe #
+    · rw [isOnce_unseal]; unfold isOnceDef
+      isplitr
+      · iexists γm; iframe #
+      · iframe #
     iapply HΦ $$ HQ'
   · (try wp_auto)
     iapply HΦ

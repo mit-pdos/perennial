@@ -406,10 +406,20 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «struct#72a1e364_instance» : «struct#72a1e364».TypeAssumptions
   «struct#cf01e664_instance» : «struct#cf01e664».TypeAssumptions
   «struct#1768b3d4_instance» : «struct#1768b3d4».TypeAssumptions
+  «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
+  «init.1_unfold» : FuncUnfold init.«1» [] init.«1».impl
   Caller_unfold : FuncUnfold Caller [] Caller.impl
   Callers_unfold : FuncUnfold Callers [] Callers.impl
   Version_unfold : FuncUnfold Version [] Version.impl
+  «init.2_unfold» : FuncUnfold init.«2» [] init.«2».impl
+  «init.3_unfold» : FuncUnfold init.«3» [] init.«3».impl
+  Stack_unfold : FuncUnfold Stack [] Stack.impl
+  «init.4_unfold» : FuncUnfold init.«4» [] init.«4».impl
+  «init.5_unfold» : FuncUnfold init.«5» [] init.«5».impl
+  «init.6_unfold» : FuncUnfold init.«6» [] init.«6».impl
+  «init.7_unfold» : FuncUnfold init.«7» [] init.«7».impl
   Gosched_unfold : FuncUnfold Gosched [] Gosched.impl
+  «init.8_unfold» : FuncUnfold init.«8» [] init.«8».impl
   CallersFrames_unfold : FuncUnfold CallersFrames [] CallersFrames.impl
   callers_unfold : FuncUnfold callers [] callers.impl
   callersModel_unfold : FuncUnfold callersModel [] callersModel.impl
@@ -797,10 +807,20 @@ attribute [instance] Assumptions.userArena_instance
   Assumptions.«struct#72a1e364_instance»
   Assumptions.«struct#cf01e664_instance»
   Assumptions.«struct#1768b3d4_instance»
+  Assumptions.«init.0_unfold»
+  Assumptions.«init.1_unfold»
   Assumptions.Caller_unfold
   Assumptions.Callers_unfold
   Assumptions.Version_unfold
+  Assumptions.«init.2_unfold»
+  Assumptions.«init.3_unfold»
+  Assumptions.Stack_unfold
+  Assumptions.«init.4_unfold»
+  Assumptions.«init.5_unfold»
+  Assumptions.«init.6_unfold»
+  Assumptions.«init.7_unfold»
   Assumptions.Gosched_unfold
+  Assumptions.«init.8_unfold»
   Assumptions.CallersFrames_unfold
   Assumptions.callers_unfold
   Assumptions.callersModel_unfold

@@ -160,18 +160,18 @@ theorem real_to_internal_cmp (cmp : Int → Int) (n : Int) :
     intro i Hi
     unfold adaptCmp
     by_cases h0 : i < 0
-    · simp only [h0, ↓reduceIte, signum_1]; rw [if_pos (by omega)]
+    · simp only [h0, ↓reduceIte, signum_1]; rw [ite_eq_left (by omega)]
     by_cases hn : n ≤ i
     · simp only [h0, hn, ↓reduceIte]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]; decide
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]; decide
     simp only [h0, hn, ↓reduceIte]
     by_cases h1 : i < start
     · have := Hstart i (by omega); simp only [h1, ↓reduceIte]; unfold signum
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
     by_cases h2 : i < end_
     · have := Hmiddle i (by omega); simp only [h1, h2, ↓reduceIte, this]; decide
     · have := Hend i (by omega); simp only [h1, h2, ↓reduceIte]; unfold signum
-      rw [if_pos this]
+      rw [ite_eq_left this]
   refine ⟨?_, ?_, ?_⟩
   · intro i j Hij
     rw [hs i (by omega), hs j (by omega)]

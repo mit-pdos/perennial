@@ -48,7 +48,7 @@ theorem internal.bytealg.MakeNoZero.wp_proof
   try wp_auto
   icases ownSlice_slice_into_capacity (W64 0) b.cap b _ $$ [$Hb $Hcap] with ⟨%vc, -, Hfull, Hcapf⟩
   · ipureintro; refine ⟨by decide, by word, Hbwf.2, Int.le_refl _⟩
-  rw [if_pos ⟨by decide, by word, Int.le_refl _⟩]
+  rw [ite_eq_left ⟨by decide, by word, Int.le_refl _⟩]
   ihave %Hflen := ownSlice_len $$ Hfull
   have Hsl : (slice.slice b w8 (W64 0) b.cap).len = b.cap := by simp [slice.slice]
   rw [Hsl] at Hflen

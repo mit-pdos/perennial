@@ -44,26 +44,26 @@ theorem fmt.parsenum_step_arith (num : w64) (c : w8) (h0 : 0 ≤ sint.Z num)
 omit [GooseExts] [GooseSemantics] [GooseInterp] go_gctx in
 theorem fmt.parsenumLoop_end {s : GoString} {e i num : Nat} {isnum : Bool} (h : ¬ i < e) :
     parsenumLoop s e i num isnum = (num, isnum, i) := by
-  rw [parsenumLoop, if_neg h]
+  rw [parsenumLoop, ite_eq_right h]
 
 omit [GooseExts] [GooseSemantics] [GooseInterp] go_gctx in
 theorem fmt.parsenumLoop_nondigit {s : GoString} {e i num : Nat} {isnum : Bool} {c : w8}
     (h : i < e) (hc : s[i]? = some c) (hd : ¬ (48 ≤ uint.nat c ∧ uint.nat c ≤ 57)) :
     parsenumLoop s e i num isnum = (num, isnum, i) := by
-  rw [parsenumLoop, if_pos h, hc]; simp only [hd, ite_false]
+  rw [parsenumLoop, ite_eq_left h, hc]; simp only [hd, ite_false]
 
 omit [GooseExts] [GooseSemantics] [GooseInterp] go_gctx in
 theorem fmt.parsenumLoop_large {s : GoString} {e i num : Nat} {isnum : Bool} {c : w8}
     (h : i < e) (hc : s[i]? = some c) (hd : 48 ≤ uint.nat c ∧ uint.nat c ≤ 57)
     (hn : 1000000 < num) : parsenumLoop s e i num isnum = (0, false, e) := by
-  rw [parsenumLoop, if_pos h, hc]; simp only [hd, and_self, ite_true, hn]
+  rw [parsenumLoop, ite_eq_left h, hc]; simp only [hd, and_self, ite_true, hn]
 
 omit [GooseExts] [GooseSemantics] [GooseInterp] go_gctx in
 theorem fmt.parsenumLoop_step {s : GoString} {e i num : Nat} {isnum : Bool} {c : w8}
     (h : i < e) (hc : s[i]? = some c) (hd : 48 ≤ uint.nat c ∧ uint.nat c ≤ 57)
     (hn : ¬ 1000000 < num) :
     parsenumLoop s e i num isnum = parsenumLoop s e (i + 1) (num * 10 + (uint.nat c - 48)) true := by
-  rw [parsenumLoop, if_pos h, hc]; simp only [hd, and_self, ite_true, hn, ite_false]
+  rw [parsenumLoop, ite_eq_left h, hc]; simp only [hd, and_self, ite_true, hn, ite_false]
 
 theorem fmt.parsenum.wp_proof (wp_tooLarge : fmt.tooLarge.spec (GF := GF) (hG := hG)) :
     fmt.parsenum.spec (GF := GF) (hG := hG) := fun s start e hstart he => by

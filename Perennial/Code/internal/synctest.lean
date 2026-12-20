@@ -142,11 +142,17 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Bubble_instance : Bubble.TypeAssumptions
   Run_unfold : FuncUnfold Run [] Run.impl
   IsInBubble_unfold : FuncUnfold IsInBubble [] IsInBubble.impl
+  Associate_unfold : ∀ («T#tp» : go.GoType), FuncUnfold Associate [«T#tp»] (Associate.impl «T#tp»)
+  Disassociate_unfold : ∀ («T#tp» : go.GoType), FuncUnfold Disassociate [«T#tp»] (Disassociate.impl «T#tp»)
+  IsAssociated_unfold : ∀ («T#tp» : go.GoType), FuncUnfold IsAssociated [«T#tp»] (IsAssociated.impl «T#tp»)
 
 attribute [instance] Assumptions.Association_instance
   Assumptions.Bubble_instance
   Assumptions.Run_unfold
   Assumptions.IsInBubble_unfold
+  Assumptions.Associate_unfold
+  Assumptions.Disassociate_unfold
+  Assumptions.IsAssociated_unfold
 
 end internal.synctest
 

@@ -26,17 +26,24 @@ translate = [
 
   "init.0",
   "init.1",
+  # `poolCleanup`, which `init.0` passes to the (modelled) `runtime_registerPoolCleanup`, and the pool
+  # lists it moves (pool.go), etcd-grove#94: its real body, never called in the model
+  "poolCleanup", "allPools", "oldPools",
   # the declarations the model replaces (its Go, translated)
-  "Pool.Get", "Pool.Put", "runtime_Semacquire", "runtime_SemacquireRWMutex", "runtime_SemacquireRWMutexR", "runtime_SemacquireWaitGroup", "runtime_Semrelease", "runtime_notifyListAdd", "runtime_notifyListCheck", "runtime_notifyListNotifyAll", "runtime_notifyListNotifyOne", "runtime_notifyListWait", "runtime_registerPoolCleanup",
+  "Pool.Get", "Pool.Put", "runtime_Semacquire", "runtime_SemacquireRWMutex", "runtime_SemacquireRWMutexR", "runtime_SemacquireWaitGroup", "runtime_Semrelease", "runtime_notifyListAdd", "runtime_notifyListCheck", "runtime_notifyListNotifyAll", "runtime_notifyListNotifyOne", "runtime_notifyListWait", "runtime_registerPoolCleanup", "fatal",
   # the model's own helpers
-  "poolModelOf"]
+  "poolModelOf",
+  # sync.Map: the Go model's type, its methods and helpers (goose/model/overlay/sync/map.go)
+  "Map", "Map.*", "mapRoot", "mapEntry", "mapGetRoot", "mapCheckKey", "mapLookup"]
 
 imports = ["sync/atomic", "internal/race", "internal/synctest", "internal/sync", "internal/gomodel"]
 
 # The Go model (goose/model/overlay/sync): each declaration's MODEL: comment says why it has at least
 # Go's behaviours. The runtime hooks (`runtime_Semacquire*`, `runtime_Semrelease`, `runtime_notifyList*`,
-# `runtime_registerPoolCleanup`: no Go body, defined by the runtime's push linknames) and
-# `Pool.Get`/`Put` (per-P pools reached by pointer arithmetic). `poolModelAt` is a primitive stub
+# `runtime_registerPoolCleanup`, `fatal`: no Go body, defined by the runtime's push linknames) and
+# `Pool.Get`/`Put` (per-P pools reached by pointer arithmetic), and `Map` with its methods (Go's is an
+# `internal/sync.HashTrieMap` over unsafe pointers and the runtime's hash; the model is a lock-free
+# list of immutable entries behind an `atomic.Pointer` in a root allocated at the first use, map.go). `poolModelAt` is a primitive stub
 # (TrustedCode/sync.lean).
 trusted = [
   "poolModelAt",
@@ -60,4 +67,7 @@ replaces = [
   "runtime_notifyListNotifyOne", "runtime_notifyListCheck",
   "runtime_registerPoolCleanup",
   "Pool.Get", "Pool.Put",
+  "fatal",
+  "Map", "Map.Load", "Map.Store", "Map.Clear", "Map.LoadOrStore", "Map.LoadAndDelete", "Map.Delete",
+  "Map.Swap", "Map.CompareAndSwap", "Map.CompareAndDelete", "Map.Range",
 ]

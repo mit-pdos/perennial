@@ -6,6 +6,7 @@ module
 public import Perennial.Proof.ProofPrelude
 public import Perennial.Code.internal.race
 public import Perennial.GeneratedProof.internal.race
+public import Perennial.Proof.«unsafe».Base
 
 @[expose] public section
 

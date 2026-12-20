@@ -3,7 +3,9 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.GeneratedProof.internal.gomodel
+public import Perennial.GeneratedProof.internal.race
 public import Perennial.GeneratedProof.sync.atomic
+public import Perennial.GeneratedProof.«unsafe»
 public import Perennial.Golang.Theory
 public import Perennial.Code.internal.sync
 

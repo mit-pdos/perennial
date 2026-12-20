@@ -36,7 +36,7 @@ theorem strings.Count.wp_proof
   · have hsub : substr = [] := List.eq_nil_of_length_eq_zero (by revert Hif; word)
     wp_apply wp_RuneCountInString
     rw [show W64 ((strings.count s substr : Nat) : Int) = W64 ((go.runes s).length : Int) + W64 1 by
-      unfold strings.count; rw [if_pos hsub]; word]
+      unfold strings.count; rw [ite_eq_left hsub]; word]
     iapply HΦ
     itrivial
   have H0 := Hif
@@ -49,14 +49,14 @@ theorem strings.Count.wp_proof
     simp only [List.getElem?_cons_zero]
     wp_apply wp_CountString as %-
     rw [show strings.count s [c] = s.count c by
-      unfold strings.count; rw [if_neg (List.cons_ne_nil _ _)]
+      unfold strings.count; rw [ite_eq_right (List.cons_ne_nil _ _)]
       exact strings.countOcc_single c _ s (Nat.le_refl _)]
     iapply HΦ
     itrivial
   have hsub : substr ≠ [] := fun h => by subst h; apply H0; rfl
   have hslen : 0 < substr.length := by cases substr <;> simp_all
   rw [show strings.count s substr = strings.countOcc s substr by
-    unfold strings.count; rw [if_neg hsub]]
+    unfold strings.count; rw [ite_eq_right hsub]]
   ihave HI : (∃ (t : GoString) (m : Nat), "s" ∷ s_ptr ↦ t ∗ "n" ∷ n_ptr ↦ W64 (m : Int) ∗
       "%Ht" ∷ ⌜m + strings.countOcc t substr = strings.countOcc s substr⌝ : IProp GF) $$ [s n]
   · iexists s, 0

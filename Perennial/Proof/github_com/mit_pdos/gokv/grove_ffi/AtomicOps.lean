@@ -104,7 +104,7 @@ theorem wp_FileReadOp_atomic (f : GoString) (Hf : ValidFileName f) (Φ : val →
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   obtain ⟨rfl, rfl, He⟩ := Hstep
   have H := He f rfl
-  rw [if_pos Hf] at H
+  rw [ite_eq_left Hf] at H
   imod HAU with ⟨%q, %c, Hc, Hclose⟩
   icases (grove_local_ctx_eq σ1).mp $$ Hl with ⟨Htsc, Hfiles⟩
   unfold filePointsto
@@ -133,7 +133,7 @@ theorem wp_FileWriteOp_atomic (f : GoString) (new : List w8) (Hf : ValidFileName
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   obtain ⟨rfl, He⟩ := Hstep
   have H := He f new rfl
-  rw [if_pos Hf] at H
+  rw [ite_eq_left Hf] at H
   obtain ⟨rfl, rfl⟩ := H
   imod HAU with ⟨%old, Hc, Hclose⟩
   icases (grove_local_ctx_eq σ1).mp $$ Hl with ⟨Htsc, Hfiles⟩

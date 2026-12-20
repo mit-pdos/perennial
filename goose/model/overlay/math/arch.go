@@ -52,9 +52,20 @@ func archExp(x float64) float64 {
 	return Float64frombits(gomodel.ChooseUint64())
 }
 
-// MODEL: archLog (log_amd64.s) is Log on amd64, as archExp for exp: the model
-// returns some float64.
+// MODEL: archLog (log_amd64.s). For positive normal inputs the assembly
+// extracts the same fraction and exponent as Frexp. Away from the reduction
+// boundary it then uses the same constants and sequence of binary64 operations
+// as log (log.go), so we can use the portable result bit for bit.
+// The assembly skips normalization of subnormals (golang/go#56600), and its
+// CMPSD selects f <= Sqrt2/2 where log uses f < Sqrt2/2. Leave the result
+// arbitrary at equality, for subnormals and for all special cases.
 func archLog(x float64) float64 {
+	if x >= 0x1p-1022 && x < Inf(1) {
+		f, _ := Frexp(x)
+		if f != Sqrt2/2 {
+			return log(x)
+		}
+	}
 	return Float64frombits(gomodel.ChooseUint64())
 }
 

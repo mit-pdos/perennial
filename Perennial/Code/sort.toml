@@ -11,8 +11,10 @@ translate = [
   "Ints",
   # StringSlice's sort.Interface and its Sort method
   "StringSlice.Len", "StringSlice.Less", "StringSlice.Swap", "StringSlice.Sort",
+  # SliceIsSorted over the reflectlite model's ValueOf and Value.Len
+  "SliceIsSorted",
 ]
-imports = ["!*", "math/bits", "slices"]
+imports = ["!*", "math/bits", "slices", "internal/reflectlite"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

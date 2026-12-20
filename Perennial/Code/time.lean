@@ -3495,6 +3495,7 @@ class Time.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   After_unfold : MethodUnfold Time.ty go!"After" Time.After.impl
   Before_unfold : MethodUnfold Time.ty go!"Before" Time.Before.impl
   Equal_unfold : MethodUnfold Time.ty go!"Equal" Time.Equal.impl
+  Format_unfold : MethodUnfold Time.ty go!"Format" Time.Format.impl
   IsZero_unfold : MethodUnfold Time.ty go!"IsZero" Time.IsZero.impl
   Location_unfold : MethodUnfold Time.ty go!"Location" Time.Location.impl
   Sub_unfold : MethodUnfold Time.ty go!"Sub" Time.Sub.impl
@@ -3509,6 +3510,8 @@ class Time.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Before"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_Equal_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Equal" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"Equal"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
+  ptr_Format_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Format" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Time.ty go!"Format"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_IsZero_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"IsZero" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Time.ty go!"IsZero"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "$r"))))
   ptr_Location_unfold : MethodUnfold (go.GoType.PointerType Time.ty) go!"Location" (LamV "$r"
@@ -3542,6 +3545,7 @@ attribute [instance] Time.TypeAssumptions.type_repr
   Time.TypeAssumptions.After_unfold
   Time.TypeAssumptions.Before_unfold
   Time.TypeAssumptions.Equal_unfold
+  Time.TypeAssumptions.Format_unfold
   Time.TypeAssumptions.IsZero_unfold
   Time.TypeAssumptions.Location_unfold
   Time.TypeAssumptions.Sub_unfold
@@ -3552,6 +3556,7 @@ attribute [instance] Time.TypeAssumptions.type_repr
   Time.TypeAssumptions.ptr_After_unfold
   Time.TypeAssumptions.ptr_Before_unfold
   Time.TypeAssumptions.ptr_Equal_unfold
+  Time.TypeAssumptions.ptr_Format_unfold
   Time.TypeAssumptions.ptr_IsZero_unfold
   Time.TypeAssumptions.ptr_Location_unfold
   Time.TypeAssumptions.ptr_Sub_unfold

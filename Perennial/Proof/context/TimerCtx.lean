@@ -88,6 +88,8 @@ theorem childCancelSpec_timerCtx_of
         (interface.mkOk (go.GoType.PointerType context.timerCtx.ty) #c) := by
   iintro ⟨#Hpkg, #Hc⟩
   simp only [childCancelSpec]
+  isplitl []
+  · ipureintro; first | trivial | simp
   imodintro
   iintro %err %cause %Φ %herr #Hce - HΦ
   iapply wp_timerCtx_cancel c γ false err cause herr $$ [$Hpkg $Hc $Hce]
@@ -241,7 +243,14 @@ theorem isContext_timerCtx_of
       inext; iintro -
       iapply HΦ $$ Hc
       imodintro; iintro -; rw [hP]; itrivial
+  isplitl []
   · iapply isCancelCtxOf_closedchan $$ Hc
+  unfold innerCancelCtx
+  iexists (tcc c), iprop(True)
+  isplitl []
+  · iapply ctxValue_timer_key
+  iframe #
+  imodintro; iintro -; rw [hP]; itrivial
 
 /-- `(*Timer).Stop()` for a timer made by `AfterFunc` (`isFuncTimer`): some `bool` (the second case
 of `time.Timer.Stop.spec`; `time.Timer.wp_Stop_func` in `time`'s `Results`). -/

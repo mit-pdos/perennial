@@ -30,7 +30,7 @@ theorem github_com.mit_pdos.perennial.goose.model.strings.decoderune.wp_proof :
   wp_if_destruct
   · exfalso; word
   wp_apply wp_string_len with %-
-  rw [if_pos (by word)]
+  rw [ite_eq_left (by word)]
   have htake : List.take (sint.nat (W64 ↑str.length) - sint.nat k) (List.drop (sint.nat k) str) =
       List.drop (sint.nat k) str := by
     apply List.take_of_length_le; simp only [List.length_drop]; word

@@ -44,11 +44,11 @@ simproc [goose_wp_simp_extra] gooseReduceIteDecide (@ite _ _ _ _ _) := fun e => 
     let u := f.constLevels!
     if r.isConstOf ``Bool.true then
       let h := mkApp3 (mkConst ``of_decide_eq_true) p inst (← mkEqRefl (mkConst ``Bool.true))
-      let pf := mkApp6 (mkConst ``if_pos u) p inst h α a b
+      let pf := mkApp6 (mkConst ``ite_eq_left u) p inst h α a b
       return .done { expr := a, proof? := some pf }
     if r.isConstOf ``Bool.false then
       let h := mkApp3 (mkConst ``of_decide_eq_false) p inst (← mkEqRefl (mkConst ``Bool.false))
-      let pf := mkApp6 (mkConst ``if_neg u) p inst h α a b
+      let pf := mkApp6 (mkConst ``ite_eq_right u) p inst h α a b
       return .done { expr := b, proof? := some pf }
     return .continue)
     (fun _ => return .continue)

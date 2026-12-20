@@ -45,6 +45,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.channel.etcd_sessi
   wp_pures
   wp_alloc cancel_ptr as Hcancel_ptr
   wp_auto_lc 2
+  icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Mutex_Lock $$ [$Hmu] as ⟨Hlocked, Hown⟩
   icases Hown with ⟨%ch, %γch, sessionc, #Hsessionc, #Hsessionc_is⟩
   wp_auto

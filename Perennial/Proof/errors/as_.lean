@@ -120,7 +120,7 @@ theorem errors.«as».wp_proof
       iframe
       ipureintro; exact HS
     wp_for HI
-    try rw [if_pos (by simp)]
+    try rw [ite_eq_left (by simp)]
     ihave Hnode := Htree $$ %ii' %HS
     iNamed Hnode
     obtain ⟨hdecI, hrepI⟩ := hdec ii' HS
@@ -149,7 +149,7 @@ theorem errors.«as».wp_proof
         wp_call
         try wp_auto
         wp_apply wp_Value_Elem (errors.asTargetVal ty l) ty ki l hki rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
-        rw [if_neg hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
+        rw [ite_eq_right hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
         wp_apply wp_Value_Set.1 (V := T') ki l _ x xv hki hIi hNi ((hdty hI).1 rfl) $$ [$Hl $Hxv] as Hl
         have hst : asStored ty ⟨ty, #x⟩ = #x := by simp [asStored, hI]
         try wp_auto
@@ -173,7 +173,7 @@ theorem errors.«as».wp_proof
         try wp_auto
         wp_apply wp_Value_Elem (errors.asTargetVal T l) T 20 l
           (by rw [hUT]; exact internal.reflectlite.kindOf_interface) rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
-        rw [if_neg hl, internal.reflectlite.elem_flag 20 (by omega)]
+        rw [ite_eq_right hl, internal.reflectlite.elem_flag 20 (by omega)]
         wp_apply wp_Value_Set.2 (V := T') (T := T) (W := W) (t := ty) ki l _ y x xv hki hIi hNi hts hy
           $$ [$Hl $Hxv] as Hl
         have hst : asStored T ⟨ty, #x⟩ = #y := by simp [asStored, hI, hy]
@@ -309,7 +309,7 @@ theorem errors.«as».wp_proof
     ihave HI : iprop(err_ptr ↦ interface.ok ⟨ty, iv⟩ ∗ l ↦ v) $$ [err Hl]
     · iframe
     wp_for HI
-    try rw [if_pos (by simp)]
+    try rw [ite_eq_left (by simp)]
     icases HI with ⟨err, Hl⟩
     try wp_auto
     wp_apply errors.wp_TypeOf_err wp_TypeOf ty iv T hdecI
@@ -333,7 +333,7 @@ theorem errors.«as».wp_proof
       wp_call
       try wp_auto
       wp_apply wp_Value_Elem (errors.asTargetVal ty l) ty ki l hki rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
-      rw [if_neg hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
+      rw [ite_eq_right hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
       wp_apply wp_Value_Set.1 (V := T') ki l _ x xv hki hIi hNi ((hdty hI).1 rfl) $$ [$Hl $Hxv] as Hl
       have hst : asStored ty ⟨ty, #x⟩ = #x := by simp [asStored, hI]
       try wp_auto
@@ -358,7 +358,7 @@ theorem errors.«as».wp_proof
       try wp_auto
       wp_apply wp_Value_Elem (errors.asTargetVal T l) T 20 l
         (by rw [hUT]; exact internal.reflectlite.kindOf_interface) rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
-      rw [if_neg hl, internal.reflectlite.elem_flag 20 (by omega)]
+      rw [ite_eq_right hl, internal.reflectlite.elem_flag 20 (by omega)]
       wp_apply wp_Value_Set.2 (V := T') (T := T) (W := W) (t := ty) ki l _ y x xv hki hIi hNi hts hy
         $$ [$Hl $Hxv] as Hl
       have hst : asStored T ⟨ty, #x⟩ = #y := by simp [asStored, hI, hy]
@@ -377,7 +377,7 @@ theorem errors.«as».wp_proof
     · iexists ii, n
       iframe
     wp_for HI
-    try rw [if_pos (by simp)]
+    try rw [ite_eq_left (by simp)]
     icases HI with ⟨err, Hl, Hm⟩
     ihave Hm' : iprop(⌜asNoMatchLeaf T (interface.ok ii') ∧ errRepr (GF := GF) T (interface.ok ii')⌝ ∨
         ∃ (k' : Nat) (ii2 : GoInterfaceOk),

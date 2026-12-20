@@ -29,12 +29,12 @@ variable [package_sem : sync.Assumptions]
 /-- `m.Lock()` on an owned zero `Mutex`, then shared with invariant `R`, held. -/
 theorem lock_then_share (m : Loc) (R : IProp GF) (Φ : val → IProp GF) :
     typedPointsto m (zero_val sync.Mutex) (DFrac.own 1) ∗
-      (sync.isMutex m R -∗ sync.ownMutex m -∗ Φ #()) ⊢
+      (∀ γ, sync.isMutex γ m R -∗ sync.ownMutex γ m -∗ Φ #()) ⊢
       WP (App (Val (m @!! go.GoType.PointerType sync.Mutex.ty @!! go!"Lock")) (Val #()))
         {{ v, |={⊤}=> Φ v }} := by
   iintro ⟨Hm, H⟩
   wp_apply sync.wp_Mutex_Lock_owned $$ Hm as Hm
-  imod sync.init_Mutex_locked R ⊤ m $$ Hm with ⟨#Hmu, Hown⟩
+  imod sync.init_Mutex_locked R ⊤ m $$ Hm with ⟨%γ, #Hmu, Hown⟩
   iapply H $$ Hmu Hown
 
 /-- `rw.Lock()` then `rw.Unlock()` on an owned `RWMutex`: unlocked again. -/

@@ -285,7 +285,7 @@ theorem wp_ListenOp (c : Endpoint) (Hc : ListenEndpoint c) :
   unfold listenPointsto
   icases genHeap_lookup (G := (gooseGroveGS (G := G)).groveGListenHeapG) $$ Hlis Hlc with %Heq
   change g1.groveListen !! c = some false at Heq
-  rw [if_pos ⟨Hc, Heq⟩] at H
+  rw [ite_eq_left ⟨Hc, Heq⟩] at H
   obtain ⟨rfl, rfl⟩ := H
   imod genHeap_update' (G := (gooseGroveGS (G := G)).groveGListenHeapG) (v₂ := true)
     $$ [Hlis Hlc] with ⟨Hlis, Hlc⟩
@@ -310,7 +310,7 @@ theorem wp_ConnectOp (c_r : Endpoint) (Hc : ValidEndpoint c_r) :
   inext
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   have H := Hstep c_r rfl
-  rw [if_pos Hc] at H
+  rw [ite_eq_left Hc] at H
   obtain ⟨rfl, c_l, Hfresh, H⟩ := H
   cases c_l with
   | none =>
@@ -436,7 +436,7 @@ theorem wp_FileReadOp (f : GoString) (q : DFrac) (c : List w8) (Hf : ValidFileNa
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   obtain ⟨rfl, rfl, He⟩ := Hstep
   have H := He f rfl
-  rw [if_pos Hf] at H
+  rw [ite_eq_left Hf] at H
   icases (grove_local_ctx_eq σ1).mp $$ Hl with ⟨Htsc, Hfiles⟩
   unfold filePointsto
   icases genHeap_lookup (G := (gooseGroveNodeGS (L := L)).groveGFilesHeapG) $$ Hfiles Hc
@@ -463,7 +463,7 @@ theorem wp_FileWriteOp (f : GoString) (old new : List w8) (Hf : ValidFileName f)
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   obtain ⟨rfl, He⟩ := Hstep
   have H := He f new rfl
-  rw [if_pos Hf] at H
+  rw [ite_eq_left Hf] at H
   obtain ⟨rfl, rfl⟩ := H
   icases (grove_local_ctx_eq σ1).mp $$ Hl with ⟨Htsc, Hfiles⟩
   unfold filePointsto
@@ -489,7 +489,7 @@ theorem wp_FileAppendOp (f : GoString) (old new : List w8) (Hf : ValidFileName f
   iintro %σ1 %g1 %e2 %σ2 %g2 %Hstep Hl Hg
   obtain ⟨rfl, He⟩ := Hstep
   have H := He f new rfl
-  rw [if_pos Hf] at H
+  rw [ite_eq_left Hf] at H
   icases (grove_local_ctx_eq σ1).mp $$ Hl with ⟨Htsc, Hfiles⟩
   unfold filePointsto
   icases genHeap_lookup (G := (gooseGroveNodeGS (L := L)).groveGFilesHeapG) $$ Hfiles Hc

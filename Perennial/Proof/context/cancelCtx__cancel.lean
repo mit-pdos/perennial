@@ -51,6 +51,7 @@ theorem context.cancelCtx.cancel.wp_proof
   wp_auto
   cases cause <;> wp_auto
   all_goals
+    icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     unfold cancelCtxLockInv
     icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -175,6 +176,7 @@ theorem context.cancelCtx.cancel.wp_proof
                  | nil => simp only [childCancelSpec]; iexfalso; iexact Hsp
                  | ok ki =>
                  simp only [childCancelSpec]
+                 icases Hsp with ⟨-, #Hsp⟩
                  wp_auto
                  wp_apply Hsp
                  · ipureintro; exact herr

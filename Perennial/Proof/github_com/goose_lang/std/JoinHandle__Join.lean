@@ -37,10 +37,11 @@ theorem github_com.goose_lang.std.JoinHandle.Join.wp_proof
   unfold isJoinHandle
   iNamed Hjh
   wp_auto
+  icases Hlock with ⟨%γm, #Hlock⟩
   wp_apply wp_Mutex_Lock $$ [$Hlock] as ⟨Hlocked, Hinv⟩
   iNamed Hinv
   ihave HI : (∃ done_b : Bool,
-      "locked" ∷ sync.ownMutex mu_l ∗
+      "locked" ∷ sync.ownMutex γm mu_l ∗
       "done" ∷ typedPointsto (structFieldRef JoinHandle go!"done" l) done_b (DFrac.own 1) ∗
       "HP" ∷ jhP done_b P : IProp GF) $$ [Hlocked done_b HP]
   · iexists done_b; iframe
@@ -48,9 +49,9 @@ theorem github_com.goose_lang.std.JoinHandle.Join.wp_proof
   cases done_b with
   | false =>
     wp_auto
-    ihave #Hlk := Mutex_is_Locker_of wp_Mutex_Lock wp_Mutex_Unlock mu_l (jhInv l P) $$ [] Hlock
+    ihave #Hlk := Mutex_is_Locker_of wp_Mutex_Lock wp_Mutex_Unlock γm mu_l (jhInv l P) $$ [] Hlock
     · iPkgInit
-    wp_apply wp_Cond_Wait cond_l _ iprop(sync.ownMutex mu_l ∗ jhInv l P)
+    wp_apply wp_Cond_Wait cond_l _ iprop(sync.ownMutex γm mu_l ∗ jhInv l P)
       $$ [$Hcond $Hlk locked done HP] as ⟨Hlocked, Hlinv⟩
     · iframe locked; iexists false; iframe
     iNamed Hlinv

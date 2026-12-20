@@ -20,12 +20,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : math.Assumptions]
 
-/-- `math.Inf(sign)`: some `float64`. -/
+/-- `math.Inf(sign)`: negative infinity for a negative sign, positive infinity otherwise. -/
 abbrev math.Inf.spec : Prop :=
   ∀ (sign : w64),
     {{ isPkgInit (PROP := IProp GF) pkg_id.math }}
       (App (Val (@! Inf)) (Val #sign))
-    {{ (y : w64), RET #y; True }}
+    {{ (y : w64), RET #y; ⌜y = if sint.Z sign < 0 then W64 0xfff0000000000000 else W64 0x7ff0000000000000⌝ }}
 
 end spec
 

@@ -36,9 +36,9 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : sync.Assumptions]
 
-theorem Mutex_is_Locker (m : Loc) (R : IProp GF) :
-    ⊢ isPkgInit (PROP := IProp GF) pkg_id.sync -∗ isMutex m R -∗
-      isLocker (interface.mk (go.GoType.PointerType Mutex.ty) #m) iprop(ownMutex m ∗ R) := by
+theorem Mutex_is_Locker (γ : internal.sync.LockNames) (m : Loc) (R : IProp GF) :
+    ⊢ isPkgInit (PROP := IProp GF) pkg_id.sync -∗ isMutex γ m R -∗
+      isLocker (interface.mk (go.GoType.PointerType Mutex.ty) #m) iprop(ownMutex γ m ∗ R) := by
   iintro #Hi #Hm
   unfold isLocker
   isplitl

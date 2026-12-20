@@ -62,7 +62,7 @@ theorem internal.strconv.FormatInt.wp_proof
       · -- `small`
         wp_apply wp_small i (by word) (by word)
         unfold internal.strconv.fmtInt
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         iapply HΦ
         itrivial
       · -- not small, not negative
@@ -82,13 +82,13 @@ theorem internal.strconv.FormatInt.wp_proof
         ihave Hsl := (ownSlice_trivial_slice (V := w8) _ _ _).1 $$ Hsl
         ihave ⟨Hpre, Hsuf⟩ := (ownSlice_split (V := w8) j _ _ _ (W64 0) _ ⟨by word, by word, by word⟩).1 $$ Hsl
         rw [show sint.nat (W64 0) = 0 from rfl, Nat.sub_zero, List.drop_left' htake]
-        rw [if_pos ⟨hj0, by word, by word⟩,
+        rw [ite_eq_left ⟨hj0, by word, by word⟩,
           show slice.mk (arrayIndexRef w8 (sint.Z j) a_ptr) (W64 24 - j) (W64 24 - j) =
             slice.slice (slice.mk a_ptr (W64 24) (W64 24)) w8 j (slice.mk a_ptr (W64 24) (W64 24)).len
             from rfl]
         wp_apply wp_bytes_to_string _ _ _ $$ Hsuf as Hsuf
         unfold internal.strconv.fmtInt
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         iapply HΦ
         itrivial
     · -- negative
@@ -110,7 +110,7 @@ theorem internal.strconv.FormatInt.wp_proof
       have hk1 : sint.nat (j - W64 1) + 1 =
           (List.take (sint.nat j) (List.replicate 24 (zero_val w8))).length := by
         rw [htake]; word
-      rw [if_pos ⟨by omega, by omega⟩]
+      rw [ite_eq_left ⟨by omega, by omega⟩]
       obtain ⟨v, hv⟩ : ∃ v, (List.take (sint.nat j) (List.replicate 24 (zero_val w8)) ++
           internal.strconv.fmtUint (-i) (W64 10))[(sint.Z (j - W64 1)).toNat]? = some v :=
         ⟨_, List.getElem?_eq_getElem (by rw [List.length_append, hkn]; omega)⟩
@@ -125,14 +125,14 @@ theorem internal.strconv.FormatInt.wp_proof
         ⟨by word, by word, by word⟩).1 $$ Hsl
       rw [show sint.nat (W64 0) = 0 from rfl, Nat.sub_zero,
         internal.strconv.set_drop_cut _ _ _ _ hk1]
-      rw [if_pos ⟨by omega, by word, by word⟩,
+      rw [ite_eq_left ⟨by omega, by word, by word⟩,
         show slice.mk (arrayIndexRef w8 (sint.Z (j - W64 1)) a_ptr) (W64 24 - (j - W64 1))
             (W64 24 - (j - W64 1)) =
           slice.slice (slice.mk a_ptr (W64 24) (W64 24)) w8 (j - W64 1)
             (slice.mk a_ptr (W64 24) (W64 24)).len from rfl]
       wp_apply wp_bytes_to_string _ _ _ $$ Hsuf as Hsuf
       unfold internal.strconv.fmtInt
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
       iapply HΦ
       itrivial
   · wp_apply wp_formatBits i base (decide (sint.Z i < sint.Z (W64 0))) hb1 hb2 Hif

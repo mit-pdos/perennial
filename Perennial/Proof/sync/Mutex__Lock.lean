@@ -26,7 +26,7 @@ variable [package_sem : sync.Assumptions]
 theorem sync.Mutex.Lock.wp_proof
     (wp_Lock : internal.sync.Mutex.Lock.spec (GF := GF) (hG := hG)) :
     sync.Mutex.Lock.spec (GF := GF) (hG := hG) := by
-  intro m R
+  intro γ m R
   wp_start as #His
   simp only [isMutex_unseal, isMutexDef, ownMutex_unseal, ownMutexDef]
   wp_auto

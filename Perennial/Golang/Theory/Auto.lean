@@ -423,7 +423,8 @@ Performance notes: the expression is kept in `goose_wp_simp` normal form, so
 loaded `#v`) could be simplified (`simpOnlyIf`); substitutions get kernel-cheap
 proofs (`substPf`); the later introduced by a pure step is `laterN_intro` unless
 a hypothesis contains `▷` (`iLaterIntro`); loads and stores try the points-to at
-the same address first (`hypsListFor`); allocations do not re-abstract the
+the same address first (`hypsListFor`) and skip the hypotheses the `Access` search
+cannot use (`accessFilter`, computed once per step); allocations do not re-abstract the
 continuation proof (`iWpAllocStep`); the proof terms of the steps are built
 without unification (`mkAppNamedDirect?`); structural steps (`rec`, beta, pairs)
 get their `PureWp` instance directly and the other searches are shared between

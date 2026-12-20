@@ -121,7 +121,7 @@ theorem sync.rwmutex.RWMutex.Unlock.wp_proof
     have hr0 : r2 = W32 0 := by simp only [rwmutexMaxReadersZ] at *; word
     subst hr0
     wp_auto
-    wp_apply wp_Mutex_Unlock (RWW rw)
+    wp_apply wp_Mutex_Unlock γ.muGn (RWW rw)
       (ghostVar γ.protGn.wlockGn (1 : Qp).half (WlockState.NotLocked (W32 0)))
       $$ [$Hmu $Hmtx $Hwl]
     iexact HΦ

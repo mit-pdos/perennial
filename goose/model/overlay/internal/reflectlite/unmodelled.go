@@ -77,10 +77,3 @@ func (t rtype) Out(i int) Type {
 	gomodel.Stuck()
 	panic("unreachable")
 }
-
-// value.go
-
-func (v Value) Len() int {
-	gomodel.Stuck()
-	panic("unreachable")
-}

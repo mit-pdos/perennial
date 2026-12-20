@@ -220,7 +220,7 @@ theorem be32At_eq (l : List w8) (i : Nat) (w0 w1 w2 w3 : w8) (h0 : l[i]? = some 
     · simpa [Nat.add_comm] using h1
     · simpa [Nat.add_comm] using h2
     · simpa [Nat.add_comm] using h3
-    · simp only [show ¬ (j + 1 + 1 + 1 + 1 < 4) by omega, if_false]; simp
+    · simp only [show ¬ (j + 1 + 1 + 1 + 1 < 4) by omega, ite_false]; simp
   simp only [be32At, this, List.drop_zero, List.take]
 
 /-- One step of `blockGeneric`'s first loop: `w[i]` gets the `i`-th big-endian word of the

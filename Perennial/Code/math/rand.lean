@@ -245,6 +245,23 @@ noncomputable def Rand.Int63.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0"))))))
 
+/-- Uint32 returns a pseudo-random 32-bit value as a uint32.
+
+    go: rand.go:99:16 -/
+noncomputable def Rand.Uint32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Rand.ty)))) (Var "r"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.int64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Rand.ty) go!"Int63"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Rand.ty)))) (Var "r"))) (Val #())) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(31 : Int))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0"))))))
+
 /-- Int31 returns a non-negative pseudo-random 31-bit integer as an int32.
 
     go: rand.go:110:16 -/
@@ -1455,6 +1472,7 @@ class Rand.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSem
   ptr_Int63_unfold : MethodUnfold (go.GoType.PointerType Rand.ty) go!"Int63" Rand.Int63.impl
   ptr_Int63n_unfold : MethodUnfold (go.GoType.PointerType Rand.ty) go!"Int63n" Rand.Int63n.impl
   ptr_Intn_unfold : MethodUnfold (go.GoType.PointerType Rand.ty) go!"Intn" Rand.Intn.impl
+  ptr_Uint32_unfold : MethodUnfold (go.GoType.PointerType Rand.ty) go!"Uint32" Rand.Uint32.impl
 
 attribute [instance] Rand.TypeAssumptions.type_repr
   Rand.TypeAssumptions.underlying
@@ -1473,6 +1491,7 @@ attribute [instance] Rand.TypeAssumptions.type_repr
   Rand.TypeAssumptions.ptr_Int63_unfold
   Rand.TypeAssumptions.ptr_Int63n_unfold
   Rand.TypeAssumptions.ptr_Intn_unfold
+  Rand.TypeAssumptions.ptr_Uint32_unfold
 
 structure runtimeSource [GooseExts] where
   mk ::
@@ -1703,11 +1722,13 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   New_unfold : FuncUnfold New [] New.impl
   globalRand_unfold : FuncUnfold globalRand [] globalRand.impl
   runtime_rand_unfold : FuncUnfold runtime_rand [] runtime_rand.impl
+  Seed_unfold : FuncUnfold Seed [] Seed.impl
   Int63_unfold : FuncUnfold Int63 [] Int63.impl
   Int31_unfold : FuncUnfold Int31 [] Int31.impl
   Int63n_unfold : FuncUnfold Int63n [] Int63n.impl
   Int31n_unfold : FuncUnfold Int31n [] Int31n.impl
   Intn_unfold : FuncUnfold Intn [] Intn.impl
+  Float64_unfold : FuncUnfold Float64 [] Float64.impl
   seedrand_unfold : FuncUnfold seedrand [] seedrand.impl
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
@@ -1724,11 +1745,13 @@ attribute [instance] Assumptions.Source_instance
   Assumptions.New_unfold
   Assumptions.globalRand_unfold
   Assumptions.runtime_rand_unfold
+  Assumptions.Seed_unfold
   Assumptions.Int63_unfold
   Assumptions.Int31_unfold
   Assumptions.Int63n_unfold
   Assumptions.Int31n_unfold
   Assumptions.Intn_unfold
+  Assumptions.Float64_unfold
   Assumptions.seedrand_unfold
   Assumptions.import_sync_Assumption
   Assumptions.import_atomic_Assumption

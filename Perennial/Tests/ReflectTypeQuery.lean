@@ -84,7 +84,7 @@ example (S : go.GoType) [S ↓u go.StructType sFields] (hS : go.layoutModelled S
 its name. -/
 example (q : go.TypeQ) (hq : q ≠ .identByName) (i : Int) : go.typeQuery q modelledTy i = none := by
   unfold go.typeQuery
-  rw [if_pos ⟨by decide, hq⟩]
+  rw [ite_eq_left ⟨by decide, hq⟩]
 
 example : go.typeQuery .identByName modelledTy 0 = some #true := by
   simp [go.typeQuery, go.identByName]
@@ -93,7 +93,7 @@ example : go.typeQuery .identByName modelledTy 0 = some #true := by
 `rtype`, whose kind is stuck. -/
 example : go.typeQuery .kind (go.Named go!"reflect.rtype" []) 0 = none := by
   unfold go.typeQuery
-  rw [if_pos ⟨by decide, by decide⟩]
+  rw [ite_eq_left ⟨by decide, by decide⟩]
 
 /-- A type declared over one a model changes (etcd-grove#40, condition 5). For
 `type M primitive.Mutex`, Go's `reflect.TypeOf(M{}).Kind()` is `Struct` (25): `M`'s underlying type

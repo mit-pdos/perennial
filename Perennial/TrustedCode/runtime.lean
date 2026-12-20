@@ -1,6 +1,6 @@
 /-
-Trusted code for `runtime`: `Gosched.impl`, the stack walk behind `Callers` (`callers.impl`) and the linker-set
-`buildVersion` (`buildVersion.init`), in namespace
+Trusted code for `runtime`: `Gosched.impl`, the stack walk behind `Callers` (`callers.impl`), the linker-set
+`buildVersion` (`buildVersion.init`) and the package's `init` functions (`init.«k».impl`, opaque), in namespace
 `runtime`, as the generated package.
 -/
 module
@@ -82,6 +82,64 @@ buffer until it is not filled (zap's `stacktrace.Capture`) stops. `callers`
 is not replaced by the model, so that gc builds run the real stack walk. -/
 noncomputable def callers.impl : val :=
   λ: "skip" "pcbuf", FuncResolve go!"runtime.callersModel" [] #() "skip" "pcbuf"
+
+/-! ### The package's `init` functions
+
+`runtime`'s nine `func init()`s, `init.«0»` to `init.«8»` (gc's names, in file order), are runtime
+internals, not translated. Each is modelled by an **`opaque` body, not a model**: nothing here says what
+it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it
+takes no `GoLocalContext` and no `GoSemanticsFunctions`), to which the generated `Assumptions` pin the
+function table (`init.«k»_unfold : FuncUnfold init.«k» [] init.«k».impl`). Perennial claims nothing of
+these bodies: a client that runs `runtime`'s initializer states as its own trust-boundary assumption that
+they return (reading each constant as `λ: <>, #()` is a model of that assumption). Pinned this way, no
+instance can bind `init.«k»` to another body. -/
+
+/-- `runtime`'s `init` of `arena.go` (gc's `init.0`): checks the user-arena chunk size against the
+page and heap-arena sizes (`throw` on a mismatch) and initializes `userArenaState.lock`. Opaque (see
+above). -/
+opaque init.«0».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `cpuflags_amd64.go` (gc's `init.1`): sets `memmoveBits` from the CPU's
+features (`cpu.X86.HasAVX`, `HasERMS`, `HasFSRM`). Opaque (see above). -/
+opaque init.«1».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `mgcstack.go` (gc's `init.2`): checks `stackWorkBuf` and `stackObjectBuf`
+fit in a `workbuf` (`panic` otherwise). Opaque (see above). -/
+opaque init.«2».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `mgcwork.go` (gc's `init.3`): checks `workbufAlloc` is a multiple of the
+page and workbuf sizes (`throw` otherwise). Opaque (see above). -/
+opaque init.«3».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `mstats.go` (gc's `init.4`): checks the alignment of `memstats.heapStats`
+and the size of `heapStatsDelta` (`throw` otherwise). Opaque (see above). -/
+opaque init.«4».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `preempt.go` (gc's `init.5`): computes `asyncPreemptStack` from the stack
+frames of `asyncPreempt`, `asyncPreempt2` and `xRegRestore` (`throw` if above `stackNosplit`).
+Opaque (see above). -/
+opaque init.«5».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `proc.go` (gc's `init.6`): sets `internal/runtime/exithook`'s `Gosched`,
+`Goid` and `Throw`. Opaque (see above). -/
+opaque init.«6».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `proc.go` (gc's `init.7`): starts the forcegc helper goroutine (`go
+forcegchelper()`). Opaque (see above). -/
+opaque init.«7».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `runtime`'s `init` of `signal_unix.go` (gc's `init.8`): checks `len(sigtable) == _NSIG` (`throw`
+otherwise). Opaque (see above). -/
+opaque init.«8».impl [GooseExts] [GoGlobalContext] : val
+
+/-- `Stack(buf []byte, all bool) int` (go1.26.11 `runtime/mprof.go:1701`): formats the calling
+goroutine's stack trace (with `all`, every goroutine's, after `stopTheWorld`) into `buf` with the
+runtime's `traceback`, and returns the number of bytes written. Goose translates its body, but the body
+calls `getg` and `sys.GetCallerPC`/`GetCallerSP` (compiler intrinsics, no Go body), `systemstack`
+(assembly), `stopTheWorld` and the traceback walk over the binary's tables: runtime internals the
+semantics does not have. net/http's `(*conn).serve` calls it
+when a handler panics (go1.26.11 `net/http/server.go:1900`). **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Stack.impl [GooseExts] [GoGlobalContext] : val
 
 end code
 end runtime

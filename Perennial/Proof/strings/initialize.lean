@@ -50,7 +50,16 @@ theorem strings.initialize'.wp_proof
   wp_apply wp_stringslite_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsl⟩
   wp_apply wp_utf8_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hu8⟩
   wp_apply wp_bytealg_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hba⟩
-  wp_apply wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hgm⟩
+  wp_apply +noauto wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hgm⟩
+  wp_pures
+  wp_store
+  have hval : (array.mk 256
+      (((((((List.replicate 256 (zero_val w8)).set 9 (W8 1)).set 10 (W8 1)).set 11 (W8 1)).set 12
+        (W8 1)).set 13 (W8 1)).set 32 (W8 1)) : GoArray w8 256) = asciiSpaceVal := by
+    unfold asciiSpaceVal; rw [asciiSpaceVal_sets]; rfl
+  rw [hval]
+  ipersist H
+  wp_auto
   iframe Hown
   is_pkg_init_finish
 

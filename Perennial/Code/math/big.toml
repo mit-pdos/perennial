@@ -1,22 +1,38 @@
 translate = [
-  "NewInt", "Int.Int64", "low64",
+  "NewInt", "Int.*", "low64", "Jacobi",
+  # Int.Float64 delegates conversion of large integers to a temporary Float.
+  "Float.SetInt", "Float.setExpAndRound", "Float.round", "Float.Set", "Float.Float64",
+  "makeAcc", "fnorm", "msb64", "nat.sticky", "debugFloat", "MinExp", "MaxExp",
+  "zero", "finite", "inf", "Below", "Exact", "Above", "ToNearestEven", "ToNearestAway",
+  "ToZero", "AwayFromZero", "ToNegativeInf", "ToPositiveInf",
+  "nat.probablyPrimeMillerRabin", "nat.probablyPrimeLucas",
+  "writeMultiple", "maxPow", "pow", "MaxBase", "maxBaseSmall", "digits", "scanSign", "nat.scan", "byteReader.*",
+  "nat.expWW", "nat.convertWords", "nat.itoa", "nat.utoa", "divisors", "cacheBase10",
+  "nat.make", "nat.setWord", "nat.setUint64", "nat.set", "nat.norm", "nat.cmp",
+  "_W", "nat.bit", "nat.setBit", "nat.bitLen", "nat.trailingZeroBits",
 
-  # the package variables, all but `hasADX`; `_` is the interface assertions
+  "addVV", "addVV_g", "subVV", "subVV_g", "addVW", "subVW", "nat.add", "nat.sub",
+  "nat.and", "nat.andNot", "nat.or", "nat.xor",
+  "_S", "nat.bytes", "bigEndianWord", "nat.setBytes", "intGobVersion",
+  "same", "alias", "lshVU", "rshVU", "lshVU_g", "rshVU_g", "nat.lsh", "nat.rsh",
+  "mulAddWWW_g", "mulAddVWW_g", "mulAddVWW", "addMulVVWW_g", "addMulVVWW",
+  "basicMul", "nat.mulAddWW", "mulWW", "addTo", "basicSqr", "karatsuba", "karatsubaSqr",
+  "nat.random", "nat.sqr", "nat.sqrt", "nat.mul", "nat.mulRange",
+  "lehmerSimulate", "lehmerUpdate", "mulW", "euclidUpdate",
+  "nat.isPow2", "nat.trunc", "nat.subMod2N", "nat.modInverse", "nat.montgomery", "nat.expNN",
+  "nat.expNNMontgomery", "nat.expNNWindowed", "nat.expNNMontgomeryEven",
+  "_M", "nlz", "greaterThan", "reciprocalWord", "divWW", "divWVW", "nat.divW", "nat.modW",
+  "nat.rem", "nat.div", "nat.divLarge", "nat.divBasic", "nat.divRecursive", "nat.divRecursiveStep",
+  "stackPool", "getStack", "stack.*",
+
+  # the package variables; `_` is the interface assertions
   # `var _ fmt.Formatter = intOne`, ...
   "_Accuracy_index", "_RoundingMode_index", "pow5tab", "intOne", "natOne", "natTwo",
   "natFive", "natTen", "errNoDigits", "errInvalSep", "leafSize",
   "divRecursiveThreshold", "karatsubaThreshold", "basicSqrThreshold",
   "karatsubaSqrThreshold", "_",
 ]
-imports = ["!*", "errors", "fmt"]
-
+imports = ["!*", "math", "errors", "fmt", "strings", "bytes", "math/rand", "math/bits", "internal/byteorder", "sync", "slices"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
-
-[[skip]]
-names = ["hasADX"]
-reason = """
-`cpu.X86.HasADX && cpu.X86.HasBMI2` (arith_amd64.go): reads two booleans of `internal/cpu`,
-which the runtime sets before any package is initialized; cannot panic, no effect beyond the
-variable. Read only by the assembly of `addMulVVWW` (arith_amd64.s), which is not translated."""

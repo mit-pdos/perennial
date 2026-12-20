@@ -2,8 +2,8 @@
 module
 
 public import Perennial.Code.sync.atomic
-public import Perennial.Code.internal.sync
 public import Perennial.Code.internal.gomodel
+public import Perennial.Code.internal.sync
 public import Perennial.Code.internal.race
 public import Perennial.Code.internal.synctest
 public import Perennial.Golang.Defn
@@ -120,6 +120,16 @@ noncomputable def WaitGroup.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"sync.WaitGroup" [])
 
 attribute [irreducible] WaitGroup.ty
+
+noncomputable def mapRoot.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"sync.mapRoot" [])
+
+attribute [irreducible] mapRoot.ty
+
+noncomputable def mapEntry.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"sync.mapEntry" [])
+
+attribute [irreducible] mapEntry.ty
 
 noncomputable def poolModel.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"sync.poolModel" [])
@@ -285,6 +295,15 @@ noncomputable def fatal [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def syscall_hasWaitingReaders [GooseExts] [GoGlobalContext] : GoString :=
   go!"sync.syscall_hasWaitingReaders"
 
+noncomputable def mapGetRoot [GooseExts] [GoGlobalContext] : GoString :=
+  go!"sync.mapGetRoot"
+
+noncomputable def mapCheckKey [GooseExts] [GoGlobalContext] : GoString :=
+  go!"sync.mapCheckKey"
+
+noncomputable def mapLookup [GooseExts] [GoGlobalContext] : GoString :=
+  go!"sync.mapLookup"
+
 noncomputable def poolModelOf [GooseExts] [GoGlobalContext] : GoString :=
   go!"sync.poolModelOf"
 
@@ -390,6 +409,861 @@ noncomputable def Cond.Broadcast.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve runtime_notifyListNotifyAll []))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType copyChecker.ty) go!"check"))) (App (Val (GoInstruction (StructFieldRef Cond.ty go!"checker"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Cond.ty)))) (Var "c")))) (Val #()))))))
+  (Val #()))))
+
+/-- MODEL: Go's Load (sync/map.go:47, HashTrieMap.Load,
+    internal/sync/hashtriemap.go:64-82) dereferences m (ht.init), hashes the key
+    (panicking on an unhashable one) and looks it up in a snapshot of the trie
+    read with atomic loads. The model dereferences m first too (mapGetRoot's access
+    of root: a nil m is the same nil dereference, and m's root is set up as by
+    ht.init), checks the key as Go hashes
+    it (mapCheckKey), and looks it up in the list it loaded, which no one
+    writes: it takes effect at the load of head.
+
+    go: map.go:130:15 -/
+noncomputable def Map.Load.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Let "value" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Let "$res0" (Var "value")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "ok")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- MODEL: Go's Store (sync/map.go:52) is HashTrieMap.Swap with the result
+    dropped (internal/sync/hashtriemap.go:199-202): ht.init, the hash, then the
+    insert or replace under the trie node's lock, published with an atomic
+    store. The model dereferences m, checks the key, and pushes an entry with
+    the value by compare-and-swap of head, retried until head has not changed
+    since it was read: it takes effect at the successful compare-and-swap. Its
+    loop retries only when another method's compare-and-swap succeeded in
+    between; where Go's writer waits on the trie node's mutex, the model's may
+    retry without bound under an unfair scheduler (a divergence in termination
+    only: partial correctness).
+
+    go: map.go:147:15 -/
+noncomputable def Map.Store.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Lam "value"
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "value" (App (Val (GoInstruction (GoAlloc go.any))) (Var "value"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "value"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"value")) (ElementExpression go.any (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))))) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0")))))))))))
+  (Val #())))))
+
+/-- MODEL: Go's Clear (sync/map.go:57, HashTrieMap.Clear,
+    internal/sync/hashtriemap.go:522-528) replaces the trie's root by an empty
+    one with an atomic store (after ht.init, which only sets up the root it
+    replaces); the model stores a new empty root. A copy of m that shared the
+    old root keeps it, as in Go.
+
+    go: map.go:161:15 -/
+noncomputable def Map.Clear.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoAlloc mapRoot.ty))) (App (Val (GoInstruction (CompositeLiteral mapRoot.ty))) (LiteralValue [])))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapRoot.ty)) go!"Store"))) (App (Val (GoInstruction (StructFieldRef Map.ty go!"root"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m")))) (Var "$a0"))))))
+  (Val #()))))
+
+/-- MODEL: Go's LoadOrStore (sync/map.go:64, HashTrieMap.LoadOrStore,
+    internal/sync/hashtriemap.go:88-165): ht.init, the hash, then the key's
+    value if it has one, else an insert. The model's loop reads head, returns
+    the key's value in that list if it has one (taking effect at the load), and
+    otherwise pushes the entry by compare-and-swap (taking effect there), retried
+    as Store's.
+
+    go: map.go:171:15 -/
+noncomputable def Map.LoadOrStore.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Lam "value"
+  (Let "actual" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Let "$res0" (Var "actual")
+  (Let "loaded" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "loaded")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "value" (App (Val (GoInstruction (GoAlloc go.any))) (Var "value"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "value"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"value")) (ElementExpression go.any (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "value"))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "v"))
+  (Let "$r1" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "v") (Var "$r0")))))))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0")))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))
+
+/-- MODEL: Go's LoadAndDelete (sync/map.go:70, HashTrieMap.LoadAndDelete,
+    internal/sync/hashtriemap.go:309-356): ht.init, the hash, then nil, false if
+    the key has no value, else its removal. The model's loop reads head, returns
+    nil, false if the key has no value in that list (taking effect at the load),
+    and otherwise pushes a deletion by compare-and-swap (taking effect there),
+    retried as Store's.
+
+    go: map.go:192:15 -/
+noncomputable def Map.LoadAndDelete.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Let "value" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Let "$res0" (Var "value")
+  (Let "loaded" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "loaded")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (Val #true)
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"deleted")) (ElementExpression go.bool (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "v"))
+  (Let "$r1" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "v") (Var "$r0"))))))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- MODEL: Go's Delete (sync/map.go:76) is LoadAndDelete with the result dropped
+    (internal/sync/hashtriemap.go:359-361); deleting an absent key does nothing.
+    The model pushes a deletion by compare-and-swap whether or not the key has a
+    value, which leaves an absent key absent: the same contents. It takes effect
+    at the successful compare-and-swap, retried as Store's.
+
+    go: map.go:213:15 -/
+noncomputable def Map.Delete.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (Val #true)
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"deleted")) (ElementExpression go.bool (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))))) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- MODEL: Go's Swap (sync/map.go:82, HashTrieMap.Swap,
+    internal/sync/hashtriemap.go:205-277): ht.init, the hash, then the insert or
+    replace, returning the previous value. The model's loop reads head, looks
+    the key up in that list, and pushes the entry by compare-and-swap, returning
+    what it looked up if the compare-and-swap succeeds (head unchanged since the
+    load, so the lookup is of the list it replaced: it takes effect there).
+
+    go: map.go:228:15 -/
+noncomputable def Map.Swap.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Lam "value"
+  (Let "previous" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Let "$res0" (Var "previous")
+  (Let "loaded" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "loaded")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "value" (App (Val (GoInstruction (GoAlloc go.any))) (Var "value"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "value"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"value")) (ElementExpression go.any (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (Var "v"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "v") (Var "$r0"))))))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0")))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))
+
+/-- MODEL: Go's CompareAndSwap (sync/map.go:89, HashTrieMap.CompareAndSwap,
+    internal/sync/hashtriemap.go:280-306): ht.init, the hash, then, if the key
+    has a value, compares it with old (valEqual, the Equal of map[any]any's
+    element type any: efaceeq, which panics "comparing uncomparable type T" if
+    both have that same uncomparable dynamic type, runtime/alg.go) and, if they
+    are equal, replaces it by new; false without comparing if the key has no
+    value. The model's loop reads head, returns false if the key has no value
+    in that list or it is != old (the same comparison: Go's == of interfaces is
+    efaceeq too, same operand order; taking effect at the load), and otherwise
+    pushes the entry by compare-and-swap (taking effect there), retried as
+    Store's.
+
+    go: map.go:252:15 -/
+noncomputable def Map.CompareAndSwap.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Lam "old"
+  (Lam "new"
+  (Let "swapped" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res0" (Var "swapped")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "new" (App (Val (GoInstruction (GoAlloc go.any))) (Var "new"))
+  (Let "old" (App (Val (GoInstruction (GoAlloc go.any))) (Var "old"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.any))) (Var "new"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"value")) (ElementExpression go.any (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "v")) (App (Val (GoInstruction (GoLoad go.any))) (Var "old"))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "v") (Var "$r0"))))))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0"))))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))))))
+
+/-- MODEL: Go's CompareAndDelete (sync/map.go:98, HashTrieMap.CompareAndDelete,
+    internal/sync/hashtriemap.go:368-423): as CompareAndSwap, but the equal value
+    is removed (entry.compareAndDelete compares with valEqual). The model pushes
+    a deletion in place of the new entry.
+
+    go: map.go:272:15 -/
+noncomputable def Map.CompareAndDelete.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "key"
+  (Lam "old"
+  (Let "deleted" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res0" (Var "deleted")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "old" (App (Val (GoInstruction (GoAlloc go.any))) (Var "old"))
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (App (Val (GoInstruction (FuncResolve mapLookup []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "$a1" (App (Val (GoInstruction (GoAlloc mapEntry.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (Let "$v1" (Val #true)
+  (Let "$v2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (Val (GoInstruction (CompositeLiteral mapEntry.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"key")) (ElementExpression go.any (Var "$v0"))), (KeyedElement (some (KeyField go!"deleted")) (ElementExpression go.bool (Var "$v1"))), (KeyedElement (some (KeyField go!"next")) (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$v2")))]))))))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "v")) (App (Val (GoInstruction (GoLoad go.any))) (Var "old"))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "v") (Var "$r0"))))))))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))
+  (App (App (Val (GoInstruction (FuncResolve mapCheckKey []))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))))
+
+/-- MODEL: Go's Range (sync/map.go:113, HashTrieMap.Range and iter,
+    internal/sync/hashtriemap.go:493-520) dereferences m, takes the trie's root
+    once and walks it, loading each slot when it reaches it, calling f on each
+    entry it finds, until f returns false. Its documented contract
+    (sync/map.go:105-109): "no key will be visited more than once, but if the
+    value for any key is stored or deleted concurrently (including by f), Range
+    may reflect any mapping for that key from any point during the Range call".
+    A key present when Range starts and not stored or deleted during it is
+    visited, with that value: its entry stays reachable in Go's trie (expand
+    moves an entry under a new indirect node, delete prunes only empty nodes),
+    and Clear replaces the root, which Range read once. The order is the trie's
+    (hash) order, which the model leaves free.
+
+    The model has every such behaviour. It reads its root once (Clear stores a
+    fresh root, so Range keeps walking the old one, as Go's) and h0, the head at
+    the start, and collects pending, h0's contents: each key's newest entry at
+    h0 that is not a deletion, whose value is the key's mapping at the start of
+    the call. Then, until f returns false, each step re-loads the head, adds the
+    entries stored since the last step to newer (and their deletions to
+    deletedNewer), and visits, among the keys not yet visited:
+      - when gomodel.Choose says so, an entry of newer that gomodel.ChooseUint64
+        picks, if it is not a deletion (a mapping from during the call);
+      - else an entry of pending that gomodel.ChooseUint64 picks (any order),
+        which leaves pending. If its key was deleted during the call (a deletion
+        in deletedNewer), Go may skip it, and it is visited only when
+        gomodel.Choose says so; otherwise the key has been present since the
+        start, and it is visited with its value at the start;
+    and Range ends when pending is empty and no entry of newer is visited. So
+    every key present throughout is visited, at most once. Visited keys are kept by key
+    (hashable: mapCheckKey) and, for a key not equal to itself (a NaN, which is
+    in no map, whose every entry is a separate key as in Go, never deleted), by
+    entry. In Go (gomodel.Choose false, gomodel.ChooseUint64 0) it visits the keys of h0
+    not deleted during the call, with their values at the start.
+
+    go: map.go:321:15 -/
+noncomputable def Map.Range.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "f"
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [go.any, go.any] false [go.bool]))))) (Var "f"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve mapGetRoot []))) (Val #())) (Var "$a0")))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.any go.bool)]))) (Val #())) (Val #()))
+  (Let "seenKey" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.any go.bool)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.any go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)]))) (Val #())) (Val #()))
+  (Let "seenEntry" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Lam "e"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (map.lookup1 (go.GoType.PointerType mapEntry.ty) go.bool)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)))) (Var "seenEntry"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))))
+  (Let "$r0" (App (App (Val (map.lookup1 go.any go.bool)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "seenKey"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+  (Let "seen" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [(go.GoType.PointerType mapEntry.ty)] false [go.bool]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [(go.GoType.PointerType mapEntry.ty)] false [go.bool]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "pending" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Val #())))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.any go.bool)]))) (Val #())) (Val #()))
+  (Let "shadow" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.any go.bool)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.any go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "newer" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Val #())))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.any go.bool)]))) (Val #())) (Val #()))
+  (Let "deletedNewer" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.any go.bool)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.any go.bool)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h0"))
+  (Let "last" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef mapRoot.ty go!"head"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "r")))) (Val #()))
+  (Let "h" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "added" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "newer"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "added"))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "visit" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit"))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"value"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit"))))
+  (App (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [go.any, go.any] false [go.bool]))))) (Var "f")) (Var "$a0")) (Var "$a1")))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit")))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit")))))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.any)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "seenKey"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit"))))) (Var "$r0"))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert (go.GoType.PointerType mapEntry.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)))) (Var "seenEntry"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit"))) (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType mapEntry.ty)))) (Val UntypedNil)))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "visit")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType mapEntry.ty)))) (Val UntypedNil)))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())) (App (Val (GoInstruction (Convert go.int go.uint64))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))))))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))))))
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "visit") (Var "$r0")))))))
+  (If (If (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))) (App (App (Val (map.lookup1 go.any go.bool)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "deletedNewer"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))) (Val #false))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.PointerType mapEntry.ty)] false [go.bool]))))) (Var "seen")) (Var "$a0")))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (Var "pending") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (If (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "newer"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))) (Val #(W64 0)))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #())) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "newer")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())) (App (Val (GoInstruction (Convert go.int go.uint64))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "newer"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0"))))))))))
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"deleted"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [(go.GoType.PointerType mapEntry.ty)] false [go.bool]))))) (Var "seen")) (Var "$a0")))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "visit") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "last") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (Var "newer") (Var "$r0"))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h"))
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "last"))))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "added"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"deleted"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))) (Val #false))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.any)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "deletedNewer"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))) (Var "$r0"))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (Var "added") (Var "$r0"))))))))
+  (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"next"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "last") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.any go.bool)))) (Pair (Var "deletedNewer") (Var "$r0"))))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "h0"))
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapEntry.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType mapEntry.ty)))) (Val UntypedNil))))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"deleted"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Var "pending"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType mapEntry.ty) (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType mapEntry.ty))))) (Pair (Var "pending") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.any)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "shadow"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))) (Var "$r0"))))))
+  (If (App (App (Val (map.lookup1 go.any go.bool)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.bool)))) (Var "shadow"))) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"next"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.any go.bool)))) (Pair (Var "shadow") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [(go.GoType.PointerType mapEntry.ty)] false [go.bool]))))) (Pair (Var "seen") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType (go.GoType.PointerType mapEntry.ty) go.bool)))) (Pair (Var "seenEntry") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.any go.bool)))) (Pair (Var "seenKey") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "h0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "r") (Var "$r0"))))))))))
   (Val #()))))
 
 /-- Lock locks m.
@@ -879,6 +1753,74 @@ noncomputable def Pool.Get.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType poolModel.ty)))) (Pair (Var "s") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0"))))))
 
+/-- poolCleanup should be an internal detail,
+    but widely used packages access it using linkname.
+    Notable members of the hall of shame include:
+      - github.com/bytedance/gopkg
+      - github.com/songzhibin97/gkit
+
+    Do not remove or change the type signature.
+    See go.dev/issue/67401.
+
+    go: pool.go:257:6 -/
+noncomputable def poolCleanup.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Pair (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())) (Var "$r1"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (Pair (App (Val (GoInstruction (GlobalVarAddr oldPools))) (Val #())) (Var "$r0")))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr allPools))) (Val #())))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pool.ty)))) (Val #())))
+  (App (App (Val (slice.forRange (go.GoType.PointerType Pool.ty))) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uintptr))) (App (Val (GoInstruction (StructFieldRef Pool.ty go!"localSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"localSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"local"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victimSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victim"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pool.ty)))) (Pair (Var "p") (Var "$value")))))))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType (go.GoType.PointerType Pool.ty))))) (App (Val (GoInstruction (GlobalVarAddr oldPools))) (Val #())))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Pool.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType Pool.ty)))) (Val #())))
+  (App (App (Val (slice.forRange (go.GoType.PointerType Pool.ty))) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil «unsafe».Pointer))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victimSize"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (App (Val (GoInstruction (StructFieldRef Pool.ty go!"victim"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Pool.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType Pool.ty)))) (Pair (Var "p") (Var "$value"))))))))))))
+  (Val #())))
+
 /-- go: pool.go:296:6 -/
 noncomputable def init.«0».impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -927,7 +1869,7 @@ noncomputable def runtime_registerPoolCleanup.impl [GooseExts] [GoGlobalContext]
     Go's deadlock detector (a global deadlock becomes the fatal throw "all
     goroutines are asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
 
-    go: runtime.go:36:6 -/
+    go: runtime.go:37:6 -/
 noncomputable def runtime_Semacquire.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Seq (App (Val exceptionDo)
@@ -961,7 +1903,7 @@ noncomputable def runtime_Semacquire.impl [GooseExts] [GoGlobalContext] : val :=
     for a parked goroutine and in synctest's durable blocking, which the model
     does not observe.
 
-    go: runtime.go:51:6 -/
+    go: runtime.go:52:6 -/
 noncomputable def runtime_SemacquireWaitGroup.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "synctestDurable"
@@ -976,7 +1918,7 @@ noncomputable def runtime_SemacquireWaitGroup.impl [GooseExts] [GoGlobalContext]
 /-- MODEL: as runtime_Semacquire: lifo and skipframes only order the waiters
     and select the profiled stack frames.
 
-    go: runtime.go:57:6 -/
+    go: runtime.go:58:6 -/
 noncomputable def runtime_SemacquireRWMutexR.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "lifo"
@@ -992,7 +1934,7 @@ noncomputable def runtime_SemacquireRWMutexR.impl [GooseExts] [GoGlobalContext] 
 
 /-- MODEL: as runtime_Semacquire (see runtime_SemacquireRWMutexR).
 
-    go: runtime.go:62:6 -/
+    go: runtime.go:63:6 -/
 noncomputable def runtime_SemacquireRWMutex.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "lifo"
@@ -1010,7 +1952,7 @@ noncomputable def runtime_SemacquireRWMutex.impl [GooseExts] [GoGlobalContext] :
     wakes a waiter if there is one (handing it the count directly if handoff);
     the model's waiters spin, so it is the increment.
 
-    go: runtime.go:69:6 -/
+    go: runtime.go:70:6 -/
 noncomputable def runtime_Semrelease.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "handoff"
@@ -1033,7 +1975,7 @@ noncomputable def runtime_Semrelease.impl [GooseExts] [GoGlobalContext] : val :=
     sync/atomic (wait is the runtime's atomic.Uint32, a uint32 in sync's copy of
     the type).
 
-    go: runtime.go:80:6 -/
+    go: runtime.go:81:6 -/
 noncomputable def runtime_notifyListAdd.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "l"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
@@ -1065,7 +2007,7 @@ noncomputable def runtime_notifyListAdd.impl [GooseExts] [GoGlobalContext] : val
     detector (a global deadlock becomes the fatal throw "all goroutines are
     asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
 
-    go: runtime.go:99:6 -/
+    go: runtime.go:100:6 -/
 noncomputable def runtime_notifyListWait.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "l"
   (Lam "t"
@@ -1090,7 +2032,7 @@ noncomputable def runtime_notifyListWait.impl [GooseExts] [GoGlobalContext] : va
     also does). The waiters are readied by the new l.notify (see
     runtime_notifyListWait).
 
-    go: runtime.go:112:6 -/
+    go: runtime.go:113:6 -/
 noncomputable def runtime_notifyListNotifyAll.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "l"
   (Seq (App (Val exceptionDo)
@@ -1128,7 +2070,7 @@ noncomputable def runtime_notifyListNotifyAll.impl [GooseExts] [GoGlobalContext]
     returns at once). The model is the same increment by compare-and-swap,
     retried if l.notify changed in between (as for NotifyAll).
 
-    go: runtime.go:128:6 -/
+    go: runtime.go:129:6 -/
 noncomputable def runtime_notifyListNotifyOne.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "l"
   (Seq (App (Val exceptionDo)
@@ -1158,7 +2100,7 @@ noncomputable def runtime_notifyListNotifyOne.impl [GooseExts] [GoGlobalContext]
     size of notifyList; the type is the real one, so its size is the runtime's,
     and the check passes.
 
-    go: runtime.go:140:6 -/
+    go: runtime.go:141:6 -/
 noncomputable def runtime_notifyListCheck.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "size"
   (Seq (App (Val exceptionDo)
@@ -1175,6 +2117,20 @@ noncomputable def init.«1».impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Let "$a0" (Val #(W64 32))
   (App (App (Val (GoInstruction (FuncResolve runtime_notifyListCheck []))) (Val #())) (Var "$a0"))))))
+  (Val #())))
+
+/-- MODEL: Go's fatal (runtime/panic.go, sync_fatal: a push linkname, no Go body)
+    prints the message and ends the program, and recover cannot catch it. The
+    model has no behaviour there (gomodel.Stuck), as internal/sync's: a verified
+    program never calls it (RWMutex.Unlock and rUnlockSlow of an unlocked
+    RWMutex, WaitGroup.Add across synctest bubbles).
+
+    go: runtime.go:149:6 -/
+noncomputable def fatal.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))
   (Val #())))
 
 /-- RLock locks rw for reading.
@@ -1986,6 +2942,140 @@ noncomputable def WaitGroup.Go.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType WaitGroup.ty) go!"Add"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType WaitGroup.ty)))) (Var "wg"))) (Var "$a0"))))))))
   (Val #()))))
 
+/-- mapGetRoot returns m's root, allocating it if m has none yet: Go's ht.init
+    (internal/sync/hashtriemap.go:30-62), which every method calls first, sets
+    the root once, under initMu. The model installs a new empty root by
+    compare-and-swap from nil, and if another call installed one first (root is
+    never nil again: Clear stores a new root), loads that one. The root it
+    allocates and does not install is garbage.
+
+    go: map.go:65:6 -/
+noncomputable def mapGetRoot.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Map.ty)))) (Var "m"))
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc mapRoot.ty))) (App (Val (GoInstruction (CompositeLiteral mapRoot.ty))) (LiteralValue [])))
+  (Let "nr" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapRoot.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType mapRoot.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapRoot.ty)) go!"Load"))) (App (Val (GoInstruction (StructFieldRef Map.ty go!"root"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m")))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (Let "$a0" (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType mapRoot.ty)))) (Val UntypedNil))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "nr"))
+  (App (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (_root_.Perennial.sync.atomic.Pointer.ty mapRoot.ty)) go!"CompareAndSwap"))) (App (Val (GoInstruction (StructFieldRef Map.ty go!"root"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Map.ty)))) (Var "m")))) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "nr"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapRoot.ty)))) (Pair (Var "nr") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapRoot.ty)))) (Var "$res0")))))
+
+/-- mapCheckKey panics, as Go's Map does, if key is not hashable. Go's methods
+    hash the key first, with the hasher of map[any]any's key type (initSlow,
+    internal/sync/hashtriemap.go:49-52: ht.keyHash = abi.TypeOf(map[K]V).
+    MapType().Hasher, K = any), whose interhash panics
+    errorString("hash of unhashable type T") (runtime/alg.go:185) on a key
+    whose dynamic type (or a part of it) is not comparable. An assignment to a
+    map[any]any hashes the key with that same hasher, first
+    (internal/runtime/maps/runtime.go:226, runtime_mapassign; a lookup in a nil
+    or empty map would check the key with mapKeyError instead, whose panic
+    value differs, map.go:893), so in gc the model's panic is Go's. The map is
+    the call's own, so no other access races the assignment. In GooseLang the
+    assignment first compares the key with itself (map.insert's
+    InternalMapCheckKey), which panics on such a key, with one exception
+    inherited from that rule: == stops at the first unequal field, so a struct
+    key whose earlier field is a NaN and whose later field holds an unhashable
+    dynamic value (struct{ F float64; X any }{NaN, []int{}}) passes the check,
+    where Go's hash panics (as for a plain map[any]any assignment).
+
+    go: map.go:99:6 -/
+noncomputable def mapCheckKey.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "key"
+  (Seq (App (Val exceptionDo)
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.any go.any)]))) (Val #())) (Val #()))
+  (Let "probe" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.any go.any)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.any go.any)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.any)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.any go.any)))) (Var "probe"))) (App (Val (GoInstruction (GoLoad go.any))) (Var "key"))) (Var "$r0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.any go.any)))) (Pair (Var "probe") (Var "$r0")))))))))
+  (Val #())))
+
+/-- mapLookup returns the value of key in the list from e: that of the first
+    entry whose key is == to key, or nil, false if it is a deletion or there is
+    none. Go's lookup compares keys with == too (entry.lookup,
+    internal/sync/hashtriemap.go:579-587), after their hashes: a key NaN is ==
+    to no key in both, -0 and +0 are == (and hash alike) in both.
+
+    go: map.go:109:6 -/
+noncomputable def mapLookup.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "e"
+  (Lam "key"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "key" (App (Val (GoInstruction (GoAlloc go.any))) (Var "key"))
+  (Let "e" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType mapEntry.ty)))) (Var "e"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType mapEntry.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType mapEntry.ty)))) (Val UntypedNil))))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"next"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType mapEntry.ty)))) (Pair (Var "e") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "key")) (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"key"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"value"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))
+  (Let "$r1" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef mapEntry.ty go!"deleted"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType mapEntry.ty)))) (Var "e"))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (Val #())))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))
+
 /-- poolModelOf returns the state of the pool p, installing a new, empty one on
     first use: p.local is nil in a zero Pool, and only this function writes it,
     with a compare-and-swap from nil, so that racing first calls of Get and Put
@@ -2026,7 +3116,7 @@ noncomputable def poolModelOf.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad (go.GoType.PointerType poolModel.ty)))) (Var "$res0")))))
 
 noncomputable instance info' : PkgInfo pkg_id.sync where
-  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.internal.sync, pkg_id.internal.gomodel, pkg_id.internal.race, pkg_id.internal.synctest]
+  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.internal.gomodel, pkg_id.internal.sync, pkg_id.internal.race, pkg_id.internal.synctest]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -2040,6 +3130,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (App (Val (GoInstruction (FuncResolve init.«1» []))) (Val #())) (Val #())))))
   (App (Val doExecute)
@@ -2047,13 +3139,17 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.atomic.initialize') (Val #()))))))
   (App (Val doExecute)
-  (App (Val _root_.Perennial.internal.sync.initialize') (Val #()))))))
-  (App (Val doExecute)
   (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.sync.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.race.initialize') (Val #()))))))
   (App (Val doExecute)
-  (App (Val _root_.Perennial.internal.synctest.initialize') (Val #()))))))))
+  (App (Val _root_.Perennial.internal.synctest.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc allPools (go.GoType.SliceType (go.GoType.PointerType Pool.ty)))) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc oldPools (go.GoType.SliceType (go.GoType.PointerType Pool.ty)))) (Val #()))))))))
 
 structure noCopy [GooseExts] where
   mk ::
@@ -2228,17 +3324,107 @@ attribute [instance] Cond.TypeAssumptions.type_repr
   Cond.TypeAssumptions.ptr_Signal_unfold
   Cond.TypeAssumptions.ptr_Wait_unfold
 
+structure mapEntry [GooseExts] where
+  mk ::
+  key' : GoInterface
+  value' : GoInterface
+  deleted' : Bool
+  next' : Loc
+
+noncomputable instance mapEntry.zero_val [GooseExts] : ZeroVal mapEntry :=
+  ⟨mapEntry.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def mapEntry.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"key" go.any),
+(go.field_decl.FieldDecl go!"value" go.any),
+(go.field_decl.FieldDecl go!"deleted" go.bool),
+(go.field_decl.FieldDecl go!"next" (go.GoType.PointerType mapEntry.ty))]
+
+@[irreducible] noncomputable def mapEntry.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mapEntry.fieldsUnsealed
+
+noncomputable instance equals_unfold_mapEntry [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mapEntry.fields mapEntry.fieldsUnsealed :=
+  ⟨by unfold mapEntry.fields; rfl⟩
+
+@[reducible] noncomputable def mapEntry.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mapEntry.fields)
+
+class mapEntry.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mapEntry.underlying mapEntry
+  underlying : go.UnderlyingDirectedEq mapEntry.ty mapEntry.underlying
+  get_key : ∀ (x : mapEntry), go.IsGoStepPureDetTagged under (StructFieldGet mapEntry.underlying go!"key") #x (Val #(x.key'))
+  set_key : ∀ (x : mapEntry) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet mapEntry.underlying go!"key") (PairV #x #y) (Val #(({ x with key' := y } : mapEntry)))
+  get_value : ∀ (x : mapEntry), go.IsGoStepPureDetTagged under (StructFieldGet mapEntry.underlying go!"value") #x (Val #(x.value'))
+  set_value : ∀ (x : mapEntry) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet mapEntry.underlying go!"value") (PairV #x #y) (Val #(({ x with value' := y } : mapEntry)))
+  get_deleted : ∀ (x : mapEntry), go.IsGoStepPureDetTagged under (StructFieldGet mapEntry.underlying go!"deleted") #x (Val #(x.deleted'))
+  set_deleted : ∀ (x : mapEntry) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet mapEntry.underlying go!"deleted") (PairV #x #y) (Val #(({ x with deleted' := y } : mapEntry)))
+  get_next : ∀ (x : mapEntry), go.IsGoStepPureDetTagged under (StructFieldGet mapEntry.underlying go!"next") #x (Val #(x.next'))
+  set_next : ∀ (x : mapEntry) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet mapEntry.underlying go!"next") (PairV #x #y) (Val #(({ x with next' := y } : mapEntry)))
+  method_set : go.MethodSetIs mapEntry.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mapEntry.ty) []
+
+attribute [instance] mapEntry.TypeAssumptions.type_repr
+  mapEntry.TypeAssumptions.underlying
+  mapEntry.TypeAssumptions.get_key
+  mapEntry.TypeAssumptions.set_key
+  mapEntry.TypeAssumptions.get_value
+  mapEntry.TypeAssumptions.set_value
+  mapEntry.TypeAssumptions.get_deleted
+  mapEntry.TypeAssumptions.set_deleted
+  mapEntry.TypeAssumptions.get_next
+  mapEntry.TypeAssumptions.set_next
+  mapEntry.TypeAssumptions.method_set
+  mapEntry.TypeAssumptions.ptr_method_set
+
+structure mapRoot [GooseExts] where
+  mk ::
+  head' : (_root_.Perennial.sync.atomic.Pointer mapEntry)
+
+noncomputable instance mapRoot.zero_val [GooseExts] : ZeroVal mapRoot :=
+  ⟨mapRoot.mk zeroValDef⟩
+
+@[reducible] noncomputable def mapRoot.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"head" (_root_.Perennial.sync.atomic.Pointer.ty mapEntry.ty))]
+
+@[irreducible] noncomputable def mapRoot.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mapRoot.fieldsUnsealed
+
+noncomputable instance equals_unfold_mapRoot [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mapRoot.fields mapRoot.fieldsUnsealed :=
+  ⟨by unfold mapRoot.fields; rfl⟩
+
+@[reducible] noncomputable def mapRoot.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mapRoot.fields)
+
+class mapRoot.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mapRoot.underlying mapRoot
+  underlying : go.UnderlyingDirectedEq mapRoot.ty mapRoot.underlying
+  get_head : ∀ (x : mapRoot), go.IsGoStepPureDetTagged under (StructFieldGet mapRoot.underlying go!"head") #x (Val #(x.head'))
+  set_head : ∀ (x : mapRoot) (y : (_root_.Perennial.sync.atomic.Pointer mapEntry)), go.IsGoStepPureDetTagged under (StructFieldSet mapRoot.underlying go!"head") (PairV #x #y) (Val #(({ x with head' := y } : mapRoot)))
+  method_set : go.MethodSetIs mapRoot.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mapRoot.ty) []
+
+attribute [instance] mapRoot.TypeAssumptions.type_repr
+  mapRoot.TypeAssumptions.underlying
+  mapRoot.TypeAssumptions.get_head
+  mapRoot.TypeAssumptions.set_head
+  mapRoot.TypeAssumptions.method_set
+  mapRoot.TypeAssumptions.ptr_method_set
+
 structure Map [GooseExts] where
   mk ::
   «_#0'» : noCopy
-  m' : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)
+  «_#1'» : (GoArray GoFunc 0)
+  root' : (_root_.Perennial.sync.atomic.Pointer mapRoot)
 
 noncomputable instance Map.zero_val [GooseExts] : ZeroVal Map :=
-  ⟨Map.mk zeroValDef zeroValDef⟩
+  ⟨Map.mk zeroValDef zeroValDef zeroValDef⟩
 
 @[reducible] noncomputable def Map.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
   [(go.field_decl.FieldDecl go!"_#0" noCopy.ty),
-(go.field_decl.FieldDecl go!"m" (_root_.Perennial.internal.sync.HashTrieMap.ty go.any go.any))]
+(go.field_decl.FieldDecl go!"_#1" (go.GoType.ArrayType 0 (go.GoType.FunctionType (go.signature.Signature [] false [])))),
+(go.field_decl.FieldDecl go!"root" (_root_.Perennial.sync.atomic.Pointer.ty mapRoot.ty))]
 
 @[irreducible] noncomputable def Map.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
   Map.fieldsUnsealed
@@ -2255,19 +3441,43 @@ class Map.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSema
   underlying : go.UnderlyingDirectedEq Map.ty Map.underlying
   «get__#0» : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"_#0") #x (Val #(x.«_#0'»))
   «set__#0» : ∀ (x : Map) (y : noCopy), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : Map)))
-  get_m : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"m") #x (Val #(x.m'))
-  set_m : ∀ (x : Map) (y : (_root_.Perennial.internal.sync.HashTrieMap GoInterface GoInterface)), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"m") (PairV #x #y) (Val #(({ x with m' := y } : Map)))
+  «get__#1» : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"_#1") #x (Val #(x.«_#1'»))
+  «set__#1» : ∀ (x : Map) (y : (GoArray GoFunc 0)), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"_#1") (PairV #x #y) (Val #(({ x with «_#1'» := y } : Map)))
+  get_root : ∀ (x : Map), go.IsGoStepPureDetTagged under (StructFieldGet Map.underlying go!"root") #x (Val #(x.root'))
+  set_root : ∀ (x : Map) (y : (_root_.Perennial.sync.atomic.Pointer mapRoot)), go.IsGoStepPureDetTagged under (StructFieldSet Map.underlying go!"root") (PairV #x #y) (Val #(({ x with root' := y } : Map)))
   method_set : go.MethodSetIs Map.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType Map.ty) [(go!"Clear", (some (go.signature.Signature [] false []))), (go!"CompareAndDelete", (some (go.signature.Signature [go.any, go.any] false [go.bool]))), (go!"CompareAndSwap", (some (go.signature.Signature [go.any, go.any, go.any] false [go.bool]))), (go!"Delete", (some (go.signature.Signature [go.any] false []))), (go!"Load", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadAndDelete", (some (go.signature.Signature [go.any] false [go.any, go.bool]))), (go!"LoadOrStore", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool]))), (go!"Range", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.any, go.any] false [go.bool]))] false []))), (go!"Store", (some (go.signature.Signature [go.any, go.any] false []))), (go!"Swap", (some (go.signature.Signature [go.any, go.any] false [go.any, go.bool])))]
+  ptr_Clear_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Clear" Map.Clear.impl
+  ptr_CompareAndDelete_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"CompareAndDelete" Map.CompareAndDelete.impl
+  ptr_CompareAndSwap_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"CompareAndSwap" Map.CompareAndSwap.impl
+  ptr_Delete_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Delete" Map.Delete.impl
+  ptr_Load_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Load" Map.Load.impl
+  ptr_LoadAndDelete_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"LoadAndDelete" Map.LoadAndDelete.impl
+  ptr_LoadOrStore_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"LoadOrStore" Map.LoadOrStore.impl
+  ptr_Range_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Range" Map.Range.impl
+  ptr_Store_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Store" Map.Store.impl
+  ptr_Swap_unfold : MethodUnfold (go.GoType.PointerType Map.ty) go!"Swap" Map.Swap.impl
 
 attribute [instance] Map.TypeAssumptions.type_repr
   Map.TypeAssumptions.underlying
   Map.TypeAssumptions.«get__#0»
   Map.TypeAssumptions.«set__#0»
-  Map.TypeAssumptions.get_m
-  Map.TypeAssumptions.set_m
+  Map.TypeAssumptions.«get__#1»
+  Map.TypeAssumptions.«set__#1»
+  Map.TypeAssumptions.get_root
+  Map.TypeAssumptions.set_root
   Map.TypeAssumptions.method_set
   Map.TypeAssumptions.ptr_method_set
+  Map.TypeAssumptions.ptr_Clear_unfold
+  Map.TypeAssumptions.ptr_CompareAndDelete_unfold
+  Map.TypeAssumptions.ptr_CompareAndSwap_unfold
+  Map.TypeAssumptions.ptr_Delete_unfold
+  Map.TypeAssumptions.ptr_Load_unfold
+  Map.TypeAssumptions.ptr_LoadAndDelete_unfold
+  Map.TypeAssumptions.ptr_LoadOrStore_unfold
+  Map.TypeAssumptions.ptr_Range_unfold
+  Map.TypeAssumptions.ptr_Store_unfold
+  Map.TypeAssumptions.ptr_Swap_unfold
 
 structure Mutex [GooseExts] where
   mk ::
@@ -2991,6 +4201,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   RWMutex_instance : RWMutex.TypeAssumptions
   rlocker_instance : rlocker.TypeAssumptions
   WaitGroup_instance : WaitGroup.TypeAssumptions
+  mapRoot_instance : mapRoot.TypeAssumptions
+  mapEntry_instance : mapEntry.TypeAssumptions
   poolModel_instance : poolModel.TypeAssumptions
   «struct#27ad43a3_instance» : «struct#27ad43a3».TypeAssumptions
   «struct#a4b331e8_instance» : «struct#a4b331e8».TypeAssumptions
@@ -2999,6 +4211,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   OnceFunc_unfold : FuncUnfold OnceFunc [] OnceFunc.impl
   OnceValue_unfold : ∀ («T#tp» : go.GoType), FuncUnfold OnceValue [«T#tp»] (OnceValue.impl «T#tp»)
   OnceValues_unfold : ∀ («T1#tp» «T2#tp» : go.GoType), FuncUnfold OnceValues [«T1#tp», «T2#tp»] (OnceValues.impl «T1#tp» «T2#tp»)
+  poolCleanup_unfold : FuncUnfold poolCleanup [] poolCleanup.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   runtime_registerPoolCleanup_unfold : FuncUnfold runtime_registerPoolCleanup [] runtime_registerPoolCleanup.impl
   runtime_Semacquire_unfold : FuncUnfold runtime_Semacquire [] runtime_Semacquire.impl
@@ -3012,11 +4225,15 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   runtime_notifyListNotifyOne_unfold : FuncUnfold runtime_notifyListNotifyOne [] runtime_notifyListNotifyOne.impl
   runtime_notifyListCheck_unfold : FuncUnfold runtime_notifyListCheck [] runtime_notifyListCheck.impl
   «init.1_unfold» : FuncUnfold init.«1» [] init.«1».impl
+  fatal_unfold : FuncUnfold fatal [] fatal.impl
+  mapGetRoot_unfold : FuncUnfold mapGetRoot [] mapGetRoot.impl
+  mapCheckKey_unfold : FuncUnfold mapCheckKey [] mapCheckKey.impl
+  mapLookup_unfold : FuncUnfold mapLookup [] mapLookup.impl
   poolModelOf_unfold : FuncUnfold poolModelOf [] poolModelOf.impl
   poolModelAt_unfold : FuncUnfold poolModelAt [] poolModelAt.impl
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
-  import_sync_Assumption : _root_.Perennial.internal.sync.Assumptions
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
+  import_sync_Assumption : _root_.Perennial.internal.sync.Assumptions
   import_race_Assumption : _root_.Perennial.internal.race.Assumptions
   import_synctest_Assumption : _root_.Perennial.internal.synctest.Assumptions
 
@@ -3039,6 +4256,8 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.RWMutex_instance
   Assumptions.rlocker_instance
   Assumptions.WaitGroup_instance
+  Assumptions.mapRoot_instance
+  Assumptions.mapEntry_instance
   Assumptions.poolModel_instance
   Assumptions.«struct#27ad43a3_instance»
   Assumptions.«struct#a4b331e8_instance»
@@ -3047,6 +4266,7 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.OnceFunc_unfold
   Assumptions.OnceValue_unfold
   Assumptions.OnceValues_unfold
+  Assumptions.poolCleanup_unfold
   Assumptions.«init.0_unfold»
   Assumptions.runtime_registerPoolCleanup_unfold
   Assumptions.runtime_Semacquire_unfold
@@ -3060,11 +4280,15 @@ attribute [instance] Assumptions.Cond_instance
   Assumptions.runtime_notifyListNotifyOne_unfold
   Assumptions.runtime_notifyListCheck_unfold
   Assumptions.«init.1_unfold»
+  Assumptions.fatal_unfold
+  Assumptions.mapGetRoot_unfold
+  Assumptions.mapCheckKey_unfold
+  Assumptions.mapLookup_unfold
   Assumptions.poolModelOf_unfold
   Assumptions.poolModelAt_unfold
   Assumptions.import_atomic_Assumption
-  Assumptions.import_sync_Assumption
   Assumptions.import_gomodel_Assumption
+  Assumptions.import_sync_Assumption
   Assumptions.import_race_Assumption
   Assumptions.import_synctest_Assumption
 

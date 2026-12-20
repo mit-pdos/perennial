@@ -21,8 +21,7 @@ variable [sem : go.Semantics]
 variable [package_sem : math.big.Assumptions]
 
 theorem math.big.NewInt.wp_proof :
-    math.big.NewInt.spec (GF := GF) (hG := hG) := by
-  intro v
+    math.big.NewInt.spec (GF := GF) (hG := hG) := fun v => by
   wp_start
   wp_auto
   wp_if_destruct
@@ -31,7 +30,7 @@ theorem math.big.NewInt.wp_proof :
     wp_apply wp_slice_literal (V := w64) [-v]
     isplitr
     · ipureintro; rfl
-    iintro %sl ⟨Hsl, -⟩
+    iintro %sl ⟨Hsl, Hcap⟩
     wp_auto
     irename «$r0» => Hp
     generalize «$r0_ptr» = p at *
@@ -40,7 +39,7 @@ theorem math.big.NewInt.wp_proof :
     iexists _, [-v]
     iframe
     ipureintro
-    refine ⟨?_, ?_⟩
+    refine ⟨?_, ?_, by simp⟩
     · simp only [decide_eq_true ‹sint.Z v < sint.Z (W64 0)›, ↓reduceIte, natValue]
       word
     · simp only [natNormalized, List.getLast?_singleton, ne_eq, Option.some.injEq]
@@ -57,12 +56,14 @@ theorem math.big.NewInt.wp_proof :
       iframe
       isplitl
       · iapply ownSlice_nil
+      isplitl
+      · iapply ownSliceCap_nil
       ipureintro
       simp [natValue, natNormalized]
     wp_apply wp_slice_literal (V := w64) [v]
     isplitr
     · ipureintro; rfl
-    iintro %sl ⟨Hsl, -⟩
+    iintro %sl ⟨Hsl, Hcap⟩
     wp_auto
     irename «$r0» => Hp
     generalize «$r0_ptr» = p at *
@@ -71,7 +72,7 @@ theorem math.big.NewInt.wp_proof :
     iexists _, [v]
     iframe
     ipureintro
-    refine ⟨?_, ?_⟩
+    refine ⟨?_, ?_, by simp⟩
     · simp only [decide_eq_false ‹¬sint.Z v < sint.Z (W64 0)›, Bool.false_eq_true, ↓reduceIte,
         natValue]
       word

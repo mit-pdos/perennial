@@ -124,6 +124,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOuterSeenByLiteral
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testParamsInterface
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrimitiveTypesEqual
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrintBuiltins
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeArrayLit
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeIntLabeled
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeMapBreakLabeled
@@ -548,6 +549,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testP
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testPrimitiveTypesEqual : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrimitiveTypesEqual.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrimitiveTypesEqual.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testPrintBuiltins : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrintBuiltins.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testPrintBuiltins.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testRangeArrayLit : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeArrayLit.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeArrayLit.wp_proof

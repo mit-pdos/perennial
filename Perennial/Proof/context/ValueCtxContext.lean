@@ -1,25 +1,27 @@
 /-
-A `*valueCtx` (the context `WithValue` returns) is a context: `isContext_valueCtx_of`, for a parent
-that is a context whose innermost `*cancelCtx` is known (`innerCancelCtx`).
+A `*valueCtx` (the context `WithValue` returns) over any context is a context:
+`isContext_valueCtx_of`.
 
-Why `isContext parent s` alone does not suffice: the new context's `Value(&cancelCtxKey)` is
+Why `isContext`'s WP clauses alone would not suffice, and it has `"#HInner"`: the new context's `Value(&cancelCtxKey)` is
 `value(parent, &cancelCtxKey)`, and `parentCancelCtx(child)` calls it. `value` does not call
 `parent.Value`: it inspects the parent's dynamic type and, for a `*cancelCtx` or a `*timerCtx`,
 returns the `*cancelCtx` it finds itself (and walks a `*valueCtx`'s fields). `isContext` specifies
 only the parent's methods (`"#HValue"` its `Value(&cancelCtxKey)`, `"#HParentCC"` the whole call
 `parentCancelCtx(parent)`), so neither gives what `value(parent, &cancelCtxKey)` returns, nor that
-the `*cancelCtx` it returns has the context's Done channel. `innerCancelCtx x s` says both:
+the `*cancelCtx` it returns has the context's Done channel. `innerCancelCtx x s` (`Base.lean`;
+`isContext`'s `"#HInner"`) says both:
 `value(x, &cancelCtxKey)` and `x.Value(&cancelCtxKey)` return a `*cancelCtx` `pc` (`ctxValue`, at
 the key `&cancelCtxKey`) that has `s`'s ghost names, and whose Done proposition gives `s`'s. It
 holds of every `*cancelCtx` made by `WithCancel` (`innerCancelCtx_cancelCtx`, from
 `isCancelCtxCtx`), of a `*timerCtx` (`innerCancelCtx_timer`) and is kept by `WithValue`
-(`innerCancelCtx_valueCtx`, or `isContext_valueCtx_of`'s second conjunct).
+(`innerCancelCtx_valueCtx`).
 
 `isContext`'s clauses for the `*valueCtx` `q` with parent `p` (`Context` field read-only):
 `Deadline`, `Done` and `Err` are promoted from the embedded `Context`, so they are `p`'s
 (`wp_valueCtx_Deadline` etc.); `"#HErrDone"`, `"#HDoneFresh"` and `"#HClosedchan"` do not mention
 the context's value and are `p`'s; `Value(&cancelCtxKey)` and `parentCancelCtx(q)` follow from
-`innerCancelCtx` (`wp_parentCancelCtx_inner_of`). The key must not be `&cancelCtxKey` itself, and
+`p`'s `innerCancelCtx` (`wp_parentCancelCtx_inner_of`), and so does `q`'s `"#HInner"`
+(`innerCancelCtx_valueCtx`). The key must not be `&cancelCtxKey` itself, and
 comparing it with `&cancelCtxKey` must not panic (`keyEqOk`); `notIntPtrKey key` gives both
 (`isContext_valueCtx_notIntPtr_of`).
 -/
@@ -41,28 +43,6 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std Iris.ProofMode
 
 namespace context
 
-section defs
-variable [GooseExts] [GooseSemantics] [GooseInterp]
-variable [go_gctx : GoGlobalContext]
-variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
-variable [sem : go.Semantics]
-variable [package_sem : context.Assumptions]
-
-/-- **The innermost `*cancelCtx` of the context `x` (described by `s`)** (persistent): both
-`value(x, &cancelCtxKey)` and `x.Value(&cancelCtxKey)` return the `*cancelCtx` `pc`, whose ghost
-names are `s`'s (so its Done channel is `x`'s) and whose Done proposition `Pp` gives `s`'s. What
-`parentCancelCtx` needs of a context that a `*valueCtx` is built on (see the file header). -/
-def innerCancelCtx (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
-  iprop(∃ (pc : Loc) (Pp : IProp GF),
-    ctxValue x cancelCtxKeyAny (· = interface.mkOk (go.GoType.PointerType cancelCtx.ty) #pc) ∗
-    isCancelCtxOf pc s.Done_gn Pp ∗ □ (□ Pp -∗ s.PDone))
-
-instance innerCancelCtx_persistent (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
-    Persistent (innerCancelCtx (GF := GF) x s) := by
-  unfold innerCancelCtx; infer_instance
-
-end defs
-
 section proofs
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
@@ -71,21 +51,6 @@ variable [sem : go.Semantics]
 variable [package_sem : context.Assumptions]
 
 open ContextDesc
-
-/-- `innerCancelCtx` depends on the descriptor's `Done_gn` and is monotone in its `PDone`. -/
-theorem innerCancelCtx_weaken (x : GoInterfaceOk) (s : ContextDesc (IProp GF))
-    (s' : ContextDesc (IProp GF)) (hγ : s.Done_gn = s'.Done_gn) :
-    ⊢ □ (s.PDone -∗ s'.PDone) -∗ innerCancelCtx x s -∗ innerCancelCtx x s' := by
-  iintro #HP #Hi
-  unfold innerCancelCtx
-  icases Hi with ⟨%pc, %Pp, #Hv, #Hc, #Hw⟩
-  iexists pc, Pp
-  rw [← hγ]
-  iframe #
-  imodintro
-  iintro #Hp
-  iapply HP
-  iapply Hw $$ Hp
 
 /-- **A `*cancelCtx` made by `WithCancel` (`isCancelCtxCtx`) is its own innermost `*cancelCtx`.** -/
 theorem innerCancelCtx_cancelCtx (ctx : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
@@ -218,27 +183,25 @@ theorem wp_parentCancelCtx_inner_of
   wp_apply wp_done_Load_known pc _ _ ch $$ [$Hpkg $Hc $Hd]
   iapply HΦ $$ Hc Hw
 
-/-- **A `*valueCtx` over a context with a known innermost `*cancelCtx` is a context** with the
-parent's descriptor, and has the same innermost `*cancelCtx`. `q`'s fields as `WithValue`'s post
-gives them; the key is not `&cancelCtxKey`, and comparing it with `&cancelCtxKey` does not panic
-(`keyEqOk`; `isContext_valueCtx_notIntPtr_of` for a key that is no `*int`). -/
+/-- **A `*valueCtx` over a context is a context** with the parent's descriptor (and the same
+innermost `*cancelCtx`, `"#HInner"`). `q`'s fields as `WithValue`'s post gives them; the key is not
+`&cancelCtxKey`, and comparing it with `&cancelCtxKey` does not panic (`keyEqOk`;
+`isContext_valueCtx_notIntPtr_of` for a key that is no `*int`). -/
 theorem isContext_valueCtx_of
     (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
     (q : Loc) (p : GoInterfaceOk) (key v : GoInterface) (s : ContextDesc (IProp GF))
     (hk : key ≠ cancelCtxKeyAny) :
-    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗
       vctxField q ↦□ (interface.ok p : GoInterface) ∗
       structFieldRef context.valueCtx go!"key" q ↦□ key ∗
       structFieldRef context.valueCtx go!"val" q ↦□ v ∗
       keyEqOk (GF := GF) cancelCtxKeyAny key ⊢
-      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
-        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s := by
-  iintro ⟨#Hpkg, #Hctx, #Hi, #Hf, #Hk, #Hv, #Heq⟩
-  ihave #Hiq := innerCancelCtx_valueCtx q p key v s hk $$ [$Hf $Hk $Hv $Heq $Hi]
-  iframe Hiq
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s := by
+  iintro ⟨#Hpkg, #Hctx, #Hf, #Hk, #Hv, #Heq⟩
   unfold isContext isContextDef
   icases Hctx with ⟨#HDeadline, #HDone, #HErr, #HValue, #HErrDone, #HDoneFresh, #HParentCC,
-    #Hcci⟩
+    #Hcci, #Hi⟩
+  ihave #Hiq := innerCancelCtx_valueCtx q p key v s hk $$ [$Hf $Hk $Hv $Heq $Hi]
   ihave #HDoneq : iprop(□ (∀ Φ : val → IProp GF, True -∗
       ▷ (∀ (ch : GoChan) (γch : ChanNames), isContextDone s ch γch -∗ Φ #ch) -∗
       WP (App (Val #(methods (go.GoType.PointerType valueCtx.ty) go!"Done" #q)) (Val #()))
@@ -295,21 +258,22 @@ theorem isContext_valueCtx_of
       isplitl []; · iexact Hpkg
       isplitl []; · iexact HDoneq
       iframe #
-  iexact Hcci
+  isplitl []
+  · iexact Hcci
+  iexact Hiq
 
 /-- `isContext_valueCtx_of` for a key that is no `*int` (`notIntPtrKey`). -/
 theorem isContext_valueCtx_notIntPtr_of
     (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
     (q : Loc) (p : GoInterfaceOk) (key v : GoInterface) (s : ContextDesc (IProp GF))
     (hk : notIntPtrKey key) :
-    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗
       vctxField q ↦□ (interface.ok p : GoInterface) ∗
       structFieldRef context.valueCtx go!"key" q ↦□ key ∗
       structFieldRef context.valueCtx go!"val" q ↦□ v ⊢
-      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
-        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s := by
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s := by
   obtain ⟨hne, heq⟩ := keyEqOk_cancelCtxKey_of_notIntPtr (GF := GF) key hk
-  iintro ⟨#Hpkg, #Hctx, #Hi, #Hf, #Hk, #Hv⟩
+  iintro ⟨#Hpkg, #Hctx, #Hf, #Hk, #Hv⟩
   ihave #Heq : keyEqOk (GF := GF) cancelCtxKeyAny key $$ []
   · iapply heq
   iapply isContext_valueCtx_of wp_VLoad q p key v s hne

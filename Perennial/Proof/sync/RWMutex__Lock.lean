@@ -39,7 +39,7 @@ theorem sync.rwmutex.RWMutex.Lock.wp_proof
   iNamed His
   simp only [internal.race.Enabled, sync.rwmutexMaxReaders]
   wp_auto
-  wp_apply wp_Mutex_Lock (RWW rw)
+  wp_apply wp_Mutex_Lock γ.muGn (RWW rw)
     (ghostVar γ.protGn.wlockGn (1 : Qp).half (WlockState.NotLocked (W32 0))) $$ [$Hmu]
     with ⟨Hmtx, Hwl⟩
   wp_apply_core wp_Int32_Add $$ [] [-]

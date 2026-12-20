@@ -41,6 +41,7 @@ theorem sync.Pool.Get.wp_proof
   wp_auto
   wp_apply wp_poolModelOf p f R P $$ [$His] as %s #Hs
   simp only [sync.isPool_unseal, sync.isPoolDef, sync.isPoolModel_unseal, sync.isPoolModelDef]
+  icases Hs with ⟨%γm, #Hs⟩
   iNamed His
   wp_apply wp_Mutex_Lock $$ [$Hs] as ⟨Hlocked, Hi⟩
   unfold sync.poolInv

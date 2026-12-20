@@ -34,9 +34,9 @@ a program verified with this fact never does. A test binary does, so there `os.E
 (`goose/model/runtime/exit_test.go`) and `os.Getenv` reports its key to the test logger: the fact
 is about a program's start, not a test binary's. -/
 abbrev isInit : IProp GF :=
-  iprop(sync.isMutex (structFieldRef «struct#03d5a6ce» go!"mu" (globalAddr panicOnExit0))
+  iprop((∃ γm, sync.isMutex γm (structFieldRef «struct#03d5a6ce» go!"mu" (globalAddr panicOnExit0))
       (typedPointsto (structFieldRef «struct#03d5a6ce» go!"val" (globalAddr panicOnExit0)) false
-        (DFrac.own 1)) ∗
+        (DFrac.own 1))) ∗
     sync.atomic.ownPointer (T' := Interface) (globalAddr logger) DFrac.discard null)
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.internal.testlog :=
