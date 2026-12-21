@@ -5,6 +5,7 @@ public import Perennial.Code.errors
 public import Perennial.Code.internal.stringslite
 public import Perennial.Code.strconv
 public import Perennial.Code.unicode.utf8
+public import Perennial.Code.internal.fmtsort
 public import Perennial.Code.io
 public import Perennial.Code.reflect
 public import Perennial.Code.sync
@@ -439,12 +440,13 @@ noncomputable def errorfResult [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.errorfResult"
 
 noncomputable instance info' : PkgInfo pkg_id.fmt where
-  pkgImportedPkgs := [pkg_id.errors, pkg_id.internal.stringslite, pkg_id.strconv, pkg_id.unicode.utf8, pkg_id.io, pkg_id.reflect, pkg_id.sync, pkg_id.internal.gomodel]
+  pkgImportedPkgs := [pkg_id.errors, pkg_id.internal.stringslite, pkg_id.strconv, pkg_id.unicode.utf8, pkg_id.internal.fmtsort, pkg_id.io, pkg_id.reflect, pkg_id.sync, pkg_id.internal.gomodel]
 
 noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.fmt)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -527,6 +529,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val _root_.Perennial.strconv.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.unicode.utf8.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.fmtsort.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.io.initialize') (Val #()))))))
   (App (Val doExecute)

@@ -6,10 +6,11 @@ what the spec of `Sprintf` says (a format made of `Piece`s, the arguments as `Ar
 The verified subset: literal text, `%%`, and `%d %v %x` of an integer (also `%0Nd %0Nv %0Nx`, and
 `%.Pd %.Pv %.Px %.PX`), `%v %t` of a bool, `%v` of `nil`, `%s %v %x %q` of a string and of a value
 with an `Error()` or `String()` method, `%s %v %d %x` of a `[]byte`, with exactly one argument per
-directive. Everything else (other verbs or flags, a width with a precision, a precision of anything
-but an integer, argument indices, `%T`, `%p`, floats, extra or missing arguments, and `%v` of a
-value Go formats by reflection, `printValue`) is outside the precondition: the translated code is
-stuck there or not verified.
+directive; named types whose underlying type is `bool`, an integer type or `string` (without
+`Formatter`, `error` or `Stringer`) are also supported through `printValue`. Everything else (other
+verbs or flags, a width with a precision, a precision of anything but an integer, argument indices,
+`%T`, `%p`, floats, extra or missing arguments, and `%v` of composite values `printValue` formats
+by reflection) is outside the precondition: the translated code is stuck there or not verified.
 -/
 module
 
@@ -65,12 +66,11 @@ which Go values these are). -/
 inductive Arg where
   /-- `nil`. -/
   | nil
-  /-- A `bool`. -/
+  /-- A `bool` or named bool type without formatting methods. -/
   | bool (b : Bool)
-  /-- A value of one of the predeclared integer types (`int`, `int8`, ..., `uint64`, `uintptr`;
-  not a named one, which Go formats by reflection), as an integer. -/
+  /-- A value of a predeclared or named integer type (without formatting methods), as an integer. -/
   | int (z : Int)
-  /-- A `string`. -/
+  /-- A `string` or named string type without formatting methods. -/
   | str (s : GoString)
   /-- A `[]byte` holding `bs`, lent at the fraction `dq`. -/
   | bytes (bs : GoString) (dq : DFrac)
@@ -224,9 +224,36 @@ def parsenumSpec (s : GoString) (start e : Nat) : Nat × Bool × Nat :=
 section args
 variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
 
+/-- The types `printArg`'s type switch formats itself (before trying methods or reflection). -/
+def SwitchType (t : go.GoType) : Prop :=
+  t = go.bool ∨ t = go.float32 ∨ t = go.float64 ∨ t = go.complex64 ∨ t = go.complex128 ∨
+  t = go.int ∨ t = go.int8 ∨ t = go.int16 ∨ t = go.int32 ∨ t = go.int64 ∨
+  t = go.uint ∨ t = go.uint8 ∨ t = go.uint16 ∨ t = go.uint32 ∨ t = go.uint64 ∨ t = go.uintptr ∨
+  t = go.string ∨ t = go.GoType.SliceType go.byte ∨ t = reflect.Value.ty
+
+/-- `NoMethodType t`: `t` is not in `printArg`'s type switch, is not `layoutModelled`, and
+implements none of `Formatter`, `error` or `Stringer`, so `handleMethods` returns `false` (for
+`sharpV = false`) and `printArg` falls through to `printValue(reflect.ValueOf(arg), verb, 0)`. -/
+def NoMethodType (t : go.GoType) : Prop :=
+  ¬ SwitchType t ∧ go.layoutModelled t = false ∧
+  go.typeSetContains t Formatter.ty = false ∧
+  go.typeSetContains t go.error = false ∧
+  go.typeSetContains t Stringer.ty = false
+
+/-- `BoolArg x b`: `x` holds `b`, of `bool` or a named bool type without formatting methods. -/
+inductive BoolArg : GoInterface → Bool → Prop
+  | bool (b : Bool) : BoolArg (interface.mkOk go.bool #b) b
+  | named (t : go.GoType) [t ↓u go.bool] (b : Bool) : NoMethodType t → BoolArg (interface.mkOk t #b) b
+
+/-- `StrArg x s`: `x` holds `s`, of `string` or a named string type without formatting methods. -/
+inductive StrArg : GoInterface → GoString → Prop
+  | str (s : GoString) : StrArg (interface.mkOk go.string #s) s
+  | named (t : go.GoType) [t ↓u go.string] (s : GoString) :
+      NoMethodType t → StrArg (interface.mkOk t #s) s
+
 /-- `IntArg x z`: `x` holds the integer `z`, of one of Go's predeclared integer types (signed for
-`int`, ..., `int8`; unsigned for `uint`, ..., `uint8`, `uintptr`), the types `printArg`'s type
-switch formats with `fmtInteger`. -/
+`int`, ..., `int8`; unsigned for `uint`, ..., `uint8`, `uintptr`) or a named integer type without
+formatting methods (`NoMethodType`, formatted via `printValue`). -/
 inductive IntArg : GoInterface → Int → Prop
   | int (n : w64) : IntArg (interface.mkOk go.int #n) (sint.Z n)
   | int64 (n : w64) : IntArg (interface.mkOk go.int64 #n) (sint.Z n)
@@ -239,13 +266,28 @@ inductive IntArg : GoInterface → Int → Prop
   | uint16 (n : w16) : IntArg (interface.mkOk go.uint16 #n) (uint.Z n)
   | uint8 (n : w8) : IntArg (interface.mkOk go.uint8 #n) (uint.Z n)
   | uintptr (n : w64) : IntArg (interface.mkOk go.uintptr #n) (uint.Z n)
-
-/-- The types `printArg`'s type switch formats itself (before trying methods or reflection). -/
-def SwitchType (t : go.GoType) : Prop :=
-  t = go.bool ∨ t = go.float32 ∨ t = go.float64 ∨ t = go.complex64 ∨ t = go.complex128 ∨
-  t = go.int ∨ t = go.int8 ∨ t = go.int16 ∨ t = go.int32 ∨ t = go.int64 ∨
-  t = go.uint ∨ t = go.uint8 ∨ t = go.uint16 ∨ t = go.uint32 ∨ t = go.uint64 ∨ t = go.uintptr ∨
-  t = go.string ∨ t = go.GoType.SliceType go.byte ∨ t = reflect.Value.ty
+  | named_int (t : go.GoType) [t ↓u go.int] (n : w64) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (sint.Z n)
+  | named_int64 (t : go.GoType) [t ↓u go.int64] (n : w64) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (sint.Z n)
+  | named_int32 (t : go.GoType) [t ↓u go.int32] (n : w32) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (sint.Z n)
+  | named_int16 (t : go.GoType) [t ↓u go.int16] (n : w16) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (sint.Z n)
+  | named_int8 (t : go.GoType) [t ↓u go.int8] (n : w8) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (sint.Z n)
+  | named_uint (t : go.GoType) [t ↓u go.uint] (n : w64) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
+  | named_uint64 (t : go.GoType) [t ↓u go.uint64] (n : w64) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
+  | named_uint32 (t : go.GoType) [t ↓u go.uint32] (n : w32) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
+  | named_uint16 (t : go.GoType) [t ↓u go.uint16] (n : w16) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
+  | named_uint8 (t : go.GoType) [t ↓u go.uint8] (n : w8) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
+  | named_uintptr (t : go.GoType) [t ↓u go.uintptr] (n : w64) :
+      NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
 
 /-- `MethodArg ii m`: Go formats `ii` under `%s`, `%v` or `%x` by calling its method `m`
 (`handleMethods`): its type is not one the type switch formats itself, it is not a `Formatter`,
@@ -278,9 +320,9 @@ instance methodSpec_persistent (ii : GoInterfaceOk) (m : GoString) (P : GoString
 spec of a method it calls). -/
 def isArg (x : GoInterface) : Arg → IProp GF
   | .nil => iprop(⌜x = interface.nil⌝)
-  | .bool b => iprop(⌜x = interface.mkOk go.bool #b⌝)
+  | .bool b => iprop(⌜BoolArg x b⌝)
   | .int z => iprop(⌜IntArg x z⌝)
-  | .str s => iprop(⌜x = interface.mkOk go.string #s⌝)
+  | .str s => iprop(⌜StrArg x s⌝)
   | .bytes bs dq => iprop(∃ sl : GoSlice,
       ⌜x = interface.mkOk (go.GoType.SliceType go.byte) #sl⌝ ∗ sl ↦*{dq} bs)
   | .method P => iprop(∃ (ii : GoInterfaceOk) (m : GoString),

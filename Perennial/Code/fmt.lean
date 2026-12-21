@@ -554,6 +554,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   import_stringslite_Assumption : _root_.Perennial.internal.stringslite.Assumptions
   import_strconv_Assumption : _root_.Perennial.strconv.Assumptions
   import_utf8_Assumption : _root_.Perennial.unicode.utf8.Assumptions
+  import_fmtsort_Assumption : _root_.Perennial.internal.fmtsort.Assumptions
   import_io_Assumption : _root_.Perennial.io.Assumptions
   import_reflect_Assumption : _root_.Perennial.reflect.Assumptions
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
@@ -637,6 +638,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.import_stringslite_Assumption
   Assumptions.import_strconv_Assumption
   Assumptions.import_utf8_Assumption
+  Assumptions.import_fmtsort_Assumption
   Assumptions.import_io_Assumption
   Assumptions.import_reflect_Assumption
   Assumptions.import_sync_Assumption
