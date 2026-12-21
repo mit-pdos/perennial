@@ -434,6 +434,25 @@ func TypeOf(i any) Type {
 	return toRType(reflectcore.TokOf(i))
 }
 
+// PtrTo returns the pointer type with element t.
+// For example, if t represents type Foo, PtrTo(t) represents *Foo.
+//
+// PtrTo is the old spelling of [PointerTo].
+// The two functions behave identically.
+//
+// Deprecated: Superseded by [PointerTo].
+func PtrTo(t Type) Type { return PointerTo(t) }
+
+// PointerTo returns the pointer type with element t.
+// For example, if t represents type Foo, PointerTo(t) represents *Foo.
+//
+// MODEL: t.(*rtype) is typeTok (stuck on nil or another implementation of
+// Type, where real's assertion panics with *reflect.rtype's text) and ptrTo
+// is PtrTok.
+func PointerTo(t Type) Type {
+	return toRType(reflectcore.PtrTok(typeTok(t)))
+}
+
 func stringFor(t any) string {
 	return toRType(t).String()
 }
