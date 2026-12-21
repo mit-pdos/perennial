@@ -72,13 +72,17 @@ opaque fnParseFloat [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def IntSize [GooseExts] [GoGlobalContext] : val :=
   #(64 : Int)
 
-opaque uintSize [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def uintSize [GooseExts] [GoGlobalContext] : val :=
+  #(64 : Int)
 
-opaque maxShift [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def maxShift [GooseExts] [GoGlobalContext] : val :=
+  #(60 : Int)
 
-opaque lowerhex [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def lowerhex [GooseExts] [GoGlobalContext] : val :=
+  #(go!"0123456789abcdef")
 
-opaque upperhex [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def upperhex [GooseExts] [GoGlobalContext] : val :=
+  #(go!"0123456789ABCDEF")
 
 @[reducible] noncomputable def float32MantBits [GooseExts] [GoGlobalContext] : val :=
   #(23 : Int)
@@ -98,9 +102,13 @@ opaque upperhex [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def float64Bias [GooseExts] [GoGlobalContext] : val :=
   #(-1023 : Int)
 
-opaque floatMantBits64 [GooseExts] [GoGlobalContext] : val
+/-- p = 52 for float64. -/
+@[reducible] noncomputable def floatMantBits64 [GooseExts] [GoGlobalContext] : val :=
+  #(52 : Int)
 
-opaque floatMantBits32 [GooseExts] [GoGlobalContext] : val
+/-- p = 23 for float32. -/
+@[reducible] noncomputable def floatMantBits32 [GooseExts] [GoGlobalContext] : val :=
+  #(23 : Int)
 
 @[reducible] noncomputable def digits [GooseExts] [GoGlobalContext] : val :=
   #(go!"0123456789abcdefghijklmnopqrstuvwxyz")
@@ -117,9 +125,11 @@ opaque floatMantBits32 [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def maxUint64 [GooseExts] [GoGlobalContext] : val :=
   #(18446744073709551615 : Int)
 
-opaque pow10Min [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def pow10Min [GooseExts] [GoGlobalContext] : val :=
+  #(-348 : Int)
 
-opaque pow10Max [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def pow10Max [GooseExts] [GoGlobalContext] : val :=
+  #(347 : Int)
 
 noncomputable def optimize [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/strconv.optimize"
@@ -147,6 +157,9 @@ noncomputable def uint64pow10 [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def div5Tab [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/strconv.div5Tab"
+
+noncomputable def pow10Tab [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/strconv.pow10Tab"
 
 noncomputable def ParseBool [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/strconv.ParseBool"
@@ -1219,6 +1232,3542 @@ noncomputable def underscoreOK.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "saw") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- trim trailing zeros from number.
+    (They are meaningless; the decimal point is tracked
+    independent of the number of digits.)
+
+    go: decimal.go:71:6 -/
+noncomputable def trim.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1))))))) (Val #(W8 48)))) (Val #false)))) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (Val #())))
+
+/-- Assign v to a.
+
+    go: decimal.go:81:19 -/
+noncomputable def decimal.Assign.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "v"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "v"))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 24 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 24 go.byte)))) (Val #())))
+  (Let "$r0" (Val #(W64 0))
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val (GoInstruction (FuncResolve trim []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 24 go.byte)))) (Pair (Var "buf") (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))) (Var "$r0"))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 10))))
+  (Let "v1" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (Val #(W64 48)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v1"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 24 go.byte)))) (Pair (Var "buf") (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v")) (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (Val #(W64 10)) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "v1"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "v1") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0")))))))))))
+  (Val #()))))
+
+/-- Binary shift right (/ 2) by k bits.  k <= maxShift to avoid overflow.
+
+    go: decimal.go:110:6 -/
+noncomputable def rightShift.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "k"
+  (Seq (App (Val exceptionDo)
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.uint))) (Var "k"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$r0" (Val #(W64 0))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k"))))) (Val #(W64 1))))
+  (Let "mask" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "w"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val (GoInstruction (FuncResolve trim []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k")))))
+  (Let "dig" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 800)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.byte))) (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dig")) (Val #(W64 48)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dig")) (Val #(W64 0)))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"trunc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoAnd go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (GoLoad go.uint))) (Var "mask"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dig") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.byte go.uint))) (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "r"))))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k")))))
+  (Let "dig" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.byte))) (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dig")) (Val #(W64 48)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10)))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "c")))) (Val #(W64 48))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoAnd go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (GoLoad go.uint))) (Var "mask"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dig") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "mask") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1))))))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k"))))) (Val #(W64 0)))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.byte go.uint))) (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "r"))))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10)))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "c")))) (Val #(W64 48))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "c") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doBreak) (Val #()))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k"))))) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0"))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1)))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- Is the leading prefix of b lexicographically less than s?
+
+    go: decimal.go:256:6 -/
+noncomputable def prefixIsLessThan.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "b"
+  (Lam "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0"))))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- Binary shift left (* 2) by k bits.  k <= maxShift to avoid overflow.
+
+    go: decimal.go:269:6 -/
+noncomputable def leftShift.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "k"
+  (Seq (App (Val exceptionDo)
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.uint))) (Var "k"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef leftCheat.ty go!"delta"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType leftCheat.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType leftCheat.ty)))) (App (Val (GoInstruction (GlobalVarAddr leftcheats))) (Val #()))) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k")))))))
+  (Let "delta" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta"))))
+  (Let "w" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val (GoInstruction (FuncResolve trim []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 800)))))
+  (Let "$r0" (Val #(W64 800))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta"))))))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10))))
+  (Let "quo" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (Val #(W64 10)) (App (Val (GoInstruction (GoLoad go.uint))) (Var "quo"))))))
+  (Let "rem" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint))) (Var "quo"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 800)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.byte))) (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "rem")) (Val #(W64 48)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "rem")) (Val #(W64 0))))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"trunc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "rem") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "quo") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 0)))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10))))
+  (Let "quo" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (GoOp GoMul go.uint))) (Pair (Val #(W64 10)) (App (Val (GoInstruction (GoLoad go.uint))) (Var "quo"))))))
+  (Let "rem" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint))) (Var "quo"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 800)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint go.byte))) (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "rem")) (Val #(W64 48)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "w")))) (Var "$r0")))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "rem")) (Val #(W64 0))))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"trunc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "w")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "rem") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "quo") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "n") (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (GoOp GoShiftl go.uint))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (Convert go.byte go.uint))) (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "r")))))) (Val #(W64 48)))) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k")))))))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "w") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "r") (Var "$r0")))))))))
+  (If (Let "$a0" (Let "$s" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 800 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (StructFieldRef leftCheat.ty go!"cutoff"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType leftCheat.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType leftCheat.ty)))) (App (Val (GoInstruction (GlobalVarAddr leftcheats))) (Val #()))) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k")))))))
+  (App (App (App (Val (GoInstruction (FuncResolve prefixIsLessThan []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "delta") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "delta")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "delta") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- Binary shift left (k > 0) or right (k < 0).
+
+    go: decimal.go:315:19 -/
+noncomputable def decimal.Shift.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "k"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.int))) (Var "k"))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (Val #()))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k")))
+  (App (App (App (Val (GoInstruction (FuncResolve leftShift []))) (Val #())) (Var "$a0")) (Var "$a1")))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val maxShift)))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val maxShift)))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val maxShift))
+  (App (App (App (Val (GoInstruction (FuncResolve leftShift []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (Lam BAnon
+  (Val #()))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))))
+  (App (App (App (Val (GoInstruction (FuncResolve rightShift []))) (Val #())) (Var "$a0")) (Var "$a1")))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val maxShift))))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val maxShift)))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val maxShift))
+  (App (App (App (Val (GoInstruction (FuncResolve rightShift []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (Lam BAnon
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (Val #()))))
+
+/-- If we chop a at nd digits, should we round up?
+
+    go: decimal.go:335:6 -/
+noncomputable def shouldRoundUp.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "nd"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "nd" (App (Val (GoInstruction (GoAlloc go.int))) (Var "nd"))
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoGe go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))))) (Val #(W8 53))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))))) (Val #(W8 53)))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))) (Val #false)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.byte))) (Pair (App (Val (GoInstruction (GoOp GoSub go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 1))))))) (Val #(W8 48)))) (Val #(W8 2)))) (Val #(W8 0))))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"trunc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- Round a to nd digits (or fewer).
+    If nd is zero, it means we're rounding
+    just to the left of the digits, as in
+    0.09 -> 0.1.
+
+    go: decimal.go:354:19 -/
+noncomputable def decimal.Round.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "nd"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "nd" (App (Val (GoInstruction (GoAlloc go.int))) (Var "nd"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))
+  (App (App (App (Val (GoInstruction (FuncResolve shouldRoundUp []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"RoundUp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$a0"))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"RoundDown"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$a0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
+/-- Round a down to nd digits (or fewer).
+
+    go: decimal.go:366:19 -/
+noncomputable def decimal.RoundDown.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "nd"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "nd" (App (Val (GoInstruction (GoAlloc go.int))) (Var "nd"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "nd"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (App (App (Val (GoInstruction (FuncResolve trim []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
+/-- Round a up to nd digits (or fewer).
+
+    go: decimal.go:375:19 -/
+noncomputable def decimal.RoundUp.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "a"
+  (Lam "nd"
+  (Seq (App (Val exceptionDo)
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "a"))
+  (Let "nd" (App (Val (GoInstruction (GoAlloc go.int))) (Var "nd"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 49))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 1))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Val #(W64 0)))) (Var "$r0"))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 1))))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 57)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))) (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (Val #(W8 1))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "c") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "nd")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
+/-- go: deps.go:15:6 -/
+noncomputable def float64bits.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "f"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "f"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (Convert «unsafe».Pointer (go.GoType.PointerType go.uint64)))) (App (Val (GoInstruction (Convert (go.GoType.PointerType go.float64) «unsafe».Pointer))) (Var "f"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")))))
+
+/-- go: deps.go:16:6 -/
+noncomputable def float32bits.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "f"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.float32))) (Var "f"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (Convert «unsafe».Pointer (go.GoType.PointerType go.uint32)))) (App (Val (GoInstruction (Convert (go.GoType.PointerType go.float32) «unsafe».Pointer))) (Var "f"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")))))
+
+/-- AppendFloat appends the string form of the floating-point number f,
+    as generated by [FormatFloat], to dst and returns the extended buffer.
+
+    go: ftoa.go:68:6 -/
+noncomputable def AppendFloat.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "f"
+  (Lam "fmt"
+  (Lam "prec"
+  (Lam "bitSize"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "bitSize" (App (Val (GoInstruction (GoAlloc go.int))) (Var "bitSize"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "f"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.float64))) (Var "f"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "bitSize"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve genericFtoa []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))
+
+/-- go: ftoa.go:72:6 -/
+noncomputable def genericFtoa.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "val"
+  (Lam "fmt"
+  (Lam "prec"
+  (Lam "bitSize"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "bitSize" (App (Val (GoInstruction (GoAlloc go.int))) (Var "bitSize"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "val" (App (Val (GoInstruction (GoAlloc go.float64))) (Var "val"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "bits" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "flt" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType floatInfo.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType floatInfo.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoPlus go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"expbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))))) (Val #(W64 0)))))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoAnd go.int))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.int))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"expbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))) (Val #(W64 1))))))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bits")) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))) (Val #(W64 1))))))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "denorm" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0))))
+  (Let "shortest" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "digs" (App (Val (GoInstruction (GoAlloc decimalSlice.ty))) (App (Val (GoInstruction (GoZeroVal decimalSlice.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "digits" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a6" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (App (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve bigFtoa []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5")) (Var "$a6")))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 18)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Val #false)
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve formatDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 0)))))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 24 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 24 go.byte)))) (Val #())))
+  (Let "$r0" (Let "$s" (Var "buf")
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 24 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 24)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (Var "digs")
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "digits"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve fixedFtoa []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "digs")) (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 102))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 0)))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Val #(W64 1)) (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2 []))) (Val #())) (Var "$a0"))))) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0")))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))) (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2 []))) (Val #())) (Var "$a0")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0"))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 69)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 101)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 1)))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 71)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 103)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))
+  (Let "$r0" (Val #(W64 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (Let "buf" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 32 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 32 go.byte)))) (Val #())))
+  (Let "$r0" (Let "$s" (Var "buf")
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 32 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 32)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve formatDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 69)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 101)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))) (Val #(W64 1))))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve go.max [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 102))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs")))))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve go.max [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 71)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 103)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Var "digs")
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "denorm"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "bitSize"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve dboxFtoa []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "digs")) (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve formatDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "shortest") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (GlobalVarAddr optimize))) (Val #()))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a6" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (App (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve bigFtoa []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5")) (Var "$a6")))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 120)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 88))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a6" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (App (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtX []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5")) (Var "$a6")))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 98)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtB []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"bias"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.int))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"expbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))) (Val #(W64 1))))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.string (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoLoad go.string))) (Var "s")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0)))))))
+  (Let "$r0" (Val #(go!"NaN"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))))
+  (Let "$r0" (Val #(go!"-Inf"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0")))))
+  (Let "$r0" (Val #(go!"+Inf"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Var "$sw") (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "denorm") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "denorm") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "neg") (Var "$r0")))))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.int))) (Var "bitSize"))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Var "$sw") (Val #(W64 32))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (Let "$a0" (App (Val (GoInstruction (Convert go.float64 go.float32))) (App (Val (GoInstruction (GoLoad go.float64))) (Var "val")))
+  (App (App (Val (GoInstruction (FuncResolve float32bits []))) (Val #())) (Var "$a0"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GlobalVarAddr float32info))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType floatInfo.ty)))) (Pair (Var "flt") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Var "$sw") (Val #(W64 64))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.float64))) (Var "val"))
+  (App (App (Val (GoInstruction (FuncResolve float64bits []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GlobalVarAddr float64info))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType floatInfo.ty)))) (Pair (Var "flt") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bits") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"strconv: illegal AppendFloat/FormatFloat bitSize")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))
+
+/-- bigFtoa uses multiprecision computations to format a float.
+
+    go: ftoa.go:189:6 -/
+noncomputable def bigFtoa.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "prec"
+  (Lam "fmt"
+  (Lam "neg"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "flt"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "flt" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc decimal.ty))) (App (Val (GoInstruction (GoZeroVal decimal.ty))) (Val #())))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType decimal.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "digs" (App (Val (GoInstruction (GoAlloc decimalSlice.ty))) (App (Val (GoInstruction (GoZeroVal decimalSlice.ty))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0))))
+  (Let "shortest" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a5" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (App (Val (GoInstruction (FuncResolve formatDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")) (Var "$a5"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Let "$s" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 800 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 800)))))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))))
+  (App (Val (GoInstruction (CompositeLiteral decimalSlice.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"d")) (ElementExpression (go.GoType.SliceType go.byte) (Var "$v0"))), (KeyedElement (some (KeyField go!"nd")) (ElementExpression go.int (Var "$v1"))), (KeyedElement (some (KeyField go!"dp")) (ElementExpression go.int (Var "$v2")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 69)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 101)))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))) (Val #(W64 1))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 102))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs")))))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve go.max [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 71)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 103)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore decimalSlice.ty))) (Pair (Var "digs") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve roundShortest []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Let "$s" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 800 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 800)))))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))))
+  (App (Val (GoInstruction (CompositeLiteral decimalSlice.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"d")) (ElementExpression (go.GoType.SliceType go.byte) (Var "$v0"))), (KeyedElement (some (KeyField go!"nd")) (ElementExpression go.int (Var "$v1"))), (KeyedElement (some (KeyField go!"dp")) (ElementExpression go.int (Var "$v2")))])))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore decimalSlice.ty))) (Pair (Var "digs") (Var "$r0")))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 69)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 101)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Round"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0"))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 102))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Round"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0"))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 71)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 103)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Round"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "shortest") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Shift"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Assign"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType decimal.ty)))) (Pair (Var "d") (Var "$r0")))))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))))
+
+/-- go: ftoa.go:225:6 -/
+noncomputable def formatDigits.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "shortest"
+  (Lam "neg"
+  (Lam "digs"
+  (Lam "prec"
+  (Lam "fmt"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "digs" (App (Val (GoInstruction (GoAlloc decimalSlice.ty))) (Var "digs"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "shortest" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "shortest"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 37))
+  (Let "$sl1" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1")))]))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 69)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 101)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "$a4" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtE []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 102))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtF []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 71)))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (Var "$sw") (Val #(W8 103)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))
+  (Let "eprec" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs"))) (Val #(W64 1))))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a3" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs")))))
+  (Let "$a1" (Val #(W64 0))
+  (App (App (App (Val (GoInstruction (FuncResolve go.max [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtF []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(4 : Int)))))) (Val #true) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (Var "eprec"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad decimalSlice.ty))) (Var "digs"))
+  (Let "$a3" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 1))))
+  (Let "$a4" (App (Val (GoInstruction (GoOp GoSub go.byte))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 101)))) (Val #(W8 103))))
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve fmtE []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "prec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "shortest"))
+  (Let "$r0" (Val #(W64 6))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "eprec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "eprec")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "digs"))))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "digs")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "eprec") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "eprec") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0"))))))))))
+
+/-- roundShortest rounds d (= mant * 2^exp) to the shortest number of digits
+    that will let the original floating point value be precisely reconstructed.
+
+    go: ftoa.go:262:6 -/
+noncomputable def roundShortest.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "flt"
+  (Seq (App (Val exceptionDo)
+  (Let "flt" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"bias"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))) (Val #(W64 1))))
+  (Let "minexp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc decimal.ty))) (App (Val (GoInstruction (GoZeroVal decimal.ty))) (Val #())))
+  (Let "upper" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType decimal.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "mantlo" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "explo" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc decimal.ty))) (App (Val (GoInstruction (GoZeroVal decimal.ty))) (Val #())))
+  (Let "lower" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimal.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType decimal.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 0))))
+  (Let "inclusive" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "upperdelta" (App (Val (GoInstruction (GoAlloc go.uint8))) (App (Val (GoInstruction (GoZeroVal go.uint8))) (Val #())))
+  (Let "$r0" (Val #(W64 0))
+  (Let "ui" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper")))))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))))))
+  (Let "mi" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper")))))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower"))))))
+  (Let "li" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (Let "l" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "l")) (App (Val (GoInstruction (GoLoad go.byte))) (Var "m"))))) (Val #true) (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "inclusive")) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "li")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower")))))) (Val #false)))
+  (Let "okdown" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoGt go.uint8))) (Pair (App (Val (GoInstruction (GoLoad go.uint8))) (Var "upperdelta")) (Val #(W8 0)))) (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "inclusive")) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.uint8))) (Pair (App (Val (GoInstruction (GoLoad go.uint8))) (Var "upperdelta")) (Val #(W8 1))))) (Val #true) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper"))))))) (Val #false))
+  (Let "okup" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "okdown")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "okup")) (Val #false))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Round"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoLoad go.bool))) (Var "okdown"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"RoundDown"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoLoad go.bool))) (Var "okup"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"RoundUp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$a0")))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "okup") (Var "$r0")))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (App (Val (GoInstruction (GoOp GoEquals go.uint8))) (Pair (App (Val (GoInstruction (GoLoad go.uint8))) (Var "upperdelta")) (Val #(W8 0)))) (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "m")) (Val #(W8 1)))) (App (Val (GoInstruction (GoLoad go.byte))) (Var "u")))) (Val #false))))
+  (Let "$r0" (Val #(W8 2))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint8))) (Pair (Var "upperdelta") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (App (Val (GoInstruction (GoOp GoEquals go.uint8))) (Pair (App (Val (GoInstruction (GoLoad go.uint8))) (Var "upperdelta")) (Val #(W8 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "m")) (App (Val (GoInstruction (GoLoad go.byte))) (Var "u"))))) (Val #false))))
+  (Let "$r0" (Val #(W8 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint8))) (Pair (Var "upperdelta") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (App (Val (GoInstruction (GoOp GoEquals go.uint8))) (Pair (App (Val (GoInstruction (GoLoad go.uint8))) (Var "upperdelta")) (Val #(W8 1)))) (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "m")) (Val #(W8 57))))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "u")) (Val #(W8 48)))))) (Val #false))))
+  (Let "$r0" (Val #(W8 2))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint8))) (Pair (Var "upperdelta") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "okdown") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper")))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "u") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "u") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")) (Val #(W64 0)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "m") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "m") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "li")) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "li")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower")))))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "li")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "l") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "l") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "li") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "mi")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "mi") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "ui") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "ui")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "ui") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "inclusive") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "explo")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Shift"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mantlo")) (Val #(W64 2)))) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Assign"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "lower"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType decimal.ty)))) (Pair (Var "lower") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (Var "minexp"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "explo") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mantlo") (Var "$r0"))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "explo") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mantlo") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Shift"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 1))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType decimal.ty) go!"Assign"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "upper"))) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType decimal.ty)))) (Pair (Var "upper") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (Var "minexp")))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (Val #(W64 332)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d")))))))) (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (Val #(W64 100)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))))))))))) (Val #false)))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "minexp") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "d"))) (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (Val #()))))))
+
+/-- %e: -d.ddddde±dd
+
+    go: ftoa.go:405:6 -/
+noncomputable def fmtE.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "neg"
+  (Lam "d"
+  (Lam "prec"
+  (Lam "fmt"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc decimalSlice.ty))) (Var "d"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (Let "ch" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "ch"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "d"))) (Val #(W64 1))))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "ch"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 48))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1")))]))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 100))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1")))]))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 100))))) (Val #(W8 48))))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 10)))) (Val #(W8 48))))
+  (Let "$sl2" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1"))), (KeyedElement none (ElementExpression go.byte (Var "$sl2")))])))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W8 45))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0"))))))
+  (Let "$r0" (Val #(W8 43))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "d"))) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 46))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 1))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "d")))
+  (Let "$a1" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 1))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.min [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 48))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "d")))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "m"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "m") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "d"))) (Val #(W64 0))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "d"))) (Val #(W64 0)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 45))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))
+
+/-- %f: -ddddddd.ddddd
+
+    go: ftoa.go:460:6 -/
+noncomputable def fmtF.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "neg"
+  (Lam "d"
+  (Lam "prec"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc decimalSlice.ty))) (Var "d"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 46))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))))) (Lam BAnon
+  (Let "$r0" (Val #(W8 48))
+  (Let "ch" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "ch"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "d"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
+  (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (Val #(W64 0)) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "d"))))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "d"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "d"))) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (Var "d")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "d")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.min [go.int, go.int]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (Var "d")))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "m")))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (Var "d"))))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 48))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "m") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "m")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "m") (Var "$r0")))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 48))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 45))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0"))))))))
+
+/-- %b: -ddddddddp±ddd
+
+    go: ftoa.go:493:6 -/
+noncomputable def fmtB.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "neg"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "flt"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "flt" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a2" (Val #(W64 10))
+  (App (App (App (App (Val (GoInstruction (FuncResolve AppendUint []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 112))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.int go.int64))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")))
+  (Let "$a2" (Val #(W64 10))
+  (App (App (App (App (Val (GoInstruction (FuncResolve AppendInt []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 43))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.uint go.int))) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 45))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))
+
+/-- %x: -0x1.yyyyyyyyp±ddd or -0x0p+0. (y is hex digit, d is decimal digit)
+
+    go: ftoa.go:516:6 -/
+noncomputable def fmtX.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "prec"
+  (Lam "fmt"
+  (Lam "neg"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "flt"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "flt" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType floatInfo.ty)))) (Var "flt"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "neg" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "neg"))
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedString go.string))) (Val lowerhex))
+  (Let "hex" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 48))
+  (Let "$sl1" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (Let "$sl2" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (Val #(W8 48)) (App (Val (GoInstruction (Convert go.uint64 go.byte))) (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(60 : Int))))) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1"))), (KeyedElement none (ElementExpression go.byte (Var "$sl2")))])))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W8 80))
+  (Let "ch" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "ch"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "ch"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 100))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1")))]))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1000))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 100))))) (Val #(W8 48))))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10)))) (Val #(W64 10))))) (Val #(W8 48))))
+  (Let "$sl2" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1"))), (KeyedElement none (ElementExpression go.byte (Var "$sl2")))])))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1000))))) (Val #(W8 48))))
+  (Let "$sl1" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 100))))) (Val #(W8 10)))) (Val #(W8 48))))
+  (Let "$sl2" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoOp GoDiv go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10)))) (Val #(W64 10))))) (Val #(W8 48))))
+  (Let "$sl3" (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (Convert go.int go.byte))) (App (Val (GoInstruction (GoOp GoRemainder go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 10))))) (Val #(W8 48))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0"))), (KeyedElement none (ElementExpression go.byte (Var "$sl1"))), (KeyedElement none (ElementExpression go.byte (Var "$sl2"))), (KeyedElement none (ElementExpression go.byte (Var "$sl3")))]))))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W8 45))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0"))))))
+  (Let "$r0" (Val #(W8 43))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt"))
+  (App (App (Val (GoInstruction (FuncResolve lower []))) (Val #())) (Var "$a0"))))))
+  (Let "$r0" (Val #(W8 112))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "ch") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0))))) (Val #false)))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 46))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0))))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "hex")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(60 : Int))))) (Val #(W64 15)))))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(4 : Int))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 46))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Index go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "hex")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(60 : Int))))) (Val #(W64 15)))))))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(4 : Int))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(4 : Int)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "neg"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 45))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 88)))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedString go.string))) (Val upperhex))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "hex") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "hex") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 15)))) (Val #false)))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int go.uint))) (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")) (Val #(W64 4)))))
+  (Let "shift" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "shift"))))) (Val #(W64 1152921504606846975))))
+  (Let "extra" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2305843009213693952)))) (Val #(W64 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (Val #(W64 60)) (App (Val (GoInstruction (GoLoad go.uint))) (Var "shift")))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "extra")) (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 1)))))) (Val #(W64 576460752303423488)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (Val #(W64 60)) (App (Val (GoInstruction (GoLoad go.uint))) (Var "shift")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "extra") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "shift") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0))))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 1152921504606846976)))) (Val #(W64 0)))) (Val #false)))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (Val #(W64 60)) (App (Val (GoInstruction (GoLoad go.uint))) (App (Val (GoInstruction (StructFieldRef floatInfo.ty go!"mantbits"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType floatInfo.ty)))) (Var "flt")))))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))))))
+
+/-- dragonboxFtoa computes the decimal significand and exponent
+    from the binary significand and exponent using the Dragonbox algorithm
+    and formats the decimal floating point number in d.
+
+    go: ftoadbox.go:25:6 -/
+noncomputable def dboxFtoa.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "denorm"
+  (Lam "bitSize"
+  (Seq (App (Val exceptionDo)
+  (Let "bitSize" (App (Val (GoInstruction (GoAlloc go.int))) (Var "bitSize"))
+  (Let "denorm" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "denorm"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "denorm"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve dboxFtoa64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "bitSize")) (Val #(W64 32)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (Let "$a3" (App (Val (GoInstruction (GoLoad go.bool))) (Var "denorm"))
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve dboxFtoa32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))
+  (App (Val doExecute)
+  (Val #()))))))))))
+  (Val #())))))))
+
+/-- go: ftoadbox.go:33:6 -/
+noncomputable def dboxFtoa64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "denorm"
+  (Seq (App (Val exceptionDo)
+  (Let "denorm" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "denorm"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (let «κ» := #(2 : Int);
+  (let «p10κ» := #(100 : Int);
+  (let «p10κ1» := #(1000 : Int);
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2 []))) (Val #())) (Var "$a0"))))
+  (Let "k0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val «κ»)) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxPow64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 1)))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxMulPow64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "zi" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "zi")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val «p10κ1»))))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "zi")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val «p10κ1»)))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxDelta64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "δi" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (Val #(W32 50)))) (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")) (Val #(W32 2))))))
+  (Let "D" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ»))))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ»))))
+  (Let "ρ" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (Val #(W64 10)) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s")))) (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "t")))))
+  (Let "yru" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru"))
+  (Let "$a2" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0")))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "ρ")) (Val #(W32 0)))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxParity64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (App (Val (GoInstruction (GoLoad go.bool))) (Var "parity")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (Val #(W32 50)))) (Val #(W32 2)))) (Val #(W32 0)))))))) (Val #true) (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (Val #(W64 2)))) (Val #(W64 0))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "yru") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "ρ") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "t") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "D") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W32 1000))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "r") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s")) (Val #(W64 1))))))))))
+  (If (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (Val #(W32 0))))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 0)))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 1))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxParity64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "parity")) (Val #true) (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 2)))) (Val #(W64 0)))) (Val #false)))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "δi") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "r") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "zi") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "φ") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k0") (Var "$r0"))))))))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (Val #(W64 4503599627370496)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "denorm"))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2MinusLog10_4Over3 []))) (Val #())) (Var "$a0"))))
+  (Let "k0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxPow64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxRange64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zi" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "xi" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "zi")) (Val #(W64 10))))
+  (Let "q" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxRoundUp64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "yru" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru"))
+  (Let "$a2" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0")))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(77 : Int)))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (Val #(W64 2)))) (Val #(W64 0))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (Val #(W64 1)))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "xi")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "yru")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "yru") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "xi")) (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "q")) (Val #(W64 10)))))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "q"))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "q" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "q"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "q") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "q") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 2))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 3))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "xi") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "xi")) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "zi") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "xi") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "φ") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (Val #()))))))
+
+/-- Almost identical to dragonboxFtoa64.
+    This is kept as a separate copy to minimize runtime overhead.
+
+    go: ftoadbox.go:104:6 -/
+noncomputable def dboxFtoa32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "denorm"
+  (Seq (App (Val exceptionDo)
+  (Let "denorm" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "denorm"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (let «κ» := #(1 : Int);
+  (let «p10κ» := #(10 : Int);
+  (let «p10κ1» := #(100 : Int);
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2 []))) (Val #())) (Var "$a0"))))
+  (Let "k0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val «κ»)) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxPow32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoShiftl go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 2)))) (Val #(W32 1)))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxMulPow32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "zi" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "zi")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ1»))))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "zi")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ1»))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxDelta32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "δi" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (Val #(W32 5)))) (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")) (Val #(W32 2))))))
+  (Let "D" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ»))))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (App (Val (GoInstruction (Convert go.untypedInt go.uint32))) (Val «p10κ»))))
+  (Let "ρ" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint32))) (Pair (Val #(W32 10)) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "s")))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "t"))))
+  (Let "yru" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")))
+  (Let "$a2" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0")))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "ρ")) (Val #(W32 0)))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 2))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxParity32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (App (Val (GoInstruction (GoLoad go.bool))) (Var "parity")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "D")) (Val #(W32 5)))) (Val #(W32 2)))) (Val #(W32 0)))))))) (Val #true) (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (Val #(W32 2)))) (Val #(W32 0))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (Val #(W32 1)))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yru") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "ρ") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "t") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "D") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W32 100))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "r") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "s") (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "s")) (Val #(W32 1))))))))))
+  (If (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (Val #(W32 0))))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 2)))) (Val #(W32 0)))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "s")))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "r")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "δi")))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 2)))) (Val #(W32 1))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxParity32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "exact" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "parity")) (Val #true) (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "exact")) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 2)))) (Val #(W32 0)))) (Val #false)))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "s")))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "s"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "s") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "δi") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "r") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "s") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "exact") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "zi") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "φ") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k0") (Var "$r0"))))))))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant")) (Val #(W32 8388608)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "denorm"))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2MinusLog10_4Over3 []))) (Val #())) (Var "$a0"))))
+  (Let "k0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxPow32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxRange32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zi" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "xi" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "zi")) (Val #(W32 10))))
+  (Let "q" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (App (Val (GoInstruction (FuncResolve dboxRoundUp32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "yru" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")))
+  (Let "$a2" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0")))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(77 : Int)))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (Val #(W32 2)))) (Val #(W32 0))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (Val #(W32 1)))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "xi")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yru") (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yru")) (Val #(W32 1)))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yru") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "xi")) (App (Val (GoInstruction (GoOp GoMul go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "q")) (Val #(W32 10)))))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "q")))
+  (App (App (Val (GoInstruction (FuncResolve trimZeros []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "zeros" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "q" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "q"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "k0"))) (Val #(W64 1)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "zeros"))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve dboxDigits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "zeros") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "q") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "q") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 2))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (Val #(W64 3))))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "xi") (App (Val (GoInstruction (GoOp GoPlus go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "xi")) (Val #(W32 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "zi") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "xi") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "φ") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "k0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))))))
+  (Val #()))))))
+
+/-- dboxDigits emits decimal digits of mant in d for float64
+    and adjusts the decimal point based on exp.
+
+    go: ftoadbox.go:175:6 -/
+noncomputable def dboxDigits.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Seq (App (Val exceptionDo)
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (App (App (App (Val (GoInstruction (FuncResolve formatBase10 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$s")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))))))
+  (Val #())))))
+
+/-- uadd128 returns the full 128 bits of u + n.
+
+    go: ftoadbox.go:183:6 -/
+noncomputable def uadd128.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "u"
+  (Lam "n"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "n"))
+  (Let "u" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "u"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "u"))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n"))))
+  (Let "sum" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "sum"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "u"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "u")) (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "sum")) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "u"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "u")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "u"))) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "sum") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0"))))))
+
+/-- umul64 returns the full 64 bits of x * y.
+
+    go: ftoadbox.go:194:6 -/
+noncomputable def umul64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "x"))) (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "y")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- umul96Upper64 returns the upper 64 bits (out of 96 bits) of x * y.
+
+    go: ftoadbox.go:199:6 -/
+noncomputable def umul96Upper64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))
+  (Let "yh" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y")))
+  (Let "yl" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yh"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "xyh" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "yl"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "xyl" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "xyh")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "xyl")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "xyl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "xyh") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yl") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "yh") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- umul96Lower64 returns the lower 64 bits (out of 96 bits) of x * y.
+
+    go: ftoadbox.go:210:6 -/
+noncomputable def umul96Lower64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "x"))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- umul128Upper64 returns the upper 64 bits (out of 128 bits) of x * y.
+
+    go: ftoadbox.go:215:6 -/
+noncomputable def umul128Upper64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y")))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "c"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "ac" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "b"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "c"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "bc" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "a"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "d"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "ad" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "b"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "d"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "bd" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bd")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))) (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "ad")))))) (App (Val (GoInstruction (Convert go.uint32 go.uint64))) (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bc"))))))
+  (Let "intermediate" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "ac")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "intermediate")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "ad")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "bc")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "intermediate") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bd") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "ad") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "bc") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "ac") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "a") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- umul192Upper128 returns the upper 128 bits (out of 192 bits) of x * y.
+
+    go: ftoadbox.go:232:6 -/
+noncomputable def umul192Upper128.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "y")))
+  (App (App (App (Val (GoInstruction (FuncResolve umul128 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "y")))
+  (App (App (App (Val (GoInstruction (FuncResolve umul128Upper64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "t" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "r"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "t"))
+  (App (App (App (Val (GoInstruction (FuncResolve uadd128 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "t") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "r") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0"))))))
+
+/-- umul192Lower128 returns the lower 128 bits (out of 192 bits) of x * y.
+
+    go: ftoadbox.go:239:6 -/
+noncomputable def umul192Lower128.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "y")))))
+  (Let "high" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "y")))
+  (App (App (App (Val (GoInstruction (FuncResolve umul128 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "highLow" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "high")) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "highLow")))))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "highLow")))
+  (App (Val (GoInstruction (CompositeLiteral uint128.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "highLow") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "high") (Var "$r0"))))))))))
+  (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0"))))))
+
+/-- dboxMulPow64 computes x^(i), y^(i), z^(i)
+    from the precomputed value of φ̃k for float64
+    and also checks if x^(f), y^(f), z^(f) == 0 (section 5.2.1).
+
+    go: ftoadbox.go:248:6 -/
+noncomputable def dboxMulPow64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "u"
+  (Lam "phi"
+  (Let "intPart" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "intPart")
+  (Let "isInt" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "isInt")
+  (Seq (App (Val exceptionDo)
+  (Let "phi" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "phi"))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "u"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "phi"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul192Upper128 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "r")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "r"))) (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "isInt") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "intPart") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- dboxMulPow32 computes x^(i), y^(i), z^(i)
+    from the precomputed value of φ̃k for float32
+    and also checks if x^(f), y^(f), z^(f) == 0 (section 5.2.1).
+
+    go: ftoadbox.go:258:6 -/
+noncomputable def dboxMulPow32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "u"
+  (Lam "phi"
+  (Let "intPart" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "$res0" (Var "intPart")
+  (Let "isInt" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "isInt")
+  (Seq (App (Val exceptionDo)
+  (Let "phi" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "phi"))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "u"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "u"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "phi"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul96Upper64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "r")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(32 : Int))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "r"))) (Val #(W32 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "isInt") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "intPart") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "r") (Var "$r0"))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- dboxParity64 computes only the parity of x^(i), y^(i), z^(i)
+    from the precomputed value of φ̃k for float64
+    and also checks if x^(f), y^(f), z^(f) = 0 (section 5.2.1).
+
+    go: ftoadbox.go:268:6 -/
+noncomputable def dboxParity64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "mant2"
+  (Lam "phi"
+  (Lam "beta"
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res0" (Var "parity")
+  (Let "isInt" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "isInt")
+  (Seq (App (Val exceptionDo)
+  (Let "beta" (App (Val (GoInstruction (GoAlloc go.int))) (Var "beta"))
+  (Let "phi" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "phi"))
+  (Let "mant2" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant2"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant2"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "phi"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul192Lower128 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "r"))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 64)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))))) (Val #(W64 1)))) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "r"))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "r"))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 64)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))))))) (Val #(W64 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "isInt") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "r") (Var "$r0")))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))
+
+/-- dboxParity32 computes only the parity of x^(i), y^(i), z^(i)
+    from the precomputed value of φ̃k for float32
+    and also checks if x^(f), y^(f), z^(f) = 0 (section 5.2.1).
+
+    go: ftoadbox.go:278:6 -/
+noncomputable def dboxParity32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "mant2"
+  (Lam "phi"
+  (Lam "beta"
+  (Let "parity" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res0" (Var "parity")
+  (Let "isInt" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "isInt")
+  (Seq (App (Val exceptionDo)
+  (Let "beta" (App (Val (GoInstruction (GoAlloc go.int))) (Var "beta"))
+  (Let "phi" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "phi"))
+  (Let "mant2" (App (Val (GoInstruction (GoAlloc go.uint32))) (Var "mant2"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "mant2"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "phi"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul96Lower64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "r")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 64)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))))) (Val #(W64 1)))) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "r")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 32)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta")))))))) (Val #(W32 0))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "isInt") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "parity") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "r") (Var "$r0")))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))
+
+/-- dboxDelta64 returns δ^(i) from the precomputed value of φ̃k for float64.
+
+    go: ftoadbox.go:286:6 -/
+noncomputable def dboxDelta64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "φ"
+  (Lam "β"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (Var "β"))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "φ"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "φ"))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 63)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0"))))))
+
+/-- dboxDelta32 returns δ^(i) from the precomputed value of φ̃k for float32.
+
+    go: ftoadbox.go:291:6 -/
+noncomputable def dboxDelta32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "φ"
+  (Lam "β"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (Var "β"))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "φ"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 63)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0"))))))
+
+/-- mulLog10_2MinusLog10_4Over3 computes
+    ⌊e*log10(2)-log10(4/3)⌋ = ⌊log10(2^e)-log10(4/3)⌋ (section 6.3).
+
+    go: ftoadbox.go:297:6 -/
+noncomputable def mulLog10_2MinusLog10_4Over3.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "e"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.int))) (Var "e"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (Val #(W64 631305)))) (Val #(W64 261663)))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(21 : Int)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- dboxRange64 returns the left and right float64 endpoints.
+
+    go: ftoadbox.go:308:6 -/
+noncomputable def dboxRange64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "φ"
+  (Lam "β"
+  (Let "left" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "left")
+  (Let "right" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res1" (Var "right")
+  (Seq (App (Val exceptionDo)
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (Var "β"))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "φ"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "φ"))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "φ"))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(54 : Int))))))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 11)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "φ"))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "φ"))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(53 : Int))))))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 11)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β")))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "left"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "right"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "right") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "left") (Var "$r0")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res1"))))))))))
+
+/-- dboxRange32 returns the left and right float32 endpoints.
+
+    go: ftoadbox.go:315:6 -/
+noncomputable def dboxRange32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "φ"
+  (Lam "β"
+  (Let "left" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "$res0" (Var "left")
+  (Let "right" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Let "$res1" (Var "right")
+  (Seq (App (Val exceptionDo)
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (Var "β"))
+  (Let "φ" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "φ"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(25 : Int))))))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 40)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "φ")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(24 : Int))))))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 40)) (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "left"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "right"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "right") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "left") (Var "$r0")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res1"))))))))))
+
+/-- dboxRoundUp64 computes the round up of y (i.e., y^(ru)).
+
+    go: ftoadbox.go:322:6 -/
+noncomputable def dboxRoundUp64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "phi"
+  (Lam "beta"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "beta" (App (Val (GoInstruction (GoAlloc go.int))) (Var "beta"))
+  (Let "phi" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "phi"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "phi"))) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 10)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))))) (Val #(W64 1)))) (Val #(W64 2))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- dboxRoundUp32 computes the round up of y (i.e., y^(ru)).
+
+    go: ftoadbox.go:327:6 -/
+noncomputable def dboxRoundUp32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "phi"
+  (Lam "beta"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "beta" (App (Val (GoInstruction (GoAlloc go.int))) (Var "beta"))
+  (Let "phi" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "phi"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint32))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint32))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "phi")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 39)) (App (Val (GoInstruction (GoLoad go.int))) (Var "beta"))))))) (Val #(W64 1))))) (Val #(W32 2))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint32))) (Var "$res0"))))))
+
+/-- dboxPow64 gets the precomputed value of φ̃̃k for float64.
+
+    go: ftoadbox.go:332:6 -/
+noncomputable def dboxPow64.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "k"
+  (Lam "e"
+  (Let "φ" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Let "$res0" (Var "φ")
+  (Let "β" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (Var "β")
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.int))) (Var "e"))
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.int))) (Var "k"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
+  (App (App (Val (GoInstruction (FuncResolve pow10 []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "e1" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (App (Val (GoInstruction (GoLoad go.int))) (Var "e1")))) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "φ"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "β"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 55))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "φ")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "φ"))) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (Var "$r2")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "e1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "φ") (Var "$r0"))))))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res1"))))))))))
+
+/-- dboxPow32 gets the precomputed value of φ̃̃k for float32.
+
+    go: ftoadbox.go:342:6 -/
+noncomputable def dboxPow32.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "k"
+  (Lam "e"
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "mant")
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (Var "exp")
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.int))) (Var "e"))
+  (Let "k" (App (Val (GoInstruction (GoAlloc go.int))) (Var "k"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "k"))
+  (App (App (Val (GoInstruction (FuncResolve pow10 []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "e1" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "m" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (App (Val (GoInstruction (GoLoad go.int))) (Var "e1")))) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m")))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 27))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m"))) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (Var "$r2")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "e1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "m") (Var "$r0")))))))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res1"))))))))))
+
+/-- fixedFtoa formats a number of decimal digits of mant*(2^exp) into d,
+    where mant > 0 and 1 ≤ digits ≤ 18.
+    If fmt == 'f', digits is a conservative overestimate, and the final
+    number of digits is prec past the decimal point.
+
+    go: ftoafixed.go:18:6 -/
+noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "d"
+  (Lam "mant"
+  (Lam "exp"
+  (Lam "digits"
+  (Lam "prec"
+  (Lam "fmt"
+  (Seq (App (Val exceptionDo)
+  (Let "fmt" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "fmt"))
+  (Let "prec" (App (Val (GoInstruction (GoAlloc go.int))) (Var "prec"))
+  (Let "digits" (App (Val (GoInstruction (GoAlloc go.int))) (Var "digits"))
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (Var "exp"))
+  (Let "mant" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "mant"))
+  (Let "d" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Val #(W64 64)) (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Len64 []))) (Val #())) (Var "$a0")))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 1)))) (Let "$a0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Val #(W64 63)) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp"))))
+  (App (App (Val (GoInstruction (FuncResolve mulLog10_2 []))) (Val #())) (Var "$a0")))))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve pow10 []))) (Val #())) (Var "$a0")))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "exp2" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "pow" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "pow"))
+  (App (App (App (Val (GoInstruction (FuncResolve umul192 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "lo0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "lo1" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "dm" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (Var "exp2"))))
+  (Let "de" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "dt" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "de"))) (Val #(W64 1))))
+  (Let "shift" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (App (Val (GoInstruction (GoLoad go.int))) (Var "p"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 20 go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr uint64pow10))) (Val #())) (App (Val (GoInstruction (GoLoad go.int))) (Var "digits"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))
+  (Let "max" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (Val #(W64 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "digits"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1))))))) (Val #(W8 48)))))) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))))
+  (App (Val (GoInstruction (Slice (go.GoType.SliceType go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm"))
+  (App (App (App (Val (GoInstruction (FuncResolve formatBase10 []))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #(W64 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"formatBase10")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "max")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 20 go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr uint64pow10))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 1)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoAnd go.uint))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm"))) (App (Val (GoInstruction (GoOp GoOr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dt")) (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (Convert go.uint64 go.uint))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm"))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))))) (Val #(W64 1)))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "fmt")) (Val #(W8 102)))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec"))))))) (Val #false)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 20 go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr uint64pow10))) (Val #())) (App (Val (GoInstruction (GoLoad go.int))) (Var "digits"))))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "max") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 0)))))
+  (Let "$r0" (Val #(W64 1))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "prec")))))))) (Lam BAnon
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (Val #(W64 10))))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.uint64 go.uint))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (Val #(W64 10)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (App (Val (GoInstruction (GoOp GoOr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dt")) (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "r")) (Val #(W64 0)))))
+  (App (App (Val (GoInstruction (FuncResolve bool2uint []))) (Val #())) (Var "$a0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "r") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0"))))))))))
+  (Lam BAnon
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "max")))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (Val #(W64 10))))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.uint64 go.uint))) (App (Val (GoInstruction (GoOp GoRemainder go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (Val #(W64 10)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (App (Val (GoInstruction (GoOp GoOr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dt")) (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "r")) (Val #(W64 0)))))
+  (App (App (Val (GoInstruction (FuncResolve bool2uint []))) (Val #())) (Var "$a0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "r") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "max") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "shift")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (App (Val (GoInstruction (GoOp GoOr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dt")) (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (Val #(W64 1)) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "shift"))))) (Val #(W64 1)))))) (Val #(W64 0)))))
+  (App (App (Val (GoInstruction (FuncResolve bool2uint []))) (Val #())) (Var "$a0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "shift") (Var "$r0")))))))))
+  (Let "$sw" (Val #true)
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (Val #(W64 0)) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 55)))) (Val #false))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoOr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "lo1")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "lo0")))) (Val #(W64 0)))))
+  (App (App (Val (GoInstruction (FuncResolve bool2uint []))) (Val #())) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (Var "$r0")))))
+  (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (If (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(22 : Int)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 0)))) (Val #false)) (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant"))
+  (Let "$a1" (App (Val (GoInstruction (GoUnOp GoNeg go.int))) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))
+  (App (App (App (Val (GoInstruction (FuncResolve divisiblePow5 []))) (Val #())) (Var "$a0")) (Var "$a1")))) (Val #false))))
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (Var "$r0")))))
+  (Let "$r0" (Val #(W64 1))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "de") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "lo0") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "lo1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0")))))))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(22 : Int)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 0)))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "pow")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "pow"))) (Val #(W64 1)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"fixedFtoa: pow10 out of range")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp2") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "pow") (Var "$r0")))))))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "exp")) (App (Val (GoInstruction (GoLoad go.int))) (Var "b"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mant") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mant")) (App (Val (go.shiftCount go.int)) (App (Val (GoInstruction (GoLoad go.int))) (Var "b")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "b") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 18)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"fixedFtoa called with digits > 18")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))))))))
+  (Val #()))))))))
+
 /-- FormatUint returns the string representation of i in the given base,
     for 2 <= base <= 36. The result uses the lower-case letters 'a' to 'z'
     for digit values >= 10.
@@ -1394,6 +4943,121 @@ noncomputable def Itoa.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
+
+/-- AppendInt appends the string form of the integer i,
+    as generated by [FormatInt], to dst and returns the extended buffer.
+
+    go: itoa.go:56:6 -/
+noncomputable def AppendInt.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "i"
+  (Lam "base"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "base" (App (Val (GoInstruction (GoAlloc go.int))) (Var "base"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int64))) (Var "i"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.int64 go.uint64))) (App (Val (GoInstruction (GoLoad go.int64))) (Var "i")))
+  (Let "u" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "base"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve AppendUint []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "i")) (Val #(W64 0)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$sl0" (Val #(W8 45))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.byte)))) (LiteralValue [(KeyedElement none (ElementExpression go.byte (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNeg go.uint64))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "u")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "u") (Var "$r0")))))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))
+
+/-- AppendUint appends the string form of the unsigned integer i,
+    as generated by [FormatUint], to dst and returns the extended buffer.
+
+    go: itoa.go:67:6 -/
+noncomputable def AppendUint.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "i"
+  (Lam "base"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "base" (App (Val (GoInstruction (GoAlloc go.int))) (Var "base"))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "i"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int))) (Var "base"))
+  (Let "$a3" (Val #false)
+  (Let "$a4" (Val #true)
+  (App (App (App (App (App (App (Val (GoInstruction (FuncResolve formatBits []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3")) (Var "$a4")))))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "dst") (Var "$r0"))))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "base")) (Val #(W64 10)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 24 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 24 go.byte)))) (Val #())))
+  (Let "$r0" (Let "$a0" (Let "$s" (Var "a")
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 24 go.byte)))) (Pair (Pair (Var "$s") (Val #(W64 0))) (Val #(W64 24)))))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))
+  (App (App (App (Val (GoInstruction (FuncResolve formatBase10 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "j" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (Let "$s" (Var "a")
+  (App (Val (GoInstruction (Slice (go.GoType.ArrayType 24 go.byte)))) (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))) (Val #(W64 24)))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "j") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val nSmalls)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.string (go.GoType.SliceType go.byte)))) (Let "$a0" (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")))
+  (App (App (Val (GoInstruction (FuncResolve small []))) (Val #())) (Var "$a0"))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0")))))))
 
 /-- formatBits computes the string representation of u in the given base.
     If neg is set, u is treated as negative int64 value. If append_ is
@@ -1727,17 +5391,367 @@ noncomputable def formatBase10.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0"))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
-/-- The package variables goose does not translate (the `skip` entries of the package's
-goose config): no Lean name, allocation or initialization step, so no translated code names
-them. Trusted: not running each one's Go initializer is unobservable (it terminates, cannot
-panic, and has no effect beyond the variable), for the reason given.
+/-- umul128 returns the 128-bit product x*y.
 
-- `pow10Tab` (`var pow10Tab = [...]uint128{ {0xfa8fd5a0081c0288, 0x1732c869cd60e453}, {0x9c99e58405118195, 0x0e7fbd42205c8eb4}, {0xc3c0 … [sha256:bbdbbfdd7144c230]`): A 696-entry array literal of 128-bit powers of ten (pow10tab.go, generated): stores constants,
-cannot panic and has no effect beyond the variable. Read only by `pow10` (math.go), which only
-the float conversions (`ParseFloat`, `FormatFloat` and their helpers) call; none is translated.
--/
-noncomputable def skipped' : List go.SkippedVar := [
-  ⟨"internal/strconv.pow10Tab", "A 696-entry array literal of 128-bit powers of ten (pow10tab.go, generated): stores constants,\ncannot panic and has no effect beyond the variable. Read only by `pow10` (math.go), which only\nthe float conversions (`ParseFloat`, `FormatFloat` and their helpers) call; none is translated.", "var pow10Tab = [...]uint128{ {0xfa8fd5a0081c0288, 0x1732c869cd60e453}, {0x9c99e58405118195, 0x0e7fbd42205c8eb4}, {0xc3c0 … [sha256:bbdbbfdd7144c230]"⟩]
+    go: math.go:17:6 -/
+noncomputable def umul128.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "y"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Mul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "lo" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "hi" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "hi"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "lo"))
+  (App (Val (GoInstruction (CompositeLiteral uint128.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "lo") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "hi") (Var "$r0")))))))))))))))
+  (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0"))))))
+
+/-- umul192 returns the 192-bit product x*y in three uint64s.
+
+    go: math.go:23:6 -/
+noncomputable def umul192.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "y"
+  (Let "hi" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res0" (Var "hi")
+  (Let "mid" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res1" (Var "mid")
+  (Let "lo" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res2" (Var "lo")
+  (Seq (App (Val exceptionDo)
+  (Let "y" (App (Val (GoInstruction (GoAlloc uint128.ty))) (Var "y"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "y")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Mul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "mid1" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "y")))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Mul64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "mid2" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mid1"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mid2"))
+  (Let "$a2" (Val #(W64 0))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.Add64 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "carry" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "hi")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "carry"))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "mid"))
+  (Let "$r2" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "lo"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "carry") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mid") (Var "$r0")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mid2") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "hi") (Var "$r0")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "lo") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "mid1") (Var "$r0"))))))))))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res2"))))))))))))
+
+/-- pow10 returns the 128-bit mantissa and binary exponent of 10**e.
+    That is, 10^e = mant/2^128 * 2**exp.
+    If e is out of range, pow10 returns ok=false.
+
+    go: math.go:33:6 -/
+noncomputable def pow10.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "e"
+  (Let "mant" (App (Val (GoInstruction (GoAlloc uint128.ty))) (App (Val (GoInstruction (GoZeroVal uint128.ty))) (Val #())))
+  (Let "$res0" (Var "mant")
+  (Let "exp" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (Var "exp")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res2" (Var "ok")
+  (Seq (App (Val exceptionDo)
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.int))) (Var "e"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad uint128.ty))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 696 uint128.ty)))) (Pair (App (Val (GoInstruction (GlobalVarAddr pow10Tab))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val pow10Min)))))))
+  (Let "$r1" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (Val #(W64 1)) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "e"))
+  (App (App (Val (GoInstruction (FuncResolve mulLog2_10 []))) (Val #())) (Var "$a0")))))
+  (Let "$r2" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res2") (Var "$r2")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore uint128.ty))) (Pair (Var "$res0") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val pow10Min)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "e")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val pow10Max))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Pair (Pair (App (Val (GoInstruction (GoLoad uint128.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res1"))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res2")))))))))))
+
+/-- mulLog10_2 returns math.Floor(x * log(2)/log(10)) for an integer x in
+    the range -1600 <= x && x <= +1600.
+
+    The range restriction lets us work in faster integer arithmetic instead of
+    slower floating point arithmetic. Correctness is verified by unit tests.
+
+    go: math.go:45:6 -/
+noncomputable def mulLog10_2.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.int))) (Pair (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "x")) (Val #(W64 78913)))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(18 : Int)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- mulLog2_10 returns math.Floor(x * log(10)/log(2)) for an integer x in
+    the range -500 <= x && x <= +500.
+
+    The range restriction lets us work in faster integer arithmetic instead of
+    slower floating point arithmetic. Correctness is verified by unit tests.
+
+    go: math.go:55:6 -/
+noncomputable def mulLog2_10.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoShiftr go.int))) (Pair (App (Val (GoInstruction (GoOp GoMul go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "x")) (Val #(W64 108853)))) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(15 : Int)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- go: math.go:60:6 -/
+noncomputable def bool2uint.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "b"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "b"))
+  (Let "$r0" (Val #(W64 1))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.uint))) (Var "$res0")))))
+
+/-- divisiblePow5 reports whether x is divisible by 5^p.
+    It returns false for p not in [1, 22],
+    because we only care about float64 mantissas, and 5^23 > 2^53.
+
+    go: math.go:96:6 -/
+noncomputable def divisiblePow5.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Lam "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.int))) (Var "p"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 22)))) (Val #false)) (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64))))) (Pair (App (Val (GoInstruction (GlobalVarAddr div5Tab))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 1)))))) (Val #(W64 0))))))) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64))))) (Pair (App (Val (GoInstruction (GlobalVarAddr div5Tab))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 1)))))) (Val #(W64 1))))))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
+
+/-- trimZeros trims trailing zeros from x.
+    It finds the largest p such that x % 10^p == 0
+    and then returns x / 10^p, p.
+
+    This is here for reference and tested, because it is an optimization
+    used by other ftoa algorithms, but in our implementations it has
+    never been benchmarked to be faster than trimming zeros after
+    formatting into decimal bytes.
+
+    go: math.go:136:6 -/
+noncomputable def trimZeros.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (let div1e8m := #(14368461155438497313 : Int);
+  (let div1e8le := #(184467440737 : Int);
+  (let div1e4m := #(15170602326218735249 : Int);
+  (let div1e4le := #(1844674407370955 : Int);
+  (let div1e2m := #(10330176681277348905 : Int);
+  (let div1e2le := #(184467440737095516 : Int);
+  (let div1e1m := #(14757395258967641293 : Int);
+  (let div1e1le := #(1844674407370955161 : Int);
+  (Let "assert" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (Val #())))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.StructType [])))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (Pair (Var "assert") (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.StructType [])))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (Pair (Var "assert") (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.StructType [])))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (Pair (Var "assert") (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.StructType [])))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 1 (go.GoType.StructType []))))) (Pair (Var "assert") (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "p" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad go.int))) (Var "p"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e1m))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(1 : Int))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.RotateLeft64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e1le)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 1)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (Var "$r0"))))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e2m))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(2 : Int))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.RotateLeft64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e2le)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 2)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (Var "$r0"))))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e4m))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(4 : Int))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.RotateLeft64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e4le)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 4)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (Var "$r0"))))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e8m))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(8 : Int))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.RotateLeft64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLe go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e8le)))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "d"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 8)))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoOp GoMul go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val div1e8m))))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(8 : Int))))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.math.bits.RotateLeft64 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "d") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (Var "$r0"))))))
+  (App (Val doExecute)
+  (Var "$r0"))))))
+  (App (Val doExecute)
+  (Var "$r0"))))))
+  (App (Val doExecute)
+  (Var "$r0")))))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "$res1")))))))
 
 noncomputable instance info' : PkgInfo pkg_id.internal.strconv where
   pkgImportedPkgs := [pkg_id.math.bits]
@@ -1748,6 +5762,7 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.internal.strconv)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -2010,8 +6025,1404 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (Let "$v42" (Val #(W64 5777689233668919161))
   (Let "$v43" (Val #(W64 7737))
   (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64))))) (LiteralValue [(KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v3")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v4"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v5")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v6"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v7")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v8"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v9")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v10"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v11")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v12"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v13")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v14"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v15")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v16"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v17")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v18"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v19")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v20"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v21")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v22"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v23")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v24"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v25")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v26"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v27")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v28"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v29")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v30"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v31")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v32"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v33")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v34"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v35")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v36"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v37")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v38"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v39")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v40"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v41")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v42"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v43")))]))]))))))))))))))))))))))))))))))))))))))))))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 18054884314459144840))
+  (Let "$v1" (Val #(W64 1671618768450675795))
+  (Let "$v2" (Val #(W64 11284302696536965525))
+  (Let "$v3" (Val #(W64 1044761730281672372))
+  (Let "$v4" (Val #(W64 14105378370671206906))
+  (Let "$v5" (Val #(W64 5917638181279478369))
+  (Let "$v6" (Val #(W64 17631722963339008632))
+  (Let "$v7" (Val #(W64 16620419763454123769))
+  (Let "$v8" (Val #(W64 11019826852086880395))
+  (Let "$v9" (Val #(W64 10387762352158827356))
+  (Let "$v10" (Val #(W64 13774783565108600494))
+  (Let "$v11" (Val #(W64 8373016921771146291))
+  (Let "$v12" (Val #(W64 17218479456385750618))
+  (Let "$v13" (Val #(W64 1242899115359157055))
+  (Let "$v14" (Val #(W64 10761549660241094136))
+  (Let "$v15" (Val #(W64 5388497965526861063))
+  (Let "$v16" (Val #(W64 13451937075301367670))
+  (Let "$v17" (Val #(W64 6735622456908576329))
+  (Let "$v18" (Val #(W64 16814921344126709587))
+  (Let "$v19" (Val #(W64 17642900107990496220))
+  (Let "$v20" (Val #(W64 10509325840079193492))
+  (Let "$v21" (Val #(W64 8720969558280366185))
+  (Let "$v22" (Val #(W64 13136657300098991865))
+  (Let "$v23" (Val #(W64 10901211947850457732))
+  (Let "$v24" (Val #(W64 16420821625123739831))
+  (Let "$v25" (Val #(W64 18238200953240460069))
+  (Let "$v26" (Val #(W64 10263013515702337394))
+  (Let "$v27" (Val #(W64 18316404623416369399))
+  (Let "$v28" (Val #(W64 12828766894627921743))
+  (Let "$v29" (Val #(W64 13672133742415685941))
+  (Let "$v30" (Val #(W64 16035958618284902179))
+  (Let "$v31" (Val #(W64 12478481159592219522))
+  (Let "$v32" (Val #(W64 10022474136428063862))
+  (Let "$v33" (Val #(W64 5493207715531443249))
+  (Let "$v34" (Val #(W64 12528092670535079827))
+  (Let "$v35" (Val #(W64 16089881681269079869))
+  (Let "$v36" (Val #(W64 15660115838168849784))
+  (Let "$v37" (Val #(W64 15500666083158961933))
+  (Let "$v38" (Val #(W64 9787572398855531115))
+  (Let "$v39" (Val #(W64 9687916301974351208))
+  (Let "$v40" (Val #(W64 12234465498569413894))
+  (Let "$v41" (Val #(W64 7498209359040551106))
+  (Let "$v42" (Val #(W64 15293081873211767368))
+  (Let "$v43" (Val #(W64 149389661945913074))
+  (Let "$v44" (Val #(W64 9558176170757354605))
+  (Let "$v45" (Val #(W64 93368538716195671))
+  (Let "$v46" (Val #(W64 11947720213446693256))
+  (Let "$v47" (Val #(W64 4728396691822632493))
+  (Let "$v48" (Val #(W64 14934650266808366570))
+  (Let "$v49" (Val #(W64 5910495864778290617))
+  (Let "$v50" (Val #(W64 9334156416755229106))
+  (Let "$v51" (Val #(W64 8305745933913819539))
+  (Let "$v52" (Val #(W64 11667695520944036383))
+  (Let "$v53" (Val #(W64 1158810380537498616))
+  (Let "$v54" (Val #(W64 14584619401180045478))
+  (Let "$v55" (Val #(W64 15283571030954036982))
+  (Let "$v56" (Val #(W64 18230774251475056848))
+  (Let "$v57" (Val #(W64 9881091751837770420))
+  (Let "$v58" (Val #(W64 11394233907171910530))
+  (Let "$v59" (Val #(W64 6175682344898606512))
+  (Let "$v60" (Val #(W64 14242792383964888162))
+  (Let "$v61" (Val #(W64 16942974967978033949))
+  (Let "$v62" (Val #(W64 17803490479956110203))
+  (Let "$v63" (Val #(W64 11955346673117766628))
+  (Let "$v64" (Val #(W64 11127181549972568877))
+  (Let "$v65" (Val #(W64 5166248661484910190))
+  (Let "$v66" (Val #(W64 13908976937465711096))
+  (Let "$v67" (Val #(W64 11069496845283525642))
+  (Let "$v68" (Val #(W64 17386221171832138870))
+  (Let "$v69" (Val #(W64 13836871056604407053))
+  (Let "$v70" (Val #(W64 10866388232395086794))
+  (Let "$v71" (Val #(W64 4036358391950366504))
+  (Let "$v72" (Val #(W64 13582985290493858492))
+  (Let "$v73" (Val #(W64 14268820026792733938))
+  (Let "$v74" (Val #(W64 16978731613117323115))
+  (Let "$v75" (Val #(W64 17836025033490917422))
+  (Let "$v76" (Val #(W64 10611707258198326947))
+  (Let "$v77" (Val #(W64 8841672636718129437))
+  (Let "$v78" (Val #(W64 13264634072747908684))
+  (Let "$v79" (Val #(W64 6440404777470273892))
+  (Let "$v80" (Val #(W64 16580792590934885855))
+  (Let "$v81" (Val #(W64 8050505971837842365))
+  (Let "$v82" (Val #(W64 10362995369334303659))
+  (Let "$v83" (Val #(W64 11949095260039733334))
+  (Let "$v84" (Val #(W64 12953744211667879574))
+  (Let "$v85" (Val #(W64 10324683056622278764))
+  (Let "$v86" (Val #(W64 16192180264584849468))
+  (Let "$v87" (Val #(W64 3682481783923072647))
+  (Let "$v88" (Val #(W64 10120112665365530917))
+  (Let "$v89" (Val #(W64 11524923151806696212))
+  (Let "$v90" (Val #(W64 12650140831706913647))
+  (Let "$v91" (Val #(W64 571095884476206553))
+  (Let "$v92" (Val #(W64 15812676039633642058))
+  (Let "$v93" (Val #(W64 14548927910877421904))
+  (Let "$v94" (Val #(W64 9882922524771026286))
+  (Let "$v95" (Val #(W64 13704765962725776594))
+  (Let "$v96" (Val #(W64 12353653155963782858))
+  (Let "$v97" (Val #(W64 7907585416552444934))
+  (Let "$v98" (Val #(W64 15442066444954728573))
+  (Let "$v99" (Val #(W64 661109733835780360))
+  (Let "$v100" (Val #(W64 9651291528096705358))
+  (Let "$v101" (Val #(W64 2719036592861056677))
+  (Let "$v102" (Val #(W64 12064114410120881697))
+  (Let "$v103" (Val #(W64 12622167777931096654))
+  (Let "$v104" (Val #(W64 15080143012651102122))
+  (Let "$v105" (Val #(W64 1942651667131707105))
+  (Let "$v106" (Val #(W64 9425089382906938826))
+  (Let "$v107" (Val #(W64 5825843310384704845))
+  (Let "$v108" (Val #(W64 11781361728633673532))
+  (Let "$v109" (Val #(W64 16505676174835656864))
+  (Let "$v110" (Val #(W64 14726702160792091916))
+  (Let "$v111" (Val #(W64 2185351144835019464))
+  (Let "$v112" (Val #(W64 18408377700990114895))
+  (Let "$v113" (Val #(W64 2731688931043774330))
+  (Let "$v114" (Val #(W64 11505236063118821809))
+  (Let "$v115" (Val #(W64 8624834609543440812))
+  (Let "$v116" (Val #(W64 14381545078898527261))
+  (Let "$v117" (Val #(W64 15392729280356688919))
+  (Let "$v118" (Val #(W64 17976931348623159077))
+  (Let "$v119" (Val #(W64 5405853545163697437))
+  (Let "$v120" (Val #(W64 11235582092889474423))
+  (Let "$v121" (Val #(W64 5684501474941004850))
+  (Let "$v122" (Val #(W64 14044477616111843029))
+  (Let "$v123" (Val #(W64 2493940825248868159))
+  (Let "$v124" (Val #(W64 17555597020139803786))
+  (Let "$v125" (Val #(W64 7729112049988473103))
+  (Let "$v126" (Val #(W64 10972248137587377366))
+  (Let "$v127" (Val #(W64 9442381049670183593))
+  (Let "$v128" (Val #(W64 13715310171984221708))
+  (Let "$v129" (Val #(W64 2579604275232953683))
+  (Let "$v130" (Val #(W64 17144137714980277135))
+  (Let "$v131" (Val #(W64 3224505344041192104))
+  (Let "$v132" (Val #(W64 10715086071862673209))
+  (Let "$v133" (Val #(W64 8932844867666826921))
+  (Let "$v134" (Val #(W64 13393857589828341511))
+  (Let "$v135" (Val #(W64 15777742103010921555))
+  (Let "$v136" (Val #(W64 16742321987285426889))
+  (Let "$v137" (Val #(W64 15110491610336264040))
+  (Let "$v138" (Val #(W64 10463951242053391806))
+  (Let "$v139" (Val #(W64 2526528228819083169))
+  (Let "$v140" (Val #(W64 13079939052566739757))
+  (Let "$v141" (Val #(W64 12381532322878629770))
+  (Let "$v142" (Val #(W64 16349923815708424697))
+  (Let "$v143" (Val #(W64 1641857348316123500))
+  (Let "$v144" (Val #(W64 10218702384817765435))
+  (Let "$v145" (Val #(W64 12555375888766046947))
+  (Let "$v146" (Val #(W64 12773377981022206794))
+  (Let "$v147" (Val #(W64 11082533842530170780))
+  (Let "$v148" (Val #(W64 15966722476277758493))
+  (Let "$v149" (Val #(W64 4629795266307937667))
+  (Let "$v150" (Val #(W64 9979201547673599058))
+  (Let "$v151" (Val #(W64 5199465050656154994))
+  (Let "$v152" (Val #(W64 12474001934591998822))
+  (Let "$v153" (Val #(W64 15722703350174969551))
+  (Let "$v154" (Val #(W64 15592502418239998528))
+  (Let "$v155" (Val #(W64 10430007150863936130))
+  (Let "$v156" (Val #(W64 9745314011399999080))
+  (Let "$v157" (Val #(W64 6518754469289960081))
+  (Let "$v158" (Val #(W64 12181642514249998850))
+  (Let "$v159" (Val #(W64 8148443086612450102))
+  (Let "$v160" (Val #(W64 15227053142812498563))
+  (Let "$v161" (Val #(W64 962181821410786819))
+  (Let "$v162" (Val #(W64 9516908214257811601))
+  (Let "$v163" (Val #(W64 16742264702877599426))
+  (Let "$v164" (Val #(W64 11896135267822264502))
+  (Let "$v165" (Val #(W64 7092772823314835570))
+  (Let "$v166" (Val #(W64 14870169084777830627))
+  (Let "$v167" (Val #(W64 18089338065998320271))
+  (Let "$v168" (Val #(W64 9293855677986144142))
+  (Let "$v169" (Val #(W64 8999993282035256217))
+  (Let "$v170" (Val #(W64 11617319597482680178))
+  (Let "$v171" (Val #(W64 2026619565689294464))
+  (Let "$v172" (Val #(W64 14521649496853350222))
+  (Let "$v173" (Val #(W64 11756646493966393888))
+  (Let "$v174" (Val #(W64 18152061871066687778))
+  (Let "$v175" (Val #(W64 5472436080603216552))
+  (Let "$v176" (Val #(W64 11345038669416679861))
+  (Let "$v177" (Val #(W64 8031958568804398249))
+  (Let "$v178" (Val #(W64 14181298336770849826))
+  (Let "$v179" (Val #(W64 14651634229432885715))
+  (Let "$v180" (Val #(W64 17726622920963562283))
+  (Let "$v181" (Val #(W64 9091170749936331336))
+  (Let "$v182" (Val #(W64 11079139325602226427))
+  (Let "$v183" (Val #(W64 3376138709496513133))
+  (Let "$v184" (Val #(W64 13848924157002783033))
+  (Let "$v185" (Val #(W64 18055231442152805128))
+  (Let "$v186" (Val #(W64 17311155196253478792))
+  (Let "$v187" (Val #(W64 8733981247408842698))
+  (Let "$v188" (Val #(W64 10819471997658424245))
+  (Let "$v189" (Val #(W64 5458738279630526686))
+  (Let "$v190" (Val #(W64 13524339997073030306))
+  (Let "$v191" (Val #(W64 11435108867965546262))
+  (Let "$v192" (Val #(W64 16905424996341287883))
+  (Let "$v193" (Val #(W64 5070514048102157020))
+  (Let "$v194" (Val #(W64 10565890622713304927))
+  (Let "$v195" (Val #(W64 863228270850154185))
+  (Let "$v196" (Val #(W64 13207363278391631158))
+  (Let "$v197" (Val #(W64 14914093393844856443))
+  (Let "$v198" (Val #(W64 16509204097989538948))
+  (Let "$v199" (Val #(W64 9419244705451294746))
+  (Let "$v200" (Val #(W64 10318252561243461842))
+  (Let "$v201" (Val #(W64 15110399977761835024))
+  (Let "$v202" (Val #(W64 12897815701554327303))
+  (Let "$v203" (Val #(W64 9664627935347517973))
+  (Let "$v204" (Val #(W64 16122269626942909129))
+  (Let "$v205" (Val #(W64 7469098900757009562))
+  (Let "$v206" (Val #(W64 10076418516839318205))
+  (Let "$v207" (Val #(W64 16197401859041600736))
+  (Let "$v208" (Val #(W64 12595523146049147757))
+  (Let "$v209" (Val #(W64 6411694268519837208))
+  (Let "$v210" (Val #(W64 15744403932561434696))
+  (Let "$v211" (Val #(W64 12626303854077184414))
+  (Let "$v212" (Val #(W64 9840252457850896685))
+  (Let "$v213" (Val #(W64 7891439908798240259))
+  (Let "$v214" (Val #(W64 12300315572313620856))
+  (Let "$v215" (Val #(W64 14475985904425188227))
+  (Let "$v216" (Val #(W64 15375394465392026070))
+  (Let "$v217" (Val #(W64 18094982380531485284))
+  (Let "$v218" (Val #(W64 9609621540870016294))
+  (Let "$v219" (Val #(W64 6697677969404790399))
+  (Let "$v220" (Val #(W64 12012026926087520367))
+  (Let "$v221" (Val #(W64 17595469498610763806))
+  (Let "$v222" (Val #(W64 15015033657609400459))
+  (Let "$v223" (Val #(W64 17382650854836066854))
+  (Let "$v224" (Val #(W64 9384396036005875287))
+  (Let "$v225" (Val #(W64 8558313775058847832))
+  (Let "$v226" (Val #(W64 11730495045007344109))
+  (Let "$v227" (Val #(W64 6086206200396171886))
+  (Let "$v228" (Val #(W64 14663118806259180136))
+  (Let "$v229" (Val #(W64 12219443768922602761))
+  (Let "$v230" (Val #(W64 18328898507823975170))
+  (Let "$v231" (Val #(W64 15274304711153253452))
+  (Let "$v232" (Val #(W64 11455561567389984481))
+  (Let "$v233" (Val #(W64 14158126462898171311))
+  (Let "$v234" (Val #(W64 14319451959237480602))
+  (Let "$v235" (Val #(W64 3862600023340550427))
+  (Let "$v236" (Val #(W64 17899314949046850752))
+  (Let "$v237" (Val #(W64 14051622066030463842))
+  (Let "$v238" (Val #(W64 11187071843154281720))
+  (Let "$v239" (Val #(W64 8782263791269039901))
+  (Let "$v240" (Val #(W64 13983839803942852150))
+  (Let "$v241" (Val #(W64 10977829739086299876))
+  (Let "$v242" (Val #(W64 17479799754928565188))
+  (Let "$v243" (Val #(W64 4498915137003099037))
+  (Let "$v244" (Val #(W64 10924874846830353242))
+  (Let "$v245" (Val #(W64 12035193997481712706))
+  (Let "$v246" (Val #(W64 13656093558537941553))
+  (Let "$v247" (Val #(W64 5820620459997365075))
+  (Let "$v248" (Val #(W64 17070116948172426941))
+  (Let "$v249" (Val #(W64 11887461593424094248))
+  (Let "$v250" (Val #(W64 10668823092607766838))
+  (Let "$v251" (Val #(W64 9735506505103752857))
+  (Let "$v252" (Val #(W64 13336028865759708548))
+  (Let "$v253" (Val #(W64 2946011094524915263))
+  (Let "$v254" (Val #(W64 16670036082199635685))
+  (Let "$v255" (Val #(W64 3682513868156144079))
+  (Let "$v256" (Val #(W64 10418772551374772303))
+  (Let "$v257" (Val #(W64 4607414176811284001))
+  (Let "$v258" (Val #(W64 13023465689218465379))
+  (Let "$v259" (Val #(W64 1147581702586717097))
+  (Let "$v260" (Val #(W64 16279332111523081723))
+  (Let "$v261" (Val #(W64 15269535183515560084))
+  (Let "$v262" (Val #(W64 10174582569701926077))
+  (Let "$v263" (Val #(W64 7237616480483531100))
+  (Let "$v264" (Val #(W64 12718228212127407596))
+  (Let "$v265" (Val #(W64 13658706619031801779))
+  (Let "$v266" (Val #(W64 15897785265159259495))
+  (Let "$v267" (Val #(W64 17073383273789752224))
+  (Let "$v268" (Val #(W64 9936115790724537184))
+  (Let "$v269" (Val #(W64 17588393573759676996))
+  (Let "$v270" (Val #(W64 12420144738405671481))
+  (Let "$v271" (Val #(W64 3538747893490044629))
+  (Let "$v272" (Val #(W64 15525180923007089351))
+  (Let "$v273" (Val #(W64 9035120885289943691))
+  (Let "$v274" (Val #(W64 9703238076879430844))
+  (Let "$v275" (Val #(W64 12564479580947296663))
+  (Let "$v276" (Val #(W64 12129047596099288555))
+  (Let "$v277" (Val #(W64 15705599476184120828))
+  (Let "$v278" (Val #(W64 15161309495124110694))
+  (Let "$v279" (Val #(W64 15020313326802763131))
+  (Let "$v280" (Val #(W64 9475818434452569184))
+  (Let "$v281" (Val #(W64 4776009810824339053))
+  (Let "$v282" (Val #(W64 11844773043065711480))
+  (Let "$v283" (Val #(W64 5970012263530423816))
+  (Let "$v284" (Val #(W64 14805966303832139350))
+  (Let "$v285" (Val #(W64 7462515329413029771))
+  (Let "$v286" (Val #(W64 9253728939895087094))
+  (Let "$v287" (Val #(W64 52386062455755702))
+  (Let "$v288" (Val #(W64 11567161174868858867))
+  (Let "$v289" (Val #(W64 9288854614924470436))
+  (Let "$v290" (Val #(W64 14458951468586073584))
+  (Let "$v291" (Val #(W64 6999382250228200141))
+  (Let "$v292" (Val #(W64 18073689335732591980))
+  (Let "$v293" (Val #(W64 8749227812785250177))
+  (Let "$v294" (Val #(W64 11296055834832869987))
+  (Let "$v295" (Val #(W64 14691639419845557168))
+  (Let "$v296" (Val #(W64 14120069793541087484))
+  (Let "$v297" (Val #(W64 13752863256379558556))
+  (Let "$v298" (Val #(W64 17650087241926359355))
+  (Let "$v299" (Val #(W64 17191079070474448196))
+  (Let "$v300" (Val #(W64 11031304526203974597))
+  (Let "$v301" (Val #(W64 8438581409832836170))
+  (Let "$v302" (Val #(W64 13789130657754968246))
+  (Let "$v303" (Val #(W64 15159912780718433117))
+  (Let "$v304" (Val #(W64 17236413322193710308))
+  (Let "$v305" (Val #(W64 9726518939043265588))
+  (Let "$v306" (Val #(W64 10772758326371068942))
+  (Let "$v307" (Val #(W64 15302446373756816800))
+  (Let "$v308" (Val #(W64 13465947907963836178))
+  (Let "$v309" (Val #(W64 9904685930341245193))
+  (Let "$v310" (Val #(W64 16832434884954795223))
+  (Let "$v311" (Val #(W64 3157485376071780683))
+  (Let "$v312" (Val #(W64 10520271803096747014))
+  (Let "$v313" (Val #(W64 8890957387685944783))
+  (Let "$v314" (Val #(W64 13150339753870933768))
+  (Let "$v315" (Val #(W64 1890324697752655170))
+  (Let "$v316" (Val #(W64 16437924692338667210))
+  (Let "$v317" (Val #(W64 2362905872190818963))
+  (Let "$v318" (Val #(W64 10273702932711667006))
+  (Let "$v319" (Val #(W64 6088502188546649756))
+  (Let "$v320" (Val #(W64 12842128665889583757))
+  (Let "$v321" (Val #(W64 16833999772538088003))
+  (Let "$v322" (Val #(W64 16052660832361979697))
+  (Let "$v323" (Val #(W64 7207441660390446292))
+  (Let "$v324" (Val #(W64 10032913020226237310))
+  (Let "$v325" (Val #(W64 16033866083812498692))
+  (Let "$v326" (Val #(W64 12541141275282796638))
+  (Let "$v327" (Val #(W64 10818960567910847557))
+  (Let "$v328" (Val #(W64 15676426594103495798))
+  (Let "$v329" (Val #(W64 4300328673033783639))
+  (Let "$v330" (Val #(W64 9797766621314684873))
+  (Let "$v331" (Val #(W64 16522763475928278486))
+  (Let "$v332" (Val #(W64 12247208276643356092))
+  (Let "$v333" (Val #(W64 6818396289628184396))
+  (Let "$v334" (Val #(W64 15309010345804195115))
+  (Let "$v335" (Val #(W64 8522995362035230495))
+  (Let "$v336" (Val #(W64 9568131466127621947))
+  (Let "$v337" (Val #(W64 3021029092058325107))
+  (Let "$v338" (Val #(W64 11960164332659527433))
+  (Let "$v339" (Val #(W64 17611344420355070096))
+  (Let "$v340" (Val #(W64 14950205415824409292))
+  (Let "$v341" (Val #(W64 8179122470161673908))
+  (Let "$v342" (Val #(W64 9343878384890255807))
+  (Let "$v343" (Val #(W64 14335323580705822000))
+  (Let "$v344" (Val #(W64 11679847981112819759))
+  (Let "$v345" (Val #(W64 13307468457454889596))
+  (Let "$v346" (Val #(W64 14599809976391024699))
+  (Let "$v347" (Val #(W64 12022649553391224092))
+  (Let "$v348" (Val #(W64 18249762470488780874))
+  (Let "$v349" (Val #(W64 10416625923311642211))
+  (Let "$v350" (Val #(W64 11406101544055488046))
+  (Let "$v351" (Val #(W64 11122077220497164286))
+  (Let "$v352" (Val #(W64 14257626930069360058))
+  (Let "$v353" (Val #(W64 4679224488766679549))
+  (Let "$v354" (Val #(W64 17822033662586700072))
+  (Let "$v355" (Val #(W64 15072402647813125244))
+  (Let "$v356" (Val #(W64 11138771039116687545))
+  (Let "$v357" (Val #(W64 9420251654883203278))
+  (Let "$v358" (Val #(W64 13923463798895859431))
+  (Let "$v359" (Val #(W64 16387000587031392001))
+  (Let "$v360" (Val #(W64 17404329748619824289))
+  (Let "$v361" (Val #(W64 15872064715361852097))
+  (Let "$v362" (Val #(W64 10877706092887390181))
+  (Let "$v363" (Val #(W64 3002511419460075705))
+  (Let "$v364" (Val #(W64 13597132616109237726))
+  (Let "$v365" (Val #(W64 8364825292752482535))
+  (Let "$v366" (Val #(W64 16996415770136547158))
+  (Let "$v367" (Val #(W64 1232659579085827361))
+  (Let "$v368" (Val #(W64 10622759856335341973))
+  (Let "$v369" (Val #(W64 14605470292210805812))
+  (Let "$v370" (Val #(W64 13278449820419177467))
+  (Let "$v371" (Val #(W64 4421779809981343554))
+  (Let "$v372" (Val #(W64 16598062275523971834))
+  (Let "$v373" (Val #(W64 915538744049291538))
+  (Let "$v374" (Val #(W64 10373788922202482396))
+  (Let "$v375" (Val #(W64 5183897733458195115))
+  (Let "$v376" (Val #(W64 12967236152753102995))
+  (Let "$v377" (Val #(W64 6479872166822743894))
+  (Let "$v378" (Val #(W64 16209045190941378744))
+  (Let "$v379" (Val #(W64 3488154190101041964))
+  (Let "$v380" (Val #(W64 10130653244338361715))
+  (Let "$v381" (Val #(W64 2180096368813151227))
+  (Let "$v382" (Val #(W64 12663316555422952143))
+  (Let "$v383" (Val #(W64 16560178516298602746))
+  (Let "$v384" (Val #(W64 15829145694278690179))
+  (Let "$v385" (Val #(W64 16088537126945865529))
+  (Let "$v386" (Val #(W64 9893216058924181362))
+  (Let "$v387" (Val #(W64 7749492695127472003))
+  (Let "$v388" (Val #(W64 12366520073655226703))
+  (Let "$v389" (Val #(W64 463493832054564196))
+  (Let "$v390" (Val #(W64 15458150092069033378))
+  (Let "$v391" (Val #(W64 14414425345350368957))
+  (Let "$v392" (Val #(W64 9661343807543145861))
+  (Let "$v393" (Val #(W64 13620701859271368502))
+  (Let "$v394" (Val #(W64 12076679759428932327))
+  (Let "$v395" (Val #(W64 3190819268807046916))
+  (Let "$v396" (Val #(W64 15095849699286165408))
+  (Let "$v397" (Val #(W64 17823582141290972357))
+  (Let "$v398" (Val #(W64 9434906062053853380))
+  (Let "$v399" (Val #(W64 11139738838306857723))
+  (Let "$v400" (Val #(W64 11793632577567316725))
+  (Let "$v401" (Val #(W64 13924673547883572154))
+  (Let "$v402" (Val #(W64 14742040721959145907))
+  (Let "$v403" (Val #(W64 3570783879572301480))
+  (Let "$v404" (Val #(W64 18427550902448932383))
+  (Let "$v405" (Val #(W64 18298537904747540562))
+  (Let "$v406" (Val #(W64 11517219314030582739))
+  (Let "$v407" (Val #(W64 18354115218108294707))
+  (Let "$v408" (Val #(W64 14396524142538228424))
+  (Let "$v409" (Val #(W64 18330958004207980480))
+  (Let "$v410" (Val #(W64 17995655178172785531))
+  (Let "$v411" (Val #(W64 4466953431550423984))
+  (Let "$v412" (Val #(W64 11247284486357990957))
+  (Let "$v413" (Val #(W64 486002885505321038))
+  (Let "$v414" (Val #(W64 14059105607947488696))
+  (Let "$v415" (Val #(W64 5219189625309039202))
+  (Let "$v416" (Val #(W64 17573882009934360870))
+  (Let "$v417" (Val #(W64 6523987031636299002))
+  (Let "$v418" (Val #(W64 10983676256208975543))
+  (Let "$v419" (Val #(W64 17912549950054850588))
+  (Let "$v420" (Val #(W64 13729595320261219429))
+  (Let "$v421" (Val #(W64 17779001419141175331))
+  (Let "$v422" (Val #(W64 17161994150326524287))
+  (Let "$v423" (Val #(W64 8388693718644305452))
+  (Let "$v424" (Val #(W64 10726246343954077679))
+  (Let "$v425" (Val #(W64 12160462601793772764))
+  (Let "$v426" (Val #(W64 13407807929942597099))
+  (Let "$v427" (Val #(W64 10588892233814828051))
+  (Let "$v428" (Val #(W64 16759759912428246374))
+  (Let "$v429" (Val #(W64 8624429273841147159))
+  (Let "$v430" (Val #(W64 10474849945267653984))
+  (Let "$v431" (Val #(W64 778582277723329070))
+  (Let "$v432" (Val #(W64 13093562431584567480))
+  (Let "$v433" (Val #(W64 973227847154161338))
+  (Let "$v434" (Val #(W64 16366953039480709350))
+  (Let "$v435" (Val #(W64 1216534808942701673))
+  (Let "$v436" (Val #(W64 10229345649675443343))
+  (Let "$v437" (Val #(W64 14595392310871352257))
+  (Let "$v438" (Val #(W64 12786682062094304179))
+  (Let "$v439" (Val #(W64 13632554370161802418))
+  (Let "$v440" (Val #(W64 15983352577617880224))
+  (Let "$v441" (Val #(W64 12429006944274865118))
+  (Let "$v442" (Val #(W64 9989595361011175140))
+  (Let "$v443" (Val #(W64 7768129340171790699))
+  (Let "$v444" (Val #(W64 12486994201263968925))
+  (Let "$v445" (Val #(W64 9710161675214738374))
+  (Let "$v446" (Val #(W64 15608742751579961156))
+  (Let "$v447" (Val #(W64 16749388112445810871))
+  (Let "$v448" (Val #(W64 9755464219737475723))
+  (Let "$v449" (Val #(W64 1244995533423855986))
+  (Let "$v450" (Val #(W64 12194330274671844653))
+  (Let "$v451" (Val #(W64 15391302472061983695))
+  (Let "$v452" (Val #(W64 15242912843339805817))
+  (Let "$v453" (Val #(W64 5404070034795315907))
+  (Let "$v454" (Val #(W64 9526820527087378635))
+  (Let "$v455" (Val #(W64 14906758817815542202))
+  (Let "$v456" (Val #(W64 11908525658859223294))
+  (Let "$v457" (Val #(W64 14021762503842039848))
+  (Let "$v458" (Val #(W64 14885657073574029118))
+  (Let "$v459" (Val #(W64 8303831092947774002))
+  (Let "$v460" (Val #(W64 9303535670983768199))
+  (Let "$v461" (Val #(W64 578208414664970847))
+  (Let "$v462" (Val #(W64 11629419588729710248))
+  (Let "$v463" (Val #(W64 14557818573613377271))
+  (Let "$v464" (Val #(W64 14536774485912137810))
+  (Let "$v465" (Val #(W64 18197273217016721589))
+  (Let "$v466" (Val #(W64 18170968107390172263))
+  (Let "$v467" (Val #(W64 13523219484416126178))
+  (Let "$v468" (Val #(W64 11356855067118857664))
+  (Let "$v469" (Val #(W64 15369541205401160717))
+  (Let "$v470" (Val #(W64 14196068833898572081))
+  (Let "$v471" (Val #(W64 765182433041899281))
+  (Let "$v472" (Val #(W64 17745086042373215101))
+  (Let "$v473" (Val #(W64 5568164059729762005))
+  (Let "$v474" (Val #(W64 11090678776483259438))
+  (Let "$v475" (Val #(W64 5785945546544795205))
+  (Let "$v476" (Val #(W64 13863348470604074297))
+  (Let "$v477" (Val #(W64 16455803970035769814))
+  (Let "$v478" (Val #(W64 17329185588255092872))
+  (Let "$v479" (Val #(W64 6734696907262548556))
+  (Let "$v480" (Val #(W64 10830740992659433045))
+  (Let "$v481" (Val #(W64 4209185567039092847))
+  (Let "$v482" (Val #(W64 13538426240824291306))
+  (Let "$v483" (Val #(W64 9873167977226253963))
+  (Let "$v484" (Val #(W64 16923032801030364133))
+  (Let "$v485" (Val #(W64 3118087934678041646))
+  (Let "$v486" (Val #(W64 10576895500643977583))
+  (Let "$v487" (Val #(W64 4254647968387469981))
+  (Let "$v488" (Val #(W64 13221119375804971979))
+  (Let "$v489" (Val #(W64 706623942056949572))
+  (Let "$v490" (Val #(W64 16526399219756214973))
+  (Let "$v491" (Val #(W64 14718337982853350677))
+  (Let "$v492" (Val #(W64 10328999512347634358))
+  (Let "$v493" (Val #(W64 11504804248497038125))
+  (Let "$v494" (Val #(W64 12911249390434542948))
+  (Let "$v495" (Val #(W64 5157633273766521849))
+  (Let "$v496" (Val #(W64 16139061738043178685))
+  (Let "$v497" (Val #(W64 6447041592208152311))
+  (Let "$v498" (Val #(W64 10086913586276986678))
+  (Let "$v499" (Val #(W64 6335244004343789146))
+  (Let "$v500" (Val #(W64 12608641982846233347))
+  (Let "$v501" (Val #(W64 17142427042284512241))
+  (Let "$v502" (Val #(W64 15760802478557791684))
+  (Let "$v503" (Val #(W64 16816347784428252397))
+  (Let "$v504" (Val #(W64 9850501549098619803))
+  (Let "$v505" (Val #(W64 1286845328412881940))
+  (Let "$v506" (Val #(W64 12313126936373274753))
+  (Let "$v507" (Val #(W64 15443614715798266137))
+  (Let "$v508" (Val #(W64 15391408670466593442))
+  (Let "$v509" (Val #(W64 5469460339465668959))
+  (Let "$v510" (Val #(W64 9619630419041620901))
+  (Let "$v511" (Val #(W64 8030098730593431003))
+  (Let "$v512" (Val #(W64 12024538023802026126))
+  (Let "$v513" (Val #(W64 14649309431669176658))
+  (Let "$v514" (Val #(W64 15030672529752532658))
+  (Let "$v515" (Val #(W64 9088264752731695015))
+  (Let "$v516" (Val #(W64 9394170331095332911))
+  (Let "$v517" (Val #(W64 10291851488884697288))
+  (Let "$v518" (Val #(W64 11742712913869166139))
+  (Let "$v519" (Val #(W64 8253128342678483706))
+  (Let "$v520" (Val #(W64 14678391142336457674))
+  (Let "$v521" (Val #(W64 5704724409920716729))
+  (Let "$v522" (Val #(W64 18347988927920572092))
+  (Let "$v523" (Val #(W64 16354277549255671720))
+  (Let "$v524" (Val #(W64 11467493079950357558))
+  (Let "$v525" (Val #(W64 998051431430019017))
+  (Let "$v526" (Val #(W64 14334366349937946947))
+  (Let "$v527" (Val #(W64 10470936326142299579))
+  (Let "$v528" (Val #(W64 17917957937422433684))
+  (Let "$v529" (Val #(W64 8476984389250486570))
+  (Let "$v530" (Val #(W64 11198723710889021052))
+  (Let "$v531" (Val #(W64 14521487280136329914))
+  (Let "$v532" (Val #(W64 13998404638611276315))
+  (Let "$v533" (Val #(W64 18151859100170412392))
+  (Let "$v534" (Val #(W64 17498005798264095394))
+  (Let "$v535" (Val #(W64 18078137856785627587))
+  (Let "$v536" (Val #(W64 10936253623915059621))
+  (Let "$v537" (Val #(W64 15910522178918405146))
+  (Let "$v538" (Val #(W64 13670317029893824527))
+  (Let "$v539" (Val #(W64 6053094668365842720))
+  (Let "$v540" (Val #(W64 17087896287367280659))
+  (Let "$v541" (Val #(W64 2954682317029915496))
+  (Let "$v542" (Val #(W64 10679935179604550411))
+  (Let "$v543" (Val #(W64 17987577512639554849))
+  (Let "$v544" (Val #(W64 13349918974505688014))
+  (Let "$v545" (Val #(W64 17872785872372055657))
+  (Let "$v546" (Val #(W64 16687398718132110018))
+  (Let "$v547" (Val #(W64 13117610303610293764))
+  (Let "$v548" (Val #(W64 10429624198832568761))
+  (Let "$v549" (Val #(W64 12810192458183821506))
+  (Let "$v550" (Val #(W64 13037030248540710952))
+  (Let "$v551" (Val #(W64 2177682517447613171))
+  (Let "$v552" (Val #(W64 16296287810675888690))
+  (Let "$v553" (Val #(W64 2722103146809516464))
+  (Let "$v554" (Val #(W64 10185179881672430431))
+  (Let "$v555" (Val #(W64 6313000485183335694))
+  (Let "$v556" (Val #(W64 12731474852090538039))
+  (Let "$v557" (Val #(W64 3279564588051781713))
+  (Let "$v558" (Val #(W64 15914343565113172548))
+  (Let "$v559" (Val #(W64 17934513790346890853))
+  (Let "$v560" (Val #(W64 9946464728195732843))
+  (Let "$v561" (Val #(W64 1985699082112030975))
+  (Let "$v562" (Val #(W64 12433080910244666053))
+  (Let "$v563" (Val #(W64 16317181907922202431))
+  (Let "$v564" (Val #(W64 15541351137805832567))
+  (Let "$v565" (Val #(W64 6561419329620589327))
+  (Let "$v566" (Val #(W64 9713344461128645354))
+  (Let "$v567" (Val #(W64 11018416108653950185))
+  (Let "$v568" (Val #(W64 12141680576410806693))
+  (Let "$v569" (Val #(W64 4549648098962661924))
+  (Let "$v570" (Val #(W64 15177100720513508366))
+  (Let "$v571" (Val #(W64 10298746142130715309))
+  (Let "$v572" (Val #(W64 9485687950320942729))
+  (Let "$v573" (Val #(W64 1825030320404309164))
+  (Let "$v574" (Val #(W64 11857109937901178411))
+  (Let "$v575" (Val #(W64 6892973918932774359))
+  (Let "$v576" (Val #(W64 14821387422376473014))
+  (Let "$v577" (Val #(W64 4004531380238580045))
+  (Let "$v578" (Val #(W64 9263367138985295633))
+  (Let "$v579" (Val #(W64 16337890167931276240))
+  (Let "$v580" (Val #(W64 11579208923731619542))
+  (Let "$v581" (Val #(W64 6587304654631931588))
+  (Let "$v582" (Val #(W64 14474011154664524427))
+  (Let "$v583" (Val #(W64 17457502855144690293))
+  (Let "$v584" (Val #(W64 18092513943330655534))
+  (Let "$v585" (Val #(W64 17210192550503474962))
+  (Let "$v586" (Val #(W64 11307821214581659709))
+  (Let "$v587" (Val #(W64 6144684325637283947))
+  (Let "$v588" (Val #(W64 14134776518227074636))
+  (Let "$v589" (Val #(W64 12292541425473992838))
+  (Let "$v590" (Val #(W64 17668470647783843295))
+  (Let "$v591" (Val #(W64 15365676781842491048))
+  (Let "$v592" (Val #(W64 11042794154864902059))
+  (Let "$v593" (Val #(W64 16521077016292638761))
+  (Let "$v594" (Val #(W64 13803492693581127574))
+  (Let "$v595" (Val #(W64 16039660251938410547))
+  (Let "$v596" (Val #(W64 17254365866976409468))
+  (Let "$v597" (Val #(W64 10826203278068237376))
+  (Let "$v598" (Val #(W64 10783978666860255917))
+  (Let "$v599" (Val #(W64 15989749085647424168))
+  (Let "$v600" (Val #(W64 13479973333575319897))
+  (Let "$v601" (Val #(W64 6152128301777116498))
+  (Let "$v602" (Val #(W64 16849966666969149871))
+  (Let "$v603" (Val #(W64 12301846395648783526))
+  (Let "$v604" (Val #(W64 10531229166855718669))
+  (Let "$v605" (Val #(W64 14606183024921571560))
+  (Let "$v606" (Val #(W64 13164036458569648337))
+  (Let "$v607" (Val #(W64 4422670725869800738))
+  (Let "$v608" (Val #(W64 16455045573212060421))
+  (Let "$v609" (Val #(W64 10140024425764638826))
+  (Let "$v610" (Val #(W64 10284403483257537763))
+  (Let "$v611" (Val #(W64 8643358275316593218))
+  (Let "$v612" (Val #(W64 12855504354071922204))
+  (Let "$v613" (Val #(W64 6192511825718353619))
+  (Let "$v614" (Val #(W64 16069380442589902755))
+  (Let "$v615" (Val #(W64 7740639782147942024))
+  (Let "$v616" (Val #(W64 10043362776618689222))
+  (Let "$v617" (Val #(W64 2532056854628769813))
+  (Let "$v618" (Val #(W64 12554203470773361527))
+  (Let "$v619" (Val #(W64 12388443105140738074))
+  (Let "$v620" (Val #(W64 15692754338466701909))
+  (Let "$v621" (Val #(W64 10873867862998534689))
+  (Let "$v622" (Val #(W64 9807971461541688693))
+  (Let "$v623" (Val #(W64 9102010423587778132))
+  (Let "$v624" (Val #(W64 12259964326927110866))
+  (Let "$v625" (Val #(W64 15989199047912110569))
+  (Let "$v626" (Val #(W64 15324955408658888583))
+  (Let "$v627" (Val #(W64 10763126773035362404))
+  (Let "$v628" (Val #(W64 9578097130411805364))
+  (Let "$v629" (Val #(W64 13644483260788183358))
+  (Let "$v630" (Val #(W64 11972621413014756705))
+  (Let "$v631" (Val #(W64 17055604075985229198))
+  (Let "$v632" (Val #(W64 14965776766268445882))
+  (Let "$v633" (Val #(W64 7484447039699372786))
+  (Let "$v634" (Val #(W64 9353610478917778676))
+  (Let "$v635" (Val #(W64 9289465418239495895))
+  (Let "$v636" (Val #(W64 11692013098647223345))
+  (Let "$v637" (Val #(W64 11611831772799369869))
+  (Let "$v638" (Val #(W64 14615016373309029182))
+  (Let "$v639" (Val #(W64 679731660717048624))
+  (Let "$v640" (Val #(W64 18268770466636286477))
+  (Let "$v641" (Val #(W64 10073036612751086588))
+  (Let "$v642" (Val #(W64 11417981541647679048))
+  (Let "$v643" (Val #(W64 8601490892183123069))
+  (Let "$v644" (Val #(W64 14272476927059598810))
+  (Let "$v645" (Val #(W64 10751863615228903837))
+  (Let "$v646" (Val #(W64 17840596158824498513))
+  (Let "$v647" (Val #(W64 4216457482181353988))
+  (Let "$v648" (Val #(W64 11150372599265311570))
+  (Let "$v649" (Val #(W64 14164500972431816002))
+  (Let "$v650" (Val #(W64 13937965749081639463))
+  (Let "$v651" (Val #(W64 8482254178684994195))
+  (Let "$v652" (Val #(W64 17422457186352049329))
+  (Let "$v653" (Val #(W64 5991131704928854840))
+  (Let "$v654" (Val #(W64 10889035741470030830))
+  (Let "$v655" (Val #(W64 15273672361649004035))
+  (Let "$v656" (Val #(W64 13611294676837538538))
+  (Let "$v657" (Val #(W64 9868718415206479236))
+  (Let "$v658" (Val #(W64 17014118346046923173))
+  (Let "$v659" (Val #(W64 3112525982153323237))
+  (Let "$v660" (Val #(W64 10633823966279326983))
+  (Let "$v661" (Val #(W64 4251171748059520975))
+  (Let "$v662" (Val #(W64 13292279957849158729))
+  (Let "$v663" (Val #(W64 702278666647013314))
+  (Let "$v664" (Val #(W64 16615349947311448411))
+  (Let "$v665" (Val #(W64 5489534351736154547))
+  (Let "$v666" (Val #(W64 10384593717069655257))
+  (Let "$v667" (Val #(W64 1125115960621402640))
+  (Let "$v668" (Val #(W64 12980742146337069071))
+  (Let "$v669" (Val #(W64 6018080969204141204))
+  (Let "$v670" (Val #(W64 16225927682921336339))
+  (Let "$v671" (Val #(W64 2910915193077788601))
+  (Let "$v672" (Val #(W64 10141204801825835211))
+  (Let "$v673" (Val #(W64 17960223060169475539))
+  (Let "$v674" (Val #(W64 12676506002282294014))
+  (Let "$v675" (Val #(W64 17838592806784456520))
+  (Let "$v676" (Val #(W64 15845632502852867518))
+  (Let "$v677" (Val #(W64 13074868971625794843))
+  (Let "$v678" (Val #(W64 9903520314283042199))
+  (Let "$v679" (Val #(W64 3560107088838733872))
+  (Let "$v680" (Val #(W64 12379400392853802748))
+  (Let "$v681" (Val #(W64 18285191916330581053))
+  (Let "$v682" (Val #(W64 15474250491067253436))
+  (Let "$v683" (Val #(W64 4409745821703674700))
+  (Let "$v684" (Val #(W64 9671406556917033397))
+  (Let "$v685" (Val #(W64 11979463175419572495))
+  (Let "$v686" (Val #(W64 12089258196146291747))
+  (Let "$v687" (Val #(W64 1139270913992301907))
+  (Let "$v688" (Val #(W64 15111572745182864683))
+  (Let "$v689" (Val #(W64 15259146697772541096))
+  (Let "$v690" (Val #(W64 9444732965739290427))
+  (Let "$v691" (Val #(W64 7231123676894144233))
+  (Let "$v692" (Val #(W64 11805916207174113034))
+  (Let "$v693" (Val #(W64 4427218577690292387))
+  (Let "$v694" (Val #(W64 14757395258967641292))
+  (Let "$v695" (Val #(W64 14757395258967641292))
+  (Let "$v696" (Val #(W64 9223372036854775808))
+  (Let "$v697" (Val #(W64 0))
+  (Let "$v698" (Val #(W64 11529215046068469760))
+  (Let "$v699" (Val #(W64 0))
+  (Let "$v700" (Val #(W64 14411518807585587200))
+  (Let "$v701" (Val #(W64 0))
+  (Let "$v702" (Val #(W64 18014398509481984000))
+  (Let "$v703" (Val #(W64 0))
+  (Let "$v704" (Val #(W64 11258999068426240000))
+  (Let "$v705" (Val #(W64 0))
+  (Let "$v706" (Val #(W64 14073748835532800000))
+  (Let "$v707" (Val #(W64 0))
+  (Let "$v708" (Val #(W64 17592186044416000000))
+  (Let "$v709" (Val #(W64 0))
+  (Let "$v710" (Val #(W64 10995116277760000000))
+  (Let "$v711" (Val #(W64 0))
+  (Let "$v712" (Val #(W64 13743895347200000000))
+  (Let "$v713" (Val #(W64 0))
+  (Let "$v714" (Val #(W64 17179869184000000000))
+  (Let "$v715" (Val #(W64 0))
+  (Let "$v716" (Val #(W64 10737418240000000000))
+  (Let "$v717" (Val #(W64 0))
+  (Let "$v718" (Val #(W64 13421772800000000000))
+  (Let "$v719" (Val #(W64 0))
+  (Let "$v720" (Val #(W64 16777216000000000000))
+  (Let "$v721" (Val #(W64 0))
+  (Let "$v722" (Val #(W64 10485760000000000000))
+  (Let "$v723" (Val #(W64 0))
+  (Let "$v724" (Val #(W64 13107200000000000000))
+  (Let "$v725" (Val #(W64 0))
+  (Let "$v726" (Val #(W64 16384000000000000000))
+  (Let "$v727" (Val #(W64 0))
+  (Let "$v728" (Val #(W64 10240000000000000000))
+  (Let "$v729" (Val #(W64 0))
+  (Let "$v730" (Val #(W64 12800000000000000000))
+  (Let "$v731" (Val #(W64 0))
+  (Let "$v732" (Val #(W64 16000000000000000000))
+  (Let "$v733" (Val #(W64 0))
+  (Let "$v734" (Val #(W64 10000000000000000000))
+  (Let "$v735" (Val #(W64 0))
+  (Let "$v736" (Val #(W64 12500000000000000000))
+  (Let "$v737" (Val #(W64 0))
+  (Let "$v738" (Val #(W64 15625000000000000000))
+  (Let "$v739" (Val #(W64 0))
+  (Let "$v740" (Val #(W64 9765625000000000000))
+  (Let "$v741" (Val #(W64 0))
+  (Let "$v742" (Val #(W64 12207031250000000000))
+  (Let "$v743" (Val #(W64 0))
+  (Let "$v744" (Val #(W64 15258789062500000000))
+  (Let "$v745" (Val #(W64 0))
+  (Let "$v746" (Val #(W64 9536743164062500000))
+  (Let "$v747" (Val #(W64 0))
+  (Let "$v748" (Val #(W64 11920928955078125000))
+  (Let "$v749" (Val #(W64 0))
+  (Let "$v750" (Val #(W64 14901161193847656250))
+  (Let "$v751" (Val #(W64 0))
+  (Let "$v752" (Val #(W64 9313225746154785156))
+  (Let "$v753" (Val #(W64 4611686018427387904))
+  (Let "$v754" (Val #(W64 11641532182693481445))
+  (Let "$v755" (Val #(W64 5764607523034234880))
+  (Let "$v756" (Val #(W64 14551915228366851806))
+  (Let "$v757" (Val #(W64 11817445422220181504))
+  (Let "$v758" (Val #(W64 18189894035458564758))
+  (Let "$v759" (Val #(W64 5548434740920451072))
+  (Let "$v760" (Val #(W64 11368683772161602973))
+  (Let "$v761" (Val #(W64 17302829768357445632))
+  (Let "$v762" (Val #(W64 14210854715202003717))
+  (Let "$v763" (Val #(W64 7793479155164643328))
+  (Let "$v764" (Val #(W64 17763568394002504646))
+  (Let "$v765" (Val #(W64 14353534962383192064))
+  (Let "$v766" (Val #(W64 11102230246251565404))
+  (Let "$v767" (Val #(W64 4359273333062107136))
+  (Let "$v768" (Val #(W64 13877787807814456755))
+  (Let "$v769" (Val #(W64 5449091666327633920))
+  (Let "$v770" (Val #(W64 17347234759768070944))
+  (Let "$v771" (Val #(W64 2199678564482154496))
+  (Let "$v772" (Val #(W64 10842021724855044340))
+  (Let "$v773" (Val #(W64 1374799102801346560))
+  (Let "$v774" (Val #(W64 13552527156068805425))
+  (Let "$v775" (Val #(W64 1718498878501683200))
+  (Let "$v776" (Val #(W64 16940658945086006781))
+  (Let "$v777" (Val #(W64 6759809616554491904))
+  (Let "$v778" (Val #(W64 10587911840678754238))
+  (Let "$v779" (Val #(W64 6530724019560251392))
+  (Let "$v780" (Val #(W64 13234889800848442797))
+  (Let "$v781" (Val #(W64 17386777061305090048))
+  (Let "$v782" (Val #(W64 16543612251060553497))
+  (Let "$v783" (Val #(W64 7898413271349198848))
+  (Let "$v784" (Val #(W64 10339757656912845935))
+  (Let "$v785" (Val #(W64 16465723340661719040))
+  (Let "$v786" (Val #(W64 12924697071141057419))
+  (Let "$v787" (Val #(W64 15970468157399760896))
+  (Let "$v788" (Val #(W64 16155871338926321774))
+  (Let "$v789" (Val #(W64 15351399178322313216))
+  (Let "$v790" (Val #(W64 10097419586828951109))
+  (Let "$v791" (Val #(W64 4982938468024057856))
+  (Let "$v792" (Val #(W64 12621774483536188886))
+  (Let "$v793" (Val #(W64 10840359103457460224))
+  (Let "$v794" (Val #(W64 15777218104420236108))
+  (Let "$v795" (Val #(W64 4327076842467049472))
+  (Let "$v796" (Val #(W64 9860761315262647567))
+  (Let "$v797" (Val #(W64 11927795063396681728))
+  (Let "$v798" (Val #(W64 12325951644078309459))
+  (Let "$v799" (Val #(W64 10298057810818464256))
+  (Let "$v800" (Val #(W64 15407439555097886824))
+  (Let "$v801" (Val #(W64 8260886245095692416))
+  (Let "$v802" (Val #(W64 9629649721936179265))
+  (Let "$v803" (Val #(W64 5163053903184807760))
+  (Let "$v804" (Val #(W64 12037062152420224081))
+  (Let "$v805" (Val #(W64 11065503397408397604))
+  (Let "$v806" (Val #(W64 15046327690525280101))
+  (Let "$v807" (Val #(W64 18443565265187884909))
+  (Let "$v808" (Val #(W64 9403954806578300063))
+  (Let "$v809" (Val #(W64 13833071299956122020))
+  (Let "$v810" (Val #(W64 11754943508222875079))
+  (Let "$v811" (Val #(W64 12679653106517764621))
+  (Let "$v812" (Val #(W64 14693679385278593849))
+  (Let "$v813" (Val #(W64 11237880364719817872))
+  (Let "$v814" (Val #(W64 18367099231598242312))
+  (Let "$v815" (Val #(W64 212292400617608628))
+  (Let "$v816" (Val #(W64 11479437019748901445))
+  (Let "$v817" (Val #(W64 132682750386005392))
+  (Let "$v818" (Val #(W64 14349296274686126806))
+  (Let "$v819" (Val #(W64 4777539456409894645))
+  (Let "$v820" (Val #(W64 17936620343357658507))
+  (Let "$v821" (Val #(W64 15195296357367144114))
+  (Let "$v822" (Val #(W64 11210387714598536567))
+  (Let "$v823" (Val #(W64 7191217214140771119))
+  (Let "$v824" (Val #(W64 14012984643248170709))
+  (Let "$v825" (Val #(W64 4377335499248575995))
+  (Let "$v826" (Val #(W64 17516230804060213386))
+  (Let "$v827" (Val #(W64 10083355392488107898))
+  (Let "$v828" (Val #(W64 10947644252537633366))
+  (Let "$v829" (Val #(W64 10913783138732455340))
+  (Let "$v830" (Val #(W64 13684555315672041708))
+  (Let "$v831" (Val #(W64 4418856886560793367))
+  (Let "$v832" (Val #(W64 17105694144590052135))
+  (Let "$v833" (Val #(W64 5523571108200991709))
+  (Let "$v834" (Val #(W64 10691058840368782584))
+  (Let "$v835" (Val #(W64 10369760970266701674))
+  (Let "$v836" (Val #(W64 13363823550460978230))
+  (Let "$v837" (Val #(W64 12962201212833377092))
+  (Let "$v838" (Val #(W64 16704779438076222788))
+  (Let "$v839" (Val #(W64 6979379479186945558))
+  (Let "$v840" (Val #(W64 10440487148797639242))
+  (Let "$v841" (Val #(W64 13585484211346616781))
+  (Let "$v842" (Val #(W64 13050608935997049053))
+  (Let "$v843" (Val #(W64 7758483227328495169))
+  (Let "$v844" (Val #(W64 16313261169996311316))
+  (Let "$v845" (Val #(W64 14309790052588006865))
+  (Let "$v846" (Val #(W64 10195788231247694572))
+  (Let "$v847" (Val #(W64 18166990819722280098))
+  (Let "$v848" (Val #(W64 12744735289059618216))
+  (Let "$v849" (Val #(W64 4261994450943298507))
+  (Let "$v850" (Val #(W64 15930919111324522770))
+  (Let "$v851" (Val #(W64 5327493063679123134))
+  (Let "$v852" (Val #(W64 9956824444577826731))
+  (Let "$v853" (Val #(W64 7941369183226839863))
+  (Let "$v854" (Val #(W64 12446030555722283414))
+  (Let "$v855" (Val #(W64 5315025460606161924))
+  (Let "$v856" (Val #(W64 15557538194652854267))
+  (Let "$v857" (Val #(W64 15867153862612478214))
+  (Let "$v858" (Val #(W64 9723461371658033917))
+  (Let "$v859" (Val #(W64 7611128154919104931))
+  (Let "$v860" (Val #(W64 12154326714572542396))
+  (Let "$v861" (Val #(W64 14125596212076269068))
+  (Let "$v862" (Val #(W64 15192908393215677995))
+  (Let "$v863" (Val #(W64 17656995265095336336))
+  (Let "$v864" (Val #(W64 9495567745759798747))
+  (Let "$v865" (Val #(W64 8729779031470891258))
+  (Let "$v866" (Val #(W64 11869459682199748434))
+  (Let "$v867" (Val #(W64 6300537770911226168))
+  (Let "$v868" (Val #(W64 14836824602749685542))
+  (Let "$v869" (Val #(W64 17099044250493808518))
+  (Let "$v870" (Val #(W64 9273015376718553464))
+  (Let "$v871" (Val #(W64 6075216638131242420))
+  (Let "$v872" (Val #(W64 11591269220898191830))
+  (Let "$v873" (Val #(W64 7594020797664053025))
+  (Let "$v874" (Val #(W64 14489086526122739788))
+  (Let "$v875" (Val #(W64 269153960225290473))
+  (Let "$v876" (Val #(W64 18111358157653424735))
+  (Let "$v877" (Val #(W64 336442450281613091))
+  (Let "$v878" (Val #(W64 11319598848533390459))
+  (Let "$v879" (Val #(W64 7127805559067090038))
+  (Let "$v880" (Val #(W64 14149498560666738074))
+  (Let "$v881" (Val #(W64 4298070930406474644))
+  (Let "$v882" (Val #(W64 17686873200833422592))
+  (Let "$v883" (Val #(W64 14595960699862869113))
+  (Let "$v884" (Val #(W64 11054295750520889120))
+  (Let "$v885" (Val #(W64 9122475437414293195))
+  (Let "$v886" (Val #(W64 13817869688151111400))
+  (Let "$v887" (Val #(W64 11403094296767866494))
+  (Let "$v888" (Val #(W64 17272337110188889250))
+  (Let "$v889" (Val #(W64 14253867870959833118))
+  (Let "$v890" (Val #(W64 10795210693868055781))
+  (Let "$v891" (Val #(W64 13520353437777283602))
+  (Let "$v892" (Val #(W64 13494013367335069727))
+  (Let "$v893" (Val #(W64 3065383741939440791))
+  (Let "$v894" (Val #(W64 16867516709168837158))
+  (Let "$v895" (Val #(W64 17666787732706464701))
+  (Let "$v896" (Val #(W64 10542197943230523224))
+  (Let "$v897" (Val #(W64 6430056314514152534))
+  (Let "$v898" (Val #(W64 13177747429038154030))
+  (Let "$v899" (Val #(W64 8037570393142690668))
+  (Let "$v900" (Val #(W64 16472184286297692538))
+  (Let "$v901" (Val #(W64 823590954573587527))
+  (Let "$v902" (Val #(W64 10295115178936057836))
+  (Let "$v903" (Val #(W64 5126430365035880108))
+  (Let "$v904" (Val #(W64 12868893973670072295))
+  (Let "$v905" (Val #(W64 6408037956294850135))
+  (Let "$v906" (Val #(W64 16086117467087590369))
+  (Let "$v907" (Val #(W64 3398361426941174765))
+  (Let "$v908" (Val #(W64 10053823416929743980))
+  (Let "$v909" (Val #(W64 13653190937906703988))
+  (Let "$v910" (Val #(W64 12567279271162179975))
+  (Let "$v911" (Val #(W64 17066488672383379985))
+  (Let "$v912" (Val #(W64 15709099088952724969))
+  (Let "$v913" (Val #(W64 16721424822051837077))
+  (Let "$v914" (Val #(W64 9818186930595453106))
+  (Let "$v915" (Val #(W64 3533361486141316317))
+  (Let "$v916" (Val #(W64 12272733663244316382))
+  (Let "$v917" (Val #(W64 13640073894531421205))
+  (Let "$v918" (Val #(W64 15340917079055395478))
+  (Let "$v919" (Val #(W64 7826720331309500698))
+  (Let "$v920" (Val #(W64 9588073174409622174))
+  (Let "$v921" (Val #(W64 280014188641050032))
+  (Let "$v922" (Val #(W64 11985091468012027717))
+  (Let "$v923" (Val #(W64 9573389772656088348))
+  (Let "$v924" (Val #(W64 14981364335015034646))
+  (Let "$v925" (Val #(W64 16578423234247498339))
+  (Let "$v926" (Val #(W64 9363352709384396654))
+  (Let "$v927" (Val #(W64 5749828502977298558))
+  (Let "$v928" (Val #(W64 11704190886730495817))
+  (Let "$v929" (Val #(W64 16410657665576399005))
+  (Let "$v930" (Val #(W64 14630238608413119772))
+  (Let "$v931" (Val #(W64 6678264026688335045))
+  (Let "$v932" (Val #(W64 18287798260516399715))
+  (Let "$v933" (Val #(W64 8347830033360418806))
+  (Let "$v934" (Val #(W64 11429873912822749822))
+  (Let "$v935" (Val #(W64 2911550761636567802))
+  (Let "$v936" (Val #(W64 14287342391028437277))
+  (Let "$v937" (Val #(W64 12862810488900485560))
+  (Let "$v938" (Val #(W64 17859177988785546597))
+  (Let "$v939" (Val #(W64 2243455055843443238))
+  (Let "$v940" (Val #(W64 11161986242990966623))
+  (Let "$v941" (Val #(W64 3708002419115845976))
+  (Let "$v942" (Val #(W64 13952482803738708279))
+  (Let "$v943" (Val #(W64 23317005467419566))
+  (Let "$v944" (Val #(W64 17440603504673385348))
+  (Let "$v945" (Val #(W64 13864204312116438170))
+  (Let "$v946" (Val #(W64 10900377190420865842))
+  (Let "$v947" (Val #(W64 17888499731927549664))
+  (Let "$v948" (Val #(W64 13625471488026082303))
+  (Let "$v949" (Val #(W64 13137252628054661272))
+  (Let "$v950" (Val #(W64 17031839360032602879))
+  (Let "$v951" (Val #(W64 11809879766640938686))
+  (Let "$v952" (Val #(W64 10644899600020376799))
+  (Let "$v953" (Val #(W64 14298703881791668535))
+  (Let "$v954" (Val #(W64 13306124500025470999))
+  (Let "$v955" (Val #(W64 13261693833812197764))
+  (Let "$v956" (Val #(W64 16632655625031838749))
+  (Let "$v957" (Val #(W64 11965431273837859301))
+  (Let "$v958" (Val #(W64 10395409765644899218))
+  (Let "$v959" (Val #(W64 9784237555362356015))
+  (Let "$v960" (Val #(W64 12994262207056124023))
+  (Let "$v961" (Val #(W64 3006924907348169211))
+  (Let "$v962" (Val #(W64 16242827758820155028))
+  (Let "$v963" (Val #(W64 17593714189467375226))
+  (Let "$v964" (Val #(W64 10151767349262596893))
+  (Let "$v965" (Val #(W64 1772699331562333708))
+  (Let "$v966" (Val #(W64 12689709186578246116))
+  (Let "$v967" (Val #(W64 6827560182880305039))
+  (Let "$v968" (Val #(W64 15862136483222807645))
+  (Let "$v969" (Val #(W64 8534450228600381299))
+  (Let "$v970" (Val #(W64 9913835302014254778))
+  (Let "$v971" (Val #(W64 7639874402088932264))
+  (Let "$v972" (Val #(W64 12392294127517818473))
+  (Let "$v973" (Val #(W64 326470965756389522))
+  (Let "$v974" (Val #(W64 15490367659397273091))
+  (Let "$v975" (Val #(W64 5019774725622874806))
+  (Let "$v976" (Val #(W64 9681479787123295682))
+  (Let "$v977" (Val #(W64 831516194300602802))
+  (Let "$v978" (Val #(W64 12101849733904119602))
+  (Let "$v979" (Val #(W64 10262767279730529310))
+  (Let "$v980" (Val #(W64 15127312167380149503))
+  (Let "$v981" (Val #(W64 3605087062808385830))
+  (Let "$v982" (Val #(W64 9454570104612593439))
+  (Let "$v983" (Val #(W64 9170708441896323000))
+  (Let "$v984" (Val #(W64 11818212630765741799))
+  (Let "$v985" (Val #(W64 6851699533943015846))
+  (Let "$v986" (Val #(W64 14772765788457177249))
+  (Let "$v987" (Val #(W64 3952938399001381903))
+  (Let "$v988" (Val #(W64 9232978617785735780))
+  (Let "$v989" (Val #(W64 13999801545444333449))
+  (Let "$v990" (Val #(W64 11541223272232169725))
+  (Let "$v991" (Val #(W64 17499751931805416812))
+  (Let "$v992" (Val #(W64 14426529090290212157))
+  (Let "$v993" (Val #(W64 8039631859474607303))
+  (Let "$v994" (Val #(W64 18033161362862765196))
+  (Let "$v995" (Val #(W64 14661225842770647033))
+  (Let "$v996" (Val #(W64 11270725851789228247))
+  (Let "$v997" (Val #(W64 18386638188586430203))
+  (Let "$v998" (Val #(W64 14088407314736535309))
+  (Let "$v999" (Val #(W64 18371611717305649850))
+  (Let "$v1000" (Val #(W64 17610509143420669137))
+  (Let "$v1001" (Val #(W64 9129456591349898601))
+  (Let "$v1002" (Val #(W64 11006568214637918210))
+  (Let "$v1003" (Val #(W64 17235125415662156385))
+  (Let "$v1004" (Val #(W64 13758210268297397763))
+  (Let "$v1005" (Val #(W64 12320534732722919674))
+  (Let "$v1006" (Val #(W64 17197762835371747204))
+  (Let "$v1007" (Val #(W64 10788982397476261688))
+  (Let "$v1008" (Val #(W64 10748601772107342002))
+  (Let "$v1009" (Val #(W64 15966486035277439363))
+  (Let "$v1010" (Val #(W64 13435752215134177503))
+  (Let "$v1011" (Val #(W64 10734735507242023396))
+  (Let "$v1012" (Val #(W64 16794690268917721879))
+  (Let "$v1013" (Val #(W64 8806733365625141341))
+  (Let "$v1014" (Val #(W64 10496681418073576174))
+  (Let "$v1015" (Val #(W64 12421737381156795194))
+  (Let "$v1016" (Val #(W64 13120851772591970218))
+  (Let "$v1017" (Val #(W64 6303799689591218185))
+  (Let "$v1018" (Val #(W64 16401064715739962772))
+  (Let "$v1019" (Val #(W64 17103121648843798539))
+  (Let "$v1020" (Val #(W64 10250665447337476733))
+  (Let "$v1021" (Val #(W64 1466078993672598279))
+  (Let "$v1022" (Val #(W64 12813331809171845916))
+  (Let "$v1023" (Val #(W64 6444284760518135752))
+  (Let "$v1024" (Val #(W64 16016664761464807395))
+  (Let "$v1025" (Val #(W64 8055355950647669691))
+  (Let "$v1026" (Val #(W64 10010415475915504622))
+  (Let "$v1027" (Val #(W64 2728754459941099604))
+  (Let "$v1028" (Val #(W64 12513019344894380777))
+  (Let "$v1029" (Val #(W64 12634315111781150314))
+  (Let "$v1030" (Val #(W64 15641274181117975972))
+  (Let "$v1031" (Val #(W64 1957835834444274180))
+  (Let "$v1032" (Val #(W64 9775796363198734982))
+  (Let "$v1033" (Val #(W64 10447019433382447170))
+  (Let "$v1034" (Val #(W64 12219745453998418728))
+  (Let "$v1035" (Val #(W64 3835402254873283155))
+  (Let "$v1036" (Val #(W64 15274681817498023410))
+  (Let "$v1037" (Val #(W64 4794252818591603944))
+  (Let "$v1038" (Val #(W64 9546676135936264631))
+  (Let "$v1039" (Val #(W64 7608094030047140369))
+  (Let "$v1040" (Val #(W64 11933345169920330789))
+  (Let "$v1041" (Val #(W64 4898431519131537557))
+  (Let "$v1042" (Val #(W64 14916681462400413486))
+  (Let "$v1043" (Val #(W64 10734725417341809851))
+  (Let "$v1044" (Val #(W64 9322925914000258429))
+  (Let "$v1045" (Val #(W64 2097517367411243253))
+  (Let "$v1046" (Val #(W64 11653657392500323036))
+  (Let "$v1047" (Val #(W64 7233582727691441970))
+  (Let "$v1048" (Val #(W64 14567071740625403795))
+  (Let "$v1049" (Val #(W64 9041978409614302462))
+  (Let "$v1050" (Val #(W64 18208839675781754744))
+  (Let "$v1051" (Val #(W64 6690786993590490174))
+  (Let "$v1052" (Val #(W64 11380524797363596715))
+  (Let "$v1053" (Val #(W64 4181741870994056359))
+  (Let "$v1054" (Val #(W64 14225655996704495894))
+  (Let "$v1055" (Val #(W64 615491320315182544))
+  (Let "$v1056" (Val #(W64 17782069995880619867))
+  (Let "$v1057" (Val #(W64 9992736187248753989))
+  (Let "$v1058" (Val #(W64 11113793747425387417))
+  (Let "$v1059" (Val #(W64 3939617107816777291))
+  (Let "$v1060" (Val #(W64 13892242184281734271))
+  (Let "$v1061" (Val #(W64 9536207403198359517))
+  (Let "$v1062" (Val #(W64 17365302730352167839))
+  (Let "$v1063" (Val #(W64 7308573235570561493))
+  (Let "$v1064" (Val #(W64 10853314206470104899))
+  (Let "$v1065" (Val #(W64 11485387299872682789))
+  (Let "$v1066" (Val #(W64 13566642758087631124))
+  (Let "$v1067" (Val #(W64 9745048106413465582))
+  (Let "$v1068" (Val #(W64 16958303447609538905))
+  (Let "$v1069" (Val #(W64 12181310133016831978))
+  (Let "$v1070" (Val #(W64 10598939654755961816))
+  (Let "$v1071" (Val #(W64 695789805494438130))
+  (Let "$v1072" (Val #(W64 13248674568444952270))
+  (Let "$v1073" (Val #(W64 869737256868047663))
+  (Let "$v1074" (Val #(W64 16560843210556190337))
+  (Let "$v1075" (Val #(W64 10310543607939835386))
+  (Let "$v1076" (Val #(W64 10350527006597618960))
+  (Let "$v1077" (Val #(W64 17973304801030866876))
+  (Let "$v1078" (Val #(W64 12938158758247023701))
+  (Let "$v1079" (Val #(W64 4019886927579031980))
+  (Let "$v1080" (Val #(W64 16172698447808779626))
+  (Let "$v1081" (Val #(W64 9636544677901177879))
+  (Let "$v1082" (Val #(W64 10107936529880487266))
+  (Let "$v1083" (Val #(W64 10634526442115624078))
+  (Let "$v1084" (Val #(W64 12634920662350609083))
+  (Let "$v1085" (Val #(W64 4069786015789754290))
+  (Let "$v1086" (Val #(W64 15793650827938261354))
+  (Let "$v1087" (Val #(W64 475546501309804958))
+  (Let "$v1088" (Val #(W64 9871031767461413346))
+  (Let "$v1089" (Val #(W64 4908902581746016003))
+  (Let "$v1090" (Val #(W64 12338789709326766682))
+  (Let "$v1091" (Val #(W64 15359500264037295811))
+  (Let "$v1092" (Val #(W64 15423487136658458353))
+  (Let "$v1093" (Val #(W64 9976003293191843956))
+  (Let "$v1094" (Val #(W64 9639679460411536470))
+  (Let "$v1095" (Val #(W64 17764217104313372233))
+  (Let "$v1096" (Val #(W64 12049599325514420588))
+  (Let "$v1097" (Val #(W64 12981899343536939483))
+  (Let "$v1098" (Val #(W64 15061999156893025735))
+  (Let "$v1099" (Val #(W64 16227374179421174354))
+  (Let "$v1100" (Val #(W64 9413749473058141084))
+  (Let "$v1101" (Val #(W64 17059637889779315827))
+  (Let "$v1102" (Val #(W64 11767186841322676356))
+  (Let "$v1103" (Val #(W64 2877803288514593168))
+  (Let "$v1104" (Val #(W64 14708983551653345445))
+  (Let "$v1105" (Val #(W64 3597254110643241460))
+  (Let "$v1106" (Val #(W64 18386229439566681806))
+  (Let "$v1107" (Val #(W64 9108253656731439729))
+  (Let "$v1108" (Val #(W64 11491393399729176129))
+  (Let "$v1109" (Val #(W64 1080972517029761926))
+  (Let "$v1110" (Val #(W64 14364241749661470161))
+  (Let "$v1111" (Val #(W64 5962901664714590312))
+  (Let "$v1112" (Val #(W64 17955302187076837701))
+  (Let "$v1113" (Val #(W64 12065313099320625794))
+  (Let "$v1114" (Val #(W64 11222063866923023563))
+  (Let "$v1115" (Val #(W64 9846663696289085073))
+  (Let "$v1116" (Val #(W64 14027579833653779454))
+  (Let "$v1117" (Val #(W64 7696643601933968437))
+  (Let "$v1118" (Val #(W64 17534474792067224318))
+  (Let "$v1119" (Val #(W64 397432465562684739))
+  (Let "$v1120" (Val #(W64 10959046745042015198))
+  (Let "$v1121" (Val #(W64 14083453346258841674))
+  (Let "$v1122" (Val #(W64 13698808431302518998))
+  (Let "$v1123" (Val #(W64 8380944645968776284))
+  (Let "$v1124" (Val #(W64 17123510539128148748))
+  (Let "$v1125" (Val #(W64 1252808770606194547))
+  (Let "$v1126" (Val #(W64 10702194086955092967))
+  (Let "$v1127" (Val #(W64 10006377518483647400))
+  (Let "$v1128" (Val #(W64 13377742608693866209))
+  (Let "$v1129" (Val #(W64 7896285879677171346))
+  (Let "$v1130" (Val #(W64 16722178260867332761))
+  (Let "$v1131" (Val #(W64 14482043368023852087))
+  (Let "$v1132" (Val #(W64 10451361413042082976))
+  (Let "$v1133" (Val #(W64 2133748077373825698))
+  (Let "$v1134" (Val #(W64 13064201766302603720))
+  (Let "$v1135" (Val #(W64 2667185096717282123))
+  (Let "$v1136" (Val #(W64 16330252207878254650))
+  (Let "$v1137" (Val #(W64 3333981370896602653))
+  (Let "$v1138" (Val #(W64 10206407629923909156))
+  (Let "$v1139" (Val #(W64 6695424375237764562))
+  (Let "$v1140" (Val #(W64 12758009537404886445))
+  (Let "$v1141" (Val #(W64 8369280469047205703))
+  (Let "$v1142" (Val #(W64 15947511921756108056))
+  (Let "$v1143" (Val #(W64 15073286604736395033))
+  (Let "$v1144" (Val #(W64 9967194951097567535))
+  (Let "$v1145" (Val #(W64 9420804127960246895))
+  (Let "$v1146" (Val #(W64 12458993688871959419))
+  (Let "$v1147" (Val #(W64 7164319141522920715))
+  (Let "$v1148" (Val #(W64 15573742111089949274))
+  (Let "$v1149" (Val #(W64 4343712908476262990))
+  (Let "$v1150" (Val #(W64 9733588819431218296))
+  (Let "$v1151" (Val #(W64 7326506586225052273))
+  (Let "$v1152" (Val #(W64 12166986024289022870))
+  (Let "$v1153" (Val #(W64 9158133232781315341))
+  (Let "$v1154" (Val #(W64 15208732530361278588))
+  (Let "$v1155" (Val #(W64 2224294504121868368))
+  (Let "$v1156" (Val #(W64 9505457831475799117))
+  (Let "$v1157" (Val #(W64 10613556101930943538))
+  (Let "$v1158" (Val #(W64 11881822289344748896))
+  (Let "$v1159" (Val #(W64 17878631145841067327))
+  (Let "$v1160" (Val #(W64 14852277861680936121))
+  (Let "$v1161" (Val #(W64 3901544858591782542))
+  (Let "$v1162" (Val #(W64 9282673663550585075))
+  (Let "$v1163" (Val #(W64 13967680582688333849))
+  (Let "$v1164" (Val #(W64 11603342079438231344))
+  (Let "$v1165" (Val #(W64 12847914709933029407))
+  (Let "$v1166" (Val #(W64 14504177599297789180))
+  (Let "$v1167" (Val #(W64 16059893387416286759))
+  (Let "$v1168" (Val #(W64 18130221999122236476))
+  (Let "$v1169" (Val #(W64 1628122660560806833))
+  (Let "$v1170" (Val #(W64 11331388749451397797))
+  (Let "$v1171" (Val #(W64 10240948699705280078))
+  (Let "$v1172" (Val #(W64 14164235936814247246))
+  (Let "$v1173" (Val #(W64 17412871893058988002))
+  (Let "$v1174" (Val #(W64 17705294921017809058))
+  (Let "$v1175" (Val #(W64 12542717829468959195))
+  (Let "$v1176" (Val #(W64 11065809325636130661))
+  (Let "$v1177" (Val #(W64 12450884661845487401))
+  (Let "$v1178" (Val #(W64 13832261657045163327))
+  (Let "$v1179" (Val #(W64 1728547772024695539))
+  (Let "$v1180" (Val #(W64 17290327071306454158))
+  (Let "$v1181" (Val #(W64 15995742770313033136))
+  (Let "$v1182" (Val #(W64 10806454419566533849))
+  (Let "$v1183" (Val #(W64 5385653213018257806))
+  (Let "$v1184" (Val #(W64 13508068024458167311))
+  (Let "$v1185" (Val #(W64 11343752534700210161))
+  (Let "$v1186" (Val #(W64 16885085030572709139))
+  (Let "$v1187" (Val #(W64 9568004649947874797))
+  (Let "$v1188" (Val #(W64 10553178144107943212))
+  (Let "$v1189" (Val #(W64 3674159897003727796))
+  (Let "$v1190" (Val #(W64 13191472680134929015))
+  (Let "$v1191" (Val #(W64 4592699871254659745))
+  (Let "$v1192" (Val #(W64 16489340850168661269))
+  (Let "$v1193" (Val #(W64 1129188820640936778))
+  (Let "$v1194" (Val #(W64 10305838031355413293))
+  (Let "$v1195" (Val #(W64 3011586022114279438))
+  (Let "$v1196" (Val #(W64 12882297539194266616))
+  (Let "$v1197" (Val #(W64 8376168546070237202))
+  (Let "$v1198" (Val #(W64 16102871923992833270))
+  (Let "$v1199" (Val #(W64 10470210682587796502))
+  (Let "$v1200" (Val #(W64 10064294952495520794))
+  (Let "$v1201" (Val #(W64 1932195658189984910))
+  (Let "$v1202" (Val #(W64 12580368690619400992))
+  (Let "$v1203" (Val #(W64 11638616609592256945))
+  (Let "$v1204" (Val #(W64 15725460863274251240))
+  (Let "$v1205" (Val #(W64 14548270761990321182))
+  (Let "$v1206" (Val #(W64 9828413039546407025))
+  (Let "$v1207" (Val #(W64 9092669226243950738))
+  (Let "$v1208" (Val #(W64 12285516299433008781))
+  (Let "$v1209" (Val #(W64 15977522551232326327))
+  (Let "$v1210" (Val #(W64 15356895374291260977))
+  (Let "$v1211" (Val #(W64 6136845133758244197))
+  (Let "$v1212" (Val #(W64 9598059608932038110))
+  (Let "$v1213" (Val #(W64 15364743254667372383))
+  (Let "$v1214" (Val #(W64 11997574511165047638))
+  (Let "$v1215" (Val #(W64 9982557031479439671))
+  (Let "$v1216" (Val #(W64 14996968138956309548))
+  (Let "$v1217" (Val #(W64 3254824252494523781))
+  (Let "$v1218" (Val #(W64 9373105086847693467))
+  (Let "$v1219" (Val #(W64 11257637194663853171))
+  (Let "$v1220" (Val #(W64 11716381358559616834))
+  (Let "$v1221" (Val #(W64 9460360474902428559))
+  (Let "$v1222" (Val #(W64 14645476698199521043))
+  (Let "$v1223" (Val #(W64 2602078556773259891))
+  (Let "$v1224" (Val #(W64 18306845872749401303))
+  (Let "$v1225" (Val #(W64 17087656251248738576))
+  (Let "$v1226" (Val #(W64 11441778670468375814))
+  (Let "$v1227" (Val #(W64 17597314184671543466))
+  (Let "$v1228" (Val #(W64 14302223338085469768))
+  (Let "$v1229" (Val #(W64 12773270693984653525))
+  (Let "$v1230" (Val #(W64 17877779172606837210))
+  (Let "$v1231" (Val #(W64 15966588367480816906))
+  (Let "$v1232" (Val #(W64 11173611982879273256))
+  (Let "$v1233" (Val #(W64 14590803748102898470))
+  (Let "$v1234" (Val #(W64 13967014978599091570))
+  (Let "$v1235" (Val #(W64 18238504685128623088))
+  (Let "$v1236" (Val #(W64 17458768723248864463))
+  (Let "$v1237" (Val #(W64 13574758819556003052))
+  (Let "$v1238" (Val #(W64 10911730452030540289))
+  (Let "$v1239" (Val #(W64 15401753289863583763))
+  (Let "$v1240" (Val #(W64 13639663065038175362))
+  (Let "$v1241" (Val #(W64 5417133557047315992))
+  (Let "$v1242" (Val #(W64 17049578831297719202))
+  (Let "$v1243" (Val #(W64 15994788983163920798))
+  (Let "$v1244" (Val #(W64 10655986769561074501))
+  (Let "$v1245" (Val #(W64 14608429132904838403))
+  (Let "$v1246" (Val #(W64 13319983461951343127))
+  (Let "$v1247" (Val #(W64 4425478360848884291))
+  (Let "$v1248" (Val #(W64 16649979327439178909))
+  (Let "$v1249" (Val #(W64 920161932633717460))
+  (Let "$v1250" (Val #(W64 10406237079649486818))
+  (Let "$v1251" (Val #(W64 2880944217109767365))
+  (Let "$v1252" (Val #(W64 13007796349561858522))
+  (Let "$v1253" (Val #(W64 12824552308241985014))
+  (Let "$v1254" (Val #(W64 16259745436952323153))
+  (Let "$v1255" (Val #(W64 6807318348447705459))
+  (Let "$v1256" (Val #(W64 10162340898095201970))
+  (Let "$v1257" (Val #(W64 15783789013848285672))
+  (Let "$v1258" (Val #(W64 12702926122619002463))
+  (Let "$v1259" (Val #(W64 10506364230455581282))
+  (Let "$v1260" (Val #(W64 15878657653273753079))
+  (Let "$v1261" (Val #(W64 8521269269642088699))
+  (Let "$v1262" (Val #(W64 9924161033296095674))
+  (Let "$v1263" (Val #(W64 12243322321167387293))
+  (Let "$v1264" (Val #(W64 12405201291620119593))
+  (Let "$v1265" (Val #(W64 6080780864604458308))
+  (Let "$v1266" (Val #(W64 15506501614525149491))
+  (Let "$v1267" (Val #(W64 12212662099182960789))
+  (Let "$v1268" (Val #(W64 9691563509078218432))
+  (Let "$v1269" (Val #(W64 5327070802775656541))
+  (Let "$v1270" (Val #(W64 12114454386347773040))
+  (Let "$v1271" (Val #(W64 6658838503469570676))
+  (Let "$v1272" (Val #(W64 15143067982934716300))
+  (Let "$v1273" (Val #(W64 8323548129336963345))
+  (Let "$v1274" (Val #(W64 9464417489334197687))
+  (Let "$v1275" (Val #(W64 14425589617690377899))
+  (Let "$v1276" (Val #(W64 11830521861667747109))
+  (Let "$v1277" (Val #(W64 13420301003685584469))
+  (Let "$v1278" (Val #(W64 14788152327084683887))
+  (Let "$v1279" (Val #(W64 2940318199324816875))
+  (Let "$v1280" (Val #(W64 9242595204427927429))
+  (Let "$v1281" (Val #(W64 8755227902219092403))
+  (Let "$v1282" (Val #(W64 11553244005534909286))
+  (Let "$v1283" (Val #(W64 15555720896201253407))
+  (Let "$v1284" (Val #(W64 14441555006918636608))
+  (Let "$v1285" (Val #(W64 10221279083396790951))
+  (Let "$v1286" (Val #(W64 18051943758648295760))
+  (Let "$v1287" (Val #(W64 12776598854245988689))
+  (Let "$v1288" (Val #(W64 11282464849155184850))
+  (Let "$v1289" (Val #(W64 7985374283903742931))
+  (Let "$v1290" (Val #(W64 14103081061443981063))
+  (Let "$v1291" (Val #(W64 758345818024902856))
+  (Let "$v1292" (Val #(W64 17628851326804976328))
+  (Let "$v1293" (Val #(W64 14782990327813292282))
+  (Let "$v1294" (Val #(W64 11018032079253110205))
+  (Let "$v1295" (Val #(W64 9239368954883307676))
+  (Let "$v1296" (Val #(W64 13772540099066387756))
+  (Let "$v1297" (Val #(W64 16160897212031522499))
+  (Let "$v1298" (Val #(W64 17215675123832984696))
+  (Let "$v1299" (Val #(W64 1754377441329851508))
+  (Let "$v1300" (Val #(W64 10759796952395615435))
+  (Let "$v1301" (Val #(W64 1096485900831157192))
+  (Let "$v1302" (Val #(W64 13449746190494519293))
+  (Let "$v1303" (Val #(W64 15205665431321110202))
+  (Let "$v1304" (Val #(W64 16812182738118149117))
+  (Let "$v1305" (Val #(W64 5172023733869224041))
+  (Let "$v1306" (Val #(W64 10507614211323843198))
+  (Let "$v1307" (Val #(W64 5538357842881958977))
+  (Let "$v1308" (Val #(W64 13134517764154803997))
+  (Let "$v1309" (Val #(W64 16146319340457224530))
+  (Let "$v1310" (Val #(W64 16418147205193504997))
+  (Let "$v1311" (Val #(W64 6347841120289366950))
+  (Let "$v1312" (Val #(W64 10261342003245940623))
+  (Let "$v1313" (Val #(W64 6273243709394548296))
+  (Let "$v1314" (Val #(W64 12826677504057425779))
+  (Let "$v1315" (Val #(W64 3229868618315797466))
+  (Let "$v1316" (Val #(W64 16033346880071782223))
+  (Let "$v1317" (Val #(W64 17872393828176910545))
+  (Let "$v1318" (Val #(W64 10020841800044863889))
+  (Let "$v1319" (Val #(W64 18087775170251650946))
+  (Let "$v1320" (Val #(W64 12526052250056079862))
+  (Let "$v1321" (Val #(W64 8774660907532399971))
+  (Let "$v1322" (Val #(W64 15657565312570099828))
+  (Let "$v1323" (Val #(W64 1744954097560724156))
+  (Let "$v1324" (Val #(W64 9785978320356312392))
+  (Let "$v1325" (Val #(W64 10313968347830228405))
+  (Let "$v1326" (Val #(W64 12232472900445390490))
+  (Let "$v1327" (Val #(W64 12892460434787785506))
+  (Let "$v1328" (Val #(W64 15290591125556738113))
+  (Let "$v1329" (Val #(W64 6892203506629956075))
+  (Let "$v1330" (Val #(W64 9556619453472961320))
+  (Let "$v1331" (Val #(W64 15836842237712192307))
+  (Let "$v1332" (Val #(W64 11945774316841201651))
+  (Let "$v1333" (Val #(W64 1349308723430688768))
+  (Let "$v1334" (Val #(W64 14932217896051502063))
+  (Let "$v1335" (Val #(W64 15521693959570524672))
+  (Let "$v1336" (Val #(W64 9332636185032188789))
+  (Let "$v1337" (Val #(W64 16618587752372659776))
+  (Let "$v1338" (Val #(W64 11665795231290235987))
+  (Let "$v1339" (Val #(W64 6938176635183661008))
+  (Let "$v1340" (Val #(W64 14582244039112794984))
+  (Let "$v1341" (Val #(W64 4061034775552188356))
+  (Let "$v1342" (Val #(W64 18227805048890993730))
+  (Let "$v1343" (Val #(W64 5076293469440235445))
+  (Let "$v1344" (Val #(W64 11392378155556871081))
+  (Let "$v1345" (Val #(W64 7784369436827535057))
+  (Let "$v1346" (Val #(W64 14240472694446088851))
+  (Let "$v1347" (Val #(W64 14342147814461806725))
+  (Let "$v1348" (Val #(W64 17800590868057611064))
+  (Let "$v1349" (Val #(W64 13315998749649870503))
+  (Let "$v1350" (Val #(W64 11125369292536006915))
+  (Let "$v1351" (Val #(W64 8322499218531169064))
+  (Let "$v1352" (Val #(W64 13906711615670008644))
+  (Let "$v1353" (Val #(W64 5791438004736573426))
+  (Let "$v1354" (Val #(W64 17383389519587510805))
+  (Let "$v1355" (Val #(W64 7239297505920716783))
+  (Let "$v1356" (Val #(W64 10864618449742194253))
+  (Let "$v1357" (Val #(W64 6830403950414141941))
+  (Let "$v1358" (Val #(W64 13580773062177742816))
+  (Let "$v1359" (Val #(W64 13149690956445065330))
+  (Let "$v1360" (Val #(W64 16975966327722178520))
+  (Let "$v1361" (Val #(W64 16437113695556331663))
+  (Let "$v1362" (Val #(W64 10609978954826361575))
+  (Let "$v1363" (Val #(W64 10273196059722707289))
+  (Let "$v1364" (Val #(W64 13262473693532951969))
+  (Let "$v1365" (Val #(W64 8229809056225996208))
+  (Let "$v1366" (Val #(W64 16578092116916189961))
+  (Let "$v1367" (Val #(W64 14898947338709883164))
+  (Let "$v1368" (Val #(W64 10361307573072618726))
+  (Let "$v1369" (Val #(W64 2394313059052595121))
+  (Let "$v1370" (Val #(W64 12951634466340773407))
+  (Let "$v1371" (Val #(W64 12216263360670519709))
+  (Let "$v1372" (Val #(W64 16189543082925966759))
+  (Let "$v1373" (Val #(W64 10658643182410761733))
+  (Let "$v1374" (Val #(W64 10118464426828729224))
+  (Let "$v1375" (Val #(W64 13579181016647807939))
+  (Let "$v1376" (Val #(W64 12648080533535911530))
+  (Let "$v1377" (Val #(W64 16973976270809759924))
+  (Let "$v1378" (Val #(W64 15810100666919889413))
+  (Let "$v1379" (Val #(W64 11994098301657424097))
+  (Let "$v1380" (Val #(W64 9881312916824930883))
+  (Let "$v1381" (Val #(W64 9802154447749584012))
+  (Let "$v1382" (Val #(W64 12351641146031163604))
+  (Let "$v1383" (Val #(W64 7641007041259592112))
+  (Let "$v1384" (Val #(W64 15439551432538954505))
+  (Let "$v1385" (Val #(W64 9551258801574490140))
+  (Let "$v1386" (Val #(W64 9649719645336846565))
+  (Let "$v1387" (Val #(W64 17498751797052526097))
+  (Let "$v1388" (Val #(W64 12062149556671058207))
+  (Let "$v1389" (Val #(W64 8038381691033493909))
+  (Let "$v1390" (Val #(W64 15077686945838822759))
+  (Let "$v1391" (Val #(W64 5436291095364479483))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 696 uint128.ty)))) (LiteralValue [(KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v3")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v4"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v5")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v6"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v7")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v8"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v9")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v10"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v11")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v12"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v13")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v14"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v15")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v16"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v17")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v18"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v19")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v20"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v21")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v22"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v23")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v24"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v25")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v26"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v27")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v28"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v29")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v30"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v31")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v32"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v33")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v34"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v35")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v36"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v37")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v38"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v39")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v40"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v41")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v42"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v43")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v44"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v45")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v46"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v47")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v48"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v49")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v50"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v51")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v52"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v53")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v54"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v55")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v56"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v57")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v58"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v59")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v60"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v61")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v62"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v63")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v64"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v65")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v66"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v67")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v68"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v69")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v70"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v71")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v72"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v73")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v74"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v75")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v76"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v77")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v78"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v79")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v80"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v81")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v82"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v83")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v84"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v85")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v86"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v87")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v88"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v89")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v90"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v91")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v92"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v93")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v94"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v95")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v96"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v97")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v98"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v99")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v100"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v101")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v102"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v103")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v104"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v105")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v106"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v107")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v108"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v109")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v110"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v111")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v112"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v113")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v114"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v115")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v116"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v117")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v118"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v119")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v120"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v121")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v122"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v123")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v124"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v125")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v126"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v127")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v128"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v129")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v130"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v131")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v132"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v133")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v134"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v135")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v136"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v137")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v138"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v139")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v140"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v141")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v142"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v143")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v144"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v145")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v146"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v147")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v148"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v149")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v150"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v151")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v152"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v153")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v154"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v155")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v156"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v157")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v158"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v159")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v160"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v161")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v162"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v163")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v164"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v165")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v166"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v167")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v168"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v169")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v170"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v171")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v172"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v173")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v174"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v175")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v176"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v177")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v178"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v179")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v180"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v181")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v182"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v183")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v184"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v185")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v186"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v187")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v188"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v189")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v190"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v191")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v192"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v193")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v194"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v195")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v196"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v197")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v198"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v199")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v200"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v201")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v202"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v203")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v204"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v205")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v206"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v207")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v208"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v209")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v210"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v211")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v212"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v213")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v214"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v215")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v216"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v217")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v218"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v219")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v220"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v221")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v222"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v223")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v224"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v225")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v226"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v227")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v228"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v229")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v230"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v231")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v232"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v233")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v234"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v235")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v236"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v237")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v238"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v239")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v240"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v241")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v242"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v243")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v244"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v245")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v246"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v247")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v248"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v249")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v250"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v251")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v252"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v253")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v254"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v255")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v256"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v257")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v258"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v259")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v260"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v261")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v262"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v263")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v264"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v265")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v266"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v267")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v268"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v269")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v270"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v271")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v272"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v273")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v274"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v275")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v276"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v277")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v278"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v279")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v280"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v281")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v282"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v283")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v284"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v285")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v286"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v287")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v288"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v289")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v290"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v291")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v292"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v293")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v294"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v295")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v296"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v297")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v298"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v299")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v300"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v301")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v302"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v303")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v304"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v305")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v306"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v307")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v308"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v309")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v310"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v311")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v312"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v313")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v314"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v315")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v316"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v317")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v318"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v319")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v320"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v321")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v322"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v323")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v324"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v325")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v326"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v327")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v328"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v329")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v330"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v331")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v332"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v333")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v334"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v335")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v336"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v337")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v338"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v339")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v340"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v341")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v342"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v343")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v344"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v345")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v346"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v347")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v348"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v349")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v350"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v351")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v352"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v353")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v354"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v355")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v356"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v357")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v358"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v359")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v360"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v361")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v362"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v363")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v364"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v365")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v366"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v367")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v368"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v369")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v370"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v371")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v372"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v373")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v374"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v375")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v376"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v377")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v378"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v379")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v380"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v381")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v382"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v383")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v384"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v385")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v386"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v387")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v388"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v389")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v390"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v391")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v392"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v393")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v394"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v395")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v396"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v397")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v398"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v399")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v400"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v401")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v402"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v403")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v404"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v405")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v406"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v407")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v408"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v409")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v410"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v411")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v412"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v413")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v414"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v415")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v416"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v417")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v418"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v419")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v420"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v421")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v422"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v423")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v424"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v425")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v426"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v427")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v428"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v429")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v430"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v431")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v432"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v433")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v434"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v435")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v436"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v437")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v438"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v439")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v440"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v441")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v442"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v443")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v444"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v445")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v446"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v447")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v448"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v449")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v450"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v451")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v452"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v453")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v454"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v455")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v456"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v457")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v458"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v459")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v460"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v461")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v462"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v463")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v464"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v465")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v466"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v467")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v468"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v469")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v470"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v471")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v472"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v473")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v474"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v475")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v476"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v477")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v478"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v479")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v480"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v481")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v482"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v483")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v484"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v485")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v486"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v487")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v488"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v489")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v490"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v491")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v492"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v493")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v494"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v495")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v496"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v497")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v498"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v499")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v500"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v501")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v502"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v503")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v504"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v505")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v506"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v507")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v508"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v509")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v510"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v511")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v512"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v513")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v514"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v515")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v516"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v517")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v518"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v519")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v520"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v521")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v522"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v523")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v524"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v525")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v526"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v527")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v528"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v529")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v530"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v531")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v532"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v533")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v534"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v535")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v536"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v537")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v538"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v539")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v540"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v541")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v542"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v543")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v544"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v545")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v546"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v547")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v548"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v549")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v550"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v551")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v552"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v553")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v554"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v555")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v556"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v557")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v558"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v559")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v560"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v561")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v562"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v563")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v564"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v565")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v566"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v567")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v568"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v569")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v570"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v571")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v572"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v573")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v574"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v575")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v576"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v577")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v578"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v579")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v580"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v581")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v582"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v583")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v584"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v585")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v586"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v587")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v588"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v589")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v590"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v591")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v592"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v593")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v594"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v595")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v596"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v597")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v598"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v599")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v600"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v601")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v602"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v603")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v604"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v605")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v606"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v607")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v608"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v609")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v610"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v611")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v612"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v613")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v614"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v615")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v616"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v617")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v618"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v619")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v620"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v621")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v622"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v623")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v624"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v625")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v626"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v627")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v628"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v629")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v630"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v631")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v632"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v633")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v634"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v635")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v636"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v637")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v638"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v639")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v640"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v641")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v642"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v643")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v644"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v645")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v646"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v647")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v648"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v649")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v650"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v651")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v652"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v653")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v654"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v655")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v656"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v657")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v658"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v659")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v660"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v661")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v662"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v663")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v664"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v665")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v666"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v667")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v668"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v669")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v670"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v671")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v672"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v673")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v674"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v675")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v676"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v677")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v678"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v679")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v680"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v681")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v682"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v683")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v684"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v685")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v686"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v687")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v688"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v689")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v690"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v691")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v692"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v693")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v694"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v695")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v696"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v697")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v698"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v699")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v700"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v701")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v702"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v703")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v704"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v705")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v706"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v707")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v708"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v709")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v710"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v711")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v712"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v713")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v714"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v715")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v716"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v717")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v718"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v719")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v720"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v721")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v722"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v723")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v724"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v725")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v726"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v727")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v728"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v729")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v730"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v731")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v732"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v733")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v734"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v735")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v736"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v737")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v738"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v739")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v740"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v741")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v742"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v743")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v744"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v745")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v746"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v747")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v748"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v749")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v750"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v751")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v752"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v753")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v754"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v755")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v756"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v757")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v758"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v759")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v760"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v761")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v762"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v763")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v764"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v765")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v766"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v767")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v768"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v769")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v770"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v771")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v772"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v773")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v774"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v775")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v776"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v777")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v778"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v779")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v780"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v781")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v782"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v783")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v784"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v785")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v786"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v787")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v788"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v789")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v790"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v791")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v792"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v793")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v794"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v795")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v796"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v797")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v798"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v799")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v800"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v801")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v802"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v803")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v804"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v805")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v806"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v807")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v808"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v809")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v810"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v811")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v812"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v813")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v814"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v815")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v816"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v817")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v818"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v819")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v820"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v821")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v822"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v823")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v824"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v825")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v826"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v827")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v828"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v829")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v830"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v831")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v832"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v833")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v834"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v835")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v836"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v837")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v838"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v839")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v840"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v841")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v842"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v843")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v844"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v845")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v846"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v847")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v848"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v849")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v850"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v851")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v852"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v853")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v854"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v855")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v856"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v857")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v858"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v859")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v860"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v861")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v862"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v863")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v864"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v865")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v866"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v867")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v868"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v869")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v870"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v871")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v872"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v873")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v874"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v875")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v876"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v877")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v878"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v879")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v880"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v881")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v882"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v883")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v884"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v885")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v886"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v887")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v888"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v889")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v890"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v891")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v892"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v893")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v894"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v895")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v896"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v897")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v898"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v899")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v900"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v901")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v902"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v903")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v904"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v905")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v906"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v907")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v908"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v909")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v910"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v911")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v912"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v913")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v914"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v915")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v916"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v917")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v918"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v919")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v920"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v921")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v922"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v923")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v924"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v925")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v926"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v927")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v928"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v929")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v930"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v931")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v932"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v933")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v934"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v935")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v936"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v937")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v938"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v939")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v940"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v941")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v942"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v943")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v944"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v945")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v946"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v947")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v948"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v949")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v950"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v951")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v952"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v953")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v954"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v955")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v956"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v957")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v958"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v959")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v960"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v961")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v962"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v963")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v964"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v965")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v966"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v967")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v968"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v969")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v970"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v971")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v972"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v973")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v974"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v975")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v976"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v977")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v978"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v979")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v980"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v981")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v982"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v983")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v984"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v985")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v986"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v987")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v988"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v989")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v990"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v991")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v992"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v993")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v994"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v995")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v996"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v997")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v998"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v999")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1000"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1001")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1002"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1003")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1004"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1005")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1006"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1007")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1008"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1009")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1010"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1011")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1012"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1013")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1014"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1015")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1016"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1017")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1018"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1019")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1020"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1021")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1022"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1023")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1024"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1025")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1026"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1027")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1028"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1029")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1030"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1031")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1032"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1033")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1034"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1035")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1036"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1037")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1038"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1039")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1040"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1041")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1042"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1043")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1044"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1045")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1046"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1047")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1048"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1049")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1050"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1051")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1052"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1053")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1054"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1055")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1056"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1057")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1058"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1059")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1060"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1061")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1062"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1063")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1064"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1065")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1066"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1067")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1068"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1069")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1070"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1071")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1072"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1073")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1074"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1075")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1076"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1077")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1078"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1079")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1080"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1081")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1082"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1083")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1084"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1085")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1086"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1087")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1088"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1089")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1090"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1091")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1092"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1093")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1094"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1095")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1096"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1097")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1098"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1099")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1100"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1101")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1102"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1103")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1104"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1105")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1106"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1107")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1108"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1109")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1110"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1111")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1112"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1113")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1114"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1115")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1116"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1117")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1118"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1119")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1120"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1121")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1122"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1123")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1124"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1125")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1126"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1127")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1128"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1129")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1130"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1131")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1132"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1133")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1134"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1135")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1136"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1137")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1138"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1139")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1140"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1141")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1142"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1143")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1144"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1145")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1146"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1147")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1148"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1149")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1150"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1151")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1152"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1153")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1154"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1155")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1156"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1157")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1158"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1159")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1160"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1161")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1162"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1163")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1164"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1165")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1166"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1167")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1168"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1169")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1170"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1171")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1172"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1173")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1174"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1175")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1176"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1177")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1178"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1179")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1180"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1181")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1182"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1183")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1184"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1185")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1186"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1187")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1188"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1189")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1190"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1191")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1192"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1193")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1194"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1195")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1196"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1197")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1198"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1199")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1200"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1201")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1202"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1203")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1204"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1205")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1206"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1207")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1208"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1209")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1210"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1211")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1212"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1213")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1214"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1215")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1216"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1217")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1218"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1219")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1220"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1221")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1222"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1223")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1224"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1225")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1226"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1227")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1228"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1229")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1230"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1231")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1232"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1233")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1234"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1235")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1236"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1237")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1238"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1239")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1240"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1241")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1242"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1243")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1244"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1245")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1246"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1247")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1248"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1249")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1250"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1251")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1252"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1253")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1254"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1255")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1256"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1257")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1258"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1259")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1260"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1261")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1262"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1263")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1264"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1265")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1266"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1267")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1268"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1269")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1270"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1271")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1272"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1273")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1274"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1275")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1276"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1277")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1278"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1279")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1280"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1281")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1282"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1283")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1284"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1285")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1286"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1287")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1288"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1289")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1290"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1291")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1292"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1293")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1294"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1295")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1296"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1297")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1298"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1299")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1300"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1301")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1302"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1303")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1304"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1305")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1306"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1307")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1308"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1309")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1310"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1311")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1312"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1313")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1314"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1315")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1316"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1317")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1318"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1319")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1320"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1321")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1322"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1323")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1324"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1325")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1326"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1327")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1328"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1329")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1330"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1331")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1332"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1333")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1334"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1335")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1336"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1337")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1338"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1339")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1340"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1341")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1342"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1343")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1344"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1345")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1346"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1347")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1348"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1349")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1350"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1351")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1352"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1353")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1354"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1355")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1356"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1357")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1358"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1359")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1360"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1361")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1362"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1363")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1364"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1365")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1366"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1367")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1368"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1369")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1370"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1371")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1372"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1373")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1374"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1375")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1376"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1377")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1378"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1379")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1380"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1381")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1382"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1383")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1384"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1385")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1386"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1387")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1388"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1389")))])), (KeyedElement none (ElementLiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v1390"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1391")))]))]))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64))))) (Pair (App (Val (GoInstruction (GlobalVarAddr div5Tab))) (Val #())) (Var "$r0")))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 696 uint128.ty)))) (Pair (App (Val (GoInstruction (GlobalVarAddr pow10Tab))) (Val #())) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64))))) (Pair (App (Val (GoInstruction (GlobalVarAddr div5Tab))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 20 go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr uint64pow10))) (Val #())) (Var "$r0"))))))))
   (App (Val doExecute)
@@ -2047,7 +7458,9 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc uint64pow10 (go.GoType.ArrayType 20 go.uint64))) (Val #()))))))
   (App (Val doExecute)
-  (App (Val (go.GlobalAlloc div5Tab (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64)))) (Val #()))))))))
+  (App (Val (go.GlobalAlloc div5Tab (go.GoType.ArrayType 22 (go.GoType.ArrayType 2 go.uint64)))) (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc pow10Tab (go.GoType.ArrayType 696 uint128.ty))) (Val #()))))))))
 
 abbrev Error [GooseExts] : Type := w64
 
@@ -2111,6 +7524,11 @@ class decimal.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   set_trunc : ∀ (x : decimal) (y : Bool), go.IsGoStepPureDetTagged under (StructFieldSet decimal.underlying go!"trunc") (PairV #x #y) (Val #(({ x with trunc' := y } : decimal)))
   method_set : go.MethodSetIs decimal.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType decimal.ty) [(go!"Assign", (some (go.signature.Signature [go.uint64] false []))), (go!"Round", (some (go.signature.Signature [go.int] false []))), (go!"RoundDown", (some (go.signature.Signature [go.int] false []))), (go!"RoundUp", (some (go.signature.Signature [go.int] false []))), (go!"RoundedInteger", (some (go.signature.Signature [] false [go.uint64]))), (go!"Shift", (some (go.signature.Signature [go.int] false []))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"internal/strconv.floatBits", (some (go.signature.Signature [(go.GoType.PointerType floatInfo.ty)] false [go.uint64, go.bool]))), (go!"internal/strconv.set", (some (go.signature.Signature [go.string] false [go.bool])))]
+  ptr_Assign_unfold : MethodUnfold (go.GoType.PointerType decimal.ty) go!"Assign" decimal.Assign.impl
+  ptr_Round_unfold : MethodUnfold (go.GoType.PointerType decimal.ty) go!"Round" decimal.Round.impl
+  ptr_RoundDown_unfold : MethodUnfold (go.GoType.PointerType decimal.ty) go!"RoundDown" decimal.RoundDown.impl
+  ptr_RoundUp_unfold : MethodUnfold (go.GoType.PointerType decimal.ty) go!"RoundUp" decimal.RoundUp.impl
+  ptr_Shift_unfold : MethodUnfold (go.GoType.PointerType decimal.ty) go!"Shift" decimal.Shift.impl
 
 attribute [instance] decimal.TypeAssumptions.type_repr
   decimal.TypeAssumptions.underlying
@@ -2126,6 +7544,11 @@ attribute [instance] decimal.TypeAssumptions.type_repr
   decimal.TypeAssumptions.set_trunc
   decimal.TypeAssumptions.method_set
   decimal.TypeAssumptions.ptr_method_set
+  decimal.TypeAssumptions.ptr_Assign_unfold
+  decimal.TypeAssumptions.ptr_Round_unfold
+  decimal.TypeAssumptions.ptr_RoundDown_unfold
+  decimal.TypeAssumptions.ptr_RoundUp_unfold
+  decimal.TypeAssumptions.ptr_Shift_unfold
 
 structure leftCheat [GooseExts] where
   mk ::
@@ -2317,13 +7740,64 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ParseInt_unfold : FuncUnfold ParseInt [] ParseInt.impl
   Atoi_unfold : FuncUnfold Atoi [] Atoi.impl
   underscoreOK_unfold : FuncUnfold underscoreOK [] underscoreOK.impl
+  trim_unfold : FuncUnfold trim [] trim.impl
+  rightShift_unfold : FuncUnfold rightShift [] rightShift.impl
+  prefixIsLessThan_unfold : FuncUnfold prefixIsLessThan [] prefixIsLessThan.impl
+  leftShift_unfold : FuncUnfold leftShift [] leftShift.impl
+  shouldRoundUp_unfold : FuncUnfold shouldRoundUp [] shouldRoundUp.impl
+  float64bits_unfold : FuncUnfold float64bits [] float64bits.impl
+  float32bits_unfold : FuncUnfold float32bits [] float32bits.impl
+  AppendFloat_unfold : FuncUnfold AppendFloat [] AppendFloat.impl
+  genericFtoa_unfold : FuncUnfold genericFtoa [] genericFtoa.impl
+  bigFtoa_unfold : FuncUnfold bigFtoa [] bigFtoa.impl
+  formatDigits_unfold : FuncUnfold formatDigits [] formatDigits.impl
+  roundShortest_unfold : FuncUnfold roundShortest [] roundShortest.impl
+  fmtE_unfold : FuncUnfold fmtE [] fmtE.impl
+  fmtF_unfold : FuncUnfold fmtF [] fmtF.impl
+  fmtB_unfold : FuncUnfold fmtB [] fmtB.impl
+  fmtX_unfold : FuncUnfold fmtX [] fmtX.impl
+  dboxFtoa_unfold : FuncUnfold dboxFtoa [] dboxFtoa.impl
+  dboxFtoa64_unfold : FuncUnfold dboxFtoa64 [] dboxFtoa64.impl
+  dboxFtoa32_unfold : FuncUnfold dboxFtoa32 [] dboxFtoa32.impl
+  dboxDigits_unfold : FuncUnfold dboxDigits [] dboxDigits.impl
+  uadd128_unfold : FuncUnfold uadd128 [] uadd128.impl
+  umul64_unfold : FuncUnfold umul64 [] umul64.impl
+  umul96Upper64_unfold : FuncUnfold umul96Upper64 [] umul96Upper64.impl
+  umul96Lower64_unfold : FuncUnfold umul96Lower64 [] umul96Lower64.impl
+  umul128Upper64_unfold : FuncUnfold umul128Upper64 [] umul128Upper64.impl
+  umul192Upper128_unfold : FuncUnfold umul192Upper128 [] umul192Upper128.impl
+  umul192Lower128_unfold : FuncUnfold umul192Lower128 [] umul192Lower128.impl
+  dboxMulPow64_unfold : FuncUnfold dboxMulPow64 [] dboxMulPow64.impl
+  dboxMulPow32_unfold : FuncUnfold dboxMulPow32 [] dboxMulPow32.impl
+  dboxParity64_unfold : FuncUnfold dboxParity64 [] dboxParity64.impl
+  dboxParity32_unfold : FuncUnfold dboxParity32 [] dboxParity32.impl
+  dboxDelta64_unfold : FuncUnfold dboxDelta64 [] dboxDelta64.impl
+  dboxDelta32_unfold : FuncUnfold dboxDelta32 [] dboxDelta32.impl
+  mulLog10_2MinusLog10_4Over3_unfold : FuncUnfold mulLog10_2MinusLog10_4Over3 [] mulLog10_2MinusLog10_4Over3.impl
+  dboxRange64_unfold : FuncUnfold dboxRange64 [] dboxRange64.impl
+  dboxRange32_unfold : FuncUnfold dboxRange32 [] dboxRange32.impl
+  dboxRoundUp64_unfold : FuncUnfold dboxRoundUp64 [] dboxRoundUp64.impl
+  dboxRoundUp32_unfold : FuncUnfold dboxRoundUp32 [] dboxRoundUp32.impl
+  dboxPow64_unfold : FuncUnfold dboxPow64 [] dboxPow64.impl
+  dboxPow32_unfold : FuncUnfold dboxPow32 [] dboxPow32.impl
+  fixedFtoa_unfold : FuncUnfold fixedFtoa [] fixedFtoa.impl
   FormatUint_unfold : FuncUnfold FormatUint [] FormatUint.impl
   FormatInt_unfold : FuncUnfold FormatInt [] FormatInt.impl
   Itoa_unfold : FuncUnfold Itoa [] Itoa.impl
+  AppendInt_unfold : FuncUnfold AppendInt [] AppendInt.impl
+  AppendUint_unfold : FuncUnfold AppendUint [] AppendUint.impl
   formatBits_unfold : FuncUnfold formatBits [] formatBits.impl
   isPowerOfTwo_unfold : FuncUnfold isPowerOfTwo [] isPowerOfTwo.impl
   small_unfold : FuncUnfold small [] small.impl
   formatBase10_unfold : FuncUnfold formatBase10 [] formatBase10.impl
+  umul128_unfold : FuncUnfold umul128 [] umul128.impl
+  umul192_unfold : FuncUnfold umul192 [] umul192.impl
+  pow10_unfold : FuncUnfold pow10 [] pow10.impl
+  mulLog10_2_unfold : FuncUnfold mulLog10_2 [] mulLog10_2.impl
+  mulLog2_10_unfold : FuncUnfold mulLog2_10 [] mulLog2_10.impl
+  bool2uint_unfold : FuncUnfold bool2uint [] bool2uint.impl
+  divisiblePow5_unfold : FuncUnfold divisiblePow5 [] divisiblePow5.impl
+  trimZeros_unfold : FuncUnfold trimZeros [] trimZeros.impl
   import_bits_Assumption : _root_.Perennial.math.bits.Assumptions
 
 attribute [instance] Assumptions.Error_instance
@@ -2339,13 +7813,64 @@ attribute [instance] Assumptions.Error_instance
   Assumptions.ParseInt_unfold
   Assumptions.Atoi_unfold
   Assumptions.underscoreOK_unfold
+  Assumptions.trim_unfold
+  Assumptions.rightShift_unfold
+  Assumptions.prefixIsLessThan_unfold
+  Assumptions.leftShift_unfold
+  Assumptions.shouldRoundUp_unfold
+  Assumptions.float64bits_unfold
+  Assumptions.float32bits_unfold
+  Assumptions.AppendFloat_unfold
+  Assumptions.genericFtoa_unfold
+  Assumptions.bigFtoa_unfold
+  Assumptions.formatDigits_unfold
+  Assumptions.roundShortest_unfold
+  Assumptions.fmtE_unfold
+  Assumptions.fmtF_unfold
+  Assumptions.fmtB_unfold
+  Assumptions.fmtX_unfold
+  Assumptions.dboxFtoa_unfold
+  Assumptions.dboxFtoa64_unfold
+  Assumptions.dboxFtoa32_unfold
+  Assumptions.dboxDigits_unfold
+  Assumptions.uadd128_unfold
+  Assumptions.umul64_unfold
+  Assumptions.umul96Upper64_unfold
+  Assumptions.umul96Lower64_unfold
+  Assumptions.umul128Upper64_unfold
+  Assumptions.umul192Upper128_unfold
+  Assumptions.umul192Lower128_unfold
+  Assumptions.dboxMulPow64_unfold
+  Assumptions.dboxMulPow32_unfold
+  Assumptions.dboxParity64_unfold
+  Assumptions.dboxParity32_unfold
+  Assumptions.dboxDelta64_unfold
+  Assumptions.dboxDelta32_unfold
+  Assumptions.mulLog10_2MinusLog10_4Over3_unfold
+  Assumptions.dboxRange64_unfold
+  Assumptions.dboxRange32_unfold
+  Assumptions.dboxRoundUp64_unfold
+  Assumptions.dboxRoundUp32_unfold
+  Assumptions.dboxPow64_unfold
+  Assumptions.dboxPow32_unfold
+  Assumptions.fixedFtoa_unfold
   Assumptions.FormatUint_unfold
   Assumptions.FormatInt_unfold
   Assumptions.Itoa_unfold
+  Assumptions.AppendInt_unfold
+  Assumptions.AppendUint_unfold
   Assumptions.formatBits_unfold
   Assumptions.isPowerOfTwo_unfold
   Assumptions.small_unfold
   Assumptions.formatBase10_unfold
+  Assumptions.umul128_unfold
+  Assumptions.umul192_unfold
+  Assumptions.pow10_unfold
+  Assumptions.mulLog10_2_unfold
+  Assumptions.mulLog2_10_unfold
+  Assumptions.bool2uint_unfold
+  Assumptions.divisiblePow5_unfold
+  Assumptions.trimZeros_unfold
   Assumptions.import_bits_Assumption
 
 end internal.strconv

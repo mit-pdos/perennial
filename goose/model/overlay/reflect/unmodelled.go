@@ -330,16 +330,6 @@ func TypeFor[T any]() Type {
 	panic("unreachable")
 }
 
-func PtrTo(t Type) Type {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func PointerTo(t Type) Type {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) Implements(u Type) bool {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -386,16 +376,6 @@ func ArrayOf(length int, elem Type) Type {
 }
 
 // value.go
-
-func (v Value) Addr() Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Bool() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
 
 func (v Value) Bytes() []byte {
 	gomodel.Stuck()
@@ -457,16 +437,6 @@ func (v Value) CanFloat() bool {
 }
 
 func (v Value) Float() float64 {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) CanInt() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Int() int64 {
 	gomodel.Stuck()
 	panic("unreachable")
 }
@@ -590,11 +560,6 @@ func (v Value) Slice3(i, j, k int) Value {
 	panic("unreachable")
 }
 
-func (v Value) String() string {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) TryRecv() (x Value, ok bool) {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -605,22 +570,7 @@ func (v Value) TrySend(x Value) bool {
 	panic("unreachable")
 }
 
-func (v Value) CanUint() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Uint() uint64 {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) UnsafeAddr() uintptr {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) UnsafePointer() unsafe.Pointer {
 	gomodel.Stuck()
 	panic("unreachable")
 }
@@ -651,11 +601,6 @@ func (v Value) Clear() {
 }
 
 func AppendSlice(s, t Value) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func Copy(dst, src Value) int {
 	gomodel.Stuck()
 	panic("unreachable")
 }

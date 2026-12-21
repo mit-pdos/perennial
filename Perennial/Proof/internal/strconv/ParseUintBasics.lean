@@ -59,8 +59,8 @@ def parseUint (s : GoString) (base bitSize : Nat) : ParseRes :=
 theorem parseDigits_cons_ok {base maxVal : Nat} {c : w8} {cs : GoString} {n d : Nat}
     (hd : digitVal c = some d) (hb : d < base) (hm : n * base + d ≤ maxVal) :
     parseDigits base maxVal (c :: cs) n = parseDigits base maxVal cs (n * base + d) := by
-  simp only [parseDigits, hd, if_neg (show ¬ base ≤ d by omega),
-    if_neg (show ¬ maxVal < n * base + d by omega)]
+  simp only [parseDigits, hd, ite_eq_right (show ¬ base ≤ d by omega),
+    ite_eq_right (show ¬ maxVal < n * base + d by omega)]
 
 theorem parseDigits_cons_none {base maxVal : Nat} {c : w8} {cs : GoString} {n : Nat}
     (hd : digitVal c = none) : parseDigits base maxVal (c :: cs) n = .errSyntax := by
@@ -68,16 +68,16 @@ theorem parseDigits_cons_none {base maxVal : Nat} {c : w8} {cs : GoString} {n : 
 
 theorem parseDigits_cons_ge {base maxVal : Nat} {c : w8} {cs : GoString} {n d : Nat}
     (hd : digitVal c = some d) (hb : base ≤ d) : parseDigits base maxVal (c :: cs) n = .errSyntax := by
-  simp only [parseDigits, hd, if_pos hb]
+  simp only [parseDigits, hd, ite_eq_left hb]
 
 theorem parseDigits_cons_range {base maxVal : Nat} {c : w8} {cs : GoString} {n d : Nat}
     (hd : digitVal c = some d) (hb : d < base) (hm : maxVal < n * base + d) :
     parseDigits base maxVal (c :: cs) n = .errRange := by
-  simp only [parseDigits, hd, if_neg (show ¬ base ≤ d by omega), if_pos hm]
+  simp only [parseDigits, hd, ite_eq_right (show ¬ base ≤ d by omega), ite_eq_left hm]
 
 theorem parseUint_of_ne {s : GoString} (hs : s ≠ []) (base bitSize : Nat) :
     parseUint s base bitSize = parseDigits base (2 ^ effBitSize bitSize - 1) s 0 := by
-  simp only [parseUint, if_neg hs]
+  simp only [parseUint, ite_eq_right hs]
 
 /-- A string of digits below the base parses to its value when that value fits. -/
 theorem parseDigits_append_ok {base maxVal : Nat} (p q : GoString) (n : Nat) :
@@ -94,10 +94,10 @@ theorem parseDigits_append_ok {base maxVal : Nat} (p q : GoString) (n : Nat) :
     | some d =>
       simp only
       by_cases h1 : base ≤ d
-      · simp only [if_pos h1]
+      · simp only [ite_eq_left h1]
       · by_cases h2 : maxVal < n * base + d
-        · simp only [if_neg h1, if_pos h2]
-        · simp only [if_neg h1, if_neg h2]; exact ih _
+        · simp only [ite_eq_right h1, ite_eq_left h2]
+        · simp only [ite_eq_right h1, ite_eq_right h2]; exact ih _
 
 /-- `1 << bs - 1` in `uint64`, for a bit size between 1 and 64 (`1 << 64` is 0 in Go). -/
 theorem maxVal_eq (bs : w64) (h1 : 1 ≤ sint.Z bs) (h2 : sint.Z bs ≤ 64) :

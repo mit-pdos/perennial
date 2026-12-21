@@ -49,7 +49,7 @@ theorem internal.reflectlite.directlyAssignable.wp_proof
   · have hneq : go.PointerType T ≠ go.PointerType V := by simpa using hTV
     try unfold go.tok
     try wp_auto
-    try rw [if_neg hneq]
+    try rw [ite_eq_right hneq]
     try wp_auto
     wp_apply wp_TypeKind kT null hkT
     try rw [internal.reflectlite.kind_w8 hkT]
@@ -76,7 +76,7 @@ theorem internal.reflectlite.directlyAssignable.wp_proof
         rw [hUT, hUV]
         try unfold go.tok
         have hneq : go.PointerType uT ≠ go.PointerType uV := by simpa using huu
-        try rw [if_neg hneq]
+        try rw [ite_eq_right hneq]
         try wp_auto
         simp only [hTV, decide_false]
         iapply HΦ
@@ -109,7 +109,7 @@ theorem internal.reflectlite.directlyAssignable.wp_proof
           rw [hUT, hUV]
           try unfold go.tok
           have hneq : go.PointerType uT ≠ go.PointerType uV := by simpa using huu
-          try rw [if_neg hneq]
+          try rw [ite_eq_right hneq]
           try wp_auto
           simp only [hTV, decide_false]
           iapply HΦ

@@ -36,7 +36,10 @@ def layoutModelledNames : List GoString := [
   go!"reflect.SelectCase",
   go!"reflect.Value",
   go!"reflect.rtype",
+  go!"sync.Map",
   go!"sync.copyChecker",
+  go!"sync.mapEntry",
+  go!"sync.mapRoot",
   go!"sync.poolModel"
 ]
 

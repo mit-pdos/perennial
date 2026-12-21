@@ -83,7 +83,7 @@ theorem sync.poolModelOf.wp_proof
       wp_auto
       wp_for_post
       iframe
-    · simp only [if_neg hs', decide_eq_false hs']
+    · simp only [ite_eq_right hs', decide_eq_false hs']
       imod Hclose $$ [Hlocal Hs'] with _
       · inext; iexists s'; iframe
       imodintro

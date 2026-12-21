@@ -295,7 +295,7 @@ theorem auxStepF_int (g tail : GoString) (w : Nat)
     · have h0 : c = W8 48 := by
         apply Classical.byContradiction; intro h0
         simp only [parseIntVerb] at h
-        rw [if_neg hdv, if_neg h0] at h
+        rw [ite_eq_right hdv, ite_eq_right h0] at h
         cases h
       subst h0
       intro L hL
@@ -311,7 +311,7 @@ theorem auxStepF_int (g tail : GoString) (w : Nat)
           intro hds h
           simp only at h hds
           by_cases hcond : (d :: rest).length < f.length ∧ d = W8 100 ∧ w' ≤ 1000000
-          · rw [if_pos hcond] at h
+          · rw [ite_eq_left hcond] at h
             simp only [Option.some.injEq, Prod.mk.injEq] at h
             obtain ⟨-, hrest⟩ := h
             obtain ⟨-, rfl, -⟩ := hcond
@@ -331,7 +331,7 @@ theorem auxStepF_int (g tail : GoString) (w : Nat)
                 simp only [Option.map_eq_map, Option.map_some, Option.some.injEq] at hL
                 subst hL
                 exact ⟨_, L', rfl, by decide, by decide, rfl⟩
-          · rw [if_neg hcond] at h; cases h
+          · rw [ite_eq_right hcond] at h; cases h
 
 theorem auxStepF_hex (g tail : GoString) (upper : Bool) (w : Nat)
     (h : parseHexVerb g = some (upper, w, tail)) : AuxStepF g tail := by
@@ -360,7 +360,7 @@ theorem auxStepF_hex (g tail : GoString) (upper : Bool) (w : Nat)
           intro hds h
           simp only at h hds
           by_cases hcond : (d :: rest).length < f.length ∧ (d = W8 120 ∨ d = W8 88) ∧ w' ≤ 1000000
-          · rw [if_pos hcond] at h
+          · rw [ite_eq_left hcond] at h
             simp only [Option.some.injEq, Prod.mk.injEq] at h
             obtain ⟨-, -, hrest⟩ := h
             obtain ⟨-, hd, -⟩ := hcond
@@ -381,7 +381,7 @@ theorem auxStepF_hex (g tail : GoString) (upper : Bool) (w : Nat)
                 simp only [Option.map_eq_map, Option.map_some, Option.some.injEq] at hL
                 subst hL
                 refine ⟨_, L', rfl, ?_, ?_, rfl⟩ <;> (rcases hd with rfl | rfl <;> decide)
-          · rw [if_neg hcond] at h; cases h
+          · rw [ite_eq_right hcond] at h; cases h
 
 theorem auxStep_hex (format : GoString) (i next : Nat) (upper : Bool) (w : Nat)
     (h : parseHexVerb (format.drop (i + 1)) = some (upper, w, format.drop next)) :

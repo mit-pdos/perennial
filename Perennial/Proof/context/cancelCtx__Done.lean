@@ -51,6 +51,7 @@ theorem context.cancelCtx.Done.wp_proof
   | none =>
     dsimp only [doneAny]
     wp_auto
+    icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     unfold cancelCtxLockInv
     icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩

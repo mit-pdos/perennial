@@ -40,10 +40,13 @@ theorem sync.initialize'.wp_proof
   iframe Hown
   iintro Hown
   wp_auto
+  -- the pool lists `oldPools` and `allPools` (`poolCleanup`'s, never called by the model)
+  wp_apply wp_GlobalAlloc (V := GoSlice) _ _ as Hold
+  wp_apply wp_GlobalAlloc (V := GoSlice) _ _ as Hall
   wp_apply wp_synctest_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #Hsynctest⟩
   wp_apply wp_race_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #Hrace⟩
-  wp_apply wp_gomodel_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
-  wp_apply wp_isync_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hisync⟩
+  wp_apply wp_isync_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #Hisync⟩
+  wp_apply wp_gomodel_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #Hgomodel⟩
   wp_apply wp_atomic_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #Hatomic⟩
   -- init.0 (`runtime_registerPoolCleanup(poolCleanup)`) and init.1
   -- (`runtime_notifyListCheck(unsafe.Sizeof(n))`): the models' bodies only allocate their parameters

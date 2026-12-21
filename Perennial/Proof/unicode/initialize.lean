@@ -161,6 +161,65 @@ theorem unicode.initialize'.wp_proof :
     (go.GoType.SliceType unicode.CaseRange.ty)
   iintro HR
   wp_pure
+  wp_apply wp_GlobalAlloc (V := Loc) unicode.White_Space
+    (go.GoType.PointerType unicode.RangeTable.ty) as HW
+  wp_apply wp_GlobalAlloc (V := Loc) unicode._White_Space
+    (go.GoType.PointerType unicode.RangeTable.ty) as HW_
+  -- `_White_Space`'s literal, and `White_Space = _White_Space`
+  wp_bind (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType _))))
+    (Val (LiteralValueV _)))
+  iapply wp_slice_literal_size (V := unicode.Range16) (t := unicode.Range16.ty) 7
+    unicode.whiteSpaceVal _ (by rfl)
+  iapply (unicode.wp_array_lit_lits 7 unicode.Range16.ty
+    (unicode.whiteSpaceTab.map fun t => unicode.r16Lit #t.1 #t.2.1 #t.2.2)
+    unicode.whiteSpaceVal _ (by rfl) (by rfl) (by rfl) (by decide) ?_)
+  · intro j h1 h2 Ψ
+    have e1 : unicode.whiteSpaceVal[j] =
+        unicode.Range16.mk (unicode.whiteSpaceTab[j]'(by simpa using h1)).1
+          (unicode.whiteSpaceTab[j]'(by simpa using h1)).2.1
+          (unicode.whiteSpaceTab[j]'(by simpa using h1)).2.2 := by
+      simp only [unicode.whiteSpaceVal, List.getElem_map]
+    have h := unicode.wp_r16Lit (unicode.whiteSpaceTab[j]'(by simpa using h1)).1
+      (unicode.whiteSpaceTab[j]'(by simpa using h1)).2.1
+      (unicode.whiteSpaceTab[j]'(by simpa using h1)).2.2 Ψ
+    rw [← e1] at h
+    simp only [List.getElem_map]
+    exact h
+  isplitr
+  · ipureintro
+    rfl
+  iintro %slW ⟨HslW, -⟩
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_alloc_auto
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_store
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_load
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_pure
+  wp_store
+  wp_pure
   wp_pure
   wp_pure
   wp_pure
@@ -236,6 +295,10 @@ theorem unicode.initialize'.wp_proof :
   ipersist HR
   ipersist HR_
   ipersist HslR
+  ipersist HW
+  ipersist HW_
+  ipersist «$r0»
+  ipersist HslW
   imodintro
   isplitr
   · ipureintro; exact isPanic_intoVal ()
@@ -252,7 +315,9 @@ theorem unicode.initialize'.wp_proof :
   · iexists _; iframe HO HslO
   isplitl []
   · iexists _; iframe HR HslR
+  isplitl []
   · iexists _; iframe HR_ HslR
+  · iexists _, _; iframe HW HW_ «$r0» HslW
 
 end proof
 

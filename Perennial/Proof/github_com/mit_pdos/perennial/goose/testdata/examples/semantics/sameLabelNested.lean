@@ -80,7 +80,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.sameLabe
               · have h2 : uint.Z i = 2 := by word
                 have h3 : uint.Z (i + W64 1) = 3 := by word
                 have hn : uint.Z n = 106 := by rw [Hi.2, h2]; decide
-                rw [h3]; simp only [show ¬ ((3:Int) ≤ 1) by decide, if_false]; word
+                rw [h3]; simp only [show ¬ ((3:Int) ≤ 1) by decide, ite_false]; word
         · wp_for_post
           wp_for_post
           iframe

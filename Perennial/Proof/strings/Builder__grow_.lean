@@ -45,7 +45,7 @@ theorem strings.Builder.grow.wp_proof
       omega
     omega
   try wp_auto
-  rw [if_pos ⟨by decide, by word, by omega⟩]
+  rw [ite_eq_left ⟨by decide, by word, by omega⟩]
   icases ownSlice_slice_with_cap (W64 0) buf.len nb bs ⟨by decide, by word, hlen⟩
     $$ [$Hnb $Hnbcap] with ⟨-, Hnew, Hnewcap⟩
   wp_auto

@@ -164,6 +164,12 @@ def fpLit (v0 v1 : val) : List keyed_element :=
   [KeyedElement none (ElementExpression go.uint16 (Val v0)),
    KeyedElement none (ElementExpression go.uint16 (Val v1))]
 
+/-- The fields of a `Range16` literal (`Lo`, `Hi`, `Stride`), as `_White_Space`'s literal has them. -/
+def r16Lit (v0 v1 v2 : val) : List keyed_element :=
+  [KeyedElement none (ElementExpression go.uint16 (Val v0)),
+   KeyedElement none (ElementExpression go.uint16 (Val v1)),
+   KeyedElement none (ElementExpression go.uint16 (Val v2))]
+
 end defs
 
 /-! The names of a run's bound variables (`$v0`, …, `$v983` for `_CaseRanges`) are distinct
@@ -309,6 +315,17 @@ theorem wp_fpLit [GooseSemantics] [sem : go.Semantics] [package_sem : unicode.As
         {{ Ψ }} := by
   iintro H
   unfold fpLit
+  wp_auto
+  iexact H
+
+omit [GooseSemantics] in
+theorem wp_r16Lit [GooseSemantics] [sem : go.Semantics] [package_sem : unicode.Assumptions]
+    (lo hi st : w16) (Ψ : val → IProp GF) :
+    Ψ #(Range16.mk lo hi st) ⊢
+      WP (App (Val (GoInstruction (CompositeLiteral Range16.ty))) (LiteralValue (r16Lit #lo #hi #st)))
+        {{ Ψ }} := by
+  iintro H
+  unfold r16Lit
   wp_auto
   iexact H
 

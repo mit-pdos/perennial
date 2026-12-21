@@ -1172,7 +1172,7 @@ theorem mapSeq_snoc (start : Nat) (l : List V) (v : V) :
 
 theorem mapSeq_cons_disjoint (start : Nat) (l : List V) :
     mapSeq (start + 1) l !! start = none := by
-  rw [lookup_map_seq, if_neg (by omega)]
+  rw [lookup_map_seq, ite_eq_right (by omega)]
 
 end GMap
 

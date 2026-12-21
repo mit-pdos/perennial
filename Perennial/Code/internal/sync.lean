@@ -2,6 +2,8 @@
 module
 
 public import Perennial.Code.sync.atomic
+public import Perennial.Code.«unsafe»
+public import Perennial.Code.internal.race
 public import Perennial.Code.internal.gomodel
 public import Perennial.Golang.Defn
 
@@ -79,13 +81,17 @@ opaque nChildrenMask [GooseExts] [GoGlobalContext] : val
 @[reducible] noncomputable def mutexLocked [GooseExts] [GoGlobalContext] : val :=
   #(1 : Int)
 
-opaque mutexWoken [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def mutexWoken [GooseExts] [GoGlobalContext] : val :=
+  #(2 : Int)
 
-opaque mutexStarving [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def mutexStarving [GooseExts] [GoGlobalContext] : val :=
+  #(4 : Int)
 
-opaque mutexWaiterShift [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def mutexWaiterShift [GooseExts] [GoGlobalContext] : val :=
+  #(3 : Int)
 
-opaque starvationThresholdNs [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def starvationThresholdNs [GooseExts] [GoGlobalContext] : val :=
+  #(mkRat (1000000 : Int) 1)
 
 noncomputable def newIndirectNode [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/sync.newIndirectNode"
@@ -117,67 +123,77 @@ noncomputable def throw [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def fatal [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/sync.fatal"
 
-/-- MODEL: Go's Lock is a compare-and-swap of state from 0 to mutexLocked, and
-    on failure lockSlow, which spins and parks on the runtime's semaphore
-    (runtime_SemacquireMutex, runtime_canSpin, runtime_doSpin,
-    runtime_nanotime, all without a Go body) and records waiters, wakeups and
-    starvation in state, read with plain loads that race with the
-    compare-and-swaps. Goose translates lockSlow, but the hooks have no body and
-    the racy reads are outside what the sequentially consistent semantics
-    models; and the protocol in state is shared with TryLock and Unlock, so
-    they are replaced together. The model keeps state at 0 (unlocked) or
-    mutexLocked and spins on the fast path's compare-and-swap until it
-    succeeds: Lock returns exactly when it takes the mutex, as in Go; a
-    spinning model goroutine where Go's parks is a schedule with the same
-    results (the model has no fairness and no starvation mode, which only
-    order waiters). A goroutine that never gets the mutex spins forever where
-    Go's parks forever: spinning for parking is partial correctness, and Go's
-    deadlock detector (a global deadlock becomes the fatal throw "all
-    goroutines are asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
+noncomputable def racyState [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/sync.racyState"
 
-    go: mutex.go:30:17 -/
+/-- Lock locks m.
+
+    See package [sync.Mutex] documentation.
+
+    go: mutex.go:61:17 -/
 noncomputable def Mutex.Lock.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
   (Seq (App (Val exceptionDo)
   (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
-  (App (App (App (Val doFor) (Lam BAnon
-  (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
-  (Let "$a1" (Val #(W32 0))
-  (Let "$a2" (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked))
-  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))) (Lam BAnon
-  (App (Val doExecute)
-  (Val #()))))
-  (Lam BAnon
-  (Val #())))))
-  (Val #()))))
-
-/-- MODEL: Go's TryLock returns false if state is locked or starving, or if its
-    compare-and-swap of state to locked loses to a concurrent change, else
-    true. The model's state has no starvation bit and no waiters, so where Go
-    fails on an unlocked mutex (starvation mode, or a waiter changing state),
-    the model fails by an arbitrary choice (gomodel.Choose); otherwise it is the
-    compare-and-swap of 0 to mutexLocked. It thus returns false in every case
-    Go does, and true only when it took the mutex, as in Go.
-
-    go: mutex.go:42:17 -/
-noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV "m"
-  (Lam BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"lockSlow"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))) (Val #())))))
+  (If (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
   (Let "$a1" (Val #(W32 0))
   (Let "$a2" (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked))
   (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val #false))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Mutex.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.race.Acquire []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Val #()))))
+
+/-- MODEL: Go's TryLock, verbatim but for its racy read of m.state (REFERENCE:
+    below), which is racyState: an arbitrary int32 includes every value the read
+    can return (the file comment).
+
+    TryLock tries to lock m and reports whether it succeeded.
+
+    See package [sync.Mutex] documentation.
+
+    go: mutex.go:103:17 -/
+noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve racyState []))) (Val #())) (Var "$a0")))
+  (Let "old" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val #false))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Mutex.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.race.Acquire []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int32))) (Var "old"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoOr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
   (Let "$r0" (Val #false)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -186,37 +202,456 @@ noncomputable def Mutex.TryLock.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
   (App (Val doExecute)
   (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 5)))) (Val #(W32 0))))))
+  (Let "$r0" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- MODEL: Go's Unlock subtracts mutexLocked from state and, if waiters remain,
-    wakes one (unlockSlow, through runtime_Semrelease); on an unlocked mutex it
-    calls fatal("sync: unlock of unlocked mutex"). The model's state has no
-    waiters (a spinning Lock sees the 0), so Unlock is the compare-and-swap of
-    mutexLocked to 0, and fatal where it fails, that is where the mutex is not
-    locked.
+/-- MODEL: Go's lockSlow, verbatim but for its four racy reads of m.state
+    (REFERENCE: below): three are racyState, an arbitrary int32, which includes
+    every value they can return; the one after runtime_SemacquireMutex is an
+    atomic load, which returns what that read returns on linux/amd64 (the file
+    comment).
 
-    go: mutex.go:55:17 -/
+    go: mutex.go:127:17 -/
+noncomputable def Mutex.lockSlow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam BAnon
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (Let "waitStartTime" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Let "$r0" (Val #false)
+  (Let "starving" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "awoke" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (Let "iter" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve racyState []))) (Val #())) (Var "$a0")))
+  (Let "old" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val #false))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Mutex.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.race.Acquire []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int32))) (Var "old"))
+  (Let "new" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int32))) (Var "old"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int32))) (Var "new"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "waitStartTime")) (Val #(W64 0)))))
+  (Let "queueLifo" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "starving")) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int64))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int64))) (Pair (App (App (Val (GoInstruction (FuncResolve runtime_nanotime []))) (Val #())) (Val #())) (App (Val (GoInstruction (GoLoad go.int64))) (Var "waitStartTime")))) (App (Val (GoInstruction (Convert go.untypedFloat go.int64))) (Val starvationThresholdNs)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadInt32 []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 0))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "iter") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "awoke") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexStarving)))) (Val #(W32 0))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W32 (-7)))
+  (Let "delta" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doBreak) (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int32))) (Var "delta"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.AddInt32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))))))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "starving"))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val mutexWaiterShift)))) (Val #(W32 1)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "delta") (App (Val (GoInstruction (GoOp GoSub go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "delta")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexStarving)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "delta") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 3)))) (Val #(W32 0))))) (Val #true) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val mutexWaiterShift)))) (Val #(W32 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val #(go!"sync: inconsistent mutex state"))
+  (App (App (Val (GoInstruction (FuncResolve throw []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "starving") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"sema"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "queueLifo"))
+  (Let "$a2" (Val #(W64 2))
+  (App (App (App (App (Val (GoInstruction (FuncResolve runtime_SemacquireMutex []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (Var "waitStartTime")) (Val #(W64 0)))))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve runtime_nanotime []))) (Val #())) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "waitStartTime") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "queueLifo") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 5)))) (Val #(W32 0)))))
+  (App (Val doBreak) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve racyState []))) (Val #())) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "awoke"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (App (Val (GoInstruction (GoOp GoBitClear go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexWoken)))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexWoken)))) (Val #(W32 0)))))
+  (App (Val doExecute)
+  (Let "$a0" (Val #(go!"sync: inconsistent mutex state"))
+  (App (App (Val (GoInstruction (FuncResolve throw []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "starving")) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked)))) (Val #(W32 0))))) (Val #false))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (App (Val (GoInstruction (GoOp GoOr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexStarving)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 5)))) (Val #(W32 0))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (App (Val (GoInstruction (GoOp GoPlus go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (Val #(W32 8)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexStarving)))) (Val #(W32 0)))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (App (Val (GoInstruction (GoOp GoOr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked)))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (Var "$r0")))))))))
+  (If (If (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 5)))) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked)))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "iter"))
+  (App (App (Val (GoInstruction (FuncResolve runtime_canSpin []))) (Val #())) (Var "$a0"))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve racyState []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doContinue) (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "iter") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "iter")) (Val #(W64 1))))))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve runtime_doSpin []))) (Val #())) (Val #()))))))
+  (If (If (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "awoke"))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexWoken)))) (Val #(W32 0)))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val mutexWaiterShift)))) (Val #(W32 0))))) (Val #false)) (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int32))) (Var "old"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoOr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexWoken))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))) (Val #false))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "awoke") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "iter") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "awoke") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "starving") (Var "$r0"))))))))))
+  (Val #()))))
+
+/-- Unlock unlocks m.
+
+    See package [sync.Mutex] documentation.
+
+    go: mutex.go:187:17 -/
 noncomputable def Mutex.Unlock.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
   (Seq (App (Val exceptionDo)
   (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
-  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
-  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked))
-  (Let "$a2" (Val #(W32 0))
-  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2"))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val mutexLocked)))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.AddInt32 []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "new" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (Val #(W32 0))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.int32))) (Var "new"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Mutex.ty) go!"unlockSlow"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (Val #false))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int32))) (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert (go.GoType.PointerType Mutex.ty) «unsafe».Pointer))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.race.Release []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (Var "$r0"))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Val #()))))
+
+/-- MODEL: Go's unlockSlow, verbatim but for its racy read of m.state
+    (REFERENCE: below), which is racyState: an arbitrary int32 includes every
+    value the read can return (the file comment).
+
+    go: mutex.go:219:17 -/
+noncomputable def Mutex.unlockSlow.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Lam "new"
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (Let "new" (App (Val (GoInstruction (GoAlloc go.int32))) (Var "new"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexStarving)))) (Val #(W32 0)))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int32))) (Var "new"))
+  (Let "old" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoOr go.int32))) (Pair (App (Val (GoInstruction (GoOp GoSub go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 8)))) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexWoken))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val (GoInstruction (FuncResolve racyState []))) (Val #())) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int32))) (Var "old"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.int32))) (Var "new"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapInt32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"sema"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (Val #false)
+  (Let "$a2" (Val #(W64 2))
+  (App (App (App (App (Val (GoInstruction (FuncResolve runtime_Semrelease []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "new") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val mutexWaiterShift)))) (Val #(W32 0)))) (Val #true) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "old")) (Val #(W32 7)))) (Val #(W32 0)))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "old") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"sema"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (Let "$a1" (Val #true)
+  (Let "$a2" (Val #(W64 2))
+  (App (App (App (App (Val (GoInstruction (FuncResolve runtime_Semrelease []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int32))) (Pair (App (Val (GoInstruction (GoOp GoAnd go.int32))) (Pair (App (Val (GoInstruction (GoOp GoPlus go.int32))) (Pair (App (Val (GoInstruction (GoLoad go.int32))) (Var "new")) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked)))) (App (Val (GoInstruction (Convert go.untypedInt go.int32))) (Val mutexLocked)))) (Val #(W32 0)))))
   (App (Val doExecute)
   (Let "$a0" (Val #(go!"sync: unlock of unlocked mutex"))
   (App (App (Val (GoInstruction (FuncResolve fatal []))) (Val #())) (Var "$a0"))))
   (App (Val doExecute)
-  (Val #())))))
+  (Val #())))))))
   (Val #()))))
+
+/-- MODEL: Go's runtime_SemacquireMutex (runtime/sema.go, semacquire1) waits
+    until *s > 0 and decrements it, trying first
+
+    	func cansemacquire(addr *uint32) bool {
+    		for {
+    			v := atomic.Load(addr)
+    			if v == 0 {
+    				return false
+    			}
+    			if atomic.Cas(addr, v, v-1) {
+    				return true
+    			}
+    		}
+    	}
+
+    and, while that fails, parking on a queue that runtime_Semrelease wakes (at
+    its head if lifo). The model is cansemacquire's loop, retried until it
+    succeeds (the same as sync's model of runtime_Semacquire): it returns
+    exactly when it has decremented a positive *s, as Go's does; a model
+    goroutine spinning where Go's parks is a schedule with the same results (the
+    queue and lifo only order the waiters; skipframes only selects profiled
+    stack frames). A goroutine that never acquires spins forever where Go's
+    parks forever: spinning for parking is partial correctness, and Go's
+    deadlock detector (a global deadlock becomes the fatal throw "all goroutines
+    are asleep") is not modelled (docs/KNOWN_LIMITATIONS.md).
+
+    go: runtime.go:39:6 -/
+noncomputable def runtime_SemacquireMutex.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "lifo"
+  (Lam "skipframes"
+  (Seq (App (Val exceptionDo)
+  (Let "skipframes" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skipframes"))
+  (Let "lifo" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "lifo"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (App (Val doFor) (Lam BAnon
+  (Val #true))) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadUint32 []))) (Val #())) (Var "$a0")))
+  (Let "v" (App (Val (GoInstruction (GoAlloc go.uint32))) (App (Val (GoInstruction (GoZeroVal go.uint32))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v"))
+  (Let "$a2" (App (Val (GoInstruction (GoOp GoSub go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v")) (Val #(W32 1))))
+  (App (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.CompareAndSwapUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (Var "v")) (Val #(W32 0)))))
+  (App (Val doContinue) (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint32))) (Pair (Var "v") (Var "$r0")))))))))
+  (Lam BAnon
+  (Val #())))))))
+  (Val #())))))
+
+/-- MODEL: Go's runtime_Semrelease (semrelease1) atomically increments *s and
+    wakes a waiter if there is one; with handoff, it passes the count to the
+    first waiter directly (the waiter decrements it before any other goroutine
+    can) and yields to it. The model's waiters spin, so it is the increment:
+    any spinning acquirer may take the count, which includes Go's run where the
+    first waiter takes it.
+
+    go: runtime.go:57:6 -/
+noncomputable def runtime_Semrelease.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "handoff"
+  (Lam "skipframes"
+  (Seq (App (Val exceptionDo)
+  (Let "skipframes" (App (Val (GoInstruction (GoAlloc go.int))) (Var "skipframes"))
+  (Let "handoff" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "handoff"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint32)))) (Var "s"))
+  (Let "$a1" (Val #(W32 1))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.AddUint32 []))) (Val #())) (Var "$a0")) (Var "$a1")))))))))
+  (Val #())))))
+
+/-- MODEL: Go's runtime_canSpin (runtime/proc.go, sync_runtime_canSpin) reports
+    whether spinning makes sense: false after 4 iterations, on one CPU, with
+    GOMAXPROCS at most the number of idle and spinning Ps plus one, or with a
+    non-empty local run queue. It reads scheduler state the model does not
+    track, so its result is arbitrary (gomodel.Choose), which includes Go's.
+
+    go: runtime.go:66:6 -/
+noncomputable def runtime_canSpin.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "i"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (Var "i"))
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- MODEL: Go's runtime_doSpin (sync_runtime_doSpin) runs procyield(30): PAUSE
+    instructions, with no effect on memory. The model does nothing.
+
+    go: runtime.go:72:6 -/
+noncomputable def runtime_doSpin.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Val #())))
+  (Val #())))
+
+/-- MODEL: Go's runtime_nanotime is the runtime's monotonic clock. Mutex uses it
+    only to decide when a waiter has waited 1ms and switches the mutex to
+    starvation mode. The model is an arbitrary int64 (gomodel.ChooseUint64),
+    which includes every value Go's clock reads (the model does not keep the
+    clock monotonic: fewer guarantees than Go's, never more).
+
+    go: runtime.go:80:6 -/
+noncomputable def runtime_nanotime.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int64))) (App (Val (GoInstruction (GoZeroVal go.int64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.int64))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.int64))) (Var "$res0")))))
+
+/-- MODEL: Go's throw (a runtime push linkname, no Go body) prints the message
+    and a stack trace and ends the program with exit status 2 (a fatal error),
+    and recover cannot catch it. The model ends the process (gomodel.Exit), as
+    Go's does. The reference implementation reaches it on arbitrary values of
+    its racy reads (mutex.go), runs that Go does not have and that end here.
+
+    go: runtime.go:89:6 -/
+noncomputable def throw.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (Val #(W64 2))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Exit []))) (Val #())) (Var "$a0")))))
+  (Val #())))
 
 /-- MODEL: Go's fatal (a runtime push linkname, no Go body) prints the message
     and ends the program, and recover cannot catch it. The model has no
     behaviour there (gomodel.Stuck): a verified program never calls it.
 
-    go: mutex.go:64:6 -/
+    go: runtime.go:96:6 -/
 noncomputable def fatal.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Seq (App (Val exceptionDo)
@@ -224,8 +659,39 @@ noncomputable def fatal.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))
   (Val #())))
 
+/-- REFERENCE: racyState is the value of a racy plain read of m.state: an
+    arbitrary int32 (gomodel.ChooseUint64, truncated), which includes every
+    value the Go memory model lets the read return (see the file's comment). In
+    Go (gomodel's body: 0) it is the current value, read atomically, so that the
+    overlay's tests run the real algorithm.
+
+    go: mutex.go:89:6 -/
+noncomputable def racyState.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "m"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int32))) (App (Val (GoInstruction (GoZeroVal go.int32))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType Mutex.ty)))) (Var "m"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (StructFieldRef Mutex.ty go!"state"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Mutex.ty)))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.sync.atomic.LoadInt32 []))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.int32))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int32))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.int32))) (Var "$res0")))))
+
 noncomputable instance info' : PkgInfo pkg_id.internal.sync where
-  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.internal.gomodel]
+  pkgImportedPkgs := [pkg_id.sync.atomic, pkg_id.«unsafe», pkg_id.internal.race, pkg_id.internal.gomodel]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -234,8 +700,14 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val (package.init pkg_id.internal.sync)) (Lam BAnon
   (App (Val exceptionDo)
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (App (Val _root_.Perennial.sync.atomic.initialize') (Val #())))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.«unsafe».initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.race.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))))
 
@@ -387,6 +859,8 @@ class Mutex.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   ptr_Lock_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"Lock" Mutex.Lock.impl
   ptr_TryLock_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"TryLock" Mutex.TryLock.impl
   ptr_Unlock_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"Unlock" Mutex.Unlock.impl
+  ptr_lockSlow_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"lockSlow" Mutex.lockSlow.impl
+  ptr_unlockSlow_unfold : MethodUnfold (go.GoType.PointerType Mutex.ty) go!"unlockSlow" Mutex.unlockSlow.impl
 
 attribute [instance] Mutex.TypeAssumptions.type_repr
   Mutex.TypeAssumptions.underlying
@@ -399,6 +873,8 @@ attribute [instance] Mutex.TypeAssumptions.type_repr
   Mutex.TypeAssumptions.ptr_Lock_unfold
   Mutex.TypeAssumptions.ptr_TryLock_unfold
   Mutex.TypeAssumptions.ptr_Unlock_unfold
+  Mutex.TypeAssumptions.ptr_lockSlow_unfold
+  Mutex.TypeAssumptions.ptr_unlockSlow_unfold
 
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   HashTrieMap_instance : HashTrieMap.TypeAssumptions
@@ -408,8 +884,17 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   entry_instance : entry.TypeAssumptions
   node_instance : node.TypeAssumptions
   Mutex_instance : Mutex.TypeAssumptions
+  runtime_SemacquireMutex_unfold : FuncUnfold runtime_SemacquireMutex [] runtime_SemacquireMutex.impl
+  runtime_Semrelease_unfold : FuncUnfold runtime_Semrelease [] runtime_Semrelease.impl
+  runtime_canSpin_unfold : FuncUnfold runtime_canSpin [] runtime_canSpin.impl
+  runtime_doSpin_unfold : FuncUnfold runtime_doSpin [] runtime_doSpin.impl
+  runtime_nanotime_unfold : FuncUnfold runtime_nanotime [] runtime_nanotime.impl
+  throw_unfold : FuncUnfold throw [] throw.impl
   fatal_unfold : FuncUnfold fatal [] fatal.impl
+  racyState_unfold : FuncUnfold racyState [] racyState.impl
   import_atomic_Assumption : _root_.Perennial.sync.atomic.Assumptions
+  import_unsafe_Assumption : _root_.Perennial.«unsafe».Assumptions
+  import_race_Assumption : _root_.Perennial.internal.race.Assumptions
   import_gomodel_Assumption : _root_.Perennial.internal.gomodel.Assumptions
 
 attribute [instance] Assumptions.HashTrieMap_instance
@@ -419,8 +904,17 @@ attribute [instance] Assumptions.HashTrieMap_instance
   Assumptions.entry_instance
   Assumptions.node_instance
   Assumptions.Mutex_instance
+  Assumptions.runtime_SemacquireMutex_unfold
+  Assumptions.runtime_Semrelease_unfold
+  Assumptions.runtime_canSpin_unfold
+  Assumptions.runtime_doSpin_unfold
+  Assumptions.runtime_nanotime_unfold
+  Assumptions.throw_unfold
   Assumptions.fatal_unfold
+  Assumptions.racyState_unfold
   Assumptions.import_atomic_Assumption
+  Assumptions.import_unsafe_Assumption
+  Assumptions.import_race_Assumption
   Assumptions.import_gomodel_Assumption
 
 end internal.sync

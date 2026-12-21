@@ -8,8 +8,9 @@
 // copied; an exported struct type with unexported fields becomes a
 // placeholder struct. It also rewrites the translate list of the package's
 // goose config to "*" with an exclusion ("!name") of each generated
-// function, method and type and of every model function whose whole body is
-// that stub: goose translates those names-only.
+// function, method and type: goose translates those names-only. A model
+// function whose whole body is that stub is translated (its body is stuck,
+// as a names-only function is when called, but the translation pins it).
 //
 // Usage, from the repository root, with the pinned Go first on PATH:
 //
@@ -91,7 +92,6 @@ func run(pkgPath, modelDir string, recvTypes []string, tomlPath string) error {
 
 	// the model's declarations, and its functions whose body is the stub
 	declared := make(map[string]bool)
-	var stubs []string
 	mfset := token.NewFileSet()
 	entries, err := os.ReadDir(modelDir)
 	if err != nil {
@@ -110,9 +110,6 @@ func run(pkgPath, modelDir string, recvTypes []string, tomlPath string) error {
 			switch d := d.(type) {
 			case *ast.FuncDecl:
 				declared[funcName(d)] = true
-				if isStubBody(d.Body) {
-					stubs = append(stubs, funcName(d))
-				}
 			case *ast.GenDecl:
 				for _, s := range d.Specs {
 					switch s := s.(type) {
@@ -129,7 +126,6 @@ func run(pkgPath, modelDir string, recvTypes []string, tomlPath string) error {
 	}
 
 	g := &gen{fset: fset, imports: make(map[string]string), recvTypes: recvTypes, realPkg: realPkg}
-	g.excluded = append(g.excluded, stubs...)
 	for i, f := range realFiles {
 		g.file(files[i], f, declared)
 	}
@@ -210,43 +206,6 @@ func recvName(t ast.Expr) string {
 			return "?"
 		}
 	}
-}
-
-// isStubBody says whether a body is gomodel.Stuck(), optionally followed by
-// panic("unreachable").
-func isStubBody(b *ast.BlockStmt) bool {
-	if b == nil || len(b.List) == 0 || len(b.List) > 2 {
-		return false
-	}
-	call := func(s ast.Stmt) *ast.CallExpr {
-		es, ok := s.(*ast.ExprStmt)
-		if !ok {
-			return nil
-		}
-		c, _ := es.X.(*ast.CallExpr)
-		return c
-	}
-	c := call(b.List[0])
-	if c == nil {
-		return false
-	}
-	sel, ok := c.Fun.(*ast.SelectorExpr)
-	if !ok || sel.Sel.Name != "Stuck" || len(c.Args) != 0 {
-		return false
-	}
-	if x, ok := sel.X.(*ast.Ident); !ok || x.Name != "gomodel" {
-		return false
-	}
-	if len(b.List) == 2 {
-		p := call(b.List[1])
-		if p == nil || len(p.Args) != 1 {
-			return false
-		}
-		if id, ok := p.Fun.(*ast.Ident); !ok || id.Name != "panic" {
-			return false
-		}
-	}
-	return true
 }
 
 func (g *gen) print(n any) string {

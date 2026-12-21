@@ -6,10 +6,10 @@
 //
 // Why models at all: the real print path (pp.doPrintf, pp.printArg) is translated and proved only
 // on stage 1's subset (fmt.Fits, perennial#671). Elsewhere it is stuck: on floats and complex
-// numbers (strconv.AppendFloat and pp.fmtComplex are not translated), on %q of an integer
-// (strconv.AppendQuoteRune), on %T, %p, a bad verb and %!(EXTRA ...) (reflect.TypeOf), and on
+// numbers (pp.fmtComplex is stuck; strconv.AppendFloat is translated but not proved), on %q of
+// an integer (strconv.AppendQuoteRune, likewise), on %T, %p, a bad verb and %!(EXTRA ...) (reflect.TypeOf), and on
 // named integer and string types, a []string, and a value of integer kind with String or Error
-// under a non-method verb (pp.printValue, which reflects). The specs of Errorf, Printf, Fprintf
+// under a non-method verb (pp.printValue, which reflects: stuck). The specs of Errorf, Printf, Fprintf
 // and Fprint admit those calls (fmt.argsOk, fmt.printArgOk), so these four print with the model
 // printer instead (Printf through printfFormat): doPrintf formats exactly the common directives of inert arguments and of a
 // []byte or []string, appending them to the printer's buffer p.buf as Go does, and from the first

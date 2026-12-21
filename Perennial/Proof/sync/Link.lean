@@ -12,6 +12,9 @@ public import Perennial.Proof.internal.synctest.Link
 public import Perennial.Proof.sync.Cond__Broadcast
 public import Perennial.Proof.sync.Cond__Signal
 public import Perennial.Proof.sync.Cond__Wait
+public import Perennial.Proof.sync.Map__Delete
+public import Perennial.Proof.sync.Map__Load
+public import Perennial.Proof.sync.Map__Store
 public import Perennial.Proof.sync.Mutex__Lock
 public import Perennial.Proof.sync.Mutex__TryLock
 public import Perennial.Proof.sync.Mutex__Unlock
@@ -36,6 +39,9 @@ public import Perennial.Proof.sync.WaitGroup__Wait
 public import Perennial.Proof.sync.atomic.Link
 public import Perennial.Proof.sync.copyChecker__check
 public import Perennial.Proof.sync.initialize
+public import Perennial.Proof.sync.mapCheckKey
+public import Perennial.Proof.sync.mapGetRoot
+public import Perennial.Proof.sync.mapLookup
 public import Perennial.Proof.sync.poolModelAt
 public import Perennial.Proof.sync.poolModelOf
 public import Perennial.Proof.sync.rlocker__Lock
@@ -86,6 +92,78 @@ theorem sync.wp_runtime_notifyListWait : sync.runtime_notifyListWait.spec (GF :=
 
 theorem sync.Cond.wp_Wait : sync.Cond.Wait.spec (GF := GF) (hG := hG) :=
   sync.Cond.Wait.wp_proof sync.copyChecker.wp_check sync.wp_runtime_notifyListAdd sync.wp_runtime_notifyListWait
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
+
+theorem sync.wp_mapGetRoot : sync.mapGetRoot.spec (GF := GF) (hG := hG) :=
+  sync.mapGetRoot.wp_proof sync.atomic.Pointer.wp_CompareAndSwap sync.atomic.Pointer.wp_Load
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
+
+theorem sync.wp_mapCheckKey : sync.mapCheckKey.spec (GF := GF) (hG := hG) :=
+  sync.mapCheckKey.wp_proof
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
+
+theorem sync.Map.wp_Delete : sync.Map.Delete.spec (GF := GF) (hG := hG) :=
+  sync.Map.Delete.wp_proof sync.wp_mapGetRoot sync.atomic.Pointer.wp_Load sync.wp_mapCheckKey sync.atomic.Pointer.wp_CompareAndSwap
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
+
+theorem sync.wp_mapLookup : sync.mapLookup.spec (GF := GF) (hG := hG) :=
+  sync.mapLookup.wp_proof
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
+
+theorem sync.Map.wp_Load : sync.Map.Load.spec (GF := GF) (hG := hG) :=
+  sync.Map.Load.wp_proof sync.wp_mapGetRoot sync.atomic.Pointer.wp_Load sync.wp_mapCheckKey sync.wp_mapLookup
+
+theorem sync.Map.wp_Store : sync.Map.Store.spec (GF := GF) (hG := hG) :=
+  sync.Map.Store.wp_proof sync.wp_mapGetRoot sync.atomic.Pointer.wp_Load sync.wp_mapCheckKey sync.atomic.Pointer.wp_CompareAndSwap
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : sync.Assumptions]
 
 theorem sync.Mutex.wp_Lock : sync.Mutex.Lock.spec (GF := GF) (hG := hG) :=
   sync.Mutex.Lock.wp_proof internal.sync.Mutex.wp_Lock

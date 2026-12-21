@@ -11,17 +11,17 @@ translate = [
   # quoting (quote.go): `Quote` and `AppendQuote` over `appendQuotedWith`, `IsPrint` and its tables
   "Quote", "AppendQuote", "quoteWith", "appendQuotedWith", "appendEscapedRune", "lowerhex",
   "IsPrint", "bsearch", "isPrint16", "isNotPrint16", "isPrint32", "isNotPrint32",
+  # what fmt's translated printer calls (`(*fmt).fmtQ`, `fmtQc`, `fmtFloat`): `AppendQuoteToASCII`,
+  # `CanBackquote`, `AppendQuoteRune` and `AppendQuoteRuneToASCII` (over `appendQuotedRuneWith`),
+  # `isInGraphicList` (which `appendEscapedRune` calls with `graphicOnly`) and its table, and
+  # `AppendFloat`, over `internal/strconv`'s
+  "AppendQuoteToASCII", "CanBackquote", "AppendQuoteRune", "AppendQuoteRuneToASCII",
+  "appendQuotedRuneWith", "isInGraphicList", "isGraphic", "AppendFloat",
+  # `AppendInt` and `AppendUint`, over `internal/strconv`'s (zap's `buffer.Buffer.AppendInt`)
+  "AppendInt", "AppendUint",
 ]
 imports = ["!*", "errors", "internal/strconv", "internal/stringslite", "unicode/utf8"]
 
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
-
-[[skip]]
-names = ["isGraphic"]
-reason = """
-The graphic-rune table (isprint.go): a slice literal of constants, so the initializer allocates
-and stores constants, cannot panic and has no effect beyond the variable. Read only by
-`isInGraphicList` (quote.go), which is not translated (the translated quoting functions call it
-only with `graphicOnly` set, which `Quote` and `AppendQuote` never pass)."""

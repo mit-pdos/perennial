@@ -1844,6 +1844,60 @@ theorem wp_slice_append_undo {st t : go.GoType} [st ↓u go.SliceType t]
     iintro _
     iframe Hs Hcap
 
+/-- An append that exceeds capacity leaves the original array intact,
+including the precise values of its elements. -/
+theorem wp_slice_append_realloc {st t : go.GoType} [st ↓u go.SliceType t]
+    [IntoValTyped (GF := GF) V t]
+    (sl : GoSlice) (vs : List V) (sl2 : GoSlice) (vs' : List V) (dq : DFrac)
+    (hgrow : sint.Z sl.cap < sint.Z sl.len + sint.Z sl2.len) :
+    {{ (sl ↦* vs ∗ ownSliceCap V sl (DFrac.own 1) ∗ sl2 ↦*{dq} vs' : IProp GF) }}
+      (App (App (Val #(functions go.append [st])) (Val #sl)) (Val #sl2)) @ s; E
+    {{ (s' : GoSlice), RET #s';
+        s' ↦* (vs ++ vs') ∗ ownSliceCap V s' (DFrac.own 1) ∗ sl2 ↦*{dq} vs' ∗
+        sl ↦* vs ∗ ownSliceCap V sl (DFrac.own 1) }} := by
+  wp_start_folded as ⟨Hs, Hcap, Hs2⟩
+  ihave %Hlen := ownSlice_len _ _ _ $$ Hs
+  ihave %Hlen2 := ownSlice_len _ _ _ $$ Hs2
+  iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ hgrow
+  iintro %nsl %Hoverflow Hnew Hnew_cap
+  ihave %Hsl_len := ownSlice_len _ _ _ $$ Hnew
+  simp only [List.length_replicate] at Hsl_len
+  wp_apply wp_slice_copy nsl _ sl vs (DFrac.own 1) $$ [Hnew Hs] with %n' ⟨%Hn', Hnew, Hs⟩
+  · iframe Hnew Hs
+  isplitl []
+  · ipureintro; exact isPanic_intoVal _
+  icases (ownSlice_slice sl.len (sl.len + sl2.len) nsl _ _ ⟨by word, by word, by word⟩).1 $$ Hnew
+    with ⟨Hnew1, Hnew2, _⟩
+  wp_apply +noauto wp_slice_copy _ _ sl2 vs' dq $$ [Hnew2 Hs2] with %n'' ⟨%Hn'', Hnew2, Hs2⟩
+  · iframe Hnew2 Hs2
+  have hN : sint.nat (sl.len + sl2.len) = vs.length + vs'.length := by word
+  have ha : (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
+      (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length).take
+        (sint.nat sl.len) = vs := by
+    rw [List.length_replicate, List.take_of_length_le (l := vs) (i := sint.nat (sl.len + sl2.len)) (by omega),
+      show sint.nat sl.len = vs.length from Hlen.1.symm, List.take_left]
+  have hb : (subslice (sint.nat sl.len) (sint.nat (sl.len + sl2.len))
+      (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
+        (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length)).length =
+      vs'.length := by
+    simp only [subslice, List.length_drop, List.length_take, List.length_append,
+      List.length_replicate]
+    omega
+  rw [ha, hb, List.take_length, List.drop_of_length_le (i := vs'.length) (by omega),
+    List.append_nil]
+  have hnl : nsl.len = sl.len + sl2.len := by word
+  have hs : slice.slice nsl V (W64 0) (sl.len + sl2.len) = nsl := by
+    rw [← hnl]; exact (slice_slice_trivial nsl).symm
+  ihave H := ownSlice_combine sl.len nsl _ vs vs' (W64 0) (sl.len + sl2.len)
+    ⟨by word, by word, by word, by word⟩ $$ Hnew1 Hnew2
+  rw [hs]
+  isplitl []
+  · ipureintro; exact isPanic_intoVal _
+  imodintro
+  iapply HΦ
+  iframe Hs2 Hnew_cap H
+  iframe Hs Hcap
+
 /-- **`append(sl, sl2)`, keeping `sl`** (`wp_slice_append_undo` with `sliceKeep`): in
 place, the result is `sl[0:len(sl)+len(sl2)]`; else `sl` and its capacity come back unchanged. -/
 theorem wp_slice_append_keep {st t : go.GoType} [st ↓u go.SliceType t]
@@ -1885,44 +1939,13 @@ theorem wp_slice_append_keep {st t : go.GoType} [st ↓u go.SliceType t]
       ileft
       ipureintro
       exact ⟨sl.len + sl2.len, rfl, by word, by word⟩
-  · iapply wp_slice_append_grow sl sl2 _ ⟨Hlen.2, Hlen2.2⟩ (by omega)
-    iintro %nsl %Hoverflow Hnew Hnew_cap
+  · wp_apply wp_slice_append_realloc sl vs sl2 vs' dq (by omega) $$ [Hs Hcap Hs2]
+      with %nsl ⟨Hnew, Hnew_cap, Hs2, Hs, Hcap⟩
+    · iframe
     ihave %Hsl_len := ownSlice_len _ _ _ $$ Hnew
-    simp only [List.length_replicate] at Hsl_len
-    wp_apply wp_slice_copy nsl _ sl vs (DFrac.own 1) $$ [Hnew Hs] with %n' ⟨%Hn', Hnew, Hs⟩
-    · iframe Hnew Hs
-    isplitl []
-    · ipureintro; exact isPanic_intoVal _
-    icases (ownSlice_slice sl.len (sl.len + sl2.len) nsl _ _ ⟨by word, by word, by word⟩).1 $$ Hnew
-      with ⟨Hnew1, Hnew2, _⟩
-    wp_apply +noauto wp_slice_copy _ _ sl2 vs' dq $$ [Hnew2 Hs2] with %n'' ⟨%Hn'', Hnew2, Hs2⟩
-    · iframe Hnew2 Hs2
-    have hN : sint.nat (sl.len + sl2.len) = vs.length + vs'.length := by word
-    have ha : (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
-        (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length).take
-          (sint.nat sl.len) = vs := by
-      rw [List.length_replicate, List.take_of_length_le (l := vs) (i := sint.nat (sl.len + sl2.len)) (by omega),
-        show sint.nat sl.len = vs.length from Hlen.1.symm, List.take_left]
-    have hb : (subslice (sint.nat sl.len) (sint.nat (sl.len + sl2.len))
-        (vs.take (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).length ++
-          (List.replicate (sint.nat (sl.len + sl2.len)) (zero_val V)).drop vs.length)).length =
-        vs'.length := by
-      simp only [subslice, List.length_drop, List.length_take, List.length_append,
-        List.length_replicate]
-      omega
-    rw [ha, hb, List.take_length, List.drop_of_length_le (i := vs'.length) (by omega),
-      List.append_nil]
-    have hnl : nsl.len = sl.len + sl2.len := by word
-    have hs : slice.slice nsl V (W64 0) (sl.len + sl2.len) = nsl := by
-      rw [← hnl]; exact (slice_slice_trivial nsl).symm
-    ihave H := ownSlice_combine sl.len nsl _ vs vs' (W64 0) (sl.len + sl2.len)
-      ⟨by word, by word, by word, by word⟩ $$ Hnew1 Hnew2
-    rw [hs]
-    isplitl []
-    · ipureintro; exact isPanic_intoVal _
-    imodintro
+    rw [List.length_append] at Hsl_len
     iapply HΦ
-    iframe Hs2 Hnew_cap H
+    iframe Hs2 Hnew_cap Hnew
     unfold sliceKeep
     iright
     isplitr
@@ -2098,7 +2121,7 @@ theorem wp_unsafe_slice_data {t : go.GoType} [TypeRepr t V] (sl : GoSlice) :
       simp only [show sint.Z (W64 0) = 0 from rfl, show sint.Z (W64 1) = 1 from rfl]
       omega
     wp_pures
-    rw [if_pos hsl]
+    rw [ite_eq_left hsl]
     simp only [slice.slice, show W64 1 - W64 0 = W64 1 from rfl,
       show sl.cap - W64 0 = sl.cap from by word,
       show sint.Z (W64 0) = 0 from rfl]

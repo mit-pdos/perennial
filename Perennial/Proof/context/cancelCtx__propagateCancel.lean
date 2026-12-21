@@ -169,6 +169,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         ihave #Hp' := Hp
         iunfold isCancelCtxOf at Hp'
         icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
+        icases Hmup with ⟨%γm, #Hmup⟩
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -272,7 +273,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
       iunfold isContext at Hctx2
       iunfold isContextDef at Hctx2
       icases Hctx2 with ⟨#HDeadline, #HDone, #HErr, #HValue, #HErrDone, #HDoneFresh, ⟨%hstop, #HPar⟩,
-        #Hcci⟩
+        #Hcci, -⟩
       ihave #Hi := Hcci
       iunfold isClosedchanInit at Hi
       icases Hi with ⟨%cch, %γc, #Hcch, #Hcchan, #Hcinv⟩
@@ -287,6 +288,8 @@ theorem context.cancelCtx.propagateCancel.wp_proof
       wp_auto
       ihave #Hdg := isContextDone_doneGn _ _ _ $$ Hd
       simp only [childCancelSpec]
+      ihave #Hkc := Hk
+      icases Hkc with ⟨-, #Hkc⟩
       by_cases hcc : ch = cch
       · subst hcc
         imod HDoneFresh $$ Hdg with #Hfr
@@ -311,7 +314,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact htyped
           · iexact Hce
           · iexact Hpd
@@ -340,7 +343,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           wp_apply HErrDone $$ Hcl as %e %htyped #Hce #Hpd
           wp_apply wp_Cause parent s $$ [$Hctx] as %cause -
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact htyped
           · iexact Hce
           · iexact Hpd
@@ -361,6 +364,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
         iunfold isCancelCtxOf at Hp'
         icases Hp' with ⟨%Ap, %Rp, #Hmup, #Hinvp, -⟩
         wp_auto
+        icases Hmup with ⟨%γm, #Hmup⟩
         wp_apply wp_Lock $$ [$Hmup] as ⟨Hlocked, Hlk⟩
         iunfold cancelCtxLockInv at Hlk
         icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
@@ -437,7 +441,7 @@ theorem context.cancelCtx.propagateCancel.wp_proof
           wp_auto
           erw [ite_eq_left ht]
           wp_auto
-          wp_apply Hk
+          wp_apply Hkc
           · ipureintro; exact ht
           · iexact Hce
           · imodintro; iapply HPp; imodintro; iapply Hpd; ipureintro; simp

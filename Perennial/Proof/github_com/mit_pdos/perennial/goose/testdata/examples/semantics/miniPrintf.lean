@@ -54,7 +54,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
     ipureintro; left; exact ⟨rfl, rfl, rfl⟩
   wp_for HI
   rcases Hst with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
-  · rw [if_pos (by decide)]
+  · rw [ite_eq_left (by decide)]
     wp_auto
     ihave HS : (∃ j : w64, "i" ∷ i_ptr ↦ j ∗ "%Hj" ∷ ⌜j = W64 0 ∨ j = W64 1⌝ : IProp GF) $$ [i]
     · iexists _; iframe; ipureintro; decide
@@ -83,14 +83,14 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
         ipureintro; decide
       wp_for HF
       rcases Hst with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
-      · rw [if_pos (by decide)]
+      · rw [ite_eq_left (by decide)]
         wp_auto
         wp_for_post
         iframe
         iexists _, _, _, _
         iframe
         ipureintro; decide
-      · rw [if_pos (by decide)]
+      · rw [ite_eq_left (by decide)]
         wp_auto
         wp_apply wp_slice_literal (V := w8) [(118#8 - W8 97 + W8 65 : w8)]
         isplitr
@@ -103,7 +103,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
         iexists _, _, _, _
         iframe
         ipureintro; decide
-  · rw [if_pos (by decide)]
+  · rw [ite_eq_left (by decide)]
     wp_auto
     ihave HS : (∃ j : w64, "i" ∷ i_ptr ↦ j ∗ "%Hj" ∷ ⌜j = W64 4 ∨ j = W64 5⌝ : IProp GF) $$ [i]
     · iexists _; iframe; ipureintro; decide
@@ -132,7 +132,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
         ipureintro; decide
       wp_for HF
       obtain ⟨rfl, rfl, rfl⟩ := Hst
-      rw [if_pos (by decide)]
+      rw [ite_eq_left (by decide)]
       wp_auto
       wp_for_post
       wp_apply wp_slice_literal (V := w8) [W8 33]
@@ -145,7 +145,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
       iexists _, _, _, _
       iframe
       ipureintro; decide
-  · rw [if_pos (by decide)]
+  · rw [ite_eq_left (by decide)]
     wp_auto
     ihave HS : (∃ j : w64, "i" ∷ i_ptr ↦ j ∗ "%Hj" ∷ ⌜j = W64 6 ∨ j = W64 7 ∨ j = W64 8⌝ : IProp GF) $$ [i]
     · iexists _; iframe; ipureintro; decide
@@ -182,8 +182,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
         ipureintro; decide
       wp_for HF
       obtain ⟨rfl, rfl, rfl⟩ := Hst
-      rw [if_neg (by decide)]
-      rw [if_neg (by decide)]
+      rw [ite_eq_right (by decide)]
+      rw [ite_eq_right (by decide)]
       wp_auto
       wp_apply wp_slice_literal (V := w8) [W8 33]
       isplitr
@@ -195,8 +195,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.miniPrin
       iexists _, _, _, _
       iframe
       ipureintro; decide
-  · rw [if_neg (by decide)]
-    rw [if_neg (by decide)]
+  · rw [ite_eq_right (by decide)]
+    rw [ite_eq_right (by decide)]
     wp_auto
     wp_apply wp_bytes_to_string $$ Hsl as Hsl
     iapply HΦ

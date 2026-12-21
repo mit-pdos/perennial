@@ -1,0 +1,34 @@
+/- Specification of `math/big.Int.Mul`. -/
+module
+
+public import Perennial.Proof.math.big.ProductInputs
+public import Perennial.Proof.math.big.Fractional
+
+@[expose] public section
+
+noncomputable section
+
+namespace Perennial
+
+open Iris Iris.BI Iris.ProgramLogic Iris.Std
+
+section spec
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : math.big.Assumptions]
+
+/-- Set p to x * y. All aliases are allowed. -/
+abbrev math.big.Int.Mul.spec : Prop :=
+  ∀ (p q r : Loc) (x y : _root_.Int),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.math.big ∗ math.big.binaryInputs p q r x y }}
+      (App (App (Val (p @!! go.GoType.PointerType math.big.Int'.ty @!! go!"Mul")) (Val #q)) (Val #r))
+    {{ RET #p; math.big.ownInt p (x * y) ∗ math.big.keptInputs p q r x y }}
+
+abbrev math.big.Int.Mul.fracSpec : Prop :=
+  math.big.fracBinary (GF := GF) (hG := hG) go!"Mul" (· * ·)
+
+end spec
+
+end Perennial

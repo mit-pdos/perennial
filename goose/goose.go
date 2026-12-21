@@ -1100,17 +1100,12 @@ func (ctx *Ctx) builtinIdent(e *ast.Ident) glang.Expr {
 		return glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 			glang.VerbatimExpr("go."+e.Name), glang.ListExpr{}, glang.Tt)
 
-	case "min", "max":
-		sig := ctx.typeOf(e).(*types.Signature)
-		if sig.Params().Len() == 0 {
-			ctx.nope(e, "min/max with no params")
-		}
-		ty := ctx.glangType(e, sig.Params().At(0).Type())
+	case "min", "max", "print", "println":
+		params := ctx.typeOf(e).(*types.Signature).Params()
 		var typeArgs glang.ListExpr
-		for i := 0; i < sig.Params().Len(); i++ {
-			typeArgs = append(typeArgs, ty)
+		for i := range params.Len() {
+			typeArgs = append(typeArgs, ctx.glangType(e, params.At(i).Type()))
 		}
-
 		return glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
 			glang.VerbatimExpr("go."+e.Name), typeArgs, glang.Tt)
 	case "iota":
@@ -2973,7 +2968,7 @@ func (ctx *Ctx) funcDecl(d *ast.FuncDecl) {
 		fd.Name = deferredName
 		fd.RecoverArg = true
 	}
-	ctx.out.funcImplDecls = append(ctx.out.funcImplDecls, fd)
+	ctx.out.funcImplDecls = append(ctx.out.funcImplDecls, funcImplDecl{fd})
 }
 
 // this should only be used for untyped constant literals

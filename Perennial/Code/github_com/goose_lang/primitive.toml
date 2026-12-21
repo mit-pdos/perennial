@@ -2,6 +2,7 @@ translate = ["!*"]
 imports = ["!*"]
 trusted = [
   "Assume",
+  "Assert",
   "RandomUint64",
   "Mutex*",
   "ProphId",

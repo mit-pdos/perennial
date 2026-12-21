@@ -376,7 +376,7 @@ attribute [goose_wp_simp] List.foldr_cons List.foldr_nil List.foldl_cons List.fo
 attribute [goose_wp_simp] _root_.decide_true _root_.decide_false
 
 attribute [goose_wp_simp] ne_eq not_false_eq_true not_true_eq_false Binder.BNamed.injEq
-  _root_.and_self _root_.and_true _root_.true_and _root_.and_false _root_.false_and ite_true ite_false if_true if_false
+  _root_.and_self _root_.and_true _root_.true_and _root_.and_false _root_.false_and ite_true ite_false ite_true ite_false
   Bool.false_eq_true
 
 -- Boolean negation of literals (from `GoUnOp GoNot` on a literal).
@@ -413,7 +413,7 @@ theorem subst_pf_var_eq : subst x v (Var x) = Val v := by simp [subst]
 theorem subst_pf_var_ne {y : String} (h : x ≠ y) : subst x v (Var y) = Var y := by simp [subst, h]
 theorem subst_pf_rec {f y : Binder} {e e' : Expr} (hf : BNamed x ≠ f) (hy : BNamed x ≠ y)
     (he : subst x v e = e') : subst x v (Rec f y e) = Rec f y e' := by
-  simp only [subst]; rw [if_pos ⟨hf, hy⟩, he]
+  simp only [subst]; rw [ite_eq_left ⟨hf, hy⟩, he]
 theorem subst_pf_rec_f {y : Binder} {e : Expr} : subst x v (Rec (BNamed x) y e) = Rec (BNamed x) y e := by
   simp [subst]
 theorem subst_pf_rec_y {f : Binder} {e : Expr} : subst x v (Rec f (BNamed x) e) = Rec f (BNamed x) e := by
@@ -637,6 +637,18 @@ meta register_option goose.wp.symSimpCheck : Bool := {
   defValue := false
   descr := "simplify WP expressions with both `Meta.simp` and `Sym.simp`, use `Meta.simp`'s \
     result, and fail where they differ"
+}
+
+meta register_option goose.wp.accessFilter : Bool := {
+  defValue := true
+  descr := "let `wp_load`/`wp_store` skip the hypotheses for which the `Access` search \
+    certainly fails (`accessFilter`; same results, faster in large contexts)"
+}
+
+meta register_option goose.wp.accessFilterCheck : Bool := {
+  defValue := false
+  descr := "check `accessFilter`: run the `Access` search on the hypotheses it skips too, \
+    and fail if one succeeds"
 }
 
 meta register_option goose.wp.unfoldSliceLiterals : Bool := {
@@ -1274,7 +1286,7 @@ meta def metaSimprocsAsSym (ctx : Simp.Context) (procs : Simp.SimprocsArray) : S
 /-- The theorems `Sym.simp`'s `simpControl` reduces an `if`/`cond` with (a step `Meta.simp`
 proves unless the theorem is `rfl`; the rest of its proofs are congruence and `Eq.refl`). -/
 meta def symControlThms : NameSet := NameSet.ofList
-  [``ite_true, ``ite_false, ``dite_true, ``dite_false, ``cond_true, ``cond_false,
+  [``ite_true, ``ite_false, ``dite_true, ``dite_false, ``Bool.cond_true, ``Bool.cond_false,
    ``ite_eq_left_of_eq_true, ``ite_eq_right_of_eq_false, ``dite_eq_left_of_eq_true,
    ``dite_eq_right_of_eq_false, ``Sym.cond_cond_eq_true, ``Sym.cond_cond_eq_false,
    ``Sym.ite_cond_congr, ``Sym.dite_cond_congr, ``Sym.cond_cond_congr]

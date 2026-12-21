@@ -286,6 +286,133 @@ def simpleFoldOf (r : w32) : w32 :=
       else convertCaseOf (W64 0) r t
     | none => r
 
+/-! `IsSpace` and its table. -/
+
+/-- `_White_Space`'s `R16` (`tables.go`), as `(Lo, Hi, Stride)`; its `R32` is empty and its
+`LatinOffset` is 2. -/
+def whiteSpaceTab : List (w16 × w16 × w16) :=
+  [(W16 0x0009, W16 0x000d, W16 1), (W16 0x0020, W16 0x0085, W16 101),
+   (W16 0x00a0, W16 0x1680, W16 5600), (W16 0x2000, W16 0x200a, W16 1),
+   (W16 0x2028, W16 0x2029, W16 1), (W16 0x202f, W16 0x205f, W16 48),
+   (W16 0x3000, W16 0x3000, W16 1)]
+
+section defs16
+variable [GooseExts]
+
+/-- `_White_Space`'s `R16`, as the Go structs. -/
+def whiteSpaceVal : List Range16 := whiteSpaceTab.map (fun t => Range16.mk t.1 t.2.1 t.2.2)
+
+/-- `is16(ranges, r)`'s linear search (`letter.go`): the first range whose `Hi` is at least `r`
+decides, `false` if `r` is below its `Lo`, else whether `r` is on its stride. -/
+def lin16 : List Range16 → w16 → Bool
+  | [], _ => false
+  | rg :: rs, r =>
+    if uint.Z r < uint.Z rg.Lo' then false
+    else if uint.Z r ≤ uint.Z rg.Hi' then
+      decide (rg.Stride' = W16 1) || decide ((r - rg.Lo') % rg.Stride' = W16 0)
+    else lin16 rs r
+
+/-- `isExcludingLatin(tab, r)` for a table with `R16` `rs`, an empty `R32` and `LatinOffset`
+`off` (`letter.go`): the linear search of `rs[off:]` if `r` is at most the last range's `Hi`. -/
+def exclLatin16 (rs : List Range16) (off : Nat) (r : w32) : Bool :=
+  if off < rs.length ∧ uint.Z r ≤ uint.Z (rs.getLastD (Range16.mk (W16 0) (W16 0) (W16 0))).Hi' then
+    lin16 (rs.drop off) (W16 (uint.Z r))
+  else false
+
+end defs16
+
+/-- `IsSpace(r)`: whether `r` has the Unicode property White_Space (Unicode 15.0, `tables.go`'s
+`White_Space` with the Latin-1 ones `graphic.go` lists: `'\t'`, `'\n'`, `'\v'`, `'\f'`, `'\r'`,
+`' '`, U+0085 (NEL), U+00A0 (NBSP)); a negative `r` is none. -/
+def isSpace (r : w32) : Bool :=
+  decide (let n := uint.Z r
+    (9 ≤ n ∧ n ≤ 13) ∨ n = 0x20 ∨ n = 0x85 ∨ n = 0xA0 ∨ n = 0x1680 ∨
+      (0x2000 ≤ n ∧ n ≤ 0x200A) ∨ n = 0x2028 ∨ n = 0x2029 ∨ n = 0x202F ∨ n = 0x205F ∨
+      n = 0x3000)
+
+section facts16
+variable [GooseExts]
+
+/-- One range of `lin16`, in numbers. -/
+theorem lin16_cons (lo hi st : w16) (rs : List Range16) (r : w16) (hst : st ≠ W16 0) :
+    lin16 (Range16.mk lo hi st :: rs) r =
+      if r.toNat < lo.toNat then false
+      else if r.toNat ≤ hi.toNat then
+        decide (st.toNat = 1 ∨ (r.toNat - lo.toNat) % st.toNat = 0)
+      else lin16 rs r := by
+  have hs : st.toNat ≠ 0 := fun h => hst (by word)
+  simp only [lin16, uint.Z]
+  by_cases h1 : r.toNat < lo.toNat
+  · simp [h1]
+  · by_cases h2 : r.toNat ≤ hi.toNat
+    · have hm : ((r - lo) % st).toNat = (r.toNat - lo.toNat) % st.toNat := by
+        rw [BitVec.toNat_umod, BitVec.toNat_sub_of_le (by simp only [BitVec.le_def]; omega)]
+      have e1 : (st = W16 1) ↔ st.toNat = 1 := by
+        constructor <;> intro h
+        · rw [h]; rfl
+        · exact BitVec.eq_of_toNat_eq (by rw [h]; rfl)
+      have e2 : ((r - lo) % st = W16 0) ↔ (r.toNat - lo.toNat) % st.toNat = 0 := by
+        rw [← hm]
+        constructor <;> intro h
+        · rw [h]; rfl
+        · exact BitVec.eq_of_toNat_eq (by rw [h]; rfl)
+      simp only [show ¬ ((r.toNat : Int) < (lo.toNat : Int)) by omega,
+        show (r.toNat : Int) ≤ (hi.toNat : Int) by omega, ↓reduceIte, h1, h2]
+      simp only [Bool.decide_or, e1, e2]
+    · simp only [show ¬ ((r.toNat : Int) < (lo.toNat : Int)) by omega,
+        show ¬ ((r.toNat : Int) ≤ (hi.toNat : Int)) by omega, ↓reduceIte, h1, h2]
+
+theorem w32_eq_lit (r : w32) (k : Int) (hk : 0 ≤ k ∧ k < 2 ^ 32) : r = W32 k ↔ uint.Z r = k := by
+  constructor
+  · intro h; subst h; word
+  · intro h; word
+
+/-- Above Latin-1, `isExcludingLatin(White_Space, r)` is `isSpace r`. -/
+theorem whiteSpace_exclLatin (r : w32) (h : 255 < uint.Z r) :
+    exclLatin16 whiteSpaceVal 2 r = isSpace r := by
+  have hr : uint.Z r < 2 ^ 32 := by simp only [uint.Z]; omega
+  unfold exclLatin16 isSpace
+  have hlast : uint.Z (whiteSpaceVal.getLastD (Range16.mk (W16 0) (W16 0) (W16 0))).Hi' = 12288 := by
+    rfl
+  rw [hlast]
+  by_cases hle : uint.Z r ≤ 12288
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true (show 2 < whiteSpaceVal.length ∧ uint.Z r ≤ 12288 from
+      ⟨by simp [whiteSpaceVal, whiteSpaceTab], hle⟩))]
+    have h16 : (W16 (uint.Z r)).toNat = (uint.Z r).toNat := by
+      simp only [uint.Z] at hle ⊢; word
+    simp only [whiteSpaceVal, whiteSpaceTab, List.map_cons, List.map_nil, List.drop_succ_cons,
+      List.drop_zero]
+    rw [lin16_cons _ _ _ _ _ (by decide), lin16_cons _ _ _ _ _ (by decide),
+      lin16_cons _ _ _ _ _ (by decide), lin16_cons _ _ _ _ _ (by decide),
+      lin16_cons _ _ _ _ _ (by decide)]
+    simp only [lin16, h16, show (W16 0x00a0).toNat = 160 from rfl,
+      show (W16 0x1680).toNat = 5760 from rfl, show (W16 5600).toNat = 5600 from rfl,
+      show (W16 0x2000).toNat = 8192 from rfl, show (W16 0x200a).toNat = 8202 from rfl,
+      show (W16 1).toNat = 1 from rfl, show (W16 0x2028).toNat = 8232 from rfl,
+      show (W16 0x2029).toNat = 8233 from rfl, show (W16 0x202f).toNat = 8239 from rfl,
+      show (W16 0x205f).toNat = 8287 from rfl, show (W16 48).toNat = 48 from rfl,
+      show (W16 0x3000).toNat = 12288 from rfl]
+    have h0 : 0 ≤ uint.Z r := by simp only [uint.Z]; omega
+    repeat' split
+    all_goals simp only [decide_eq_decide, Bool.false_eq, decide_eq_false_iff_not]
+    all_goals omega
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false (show ¬ (2 < whiteSpaceVal.length ∧ uint.Z r ≤ 12288) by omega))]
+    simp only [Bool.false_eq, decide_eq_false_iff_not]
+    omega
+
+/-- In Latin-1, `isSpace r` is `IsSpace`'s switch. -/
+theorem isSpace_latin1 (r : w32) (h : uint.Z r ≤ 255) :
+    isSpace r = decide (r = W32 160 ∨ r = W32 133 ∨ r = W32 32 ∨ r = W32 13 ∨ r = W32 12 ∨
+      r = W32 11 ∨ r = W32 10 ∨ r = W32 9) := by
+  unfold isSpace
+  simp only [decide_eq_decide]
+  rw [w32_eq_lit r 160 (by omega), w32_eq_lit r 133 (by omega), w32_eq_lit r 32 (by omega),
+    w32_eq_lit r 13 (by omega), w32_eq_lit r 12 (by omega), w32_eq_lit r 11 (by omega),
+    w32_eq_lit r 10 (by omega), w32_eq_lit r 9 (by omega)]
+  omega
+
+end facts16
+
 section sorted
 variable [GooseExts]
 
@@ -359,12 +486,15 @@ variable [package_sem : unicode.Assumptions]
 
 /-- The package-initialized state (persistent: the package never writes its tables after
 initialization, and its clients get no write permission): `asciiFold`, `caseOrbit`,
-`CaseRanges` and `_CaseRanges` hold the tables. -/
+`CaseRanges` and `_CaseRanges` hold the tables, and `White_Space` and `_White_Space` the same
+pointer to `_White_Space`'s `RangeTable`. -/
 abbrev isInit : IProp GF :=
   iprop(globalAddr asciiFold ↦□ asciiFoldVal ∗
     (∃ sl : GoSlice, globalAddr caseOrbit ↦□ sl ∗ sl ↦*□ caseOrbitVal) ∗
     (∃ sl : GoSlice, globalAddr CaseRanges ↦□ sl ∗ sl ↦*□ caseRangesVal) ∗
-    (∃ sl : GoSlice, globalAddr _CaseRanges ↦□ sl ∗ sl ↦*□ caseRangesVal))
+    (∃ sl : GoSlice, globalAddr _CaseRanges ↦□ sl ∗ sl ↦*□ caseRangesVal) ∗
+    (∃ (p : Loc) (sl : GoSlice), globalAddr White_Space ↦□ p ∗ globalAddr _White_Space ↦□ p ∗
+      p ↦□ RangeTable.mk sl slice.nil (W64 2) ∗ sl ↦*□ whiteSpaceVal))
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.unicode :=
   define_is_pkg_init isInit

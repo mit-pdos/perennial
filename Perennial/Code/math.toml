@@ -3,7 +3,7 @@ translate = [
 
   # `Sqrt` (over the trusted `sqrt`, below), the bit casts (`unsafe` views of a float's bytes) and
   # the helpers of the software `sqrt`
-  "Sqrt", "Float64bits", "Float64frombits", "IsNaN", "IsInf", "Abs", "NaN",
+  "Sqrt", "Float64bits", "Float64frombits", "Float32bits", "IsNaN", "IsInf", "Abs", "NaN",
   "uvnan", "mask", "shift", "bias", "MaxFloat64",
 
   # `Ceil` and `Pow` (`pow`, over `Exp`, `Log`, `Modf`, `Frexp`, `Ldexp`) with their pure-Go
@@ -13,7 +13,7 @@ translate = [
   "trunc", "Modf", "Copysign",
   "archFloor", "archCeil", "archTrunc", "archExp", "archLog", "chooseNaN",
   "Pow", "pow", "haveArchPow", "isOddInt", "Signbit", "Inf", "uvinf", "uvneginf",
-  "Exp", "haveArchExp", "Log", "haveArchLog",
+  "Exp", "haveArchExp", "Log", "haveArchLog", "log", "Log2", "haveArchLog2", "log2", "Ln2",
   "Frexp", "haveArchFrexp", "frexp", "Ldexp", "haveArchLdexp", "ldexp", "normalize",
 
   # the package variables (tables of constants), all but `useFMA`
@@ -35,8 +35,9 @@ trusted = ["useFMA", "sqrt"]
 # The Go model (goose/model/overlay/math): the amd64 assembly `archFloor`, `archCeil`, `archTrunc`
 # (`floor_amd64.s`), `archExp` (`exp_amd64.s`) and `archLog` (`log_amd64.s`), which have no Go
 # body. Each declaration's MODEL: comment says why it has at least Go's behaviours: the rounding
-# functions are Go's portable bodies on non-NaN inputs and some NaN on NaNs, `archExp` and `archLog`
-# some float64 (differential test: goose/model/difftests/math_test.go).
+# functions are Go's portable bodies on non-NaN inputs and some NaN on NaNs, `archExp` some float64,
+# and `archLog` uses portable `log` where the range reductions agree, some float64 elsewhere
+# (differential test: goose/model/difftests/math_test.go).
 [model]
 dir = "goose/model/overlay/math"
 replaces = ["archFloor", "archCeil", "archTrunc", "archExp", "archLog"]

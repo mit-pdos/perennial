@@ -1,9 +1,10 @@
 /-
 Trusted code for the Go `fmt` package, in namespace `fmt` (as the generated package): the two
-primitive stubs of its Go model (`goose/model/overlay/fmt/print.go`, `Perennial/Code/fmt.toml`) and
-`Printf` (as on lean: its write to standard output is not modelled). Everything else of `fmt` is
-goose's translation: the real print path, and the models of `errorf`, `Fprintf`, `pp.doPrint` and
-`printfFormat` (`Printf`'s formatting) with their model printer.
+primitive stubs of its Go model (`goose/model/overlay/fmt/print.go`, `Perennial/Code/fmt.toml`),
+`Printf` (as on lean: its write to standard output is not modelled), the stuck `pp.fmtComplex`,
+and the opaque `Sscanf` and `Println`. Everything else of `fmt` is goose's translation: the real
+print path, and the models of `errorf`, `Fprintf`, `pp.doPrint` and `printfFormat` (`Printf`'s
+formatting) with their model printer.
 -/
 module
 
@@ -108,6 +109,21 @@ noncomputable def Printf.impl : val :=
   (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "a"))
   (App (App (App (Val (GoInstruction (FuncResolve go!"fmt.printfFormat" []))) (Val #())) (Var "$a0")) (Var "$a1")))))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
+
+/-- `(*pp).fmtComplex(v complex128, size int, verb rune)` (go1.26.11 `fmt/print.go:471`) formats
+a complex number as two `fmtFloat` calls on `real(v)` and `imag(v)`, built-ins goose does not
+translate. `printArg` calls it for a `complex64` or `complex128` operand (`print.go:716`, `:718`),
+`printValue` for a value of complex kind. **Stuck** (`Panic`, the stuck primitive): no behaviour,
+so a verified program never reaches it. Less defined than Go, never more (trusted rather than a Go
+model so that gc keeps the real body in `etc/model-tests.sh`). -/
+def pp.fmtComplex.impl : val :=
+  λ: "p" "v" "size" "verb", Panic "fmt: fmtComplex is not modelled"
+
+/-- `Sscanf(str string, format string, a ...any) (n int, err error)` (go1.26.11 `fmt/scan.go`): `Fscanf` over a `stringReader`, the scanner of `scan.go`. Not translated: goose rejects the `complex` built-in (`ss.scanComplex`), and `ss.scanOne` stores into operands of other types through `reflect.Value` setters the reflect model leaves unmodelled. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Sscanf.impl [GooseExts] [GoGlobalContext] : val
+
+/-- `Println(a ...any) (n int, err error)` (`fmt/print.go`): `Fprintln(os.Stdout, a...)`. Not translated: `os.Stdout` is trusted with no allocation (`TrustedCode/os.lean`), so a translated load of it would be stuck, and the write, `(*os.File).Write`, is names-only. **An `opaque` body, not a model**: nothing here says what it does. It is an uninterpreted constant of the language, the same in every `go.Semantics` instance (it takes only `[GooseExts] [GoGlobalContext]`), to which the generated `Assumptions` pin the function table (its `_unfold` field), so that no instance can bind the function to another body (etcd-grove#94). Perennial claims nothing about it: a client that calls it states what it relies on as its own trust-boundary assumption. -/
+opaque Println.impl [GooseExts] [GoGlobalContext] : val
 
 end code
 end fmt

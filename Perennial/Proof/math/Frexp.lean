@@ -27,9 +27,8 @@ theorem math.Frexp.wp_proof
   intro f
   wp_start
   wp_auto
-  wp_apply wp_frexp as %_ %_ -
-  (try wp_auto)
-  wp_end
+  wp_apply wp_frexp as %fr %e %hr
+  iapply HΦ; ipureintro; exact hr
 
 end proof
 

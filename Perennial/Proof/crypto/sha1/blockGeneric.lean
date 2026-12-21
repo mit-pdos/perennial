@@ -87,30 +87,30 @@ theorem crypto.sha1.blockGeneric.wp_proof
       have hj0 : sint.Z (W64 ↑i * W64 4) = ((4 * i + 0 : Nat) : Int) := by word
       obtain ⟨b0, hb0⟩ : ∃ b, (bs.drop (64 * k))[4 * i + 0]? = some b :=
         ⟨_, List.getElem?_eq_getElem (by omega)⟩
-      rw [if_pos (by rw [hj0, hpl]; omega)]
+      rw [ite_eq_left (by rw [hj0, hpl]; omega)]
       wp_apply wp_load_slice_index p' _ _ dq b0 (by rw [hj0]; omega) $$ [Hq] with Hq
       · iframe Hq; ipureintro; rw [hj0, Int.toNat_natCast]; exact hb0
       have hj1 : sint.Z (W64 ↑i * W64 4 + W64 1) = ((4 * i + 1 : Nat) : Int) := by word
       obtain ⟨b1, hb1⟩ : ∃ b, (bs.drop (64 * k))[4 * i + 1]? = some b :=
         ⟨_, List.getElem?_eq_getElem (by omega)⟩
-      rw [if_pos (by rw [hj1, hpl]; omega)]
+      rw [ite_eq_left (by rw [hj1, hpl]; omega)]
       wp_apply wp_load_slice_index p' _ _ dq b1 (by rw [hj1]; omega) $$ [Hq] with Hq
       · iframe Hq; ipureintro; rw [hj1, Int.toNat_natCast]; exact hb1
       have hj2 : sint.Z (W64 ↑i * W64 4 + W64 2) = ((4 * i + 2 : Nat) : Int) := by word
       obtain ⟨b2, hb2⟩ : ∃ b, (bs.drop (64 * k))[4 * i + 2]? = some b :=
         ⟨_, List.getElem?_eq_getElem (by omega)⟩
-      rw [if_pos (by rw [hj2, hpl]; omega)]
+      rw [ite_eq_left (by rw [hj2, hpl]; omega)]
       wp_apply wp_load_slice_index p' _ _ dq b2 (by rw [hj2]; omega) $$ [Hq] with Hq
       · iframe Hq; ipureintro; rw [hj2, Int.toNat_natCast]; exact hb2
       have hj3 : sint.Z (W64 ↑i * W64 4 + W64 3) = ((4 * i + 3 : Nat) : Int) := by word
       obtain ⟨b3, hb3⟩ : ∃ b, (bs.drop (64 * k))[4 * i + 3]? = some b :=
         ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_auto
-      rw [if_pos (by rw [hj3, hpl]; omega)]
+      rw [ite_eq_left (by rw [hj3, hpl]; omega)]
       wp_apply wp_load_slice_index p' _ _ dq b3 (by rw [hj3]; omega) $$ [Hq] with Hq
       · iframe Hq; ipureintro; rw [hj3, Int.toNat_natCast]; exact hb3
       have hiZ : sint.Z (W64 (i : Int)) = (i : Int) := by word
-      rw [if_pos (by rw [hiZ]; omega)]
+      rw [ite_eq_left (by rw [hiZ]; omega)]
       obtain ⟨x, hx⟩ : ∃ x, wl[i]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       icases array_acc (V := w32) _ (sint.Z (W64 (i : Int))) _ _ _ x (by rw [hiZ]; omega)
         (by rw [hiZ, Int.toNat_natCast]; exact hx) $$ w with ⟨He, Hw⟩
@@ -149,7 +149,7 @@ theorem crypto.sha1.blockGeneric.wp_proof
     · obtain ⟨Hlo, Hhi, Hwlen', Hwin, Hst⟩ := Hr
       have hi : i < 16 := by word
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       obtain ⟨x, hx⟩ : ∃ x, wl[i % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl (i % 16) x hx $$ [w] as w
       · iexact w
@@ -191,30 +191,30 @@ theorem crypto.sha1.blockGeneric.wp_proof
     · obtain ⟨Hlo, Hhi, Hwlen', Hwin, Hst⟩ := Hr
       have hi : i < 20 := by word
       rw [show W64 (i : Int) - W64 3 = W64 ((i - 3 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 3) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 3) (by omega), ite_eq_left (by omega)]
       obtain ⟨x3, hx3⟩ : ∃ x, wl[(i - 3) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 3) % 16) x3 hx3 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 8 = W64 ((i - 8 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 8) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 8) (by omega), ite_eq_left (by omega)]
       obtain ⟨x8, hx8⟩ : ∃ x, wl[(i - 8) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 8) % 16) x8 hx8 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 14 = W64 ((i - 14 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 14) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 14) (by omega), ite_eq_left (by omega)]
       obtain ⟨x14, hx14⟩ : ∃ x, wl[(i - 14) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 14) % 16) x14 hx14 $$ [w] as w
       · iexact w
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       obtain ⟨x0, hx0⟩ : ∃ x, wl[i % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl (i % 16) x0 hx0 $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_store_array_elem w_ptr 16 wl (i % 16) (by omega) _ $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 (wl.set (i % 16) _) (i % 16) _
         (List.getElem?_set_self (by omega)) $$ [w] as w
       · iexact w
@@ -259,30 +259,30 @@ theorem crypto.sha1.blockGeneric.wp_proof
     · obtain ⟨Hlo, Hhi, Hwlen', Hwin, Hst⟩ := Hr
       have hi : i < 40 := by word
       rw [show W64 (i : Int) - W64 3 = W64 ((i - 3 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 3) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 3) (by omega), ite_eq_left (by omega)]
       obtain ⟨x3, hx3⟩ : ∃ x, wl[(i - 3) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 3) % 16) x3 hx3 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 8 = W64 ((i - 8 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 8) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 8) (by omega), ite_eq_left (by omega)]
       obtain ⟨x8, hx8⟩ : ∃ x, wl[(i - 8) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 8) % 16) x8 hx8 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 14 = W64 ((i - 14 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 14) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 14) (by omega), ite_eq_left (by omega)]
       obtain ⟨x14, hx14⟩ : ∃ x, wl[(i - 14) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 14) % 16) x14 hx14 $$ [w] as w
       · iexact w
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       obtain ⟨x0, hx0⟩ : ∃ x, wl[i % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl (i % 16) x0 hx0 $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_store_array_elem w_ptr 16 wl (i % 16) (by omega) _ $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 (wl.set (i % 16) _) (i % 16) _
         (List.getElem?_set_self (by omega)) $$ [w] as w
       · iexact w
@@ -327,30 +327,30 @@ theorem crypto.sha1.blockGeneric.wp_proof
     · obtain ⟨Hlo, Hhi, Hwlen', Hwin, Hst⟩ := Hr
       have hi : i < 60 := by word
       rw [show W64 (i : Int) - W64 3 = W64 ((i - 3 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 3) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 3) (by omega), ite_eq_left (by omega)]
       obtain ⟨x3, hx3⟩ : ∃ x, wl[(i - 3) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 3) % 16) x3 hx3 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 8 = W64 ((i - 8 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 8) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 8) (by omega), ite_eq_left (by omega)]
       obtain ⟨x8, hx8⟩ : ∃ x, wl[(i - 8) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 8) % 16) x8 hx8 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 14 = W64 ((i - 14 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 14) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 14) (by omega), ite_eq_left (by omega)]
       obtain ⟨x14, hx14⟩ : ∃ x, wl[(i - 14) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 14) % 16) x14 hx14 $$ [w] as w
       · iexact w
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       obtain ⟨x0, hx0⟩ : ∃ x, wl[i % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl (i % 16) x0 hx0 $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_store_array_elem w_ptr 16 wl (i % 16) (by omega) _ $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 (wl.set (i % 16) _) (i % 16) _
         (List.getElem?_set_self (by omega)) $$ [w] as w
       · iexact w
@@ -395,30 +395,30 @@ theorem crypto.sha1.blockGeneric.wp_proof
     · obtain ⟨Hlo, Hhi, Hwlen', Hwin, Hst⟩ := Hr
       have hi : i < 80 := by word
       rw [show W64 (i : Int) - W64 3 = W64 ((i - 3 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 3) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 3) (by omega), ite_eq_left (by omega)]
       obtain ⟨x3, hx3⟩ : ∃ x, wl[(i - 3) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 3) % 16) x3 hx3 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 8 = W64 ((i - 8 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 8) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 8) (by omega), ite_eq_left (by omega)]
       obtain ⟨x8, hx8⟩ : ∃ x, wl[(i - 8) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 8) % 16) x8 hx8 $$ [w] as w
       · iexact w
       rw [show W64 (i : Int) - W64 14 = W64 ((i - 14 : Nat) : Int) by word]
-      rw [crypto.sha1.sint_and15 (i - 14) (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 (i - 14) (by omega), ite_eq_left (by omega)]
       obtain ⟨x14, hx14⟩ : ∃ x, wl[(i - 14) % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl ((i - 14) % 16) x14 hx14 $$ [w] as w
       · iexact w
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       obtain ⟨x0, hx0⟩ : ∃ x, wl[i % 16]? = some x := ⟨_, List.getElem?_eq_getElem (by omega)⟩
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 wl (i % 16) x0 hx0 $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_store_array_elem w_ptr 16 wl (i % 16) (by omega) _ $$ [w] as w
       · iexact w
       wp_apply wp_RotateLeft32
-      rw [crypto.sha1.sint_and15 i (by omega), if_pos (by omega)]
+      rw [crypto.sha1.sint_and15 i (by omega), ite_eq_left (by omega)]
       wp_apply crypto.sha1.wp_load_array_elem w_ptr 16 (wl.set (i % 16) _) (i % 16) _
         (List.getElem?_set_self (by omega)) $$ [w] as w
       · iexact w
@@ -447,7 +447,7 @@ theorem crypto.sha1.blockGeneric.wp_proof
     have hi : i = 80 := by word
     subst hi
     ihave %Hwf := ownSlice_wf _ _ _ $$ Hq
-    rw [if_pos ⟨by decide, by omega, Hwf.2⟩]
+    rw [ite_eq_left ⟨by decide, by omega, Hwf.2⟩]
     wp_auto
     wp_for_post
     iframe

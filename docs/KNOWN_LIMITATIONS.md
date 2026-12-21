@@ -25,6 +25,25 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
   There a proof can claim "no panic" for an `unsafe.Slice` that gc rejects. See
   `README.md`, "Platform".
+- **`internal/sync.Mutex`'s read of `state` after its semaphore is an atomic load (linux/amd64
+  only).** Go's `lockSlow` reads `state` with a plain load there; the reference implementation
+  (`goose/model/overlay/internal/sync/mutex.go`) uses `atomic.LoadInt32`, which returns the same
+  value on linux/amd64 (LOCK-prefixed writes, MOVL loads) but not on weaker memory models
+  (arm64, ppc64), where the plain load may return an older value. Its other racy reads of `state`
+  are arbitrary values, which holds on every platform.
+- **Applying `math/big` proofs to default linux/amd64 builds requires trusting six assembly
+  routines.** For example, adding two positive integers with `(*Int).Add` can call `addVV`.
+  With `math_big_pure_go`, the build translated by `etc/update-goose-new.py` uses
+  [Go wrappers](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_decl_pure.go)
+  that call the corresponding `_g` functions. Without this tag, the
+  [amd64 assembly](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_amd64.s)
+  for `addVV`, `subVV`, `lshVU`, `rshVU`, `mulAddVWW` and `addMulVVWW` must have the
+  same return values and memory effects on the inputs and aliasing patterns used by the proofs.
+  Go 1.26.11's [arithmetic tests](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_test.go#L29-L36)
+  compare all six against their Go counterparts.
+  [TestAddMulVVWWNoADX](https://github.com/golang/go/blob/go1.26.11/src/math/big/arith_amd64_test.go)
+  also forces the non-ADX path. These tests provide evidence for equivalence.
+  The Lean proofs cover only the portable implementations.
 
 ## Blocking and deadlock
 
@@ -32,7 +51,7 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   not modelled (partial correctness, sound).** Go parks a goroutine that waits on a
   `sync.Mutex`, a semaphore (`WaitGroup.Wait`, `RWMutex`), a `sync.Cond` or a
   `primitive.Mutex`; the models spin instead (`goose/model/overlay/internal/sync`'s
-  `Mutex.Lock`, `goose/model/overlay/sync`'s `runtime_Semacquire*` and
+  `runtime_SemacquireMutex`, `goose/model/overlay/sync`'s `runtime_Semacquire*` and
   `runtime_notifyListWait`, the spin lock `lock.lock` of
   `TrustedCode/github_com/goose_lang/primitive.lean`). They return in exactly the
   schedules where Go's return. When every goroutine is blocked, gc's runtime ends the

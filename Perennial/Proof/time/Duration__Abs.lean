@@ -26,15 +26,15 @@ theorem time.Duration.Abs.wp_proof :
   wp_start
   wp_auto
   wp_if_destruct
-  · rw [if_pos (by simpa using Hif)]
+  · rw [ite_eq_left (by simpa using Hif)]
     wp_end
   · have Hge := Hif
     wp_if_destruct
     · simp only [time.maxDuration]
       wp_auto
-      rw [if_neg (by simpa using Hge), if_pos (by simpa using Hif)]
+      rw [ite_eq_right (by simpa using Hge), ite_eq_left (by simpa using Hif)]
       wp_end
-    · rw [if_neg (by simpa using Hge), if_neg (by simpa using Hif)]
+    · rw [ite_eq_right (by simpa using Hge), ite_eq_right (by simpa using Hif)]
       wp_end
 
 end proof

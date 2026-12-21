@@ -1,12 +1,22 @@
-# The real type Mutex and the constant its model uses are translated; Lock, TryLock, Unlock and fatal
-# are the Go model (goose/model/overlay/internal/sync; each MODEL: comment says why it has at least
-# Go's behaviours). The rest of the package (lockSlow, unlockSlow, HashTrieMap) is not translated.
-translate = ["!*", "Mutex", "mutexLocked",
-  # the declarations the model replaces (its Go, translated)
-  "Mutex.Lock", "Mutex.TryLock", "Mutex.Unlock", "fatal"]
+# Mutex is Go's: the type, its constants, Lock and Unlock are translated from the real mutex.go;
+# TryLock, lockSlow and unlockSlow are the Go reference implementation
+# (goose/model/overlay/internal/sync/mutex.go: Go's code verbatim but its racy plain reads of
+# state, each marked REFERENCE:, with the argument that it has every behaviour of Go's), and the
+# runtime hooks it calls are the Go model (runtime.go; each MODEL: comment says why it has at least
+# Go's behaviours). The rest of the package (HashTrieMap) is not translated.
+translate = ["!*", "Mutex", "mutexLocked", "mutexWoken", "mutexStarving", "mutexWaiterShift",
+  "starvationThresholdNs", "Mutex.Lock", "Mutex.Unlock",
+  # the declarations the reference implementation and the model replace (their Go, translated)
+  "Mutex.TryLock", "Mutex.lockSlow", "Mutex.unlockSlow",
+  "runtime_SemacquireMutex", "runtime_Semrelease", "runtime_canSpin", "runtime_doSpin",
+  "runtime_nanotime", "throw", "fatal",
+  # the reference implementation's own helper
+  "racyState"]
 
-imports = ["!*", "sync/atomic", "internal/gomodel"]
+imports = ["!*", "sync/atomic", "internal/race", "internal/gomodel", "unsafe"]
 
 [model]
 dir = "goose/model/overlay/internal/sync"
-replaces = ["Mutex.Lock", "Mutex.TryLock", "Mutex.Unlock", "fatal"]
+replaces = ["Mutex.TryLock", "Mutex.lockSlow", "Mutex.unlockSlow",
+  "runtime_SemacquireMutex", "runtime_Semrelease", "runtime_canSpin", "runtime_doSpin",
+  "runtime_nanotime", "throw", "fatal"]

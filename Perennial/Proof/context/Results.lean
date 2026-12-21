@@ -511,54 +511,48 @@ theorem wp_parentCancelCtx_inner (x : GoInterfaceOk) (s : ContextDesc (IProp GF)
       WP (App (Val (@! context.parentCancelCtx)) (Val #(interface.ok x))) {{ Φ }} :=
   wp_parentCancelCtx_inner_of sync.atomic.Value.wp_Load x s ch cch hcch Φ
 
-/-- **A `*valueCtx` is a context** (`isContext_valueCtx_of` applied to the linked results): over a
-parent `p` that is a context with a known innermost `*cancelCtx`, with a key that is not
-`&cancelCtxKey` and compares with it without panicking, it has `p`'s descriptor and innermost
-`*cancelCtx`. -/
+/-- **A `*valueCtx` over a context is a context** (`isContext_valueCtx_of` applied to the linked
+results): over any parent `p` that is a context, with a key that is not `&cancelCtxKey` and compares
+with it without panicking, it has `p`'s descriptor (and innermost `*cancelCtx`,
+`isContext_innerCancelCtx`). -/
 theorem isContext_valueCtx (q : Loc) (p : GoInterfaceOk) (key v : GoInterface)
     (s : ContextDesc (IProp GF)) (hk : key ≠ cancelCtxKeyAny) :
-    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗
       vctxField q ↦□ (interface.ok p : GoInterface) ∗
       structFieldRef context.valueCtx go!"key" q ↦□ key ∗
       structFieldRef context.valueCtx go!"val" q ↦□ v ∗
       keyEqOk (GF := GF) cancelCtxKeyAny key ⊢
-      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
-        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
   isContext_valueCtx_of sync.atomic.Value.wp_Load q p key v s hk
 
 /-- `isContext_valueCtx` for a key that is no `*int` (`notIntPtrKey`). -/
 theorem isContext_valueCtx_notIntPtr (q : Loc) (p : GoInterfaceOk) (key v : GoInterface)
     (s : ContextDesc (IProp GF)) (hk : notIntPtrKey key) :
-    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗ innerCancelCtx p s ∗
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext p s ∗
       vctxField q ↦□ (interface.ok p : GoInterface) ∗
       structFieldRef context.valueCtx go!"key" q ↦□ key ∗
       structFieldRef context.valueCtx go!"val" q ↦□ v ⊢
-      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
-        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
+      isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s :=
   isContext_valueCtx_notIntPtr_of sync.atomic.Value.wp_Load q p key v s hk
 
-/-- **`WithValue(parent, key, v)` over a context with a known innermost `*cancelCtx`**
-(`context.wp_WithValue` and `isContext_valueCtx_notIntPtr`): for a key that is no `*int`, the
-new `*valueCtx` is a context with the parent's descriptor and innermost `*cancelCtx`, and its
-fields are `WithValue`'s. -/
+/-- **`WithValue(parent, key, v)` over a context** (`context.wp_WithValue` and
+`isContext_valueCtx_notIntPtr`): for a key that is no `*int`, the new `*valueCtx` is a context with
+the parent's descriptor, and its fields are `WithValue`'s. -/
 theorem wp_WithValue_ctx [HasExt reflectExt] (parent key : GoInterfaceOk) (v : GoInterface)
     (n : Nat) (hc : reflect.comparableN n key.ty = some true)
     (hk : notIntPtrKey (GoInterface.ok key)) (s : ContextDesc (IProp GF)) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext parent s ∗
-        innerCancelCtx parent s }}
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isContext parent s }}
       (App (App (App (Val (@! context.WithValue)) (Val #(GoInterface.ok parent)))
         (Val #(GoInterface.ok key))) (Val #v))
     {{ (q : Loc), RET #(interface.mkOk (go.GoType.PointerType context.valueCtx.ty) #q);
         isContext (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
-        innerCancelCtx (interface.mk (go.GoType.PointerType valueCtx.ty) #q) s ∗
         vctxField q ↦□ (GoInterface.ok parent) ∗
         structFieldRef context.valueCtx go!"key" q ↦□ (GoInterface.ok key) ∗
         structFieldRef context.valueCtx go!"val" q ↦□ v }} := by
-  iintro %Φ ⟨#Hpkg, #Hctx, #Hi⟩ HΦ
+  iintro %Φ ⟨#Hpkg, #Hctx⟩ HΦ
   wp_apply context.wp_WithValue parent key v n hc $$ [$Hpkg] as %q ⟨#Hf, #Hk, #Hv⟩
   ihave #Hq := isContext_valueCtx_notIntPtr q parent (GoInterface.ok key) v s hk $$
-    [$Hpkg $Hctx $Hi $Hf $Hk $Hv]
-  icases Hq with ⟨#Hqc, #Hqi⟩
+    [$Hpkg $Hctx $Hf $Hk $Hv]
   iapply HΦ
   iframe #
 

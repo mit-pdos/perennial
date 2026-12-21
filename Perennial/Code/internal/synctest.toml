@@ -1,5 +1,8 @@
 translate = ["!*"]
-trusted = ["Run", "IsInBubble"]
+# `Run` and `IsInBubble` are modelled (no bubbles); `Associate`, `Disassociate` and `IsAssociated`
+# are stuck (TrustedCode/internal/synctest.lean: Go's reach the runtime's bubble specials, which
+# only a goroutine in a bubble sets, and the model has none).
+trusted = ["Run", "IsInBubble", "Associate", "Disassociate", "IsAssociated"]
 imports = ["!*"]
 
 # translate the definitions of all type declarations goose supports

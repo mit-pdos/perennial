@@ -25,3 +25,12 @@ func minGeneric[T ~int64 | ~uint64](a, b T) T {
 func testMinGeneric() bool {
 	return minGeneric(uint64(4), uint64(7)) == 4 && minGeneric(minMaxDur(5), minMaxDur(-2)) == -2
 }
+
+func testPrintBuiltins() bool {
+	const debug = false
+	if debug {
+		print("value ", uint64(42))
+		println()
+	}
+	return true
+}

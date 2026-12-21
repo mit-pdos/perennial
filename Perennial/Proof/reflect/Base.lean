@@ -63,6 +63,12 @@ theorem kindOf_lt {u : go.GoType} [GooseExts] [GoGlobalContext] [GoSemanticsFunc
   repeat (first | (split at h <;> try (cases h; omega)) | (simp at h; omega))
   all_goals simp_all
 
+/-- `v` is an indirect `reflect.Value` of kind `k` (low 5 bits of `flag`) holding `any(q)` for
+`q : *T`. -/
+def Value.isIndirect [GooseExts] [GoGlobalContext] (v : Value) (k : w64) (T : go.GoType)
+    (q : Loc) : Prop :=
+  v.ptr' = interface.mkOk (go.PointerType T) #q ∧ v.flag' &&& W64 31 = k
+
 /-! The shapes of types, `directIfaceN` and `zeroSizeN`, are in `Perennial.Proof.internal.reflectcore.Base`,
 shared with `internal/reflectlite`. -/
 

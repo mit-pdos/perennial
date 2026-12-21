@@ -84,14 +84,14 @@ theorem sync.Once.doSlow.wp_proof
     · inext; iexists true; iframe done1; imodintro; iintro _; iexact HQ2
     imodintro
     wp_auto
-    wp_apply wp_Mutex_Unlock (OnceM (GF := GF) o) (OnceLockInv o P Q) $$ [Hlocked done2 HQ']
+    wp_apply wp_Mutex_Unlock γm (OnceM (GF := GF) o) (OnceLockInv o P Q) $$ [Hlocked done2 HQ']
     · iframe #; iframe Hlocked; inext; unfold OnceLockInv; iexists true
       simp only [↓reduceIte]; iframe
     iapply HΦ $$ HQ2
   · simp only [Bool.not_true, ↓reduceIte]
     ihave #HQ2 := Q_persistent $$ HPQ
     wp_auto
-    wp_apply wp_Mutex_Unlock (OnceM (GF := GF) o) (OnceLockInv o P Q) $$ [Hlocked done2 HPQ]
+    wp_apply wp_Mutex_Unlock γm (OnceM (GF := GF) o) (OnceLockInv o P Q) $$ [Hlocked done2 HPQ]
     · iframe #; iframe Hlocked; inext; unfold OnceLockInv; iexists true
       simp only [↓reduceIte]; iframe
     iapply HΦ $$ HQ2

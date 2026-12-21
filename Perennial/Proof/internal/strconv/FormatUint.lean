@@ -51,7 +51,7 @@ theorem internal.strconv.FormatUint.wp_proof
       ihave Hsl := (ownSlice_trivial_slice (V := w8) _ _ _).1 $$ Hsl
       ihave ⟨Hpre, Hsuf⟩ := (ownSlice_split (V := w8) j _ _ _ (W64 0) _ ⟨by word, by word, by word⟩).1 $$ Hsl
       rw [show sint.nat (W64 0) = 0 from rfl, Nat.sub_zero, List.drop_left' htake]
-      rw [if_pos ⟨hj0, by word, by word⟩,
+      rw [ite_eq_left ⟨hj0, by word, by word⟩,
         show slice.mk (arrayIndexRef w8 (sint.Z j) a_ptr) (W64 24 - j) (W64 24 - j) =
           slice.slice (slice.mk a_ptr (W64 24) (W64 24)) w8 j (slice.mk a_ptr (W64 24) (W64 24)).len
           from rfl]

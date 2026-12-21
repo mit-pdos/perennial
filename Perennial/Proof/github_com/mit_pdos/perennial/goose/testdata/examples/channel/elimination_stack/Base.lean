@@ -77,12 +77,12 @@ instance ownLockedStack_timeless (γ : GName) (σ : List GoString) :
   unfold ownLockedStack; infer_instance
 
 def isLockedStack (s : Loc) (γ : GName) : IProp GF :=
-  iprop("#Hmu" ∷ sync.isMutex (s.[LockedStack, go!"mu"])
+  iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (s.[LockedStack, go!"mu"])
       iprop(∃ (stack_sl : GoSlice) (stack : List GoString),
         "stack" ∷ s.[LockedStack, go!"stack"] ↦ stack_sl ∗
         "Hsl" ∷ stack_sl ↦* stack ∗
         "Hcap" ∷ ownSliceCap GoString stack_sl (DFrac.own 1) ∗
-        "Hauth" ∷ ghostVar γ (1 : Qp).half stack.reverse) ∗
+        "Hauth" ∷ ghostVar γ (1 : Qp).half stack.reverse)) ∗
     "_" ∷ True)
 
 instance isLockedStack_persistent (s : Loc) (γ : GName) :

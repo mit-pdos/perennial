@@ -149,11 +149,16 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   * s390x: the user address space (`TASK_SIZE`) is 2^64.
 
   `docs/KNOWN_LIMITATIONS.md`, "Platform", repeats this.
-  The standard library is translated with the build tag `purego`
-  (`etc/update-goose-new.py`), which selects the pure-Go code of the crypto
-  packages (`crypto/sha1`'s `blockGeneric`, where the default build calls
-  assembly) and changes no other package; build tags are those of a whole
-  build, so the results are about programs built with `-tags purego`. Goose
+  `internal/sync.Mutex`'s reference implementation (`goose/model/overlay/internal/sync/mutex.go`)
+  also rests on the platform: `lockSlow`'s plain read of `state` after `runtime_SemacquireMutex`
+  is an atomic load in the model, which is what that read returns on linux/amd64 (every write to
+  `state` is a LOCK-prefixed instruction, and gc does not move the load across the call or the
+  atomics); on a weaker memory model (arm64, ppc64) a plain load may return an older value.
+  The standard library translation (`etc/update-goose-new.py`) targets
+  `-tags purego,math_big_pure_go`. The first tag selects Go implementations
+  in crypto packages such as `crypto/sha1`. The second selects the Go word
+  arithmetic in `math/big`, so its proofs cover those implementations.
+  The assembly routines in the default build require a separate equivalence proof. Goose
   translates the build without `GOEXPERIMENT=boringcrypto` (`boring.Enabled` is
   the constant `false`), so the results do not cover a BoringCrypto build.
   The Go semantics also assumes a 64-bit platform: the
@@ -285,6 +290,18 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   translates but for four `go:linkname` hooks (`setUpdate`, whose model would
   have to hand it the environment, `registerMetric`, `setNewIncNonDefault`,
   `write`) and which needs `sync.Map` and `internal/bisect`, not translated.
+* **Opaque bodies of untranslated functions.** A function goose does not translate is
+  names-only: no `Assumptions` field constrains its table entry, so a client's claim about
+  calling it holds for whatever body an instance chooses. Where a client needs to name such a
+  function, the goose configuration lists it as `trusted` with an `opaque X.impl [GooseExts]
+  [GoGlobalContext] : val` in `TrustedCode/<pkg>.lean`: an uninterpreted constant, the same in
+  every `go.Semantics` instance, to which the generated `X_unfold` field pins the entry.
+  Perennial claims nothing about it; the client states what it relies on as its own
+  assumption about `X.impl` (etcd-grove#94). These are `runtime`'s `init` functions;
+  `runtime.Stack`, `strings.SplitN`/`ToLower`, `math/rand.Seed`/`Float64`, `log.Default` and
+  `(*Logger).Printf`/`Println`, `fmt.Sscanf`/`Println`, `reflect.DeepEqual`/`Value.Addr`/
+  `rtype.String`, `time.Time.Format`, `sync/atomic.OrUint64` and `encoding/binary`'s `dataSize` and
+  `(*encoder).value`. Each docstring says why the body is not translated.
 * **Environment premises (the build's `runtime.buildVersion`), opt-in.** The string `Version`
   returns is the trusted initializer's `runtime.buildVersionValue` (`TrustedCode/runtime.lean`),
   an opaque string standing for what the linker wrote into the binary, of which nothing is

@@ -1,7 +1,7 @@
 # The print path of print.go and format.go (`Sprintf`, `Fprint`, `Errorf` and the printer they run),
-# the package variables, and errors.go's types. Not translated (stuck when called):
-# - `pp.printValue`, which formats by reflection (`reflect` has no semantics), and
-#   `pp.fmtComplex`, which needs the `real`/`imag` built-ins goose does not support;
+# the package variables, and errors.go's types. Stuck when called (trusted stub, TrustedCode/fmt.lean):
+# - `pp.fmtComplex`, which needs the `real`/`imag` built-ins goose does not support.
+# Not translated:
 # - scan.go (only its package variables are translated, for the initializer);
 # - `Print` and `Println`, which write to `os.Stdout` (the model of os has none).
 # Go models (goose/model/overlay/fmt, [model] below): `errorf`, `Fprintf`, `pp.doPrint` and `pp.doPrintln` print
@@ -11,7 +11,7 @@
 # primitive for an arbitrary interface value, its error).
 translate = [
   "*",
-  "!pp.printValue", "!pp.fmtComplex",
+  "!pp.fmtComplex",
   "!Print", "!Println", "!Printf",
   # the primitive stubs (trusted, below)
   "!underlyingAs", "!kindIs",
@@ -21,10 +21,16 @@ translate = [
   "!ss.*", "!readRune.*", "!stringReader.*",
 ]
 imports = ["!*", "io", "errors", "sync", "unicode/utf8", "reflect", "strconv", "internal/stringslite",
-  "internal/gomodel"]
+  "internal/fmtsort", "internal/gomodel"]
 # the model's primitive stubs `underlyingAs` (goose/model/overlay/fmt/print.go) and `kindIs`
 # (printmodel.go), and `Printf`, modelled in TrustedCode/fmt.lean
-trusted = ["underlyingAs", "kindIs", "Printf"]
+# `Sscanf` and `Println`: opaque bodies (etcd-grove#94; Perennial claims nothing about them):
+# `Sscanf` is `scan.go`'s scanner (the `complex` built-in, unmodelled
+# `reflect.Value` setters); `Println` is `Fprintln(os.Stdout, a...)`, and `os.Stdout`
+# is trusted with no allocation (a translated load of it is stuck).
+# `pp.fmtComplex`: stuck (TrustedCode/fmt.lean); trusted rather than a Go model so that gc keeps
+# its real body (a Go model in the overlay would also replace it in the builds of etc/model-tests.sh)
+trusted = ["underlyingAs", "kindIs", "Printf", "Sscanf", "Println", "pp.fmtComplex"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

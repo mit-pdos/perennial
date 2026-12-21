@@ -349,11 +349,9 @@ def main():
     if args.proph:
         run_goose(path.join(perennial_dir, "proph"))
 
-    # The standard library is translated with the build tag purego, which selects the
-    # pure-Go implementations of the crypto packages (crypto/sha1's blockGeneric, where
-    # the default build has assembly); it changes no other package. Build tags are
-    # those of a whole build: results are about programs built with -tags purego.
-    std_tags = ["purego"]
+    # Select the Go implementations of crypto routines and math/big word arithmetic.
+    # These tags apply to the whole standard library build (README.md, Platform).
+    std_tags = ["purego", "math_big_pure_go"]
     if args.std_lib:
         run_goose(
             goose_dir,
@@ -410,6 +408,7 @@ def main():
             "internal/race",
             "internal/sync",
             "time",
+            "internal/fmtsort",
             "fmt",
             "log",
             "encoding/binary",

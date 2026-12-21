@@ -125,7 +125,7 @@ theorem internal.strconv.formatBits.wp_proof
   · -- a power of two
     obtain ⟨sh, hsh, hbsh⟩ := internal.strconv.pow2_of_and base hbn hbn36 Hif
     wp_apply wp_TrailingZeros base as %r %Hr
-    obtain rfl := Hr.2 sh (by omega) hbsh
+    obtain rfl := Hr.2.1 sh (by omega) hbsh
     ihave IH : iprop(∃ (uc : w64) (ds : List Nat) (k : w64), "u" ∷ u_ptr ↦ uc ∗ "i" ∷ i_ptr ↦ k ∗
         "a" ∷ a_ptr ↦ array.mk 65 (List.replicate (sint.nat k) (zero_val w8) ++
           ds.map internal.strconv.digitChar) ∗ "b" ∷ b_ptr ↦ base ∗ "m" ∷ m_ptr ↦ (base - W64 1) ∗
@@ -157,7 +157,7 @@ theorem internal.strconv.formatBits.wp_proof
         have e2 : (W64 (uc.toNat % base.toNat)).toNat = uc.toNat % base.toNat := by word
         apply BitVec.eq_of_toNat_eq
         rw [BitVec.toNat_and, e1, Nat.and_two_pow_sub_one_eq_mod, e2, hbt]
-      rw [hidx, if_pos (by word),
+      rw [hidx, ite_eq_left (by word),
         show sint.nat (W64 (uc.toNat % base.toNat)) = uc.toNat % base.toNat by word]
       have hdc := internal.strconv.digits_getElem ⟨uc.toNat % base.toNat, by omega⟩
       simp only at hdc
@@ -165,10 +165,10 @@ theorem internal.strconv.formatBits.wp_proof
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat k = (sint.Z (k - W64 1)).toNat + 1 := by word
-      rw [if_pos ⟨by omega, by omega⟩]
+      rw [ite_eq_left ⟨by omega, by omega⟩]
       icases array_acc (V := w8) a_ptr (sint.Z (k - W64 1)) _ _ _ (zero_val w8) (by omega)
         (by rw [List.getElem?_append_left (by rw [List.length_replicate, hkn]; omega),
-          List.getElem?_replicate, if_pos (by omega)])
+          List.getElem?_replicate, ite_eq_left (by omega)])
         $$ a with ⟨Ha, a⟩
       wp_auto
       ihave a := a $$ Ha
@@ -192,17 +192,17 @@ theorem internal.strconv.formatBits.wp_proof
       exact this
     · -- the last digit
       have hlt : uc.toNat < base.toNat := by word
-      rw [if_pos (by word), show sint.nat uc = uc.toNat by word]
+      rw [ite_eq_left (by word), show sint.nat uc = uc.toNat by word]
       have hdc := internal.strconv.digits_getElem ⟨uc.toNat, by omega⟩
       simp only at hdc
       rw [hdc]
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat k = (sint.Z (k - W64 1)).toNat + 1 := by word
-      rw [if_pos ⟨by omega, by omega⟩]
+      rw [ite_eq_left ⟨by omega, by omega⟩]
       icases array_acc (V := w8) a_ptr (sint.Z (k - W64 1)) _ _ _ (zero_val w8) (by omega)
         (by rw [List.getElem?_append_left (by rw [List.length_replicate, hkn]; omega),
-          List.getElem?_replicate, if_pos (by omega)])
+          List.getElem?_replicate, ite_eq_left (by omega)])
         $$ a with ⟨Ha, a⟩
       wp_auto
       ihave a := a $$ Ha
@@ -236,7 +236,7 @@ theorem internal.strconv.formatBits.wp_proof
     wp_if_destruct
     · -- `u >= b`: one more digit
       have hge : base.toNat ≤ uc.toNat := by word
-      rw [if_neg (show ¬ uint.Z base = 0 by word)]
+      rw [ite_eq_right (show ¬ uint.Z base = 0 by word)]
       wp_auto
       have hd : uc.toNat % base.toNat < base.toNat := Nat.mod_lt _ (by omega)
       have hidx : uc - uc / base * base = W64 (uc.toNat % base.toNat) := by
@@ -257,7 +257,7 @@ theorem internal.strconv.formatBits.wp_proof
           omega
         rw [e, show 2 ^ 64 - uc.toNat / base.toNat * base.toNat + uc.toNat =
           2 ^ 64 + (uc.toNat - uc.toNat / base.toNat * base.toNat) by omega, Nat.add_mod_left]
-      rw [hidx, if_pos (by word),
+      rw [hidx, ite_eq_left (by word),
         show sint.nat (W64 (uc.toNat % base.toNat)) = uc.toNat % base.toNat by word]
       have hdc := internal.strconv.digits_getElem ⟨uc.toNat % base.toNat, by omega⟩
       simp only at hdc
@@ -265,10 +265,10 @@ theorem internal.strconv.formatBits.wp_proof
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat k = (sint.Z (k - W64 1)).toNat + 1 := by word
-      rw [if_pos ⟨by omega, by omega⟩]
+      rw [ite_eq_left ⟨by omega, by omega⟩]
       icases array_acc (V := w8) a_ptr (sint.Z (k - W64 1)) _ _ _ (zero_val w8) (by omega)
         (by rw [List.getElem?_append_left (by rw [List.length_replicate, hkn]; omega),
-          List.getElem?_replicate, if_pos (by omega)])
+          List.getElem?_replicate, ite_eq_left (by omega)])
         $$ a with ⟨Ha, a⟩
       wp_auto
       ihave a := a $$ Ha
@@ -289,17 +289,17 @@ theorem internal.strconv.formatBits.wp_proof
       exact this
     · -- the last digit
       have hlt : uc.toNat < base.toNat := by word
-      rw [if_pos (by word), show sint.nat uc = uc.toNat by word]
+      rw [ite_eq_left (by word), show sint.nat uc = uc.toNat by word]
       have hdc := internal.strconv.digits_getElem ⟨uc.toNat, by omega⟩
       simp only at hdc
       rw [hdc]
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hkn : sint.nat k = (sint.Z (k - W64 1)).toNat + 1 := by word
-      rw [if_pos ⟨by omega, by omega⟩]
+      rw [ite_eq_left ⟨by omega, by omega⟩]
       icases array_acc (V := w8) a_ptr (sint.Z (k - W64 1)) _ _ _ (zero_val w8) (by omega)
         (by rw [List.getElem?_append_left (by rw [List.length_replicate, hkn]; omega),
-          List.getElem?_replicate, if_pos (by omega)])
+          List.getElem?_replicate, ite_eq_left (by omega)])
         $$ a with ⟨Ha, a⟩
       wp_auto
       ihave a := a $$ Ha
@@ -329,10 +329,10 @@ theorem internal.strconv.formatBits.wp_proof
     exact ⟨by omega, by omega, by simp⟩
   · have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
     have hkn : sint.nat k = (sint.Z (k - W64 1)).toNat + 1 := by word
-    rw [if_pos ⟨by omega, by omega⟩]
+    rw [ite_eq_left ⟨by omega, by omega⟩]
     icases array_acc (V := w8) a_ptr (sint.Z (k - W64 1)) _ _ _ (zero_val w8) (by omega)
       (by rw [List.getElem?_append_left (by rw [List.length_replicate, hkn]; omega),
-        List.getElem?_replicate, if_pos (by omega)])
+        List.getElem?_replicate, ite_eq_left (by omega)])
       $$ a with ⟨Ha, a⟩
     wp_auto
     ihave a := a $$ Ha
@@ -349,7 +349,7 @@ theorem internal.strconv.formatBits.wp_proof
   have hkz : (sint.nat k' : Int) = sint.Z k' := by word
   have hlen65 : (List.replicate (sint.nat k') (zero_val w8) ++ str).length = 65 := by
     rw [List.length_append, List.length_replicate]; omega
-  rw [if_pos (show 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z (W64 65) ∧ sint.Z (W64 65) ≤ 65 from
+  rw [ite_eq_left (show 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z (W64 65) ∧ sint.Z (W64 65) ≤ 65 from
     ⟨Hk'.1, by word, by word⟩)]
   ihave Hsl := slice_array (GF := GF) a_ptr _ _ (by show (List.replicate _ _ ++ str).length < 2 ^ 63; omega)
     $$ a

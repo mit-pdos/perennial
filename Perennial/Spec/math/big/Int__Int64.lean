@@ -21,11 +21,14 @@ variable [sem : go.Semantics]
 variable [package_sem : math.big.Assumptions]
 
 /-- `(*Int).Int64` of a `big.Int` holding `z` in the `int64` range: `z`. -/
-abbrev math.big.Int.Int64.spec : Prop :=
+abbrev math.big.Int.Int64.fracSpec (dq : DFrac) : Prop :=
   ∀ (p : Loc) (z : _root_.Int), - 2 ^ 63 ≤ z ∧ z < 2 ^ 63 →
-    {{ math.big.ownInt (GF := GF) p z }}
+    {{ math.big.ownInt (GF := GF) p z dq }}
       (App (Val (p @!! go.GoType.PointerType math.big.Int'.ty @!! go!"Int64")) (Val #()))
-    {{ RET #(W64 z); math.big.ownInt p z }}
+    {{ RET #(W64 z); math.big.ownInt p z dq }}
+
+abbrev math.big.Int.Int64.spec : Prop :=
+  math.big.Int.Int64.fracSpec (GF := GF) (hG := hG) (.own 1)
 
 end spec
 

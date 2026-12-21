@@ -308,17 +308,17 @@ theorem internal.strconv.formatBase10.wp_proof :
       have hkd := Hinv.2.2.2
       have hk20 : sint.Z (k - W64 2 + W64 0) = sint.Z k - 2 := by word
       have hk21 : sint.Z (k - W64 2 + W64 1) = sint.Z k - 1 := by word
-      rw [hk20, if_pos ⟨by omega, by omega⟩]
+      rw [hk20, ite_eq_left ⟨by omega, by omega⟩]
       wp_auto
-      rw [hk21, if_pos ⟨by omega, by omega⟩]
+      rw [hk21, ite_eq_left ⟨by omega, by omega⟩]
       wp_auto
       have hm : lo.toNat % 100 < 100 := Nat.mod_lt _ (by decide)
       have hs := internal.strconv.smalls_getElem ⟨lo.toNat % 100, hm⟩
       simp only at hs
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 0))) =
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 0))) =
         2 * (lo.toNat % 100) by word, hs.1]
       wp_auto
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 1))) =
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 1))) =
         2 * (lo.toNat % 100) + 1 by word, hs.2]
       have hK : (sint.nat k : Int) = sint.Z k := by word
       have hKl : sint.nat k ≤ xs.length := by omega
@@ -354,13 +354,13 @@ theorem internal.strconv.formatBase10.wp_proof :
       have hlen := internal.strconv.b10Inv_len Hinv hUlt
       have hs := internal.strconv.smalls_getElem ⟨lo.toNat, h100⟩
       simp only at hs
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 1))) = 2 * lo.toNat + 1 by word,
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 1))) = 2 * lo.toNat + 1 by word,
         hs.2]
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hK : (sint.nat k : Int) = sint.Z k := by word
       have hKl : sint.nat k ≤ xs.length := by omega
-      rw [hk1, if_pos ⟨by omega, by omega⟩]
+      rw [hk1, ite_eq_left ⟨by omega, by omega⟩]
       obtain ⟨v0, hv0⟩ : ∃ v, (List.take (sint.nat k) xs ++ ds.map internal.strconv.digitChar)[
           (sint.Z k - 1).toNat]? = some v := ⟨_, List.getElem?_eq_getElem (by simp; omega)⟩
       icases ownSlice_elem_acc (V := w8) (sint.Z k - 1) v0 a _ _ (by omega) hv0 $$ Ha with ⟨H0, Ha⟩
@@ -372,11 +372,11 @@ theorem internal.strconv.formatBase10.wp_proof :
       · -- `lo ≥ 10`: its tens digit too
         have h10 : 10 ≤ lo.toNat := by word
         have hl10 := internal.strconv.b10Inv_len10 Hinv hUlt h10
-        rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 0))) = 2 * lo.toNat by word,
+        rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 0))) = 2 * lo.toNat by word,
           hs.1]
         wp_auto
         have hk2 : sint.Z (k - W64 1 - W64 1) = sint.Z k - 2 := by word
-        rw [hk2, if_pos ⟨by omega, by omega⟩]
+        rw [hk2, ite_eq_left ⟨by omega, by omega⟩]
         obtain ⟨v1, hv1⟩ : ∃ v, (List.take (sint.nat k - 1) xs ++
             internal.strconv.digitChar (lo.toNat % 10) :: ds.map internal.strconv.digitChar)[
             (sint.Z k - 2).toNat]? = some v := ⟨_, List.getElem?_eq_getElem (by simp; omega)⟩
@@ -386,7 +386,7 @@ theorem internal.strconv.formatBase10.wp_proof :
         rw [show (sint.Z k - 2).toNat = sint.nat k - 1 - 1 by omega,
           internal.strconv.take_set_pred _ _ _ _ (by omega) (by omega)]
         iapply HΦ
-        rw [hfmt, if_pos h10, show sint.nat (k - W64 1 - W64 1) = sint.nat k - 1 - 1 by word]
+        rw [hfmt, ite_eq_left h10, show sint.nat (k - W64 1 - W64 1) = sint.nat k - 1 - 1 by word]
         iframe
         ipureintro
         simp only [List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.length_cons,
@@ -396,7 +396,7 @@ theorem internal.strconv.formatBase10.wp_proof :
       · -- `lo < 10`
         have h10 : lo.toNat < 10 := by word
         iapply HΦ
-        rw [hfmt, if_neg (by omega), show sint.nat (k - W64 1) = sint.nat k - 1 by word,
+        rw [hfmt, ite_eq_right (by omega), show sint.nat (k - W64 1) = sint.nat k - 1 by word,
           show lo.toNat % 10 = lo.toNat by omega]
         iframe
         ipureintro
@@ -437,17 +437,17 @@ theorem internal.strconv.formatBase10.wp_proof :
       have hkd := hCI.2.2.2.2.2.2.1
       have hk20 : sint.Z (k - W64 2 + W64 0) = sint.Z k - 2 := by word
       have hk21 : sint.Z (k - W64 2 + W64 1) = sint.Z k - 1 := by word
-      rw [hk20, if_pos ⟨by omega, by omega⟩]
+      rw [hk20, ite_eq_left ⟨by omega, by omega⟩]
       wp_auto
-      rw [hk21, if_pos ⟨by omega, by omega⟩]
+      rw [hk21, ite_eq_left ⟨by omega, by omega⟩]
       wp_auto
       have hm : lo.toNat % 100 < 100 := Nat.mod_lt _ (by decide)
       have hs := internal.strconv.smalls_getElem ⟨lo.toNat % 100, hm⟩
       simp only at hs
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 0))) =
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 0))) =
         2 * (lo.toNat % 100) by word, hs.1]
       wp_auto
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 1))) =
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo % W32 100 * W32 2 + W32 1))) =
         2 * (lo.toNat % 100) + 1 by word, hs.2]
       have hK : (sint.nat k : Int) = sint.Z k := by word
       have hKl : sint.nat k ≤ xs.length := by omega
@@ -486,13 +486,13 @@ theorem internal.strconv.formatBase10.wp_proof :
       have hkd := hCI.2.2.2.2.2.2.1
       have hs := internal.strconv.smalls_getElem ⟨lo.toNat, by omega⟩
       simp only at hs
-      rw [if_pos (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 1))) = 2 * lo.toNat + 1 by word,
+      rw [ite_eq_left (by word), show sint.nat (W64 (uint.Z (lo * W32 2 + W32 1))) = 2 * lo.toNat + 1 by word,
         hs.2, show lo.toNat % 10 = lo.toNat by omega]
       wp_auto
       have hk1 : sint.Z (k - W64 1) = sint.Z k - 1 := by word
       have hK : (sint.nat k : Int) = sint.Z k := by word
       have hKl : sint.nat k ≤ xs.length := by omega
-      rw [hk1, if_pos ⟨by omega, by omega⟩]
+      rw [hk1, ite_eq_left ⟨by omega, by omega⟩]
       obtain ⟨v0, hv0⟩ : ∃ v, (List.take (sint.nat k) xs ++ ds.map internal.strconv.digitChar)[
           (sint.Z k - 1).toNat]? = some v := ⟨_, List.getElem?_eq_getElem (by simp; omega)⟩
       icases ownSlice_elem_acc (V := w8) (sint.Z k - 1) v0 a _ _ (by omega) hv0 $$ Ha with ⟨H0, Ha⟩

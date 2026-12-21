@@ -9,6 +9,7 @@ proved from its code, for `isContext`'s `"#HParentCC"`). The specs they use are 
 module
 
 public import Perennial.Proof.context.CancelCtxCells
+public import Perennial.Proof.context.CtxValue
 public import Perennial.Spec.context.cancelCtx__Done
 public import Perennial.Spec.context.cancelCtx__Err
 public import Perennial.Spec.context.cancelCtx__Value
@@ -126,6 +127,8 @@ theorem childCancelSpec_cancelCtx_of
   have wp_cancelCtx_cancel := wp_cancelCtx_cancel_any_of wp_cancelCtx_cancel
   iintro ⟨#Hpkg, #Hc, #HQ⟩
   simp only [childCancelSpec]
+  isplitl []
+  · ipureintro; first | trivial | simp
   imodintro
   iintro %err %cause %Φ %herr #Hce #Hq HΦ
   iapply wp_cancelCtx_cancel c γ P false err cause herr $$ [$Hpkg $Hc $Hce]
@@ -243,7 +246,14 @@ theorem isContext_cancelCtx_of
       inext; iintro -
       iapply HΦ $$ Hc
       imodintro; iintro #Hp; iexact Hp
+  isplitl []
   · iapply isCancelCtxOf_closedchan $$ Hc
+  unfold innerCancelCtx
+  iexists c, s.PDone
+  isplitl []
+  · iapply ctxValue_cancel_key
+  iframe #
+  imodintro; iintro #Hp; iexact Hp
 
 end wps
 

@@ -62,7 +62,7 @@ def poolInv (s : Loc) (P : GoAny → IProp GF) : IProp GF :=
     "HP" ∷ [∗list] x ∈ xs, P x)
 
 def isPoolModelDef (s : Loc) (P : GoAny → IProp GF) : IProp GF :=
-  isMutex (s.[poolModel, go!"mu"]) (poolInv s P)
+  ∃ γm, isMutex γm (s.[poolModel, go!"mu"]) (poolInv s P)
 /-- `s` is a pool state (a `poolModel`) whose elements all satisfy `P` (sealed). -/
 @[irreducible] def isPoolModel (s : Loc) (P : GoAny → IProp GF) : IProp GF :=
   isPoolModelDef s P

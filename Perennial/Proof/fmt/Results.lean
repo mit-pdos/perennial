@@ -84,7 +84,7 @@ theorem fmt.wp_Errorf_bytes : fmt.Errorf.spec_bytes (GF := GF) (hG := hG) :=
 
 /-- `fmt.Sprintf` without `%q` and without method arguments returns `render ps args`
 (`fmt.Out.eq_render`). -/
-theorem fmt.wp_Sprintf_render :
+theorem fmt.wp_Sprintf_render [HasExt reflectExt] :
     ∀ (format : GoString) (ps : List fmt.Piece) (args_sl : GoSlice) (xs : List GoInterface)
       (args : List fmt.Arg) (dq : DFrac),
     format = fmt.encode ps → fmt.Fits ps args → (∀ a ∈ args, a.NoMethod) → fmt.NoQuote ps →
@@ -97,7 +97,7 @@ theorem fmt.wp_Sprintf_render :
 
 /-- `fmt.Sprintf` of arguments that call no method (`fmt.PureArgs`): some string with
 `fmt.Out ps args s`, which is `fmt.render ps args` when the format has no `%q` (`fmt.NoQuote`). -/
-theorem fmt.wp_Sprintf_pure :
+theorem fmt.wp_Sprintf_pure [HasExt reflectExt] :
     ∀ (format : GoString) (ps : List fmt.Piece) (args_sl : GoSlice) (xs : List GoInterface)
       (args : List fmt.Arg) (dq : DFrac),
     format = fmt.encode ps → fmt.Fits ps args → fmt.PureArgs xs args →
@@ -109,7 +109,7 @@ theorem fmt.wp_Sprintf_pure :
 
 /-- `fmt.Sprintf("%016x-%016x.wal", seq, index)` of two `uint64`s (etcd's WAL file names): each
 zero-padded to 16 lowercase hexadecimal digits. -/
-theorem fmt.wp_Sprintf_walName :
+theorem fmt.wp_Sprintf_walName [HasExt reflectExt] :
     ∀ (seq index : w64) (sl : GoSlice) (dq : DFrac),
     {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
         sl ↦*{dq} [interface.mkOk go.uint64 #seq, interface.mkOk go.uint64 #index] }}

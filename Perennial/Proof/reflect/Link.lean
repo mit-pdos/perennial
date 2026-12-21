@@ -8,18 +8,26 @@ module
 public import Perennial.Proof.internal.gomodel.Link
 public import Perennial.Proof.internal.reflectcore.Link
 public import Perennial.Proof.iter.Link
+public import Perennial.Proof.reflect.Copy
 public import Perennial.Proof.reflect.Kind__String
 public import Perennial.Proof.reflect.MakeSlice
 public import Perennial.Proof.reflect.New
+public import Perennial.Proof.reflect.PointerTo
+public import Perennial.Proof.reflect.PtrTo
 public import Perennial.Proof.reflect.TypeOf
 public import Perennial.Proof.reflect.ValueOf
+public import Perennial.Proof.reflect.Value__Addr
+public import Perennial.Proof.reflect.Value__Bool
 public import Perennial.Proof.reflect.Value__CanAddr
+public import Perennial.Proof.reflect.Value__CanInt
 public import Perennial.Proof.reflect.Value__CanInterface
 public import Perennial.Proof.reflect.Value__CanSet
+public import Perennial.Proof.reflect.Value__CanUint
 public import Perennial.Proof.reflect.Value__Cap
 public import Perennial.Proof.reflect.Value__Elem
 public import Perennial.Proof.reflect.Value__Grow
 public import Perennial.Proof.reflect.Value__Index
+public import Perennial.Proof.reflect.Value__Int
 public import Perennial.Proof.reflect.Value__Interface
 public import Perennial.Proof.reflect.Value__IsNil
 public import Perennial.Proof.reflect.Value__IsValid
@@ -27,7 +35,10 @@ public import Perennial.Proof.reflect.Value__Kind
 public import Perennial.Proof.reflect.Value__Len
 public import Perennial.Proof.reflect.Value__Set
 public import Perennial.Proof.reflect.Value__SetLen
+public import Perennial.Proof.reflect.Value__String
 public import Perennial.Proof.reflect.Value__Type
+public import Perennial.Proof.reflect.Value__Uint
+public import Perennial.Proof.reflect.Value__UnsafePointer
 public import Perennial.Proof.reflect.Value__assignTo
 public import Perennial.Proof.reflect.Value__grow_
 public import Perennial.Proof.reflect.Zero
@@ -60,6 +71,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
+theorem reflect.flag.wp_kind : reflect.flag.kind.spec (GF := GF) (hG := hG) :=
+  reflect.flag.kind.wp_proof
+
+theorem reflect.wp_Copy [HasExt reflectExt] : reflect.Copy.spec (GF := GF) (hG := hG) :=
+  reflect.Copy.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_Load internal.reflectcore.wp_Store internal.reflectcore.wp_Box internal.reflectcore.wp_SliceLen internal.reflectcore.wp_SliceIndex internal.reflectcore.wp_MakeSliceAt
+
 theorem reflect.Kind.wp_String : reflect.Kind.String.spec (GF := GF) (hG := hG) :=
   reflect.Kind.String.wp_proof
 
@@ -78,11 +95,26 @@ theorem reflect.wp_New [HasExt reflectExt] : reflect.New.spec (GF := GF) (hG := 
 theorem reflect.wp_toRType : reflect.toRType.spec (GF := GF) (hG := hG) :=
   reflect.toRType.wp_proof
 
+theorem reflect.wp_PointerTo [HasExt reflectExt] : reflect.PointerTo.spec (GF := GF) (hG := hG) :=
+  reflect.PointerTo.wp_proof reflect.wp_typeTok internal.reflectcore.wp_PtrTok reflect.wp_toRType
+
+theorem reflect.wp_PtrTo [HasExt reflectExt] : reflect.PtrTo.spec (GF := GF) (hG := hG) :=
+  reflect.PtrTo.wp_proof reflect.wp_PointerTo
+
 theorem reflect.wp_TypeOf [HasExt reflectExt] : reflect.TypeOf.spec (GF := GF) (hG := hG) :=
   reflect.TypeOf.wp_proof internal.reflectcore.wp_TokOf reflect.wp_toRType
 
+theorem reflect.Value.wp_Addr [HasExt reflectExt] : reflect.Value.Addr.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Addr.wp_proof internal.reflectcore.wp_PtrTok
+
+theorem reflect.Value.wp_Bool [HasExt reflectExt] : reflect.Value.Bool.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Bool.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_Load internal.reflectcore.wp_ConvertAt
+
 theorem reflect.Value.wp_CanAddr : reflect.Value.CanAddr.spec (GF := GF) (hG := hG) :=
   reflect.Value.CanAddr.wp_proof
+
+theorem reflect.Value.wp_CanInt : reflect.Value.CanInt.spec (GF := GF) (hG := hG) :=
+  reflect.Value.CanInt.wp_proof reflect.flag.wp_kind
 
 theorem reflect.Value.wp_CanInterface : reflect.Value.CanInterface.spec (GF := GF) (hG := hG) :=
   reflect.Value.CanInterface.wp_proof
@@ -90,8 +122,8 @@ theorem reflect.Value.wp_CanInterface : reflect.Value.CanInterface.spec (GF := G
 theorem reflect.Value.wp_CanSet : reflect.Value.CanSet.spec (GF := GF) (hG := hG) :=
   reflect.Value.CanSet.wp_proof
 
-theorem reflect.flag.wp_kind : reflect.flag.kind.spec (GF := GF) (hG := hG) :=
-  reflect.flag.kind.wp_proof
+theorem reflect.Value.wp_CanUint : reflect.Value.CanUint.spec (GF := GF) (hG := hG) :=
+  reflect.Value.CanUint.wp_proof reflect.flag.wp_kind
 
 theorem reflect.Value.wp_Cap [HasExt reflectExt] : reflect.Value.Cap.spec (GF := GF) (hG := hG) :=
   reflect.Value.Cap.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceCap
@@ -107,6 +139,9 @@ theorem reflect.Value.wp_Grow [HasExt reflectExt] : reflect.Value.Grow.spec (GF 
 
 theorem reflect.Value.wp_Index [HasExt reflectExt] : reflect.Value.Index.spec (GF := GF) (hG := hG) :=
   reflect.Value.Index.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen internal.reflectcore.wp_SliceIndex
+
+theorem reflect.Value.wp_Int [HasExt reflectExt] : reflect.Value.Int.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Int.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_Load internal.reflectcore.wp_ConvertAt
 
 theorem reflect.wp_isZeroSize [HasExt reflectExt] : reflect.isZeroSize.spec (GF := GF) (hG := hG) :=
   reflect.isZeroSize.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType
@@ -144,8 +179,17 @@ theorem reflect.Value.wp_Set [HasExt reflectExt] : reflect.Value.Set.spec (GF :=
 theorem reflect.Value.wp_SetLen [HasExt reflectExt] : reflect.Value.SetLen.spec (GF := GF) (hG := hG) :=
   reflect.Value.SetLen.wp_proof internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceCap internal.reflectcore.wp_SliceSetLen
 
+theorem reflect.Value.wp_String [HasExt reflectExt] : reflect.Value.String.spec (GF := GF) (hG := hG) :=
+  reflect.Value.String.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_Load internal.reflectcore.wp_ConvertAt
+
 theorem reflect.Value.wp_Type : reflect.Value.Type.spec (GF := GF) (hG := hG) :=
   reflect.Value.Type.wp_proof reflect.wp_toRType
+
+theorem reflect.Value.wp_Uint [HasExt reflectExt] : reflect.Value.Uint.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Uint.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_Load internal.reflectcore.wp_ConvertAt
+
+theorem reflect.Value.wp_UnsafePointer [HasExt reflectExt] : reflect.Value.UnsafePointer.spec (GF := GF) (hG := hG) :=
+  reflect.Value.UnsafePointer.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_ConvertAt
 
 theorem reflect.wp_unpackEface [HasExt reflectExt] : reflect.unpackEface.spec (GF := GF) (hG := hG) :=
   reflect.unpackEface.wp_proof internal.reflectcore.wp_TokOf internal.reflectcore.wp_TypeKind reflect.wp_isDirectIface internal.reflectcore.wp_Box

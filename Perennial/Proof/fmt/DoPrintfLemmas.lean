@@ -53,7 +53,7 @@ theorem parsenumLoop_digits (s ds rest : GoString) (i num : Nat) (isnum : Bool)
         rw [hc] at hl
         have := hrest c hl.symm
         unfold IsDigit at this
-        rw [if_neg this]
+        rw [ite_eq_right this]
       · rfl
     · rfl
   | cons c ds ih =>
@@ -67,9 +67,9 @@ theorem parsenumLoop_digits (s ds rest : GoString) (i num : Nat) (isnum : Bool)
       simp only [List.foldl_cons] at hb
       omega
     unfold IsDigit at hc
-    rw [parsenumLoop, if_pos hlt, hl]
+    rw [parsenumLoop, ite_eq_left hlt, hl]
     simp only
-    rw [if_pos hc, if_neg (by omega)]
+    rw [ite_eq_left hc, ite_eq_right (by omega)]
     have hs' : s.drop (i + 1) = ds ++ rest := by
       rw [← List.drop_drop, hs]; rfl
     rw [show num * 10 + (uint.nat c - 48) = digitStep num c from rfl,
@@ -112,7 +112,7 @@ theorem parsenumSpec_decimalNat (s rest : GoString) (i N : Nat)
     omega
   have hpos := length_decimalNat_pos N
   unfold parsenumSpec
-  rw [if_neg (by omega), parsenumLoop_digits s (decimalNat N) rest i 0 false hs
+  rw [ite_eq_right (by omega), parsenumLoop_digits s (decimalNat N) rest i 0 false hs
     (decimalNat_isDigit N) hrest (by rw [foldl_digitStep_decimalNat]; exact hN),
     foldl_digitStep_decimalNat]
   have : (decimalNat N).isEmpty = false := by
@@ -126,7 +126,7 @@ theorem parsenumSpec_nondigit (s : GoString) (i : Nat) (c : w8) (hs : s[i]? = so
     (hc : ¬ IsDigit c) : parsenumSpec s i s.length = (0, false, i) := by
   have hlt : i < s.length := (List.getElem?_eq_some_iff.mp hs).1
   unfold parsenumSpec
-  rw [if_neg (by omega), parsenumLoop_digits s [] (s.drop i) i 0 false (by simp) (by simp)
+  rw [ite_eq_right (by omega), parsenumLoop_digits s [] (s.drop i) i 0 false (by simp) (by simp)
     (fun c' h => by rw [List.head?_drop, hs] at h; cases h; exact hc) (by simp)]
   simp
 

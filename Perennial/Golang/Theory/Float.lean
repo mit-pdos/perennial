@@ -42,7 +42,7 @@ theorem msb_encode_ofInt_of_nonneg (n : Int) (h : 0 ≤ n) :
     ((f.encode (f.ofInt n)).getD 0).msb = false := by
   have : ¬ (n : Rat) < 0 := fun h' => (Rat.not_le.mpr h') (by exact_mod_cast h)
   rw [ofInt_unseal, ofIntDef, roundRat]
-  simp only [this, decide_false, if_false]
+  simp only [this, decide_false, ite_false]
   cases hb : f.encode (f.round false n) with
   | none => simp
   | some b => exact f.msb_encode_round false _ b hb
@@ -60,7 +60,7 @@ theorem msb_encode_ofConst_of_nonneg (q : Rat) (h : 0 ≤ q) :
       simp only [encode] at hb
       split at hb <;> (cases hb; exact f.msb_pack ..)
   · rw [roundRat]
-    simp only [hq, decide_false, if_false]
+    simp only [hq, decide_false, ite_false]
     cases hb : f.encode (f.round false q) with
     | none => simp
     | some b => exact f.msb_encode_round false _ b hb
@@ -357,7 +357,7 @@ private theorem floor_natCast (n : Nat) : (n : Rat).floor = n := by
 theorem roundHalfEven_natCast (n : Nat) : roundHalfEven (n : Rat) = n := by
   unfold roundHalfEven
   simp only [floor_natCast]
-  rw [if_pos (Or.inl (by
+  rw [ite_eq_left (Or.inl (by
     have : ((n : Int) : Rat) = (n : Rat) := by norm_cast
     rw [this, Rat.sub_self]; decide +kernel))]
   simp
@@ -399,7 +399,7 @@ theorem decode_normal (x : w64) (E T : Nat) (hE : x.toNat / 2 ^ 52 % 2 ^ 11 = E)
     binary64.decode x = .finite x.msb (((2 ^ 52 + T : Nat) : Rat) * pow2 ((E : Int) - 1075)) := by
   unfold Format.decode
   simp only [t_eq, w_eq, bias_eq, hE, hT]
-  rw [if_neg (by omega), if_neg (by omega), Lean.Grind.Semiring.natCast_add,
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), Lean.Grind.Semiring.natCast_add,
     Lean.Grind.Semiring.natCast_pow,
     show (E : Int) - 1023 - ((52 : Nat) : Int) = (E : Int) - 1075 by omega]
   rfl
@@ -459,12 +459,12 @@ theorem float64Mul_two_normal (x f : w64) (hE1 : 1 ≤ x.toNat / 2 ^ 52 % 2 ^ 11
       have h3 := Rat.mul_le_mul_of_nonneg_left hq h0
       rw [Rat.mul_one] at h3
       grind
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
   rw [hm] at hf
   simp only [float64Encodes, Format.encodes, Format.encode] at hf
   simp only [binary64.t_eq, binary64.emin_eq, binary64.bias_eq, hfl] at hf
   simp only [hmax, hr, floor_natCast, Int.toNat_natCast] at hf
-  rw [if_neg (by omega)] at hf
+  rw [ite_eq_right (by omega)] at hf
   simp only at hf
   subst hf
   rw [show (52 + ((E : Int) - 1074) + 1023).toNat = E + 1 by omega, show N - 2 ^ 52 = T by omega]
@@ -487,7 +487,7 @@ theorem float64Leb_zero_false_of_pos (x : w64) (h1 : 0 < x.toNat)
   have hpos : ∃ m, 0 < m ∧ binary64.decode x = .finite false m := by
     unfold Format.decode
     simp only [hmsb, binary64.t_eq, binary64.w_eq]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     split
     · refine ⟨_, ?_, rfl⟩
       exact Rat.mul_pos (natCast_pos (by omega)) (pow2_pos _)

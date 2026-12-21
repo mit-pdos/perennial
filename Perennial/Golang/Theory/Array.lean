@@ -399,7 +399,7 @@ theorem wp_alloc_array_loop (t : go.GoType) [IntoValTyped (GF := GF) V t] (n : I
     wp_pures
     iapply HΦ
     have htake : w.arr.take (k + 1) = w.arr.take k ++ [we] := by
-      rw [List.take_succ, hwe]; rfl
+      rw [List.take_add_one, hwe]; rfl
     rw [htake]
     unfold arrayElems
     iapply bigSepL_snoc.2

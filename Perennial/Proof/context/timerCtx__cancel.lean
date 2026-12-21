@@ -55,6 +55,7 @@ theorem context.timerCtx.cancel.wp_proof
     (interface.mkOk (go.GoType.PointerType context.timerCtx.ty) #c) $$ [$Hpar]
   all_goals
     try wp_auto
+    icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     iunfold cancelCtxLockInv at Hlk
     icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
