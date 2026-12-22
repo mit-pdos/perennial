@@ -10,21 +10,21 @@
 # `DecodeRuneInString` and `ContainsRune`) and `ContainsRune` (over `IndexRune`), etcd-grove#94.
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
+# `IndexFunc` and `indexFunc` (a range loop); `SplitN`, over `genSplit` and `explode`.
 translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
   "EqualFold", "Fields", "FieldsFunc",
-  "CutPrefix", "trimLeftUnicode", "ContainsRune"]
+  "CutPrefix", "trimLeftUnicode", "ContainsRune",
+  "IndexFunc", "indexFunc", "SplitN", "genSplit", "explode"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 
-# Opaque bodies (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about them; the pin
-# makes an axiom about the function name one fixed body. `SplitN`: the real `genSplit` has the
-# `len(s)+1` overflow that made `Split` a model (below), so an axiom that it does not panic would be
-# false of the translation at `len(s) = 2^63-1`. `ToLower`: goose translates it with `Map` and
+# An opaque body (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about it; the pin
+# makes an axiom about the function name one fixed body. `ToLower`: goose translates it with `Map` and
 # `unicode.ToLower`/`To`/`to`, but its non-ASCII path, `Map`, calls `b.Grow(len(s)+utf8.UTFMax)`, which
-# overflows for `len(s) > 2^63-5`: the same objection.
-trusted = ["SplitN", "ToLower"]
+# overflows for `len(s) > 2^63-5`, so an axiom that it does not panic would be false of the translation.
+trusted = ["ToLower"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

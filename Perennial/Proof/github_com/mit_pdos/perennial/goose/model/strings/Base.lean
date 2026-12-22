@@ -140,6 +140,20 @@ theorem runesFrom_fuel (s : GoString) (fuel fuel' k : Nat)
         rw [ih f' _ (by omega) (by omega)]
       · simp only [hk, ↓reduceIte]
 
+theorem runesFrom_length_le (s : GoString) :
+    ∀ (fuel k : Nat), (runesFrom s fuel k).length ≤ fuel
+  | 0, _ => by simp [runesFrom]
+  | fuel + 1, k => by
+    have := runesFrom_length_le s fuel (decodeRune s k).2
+    simp only [runesFrom]
+    split
+    · simp only [List.length_cons]; omega
+    · simp
+
+/-- A string has at most as many runes as bytes. -/
+theorem runes_length_le (s : GoString) : (runes s).length ≤ s.length :=
+  runesFrom_length_le s _ _
+
 theorem runesFrom_cons (s : GoString) (k : Nat) (hk : k < s.length) :
     runesFrom s (s.length - k) k =
       (k, (decodeRune s k).1) :: runesFrom s (s.length - (decodeRune s k).2) (decodeRune s k).2 := by

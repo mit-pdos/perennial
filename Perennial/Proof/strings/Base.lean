@@ -685,6 +685,8 @@ theorem wp_load_asciiSpace (b : w8) :
   iapply HΦ
   itrivial
 
+end wps
+
 /-- A join with one more element at the end. -/
 theorem intercalate_snoc (sep : GoString) :
     ∀ (ys : List GoString) (x : GoString), ys ≠ [] →
@@ -879,13 +881,20 @@ them with `bytealg.CountString`). -/
 theorem split_length_single (s : GoString) (c : w8) : (split s [c]).length = s.count c + 1 :=
   splitAux_length_single c s []
 
+section replacer
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : strings.Assumptions]
+
 /-- A `*Replacer` made by `NewReplacer(oldnew...)` and not used yet: its own copy of the
 `oldnew` pairs, its `once` and its built `r` still zero. -/
 def ownReplacer (r : Loc) (oldnew : List GoString) : IProp GF :=
   iprop(∃ (sl : GoSlice), r ↦ ({ once' := zero_val _, r' := zero_val _, oldnew' := sl } : Replacer) ∗
     sl ↦* oldnew ∗ ownSliceCap GoString sl (DFrac.own 1))
 
-end wps
+end replacer
 
 end strings
 

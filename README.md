@@ -298,7 +298,7 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   every `go.Semantics` instance, to which the generated `X_unfold` field pins the entry.
   Perennial claims nothing about it; the client states what it relies on as its own
   assumption about `X.impl` (etcd-grove#94). These are `runtime`'s `init` functions;
-  `runtime.Stack`, `strings.SplitN`/`ToLower`, `math/rand.Seed`/`Float64`, `log.Default` and
+  `runtime.Stack`, `strings.ToLower`, `math/rand.Seed`/`Float64`, `log.Default` and
   `(*Logger).Printf`/`Println`, `fmt.Sscanf`/`Println`, `reflect.DeepEqual`/`Value.Addr`/
   `rtype.String`, `time.Time.Format`, `sync/atomic.OrUint64` and `encoding/binary`'s `dataSize` and
   `(*encoder).value`. Each docstring says why the body is not translated.

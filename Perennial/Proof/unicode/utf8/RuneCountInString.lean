@@ -25,19 +25,27 @@ theorem unicode.utf8.RuneCountInString.wp_proof :
   intro str
   wp_start
   wp_auto
-  wp_apply (wp_string_for_range str _ (fun i => iprop(n_ptr ↦ W64 (i : Int)))) $$ [n]
+  -- the loop evaluates `len(s)`, which bounds it, so the count does not wrap around
+  wp_apply (wp_string_for_range_len str _ (fun i => iprop(n_ptr ↦ W64 (i : Int) ∗
+    ⌜i = 0 ∨ str.length < 2 ^ 63⌝))) $$ [n]
   · rw [show W64 ((0 : Nat) : Int) = zero_val w64 from rfl]
-    iexact n
+    iframe
+    ipureintro; exact .inl rfl
   · imodintro
-    iintro %i %k %rv %hk Hn
+    iintro %i %k %rv %hk %hlen ⟨Hn, -⟩
     wp_auto
     rw [show W64 ((i + 1 : Nat) : Int) = W64 (i : Int) + W64 1 by word]
     iapply forRangePostcondition_do
-    iexact Hn
-  · iintro Hn
+    iframe
+    ipureintro; exact .inr hlen
+  · iintro ⟨Hn, %hlen⟩
     wp_auto
     iapply HΦ
-    itrivial
+    ipureintro
+    have hle : (go.runes str).length ≤ str.length := go.runes_length_le str
+    rcases hlen with h | h
+    · rw [h]; decide
+    · omega
 
 end proof
 

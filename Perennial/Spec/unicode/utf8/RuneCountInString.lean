@@ -21,12 +21,12 @@ variable [sem : go.Semantics]
 variable [package_sem : unicode.utf8.Assumptions]
 
 /-- `RuneCountInString(s)`: the number of runes a range loop over `s` decodes (an invalid UTF-8
-sequence counts as one rune per byte, as Go's decoding takes it). -/
+sequence counts as one rune per byte, as Go's decoding takes it). It fits an `int`: `s` does. -/
 abbrev unicode.utf8.RuneCountInString.spec : Prop :=
   ∀ (s : GoString),
     {{ (True : IProp GF) }}
       (App (Val (@! RuneCountInString)) (Val #s))
-    {{ RET #(W64 (go.runes s).length); True }}
+    {{ RET #(W64 (go.runes s).length); ⌜(go.runes s).length < 2 ^ 63⌝ }}
 
 end spec
 

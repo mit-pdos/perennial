@@ -34,7 +34,7 @@ theorem strings.Count.wp_proof
   wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len as %Hl0
   wp_if_destruct
   · have hsub : substr = [] := List.eq_nil_of_length_eq_zero (by revert Hif; word)
-    wp_apply wp_RuneCountInString
+    wp_apply wp_RuneCountInString as %-
     rw [show W64 ((strings.count s substr : Nat) : Int) = W64 ((go.runes s).length : Int) + W64 1 by
       unfold strings.count; rw [ite_eq_left hsub]; word]
     iapply HΦ
