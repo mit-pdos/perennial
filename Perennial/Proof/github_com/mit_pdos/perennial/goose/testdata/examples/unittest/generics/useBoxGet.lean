@@ -36,7 +36,7 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.
   wp_start
   wp_auto
   wp_apply wp_makeGenericBox
-  wp_apply wp_Box_Get $$ [$]
+  wp_apply wp_Box_Get
   wp_end
 
 end proof

@@ -1,5 +1,5 @@
 /-
-`generics.(*Box).Get`'s spec.
+`generics.Box.Get`'s spec.
 -/
 module
 
@@ -24,13 +24,12 @@ variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.un
 
 local notation "pkg" => pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics
 
-/-- `l.Get()` on a pointer `l` to a `Box[T]` returns the box's `Value`. (The value-receiver
-form is the shared `Box.wp_Get'`.) -/
+/-- `b.Get()` returns `b.Value`. -/
 abbrev github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Box.Get.spec : Prop :=
   ∀ {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] {T : go.GoType}
-    [IntoValTyped (GF := GF) T' T] (l : Loc) (b : Box T'),
-    {{ isPkgInit (PROP := IProp GF) pkg ∗ l ↦ b }}
-      (App (Val (l @!! go.GoType.PointerType (Box.ty T) @!! go!"Get")) (Val #()))
+    [IntoValTyped (GF := GF) T' T] (b : Box T'),
+    {{ isPkgInit (PROP := IProp GF) pkg }}
+      (App (Val (b @!! Box.ty T @!! go!"Get")) (Val #()))
     {{ RET #(b.Value'); True }}
 
 end spec

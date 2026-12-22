@@ -24,8 +24,6 @@ theorem math.big.byteReader.UnreadByte.wp_proof :
     math.big.byteReader.UnreadByte.spec (GF := GF) (hG := hG) := fun r P Q call => by
   wp_start as HP
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply call $$ [$HP] as %err HQ
   iapply HΦ; iframe
 

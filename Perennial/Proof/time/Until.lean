@@ -9,7 +9,6 @@ public import Perennial.Spec.time.runtimeNano
 public import Perennial.Spec.time.subMono
 public import Perennial.Spec.time.Now
 public import Perennial.Spec.time.Time__Sub
-public import Perennial.Proof.time.PtrMethods
 
 @[expose] public section
 
@@ -44,8 +43,7 @@ theorem time.Until.wp_proof
     wp_apply (wp_runtimeNano _) $$ [$Hclk] as %x ⟨%Hx, ⟨%mono, #Hlb, %Hmono⟩⟩ |
     wp_apply wp_subMono as %d %Hd |
     wp_apply (wp_Now _) $$ [$Hclk] as %now ⟨%sec, %mono, %s, #Hlb, %Hmono, #Hs, %-, %-⟩ |
-    wp_apply wp_Time_Sub as %d - |
-    wp_apply Time.wp_ptr_Sub_of wp_Time_Sub $$ [$t] as %d t)
+    wp_apply wp_Time_Sub as %d -)
   all_goals wp_end
   · iexists mono, s
     iframe Hlb Hs

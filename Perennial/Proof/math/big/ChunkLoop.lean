@@ -26,7 +26,7 @@ def chunkLoop [GooseExts] [GoGlobalContext] (i m n stk x y z t : Loc) : Expr :=
                     let: "$a0" := ![nat.ty] #x in ((FuncResolve go.len [nat.ty]) #()) "$a0" in
                     (((FuncResolve go.min [go.int, go.int]) #()) "$a0") "$a1") in
             let: "$a2" := ![nat.ty] #y in
-              ((((MethodResolve nat.ty.PointerType go!"mul") #t) "$a0") "$a1") "$a2" in
+              ((((MethodResolve nat.ty go!"mul") (![nat.ty] #t)) "$a0") "$a1") "$a2" in
         do: #t <-[nat.ty] "$r0" ;;;
           do: (let: "$a0" :=
               let: "$s" := ![nat.ty] #z in
@@ -90,8 +90,6 @@ theorem wp_chunkLoop {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
     unfold k; split <;> word
   have hslice : 0 ≤ sint.Z j ∧ sint.Z j ≤ sint.Z k ∧ sint.Z k ≤ sint.Z x.cap := by omega
   rw [ite_eq_left hslice]
-  wp_auto
-  wp_method_call
   wp_auto
   have mid : subslice (sint.nat j) (sint.nat k) xs = (xs.drop (sint.nat j)).take ys.length := by
     rw [subslice, List.take_drop]

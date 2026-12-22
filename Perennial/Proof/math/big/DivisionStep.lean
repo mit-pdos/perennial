@@ -45,11 +45,7 @@ theorem wp_divRecursiveStep_succ {N M : Nat}
   ihave %lu := ownSlice_len $$ Hu
   ihave %lv := ownSlice_len $$ Hv
   wp_apply wp_with_defer as %defer Hdefer
-  wp_method_call
-  wp_auto
   wp_apply wp_norm u us _ $$ Hu as %a ⟨Hu, %ha⟩
-  wp_method_call
-  wp_auto
   wp_apply wp_norm v vs _ $$ Hv as %b ⟨Hv, %hb⟩
   obtain ⟨be, b0, bl, _, bv⟩ := hb
   have l := norm_length vs (sint.nat b.len) hv.normal (by word) bv
@@ -208,15 +204,11 @@ theorem wp_divRecursiveStep_succ {N M : Nat}
   all_goals
     rw [ite_eq_left (show 0 ≤ sint.Z k ∧ sint.Z k ≤ sint.Z v.len ∧ sint.Z v.len ≤ sint.Z v.cap by word)]
     wp_auto
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     try rw [he.1]
     have hzero : natValue (List.replicate buf.length (zero_val w64)) = 0 := natValue_pad [] _
     wp_apply wp_guess step p sb J t w v (List.replicate buf.length (zero_val w64)) win vs dq (depth + W64 1) k endAt (sint.nat B)
       h40 hn hv hcap hB hk.2 hew (by rw [List.length_replicate]; exact hb) hzero winb hcut fr
       $$ [$Hp $HJ $Ht $Hw $Hv] as ⟨%guess, %rem, Hp, HJ, Ht, Hw, Hv, %est⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_norm t guess _ $$ Ht as %qhat ⟨Ht, %hguess⟩
 
   focus
@@ -231,8 +223,6 @@ theorem wp_divRecursiveStep_succ {N M : Nat}
     ihave %lg := ownSlice_len $$ Ht
     wp_apply wp_slice_clear $$ Hprod as Hprod
     rw [ite_eq_left (show 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) ≤ sint.Z k ∧ sint.Z k ≤ sint.Z v.cap by word)]
-    wp_auto
-    rw (occs := .pos [2]) [method_unfold]
     wp_auto
     have prodlen := hprod.1
     rw [show zero_val w64 = W64 0 from rfl]
@@ -282,11 +272,7 @@ theorem wp_divRecursiveStep_succ {N M : Nat}
     subst ret
     wp_auto
   all_goals
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_norm w rr _ $$ Hw as %a' ⟨Hw, %hrn⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_cmp_window wp_cmp pr w a' low rr hcorr.1.compare hrn $$ [$Hlow $Hw] as ⟨Hlow, Hw⟩
     rw [decide_eq_false (show ¬ sint.Z (W64 0) < sint.Z (W64 (natValue low - natValue rr).sign) by
       rw [positive_cmp]; exact Int.not_lt.mpr hcorr.2)]
@@ -342,8 +328,6 @@ theorem wp_divRecursiveStep_succ {N M : Nat}
     rw [← htq] at joinQ
     have room' : divisionRoom vs.length out.length (natValue us) := by rw [ho]; exact room
   · icases HJ with ⟨Hextra, HG, Hq⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_norm qhat ds _ $$ Hqt as %norm ⟨Hqt, %hnorm⟩
     have nq := ownSlice_split_all (GF := GF) norm.len qhat (DFrac.own 1) ds
       ⟨hnorm.2.1,hnorm.2.2.1⟩

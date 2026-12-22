@@ -43,8 +43,6 @@ theorem wp_magnitudeRangeAt
   by_cases ha : a = W64 0
   · rw [decide_eq_true ha]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_set z zs (W64 0) $$ [$Hz $Hc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists []
@@ -57,8 +55,6 @@ theorem wp_magnitudeRangeAt
   by_cases hab : uint.Z b < uint.Z a
   · rw [decide_eq_true hab]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_set z zs (W64 1) $$ [$Hz $Hc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists [W64 1]
@@ -70,8 +66,6 @@ theorem wp_magnitudeRangeAt
   wp_auto
   by_cases he : a = b
   · rw [decide_eq_true he]
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_set z zs a $$ [$Hz $Hc] as %r ⟨Hr, Hrc, -⟩
     rw [ite_eq_right ha]
@@ -96,8 +90,6 @@ theorem wp_magnitudeRangeAt
       iapply ownSliceCap_nil
     have hb : b ≠ W64 0 := by word
     rw [ite_eq_right ha, ite_eq_right hb]
-    wp_method_call
-    wp_auto
     have h := wp_mul p n z x y zs [a] [b] (some (DFrac.own 1)) (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput])
     simp only [magnitudeMulAt, productOperand] at h
@@ -145,14 +137,6 @@ theorem wp_magnitudeRangeAt
       isplitr
       · iapply ownSlice_nil
       iapply ownSliceCap_nil
-  focus
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
-  rotate_left
-  focus
-    wp_method_call
-    wp_auto
-  rotate_left
   all_goals
     have mul : magnitudeMulAt (GF := GF) (hG := hG) ptr len z x y zs xs ys
         (some (DFrac.own 1)) (some (DFrac.own 1)) := by
@@ -225,8 +209,6 @@ theorem wp_int_rangeAt
     unfold ownInt
     icases Hp with ⟨%c, %ws, Hp, Hw, Hc, -⟩
     wp_auto
-    wp_method_call
-    wp_auto
     have h := wp_range c.abs' ws (-b) (-a) (by
       rw [show uint.Z (-b) = -sint.Z b by word,show uint.Z (-a) = -sint.Z a by word,
         rangeProduct_neg (sint.Z a) (sint.Z b) (by omega)]
@@ -251,8 +233,6 @@ theorem wp_int_rangeAt
   rw [decide_eq_false (show ¬ sint.Z a < sint.Z (W64 0) by word)]
   unfold ownInt
   icases Hp with ⟨%c, %ws, Hp, Hw, Hc, -⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have h := wp_range c.abs' ws a b (by
     rw [show uint.Z a = sint.Z a by word,show uint.Z b = sint.Z b by word]

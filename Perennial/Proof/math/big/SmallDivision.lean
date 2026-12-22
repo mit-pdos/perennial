@@ -71,11 +71,7 @@ theorem wp_divRecursiveStep_small
   ihave %lu := ownSlice_len $$ Hu
   ihave %lv := ownSlice_len $$ Hv
   wp_apply wp_with_defer as %defer Hdefer
-  wp_method_call
-  wp_auto
   wp_apply wp_norm u us _ $$ Hu as %a ⟨Hu, %ha⟩
-  wp_method_call
-  wp_auto
   wp_apply wp_norm v vs _ $$ Hv as %b ⟨Hv, %hb⟩
   obtain ⟨be, b0, bl, _, bv⟩ := hb
   have l := norm_length vs (sint.nat b.len) hv.normal (by word) bv
@@ -100,8 +96,6 @@ theorem wp_divRecursiveStep_small
   icases big_of_init $$ Hpkg with ⟨-, -, -, -, -, #Hthreshold⟩
   wp_auto
   rw [decide_eq_true (show sint.Z v.len < sint.Z (W64 40) by word)]
-  wp_auto
-  wp_method_call
   wp_auto
   let k := sint.nat a.len
   let lo := us.take k

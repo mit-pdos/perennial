@@ -57,8 +57,6 @@ theorem math.big.Int.Cmp.wp_frac (dq dr : DFrac)
     simp only [hb, Bool.false_eq_true, ↓reduceIte] at hy
   case' false.false =>
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_cmp _ _ xs ys _ _ (fun _ => hnx) (fun _ => hny) $$ [$Hxs $Hys] as ⟨Hxs, Hys⟩
     rw [hx, hy]
   case' false.true =>
@@ -72,8 +70,6 @@ theorem math.big.Int.Cmp.wp_frac (dq dr : DFrac)
     have := natValue_nonneg ys
     rw [Int.sign_eq_neg_one_of_neg (by omega)]
   case' true.true =>
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_cmp _ _ xs ys _ _ (fun _ => hnx) (fun _ => hny) $$ [$Hxs $Hys] as ⟨Hxs, Hys⟩
     rw [show x - y = -(natValue xs - natValue ys) by omega, Int.sign_neg]

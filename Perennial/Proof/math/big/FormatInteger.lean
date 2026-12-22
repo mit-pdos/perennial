@@ -142,8 +142,6 @@ theorem wp_format
     · simp [outputPrefix]; iframe
     rw [outputPrefix,ite_eq_right Hif]; iframe
   iintro %ret ⟨%he,Hpre⟩; subst ret; wp_auto
-  wp_method_call
-  wp_auto
   rw [hb.1] at itoa
   wp_apply wp_unsignedText v.abs' ws (DFrac.own 1) b (mag.symm ▸ itoa) nw hb.2.1 hb.2.2
     $$ [$Hw] as %digits ⟨Hw,Hd,Hdc⟩

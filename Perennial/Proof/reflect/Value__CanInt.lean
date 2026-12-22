@@ -27,9 +27,6 @@ theorem reflect.Value.CanInt.wp_proof
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
   wp_start as #Hinit
   wp_auto
-  wp_method_call; wp_call
-  wp_method_call; wp_call
-  wp_auto
   wp_apply wp_flag_kind
   by_cases h6 : v.flag' &&& W64 31 = W64 6
   · rw [decide_eq_true (by rw [h6]; simp), h6]; wp_auto; iapply HΦ; itrivial

@@ -103,17 +103,13 @@ theorem wp_mulAddWW_fixed
   wp_if_destruct
   · exfalso; word
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply wp_zero_word s (by omega)
+  · wp_apply wp_zero_word s (by omega)
     iapply HΦ
     iexists zs
     iframe
     ipureintro
     rw [show uint.Z (W64 0) = 0 from rfl, Int.mul_zero]
     exact FixedResult.empty _ _ _ hs wz.1
-  wp_method_call
-  wp_auto
   have he : x.len + W64 1 = z.len := by word
   rw [he]
   wp_apply wp_make s z.len wz.1 (.inl (by omega)) as %a Ha
@@ -143,7 +139,6 @@ theorem wp_mulAddWW_fixed
   obtain ⟨w, hw⟩ := List.length_eq_one_iff.mp
     (show (zs.drop m).length = 1 by rw [List.length_drop]; unfold m; omega)
   rw [hw, List.set_append_right _ _ (Nat.le_of_eq le), le, Nat.sub_self, show [w].set 0 c = [c] from rfl]
-  wp_method_call
   wp_auto
   wp_apply wp_norm z (rs ++ [c]) _ $$ Hz as %r ⟨Hz, %hr⟩
   iapply HΦ
@@ -216,8 +211,6 @@ theorem wp_mul_fixed_ordered_small
     rw [ite_eq_left (by word)]
     wp_apply wp_load_slice_index y (sint.Z (W64 0)) [w] dy w (by decide) $$ [Hy] as Hy
     · iframe; ipureintro; rfl
-    wp_method_call
-    wp_auto
     wp_apply wp_mulAddWW_fixed wp_make wp_mulAddVWW wp_norm s z x zs xs dx w hs (by omega)
       (by omega) $$ [$Hz $Hx] as %r ⟨%rs, Hz, Hx, %hr⟩
     iapply HΦ
@@ -233,8 +226,6 @@ theorem wp_mul_fixed_ordered_small
   wp_apply wp_alias s y
   rw [decide_eq_false hy]
   wp_auto
-  wp_method_call
-  wp_auto
 
   have he : x.len + y.len = z.len := by word
   rw [he]
@@ -249,8 +240,6 @@ theorem wp_mul_fixed_ordered_small
   wp_auto
   wp_apply wp_basicMul z x y zs xs ys dx dy (by word) (by omega)
     $$ [$Hz $Hx $Hy] as ⟨%rs, Hz, Hx, Hy, %hv⟩
-  wp_method_call
-  wp_auto
   wp_apply wp_norm z rs _ $$ Hz as %r ⟨Hz, %hr⟩
   iapply HΦ
   iexists rs
@@ -282,8 +271,6 @@ theorem wp_mul_fixed_small
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
   rw [decide_eq_true (show sint.Z x.len < sint.Z y.len by word)]
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply ordered p s z y x zs ys xs dy dx hs hy hx (by omega) (by omega) (by omega)
     $$ [$Hz $Hy $Hx] as %r ⟨%rs, Hz, Hy, Hx, %hr⟩

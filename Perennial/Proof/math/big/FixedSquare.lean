@@ -131,8 +131,6 @@ theorem wp_square_fixed {N : Nat} (kar : equalSquare (GF := GF) (hG := hG) N)
     obtain ⟨a, rfl⟩ := List.length_eq_one_iff.mp (show xs.length = 1 by word)
     wp_apply wp_load_slice_index x (sint.Z (W64 0)) [a] dx a (by decide) $$ [Hx] as Hx
     · iframe; ipureintro; rfl
-    wp_method_call
-    wp_auto
     have he : W64 2 = z.len := by simp only [List.length_singleton] at hl; word
     rw [he]
     wp_apply wp_make s z.len wz.1 (.inl wz.2) as %a' Ha
@@ -149,8 +147,6 @@ theorem wp_square_fixed {N : Nat} (kar : equalSquare (GF := GF) (hG := hG) N)
     · iframe; ipureintro; word
     wp_apply wp_store_slice_index z (sint.Z (W64 0)) _ lo $$ [Hz] as Hz
     · iframe; ipureintro; rw [List.length_set]; word
-    wp_method_call
-    wp_auto
     wp_apply wp_norm z _ _ $$ Hz as %r ⟨Hz, %hr⟩
     iapply HΦ
     iexists _
@@ -166,8 +162,6 @@ theorem wp_square_fixed {N : Nat} (kar : equalSquare (GF := GF) (hG := hG) N)
   wp_auto
   wp_apply wp_alias s x
   rw [decide_eq_false hx]
-  wp_auto
-  wp_method_call
   wp_auto
   have he : W64 2 * x.len = z.len := by word
   rw [he]
@@ -192,8 +186,6 @@ theorem wp_square_fixed {N : Nat} (kar : equalSquare (GF := GF) (hG := hG) N)
     wp_apply wp_basicMul z x x zs xs xs d e (by word) (by word) $$ [$Hz $Hx $Hy]
       as ⟨%rs, Hz, Hx, Hy, %hv⟩
     ihave Hx := ((ownSlice_dfractional x xs).dfractional d e).2 $$ [$Hx $Hy]
-    wp_method_call
-    wp_auto
     wp_apply wp_norm z rs _ $$ Hz as %r ⟨Hz, %hr⟩
     iapply HΦ
     iexists rs
@@ -220,8 +212,6 @@ theorem wp_square_fixed {N : Nat} (kar : equalSquare (GF := GF) (hG := hG) N)
     wp_apply kar p b F z x zs xs dx hl hn (by word) ax frame
       $$ [$Hp $HF $Hz $Hx] as ⟨%rs, Hp, HF, Hz, Hx, %hv⟩
   all_goals
-    wp_method_call
-    wp_auto
     wp_apply wp_norm z rs _ $$ Hz as %r ⟨Hz, %hr⟩
     iapply HΦ
     iexists rs

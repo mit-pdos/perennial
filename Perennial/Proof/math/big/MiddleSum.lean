@@ -42,13 +42,9 @@ theorem wp_add_middle
   wp_if_destruct
   rotate_left
   focus
-    wp_method_call
-    wp_auto
     wp_apply wp_cmp z y zs ys _ dy (fun _ => nz) (fun _ => ny) $$ [$Hz $Hy] as ⟨Hz, Hy⟩
     wp_if_destruct
   all_goals
-    wp_method_call
-    wp_auto
     ihave Hself : (operand none z zs : IProp GF) $$ []
     · simp only [operand]; ipureintro; trivial
     ihave Hy : (operand (some dy) y ys : IProp GF) $$ [Hy]

@@ -70,8 +70,6 @@ theorem wp_set_argument (set : nat.set.spec (GF := GF) (hG := hG))
   wp_auto
   rw [decide_eq_false hne]
   wp_auto
-  wp_method_call
-  wp_auto
   have call := set a.abs' vs s ws (some dq) (by simp [sameInput]) a.abs' rfl rfl
   simp only [operand] at call
   wp_apply call $$ [$Hv $Hvc $Hs] as %r ⟨Hr, Hrc, -, Hs⟩

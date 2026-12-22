@@ -41,7 +41,6 @@ theorem math.big.Int.Rsh.wp_proof
     wp_auto
     icases open_unary p q z x b xs hx nx zx $$ [$Hq $Hxs $Hxc $Hp] with
       ⟨%a, %ws, %d, Hp, Hws, Hwc, Hx, %ax, Hkeep⟩
-    wp_method_call
     wp_auto
   · wp_apply wp_rsh _ _ ws xs d u ax nx $$ [$Hws $Hwc $Hx]
       as %r ⟨%rs, Hr, Hrc, -, Hx, %hr⟩
@@ -63,14 +62,10 @@ theorem math.big.Int.Rsh.wp_proof
   wp_apply wp_sub _ _ one ws xs _ d (some DFrac.discard) ax (by simp [sameInput]) nx no
     (by omega) $$ [$Hws $Hwc $Hx $Ho] as %t ⟨%ts, Ht, Htc, -, Hx, -, %ht⟩
   ihave Hkeep := Hkeep $$ Hx
-  wp_method_call
-  wp_auto
   have h := wp_rsh t t ts ts none u (by simp [sameInput]) ht.1
   simp only [operand] at h
   wp_apply h $$ [Ht Htc] as %v ⟨%vs, Hv, Hvc, -, -, %hv⟩
   · iframe
-  wp_method_call
-  wp_auto
   have h := wp_add v v one vs vs _ none (some DFrac.discard) (by simp [sameInput])
     (by simp [sameInput]) hv.1 no v rfl rfl
   simp only [operand] at h

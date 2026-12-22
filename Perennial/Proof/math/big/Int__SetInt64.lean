@@ -30,8 +30,6 @@ theorem math.big.Int.SetInt64.wp_proof
   wp_auto
   wp_if_destruct
   all_goals
-    wp_method_call
-    wp_auto
     wp_apply wp_setUint64 $$ [$Hws $Hc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists _, _

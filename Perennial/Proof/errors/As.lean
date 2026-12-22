@@ -73,14 +73,10 @@ theorem errors.wp_As_ok
         (by omega) (by omega)] at hd
       simp [reflect.directKind] at hd
   subst hxv
-  rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"Type")]
-  wp_call
-  try wp_auto
   wp_apply wp_Value_Type (errors.asTargetVal T l) (by show W64 22 ≠ W64 0; decide)
   unfold go.tok
   wp_apply wp_rtype_Kind (T := go.PointerType T) 22 null hpk
   try wp_auto
-  try (rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"IsNil")]; wp_call; try wp_auto)
   wp_apply wp_Value_IsNil (internal.reflectlite.Value.mk (interface.mkOk (go.PointerType (go.PointerType T)) #null)
       (interface.mkOk (go.PointerType T) #l) (W64 ((22 : Nat) : Int))) (t := go.PointerType T) (e := T) l
     (by show W64 ((22 : Nat) : Int) &&& W64 31 = W64 22; decide)

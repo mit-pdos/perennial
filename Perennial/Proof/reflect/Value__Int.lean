@@ -32,9 +32,6 @@ theorem reflect.Value.Int.wp_proof
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
   wp_start as Hq
   wp_auto
-  wp_method_call; wp_call
-  wp_method_call; wp_call
-  wp_auto
   wp_apply wp_flag_kind
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
   rcases hk with hk | hk | hk | hk | hk <;>

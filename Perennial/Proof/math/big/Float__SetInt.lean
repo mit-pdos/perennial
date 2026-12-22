@@ -59,7 +59,6 @@ theorem math.big.Float.SetInt.wp_proof
   wp_apply wp_max_uint32 bits (W32 64)
   rw [decide_eq_false (by word)]
   wp_auto
-  wp_method_call; wp_auto
   have copy := set slice.nil [] a.abs' ws (some (DFrac.own 1)) (by simp [sameInput]) slice.nil rfl rfl
   simp only [operand] at copy
   wp_apply copy $$ [$Hws] as %m ⟨Hm,Hmc,-,Hws⟩

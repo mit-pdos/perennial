@@ -39,8 +39,6 @@ theorem internal.reflectlite.Value.Len.wp_proof
   have hU : _root_.Perennial.underlying S = go.SliceType E := go.is_underlying
   wp_start as Hq
   try wp_auto
-  wp_meth1
-  wp_meth1
   wp_apply wp_flag_kind
   try wp_auto
   rw [hk]

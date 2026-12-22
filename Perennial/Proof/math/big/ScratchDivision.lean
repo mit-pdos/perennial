@@ -151,8 +151,6 @@ theorem wp_magnitudeRemFor {P : Int → Prop}
     (fun _ hn hl => wp_large_scratch large p b a z t x y base zs ts xs ys dx dy ny hn hl small
       (hz.2.1.trans hz.1.symm))
   unfold divideAt at call
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   wp_apply call $$ [$HS $Hz $Hzc $Ht $Htc $Hx $Hy] as %q %r
     ⟨%qs, %rs, ⟨Hp, He, Ha⟩, ⟨Hx, Hy⟩, Hq, Hqc, Hb, Hr, Hrc, -, %nr, %eq, %lt⟩
   icases backing.recover z q qs (by rw [hz.1, hz.2.1]; exact ⟨hc.1, Int.le_refl _⟩)

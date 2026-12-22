@@ -58,8 +58,6 @@ theorem wp_divRecursive (step : ∀ N, divisionStep (GF := GF) (hG := hG) N) :
   wp_auto
   wp_apply wp_slice_clear $$ Hq as Hq
   have hz : natValue (List.replicate qs.length (zero_val w64)) = 0 := natValue_pad [] _
-  wp_method_call
-  wp_auto
   wp_apply step vs.length p s F q u v _ us vs dq (W64 0) (by omega) hv hcap hz
     (by rw [List.length_replicate]; exact hfit) hc $$ [$Hp $HF $Hq $Hu $Hv] as H
   iapply HΦ

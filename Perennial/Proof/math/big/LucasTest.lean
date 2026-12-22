@@ -103,8 +103,6 @@ theorem wp_lucasFor {P : Int → Prop}
   simp only [List.length_cons] at ln
   rw [decide_eq_false (show n.len ≠ W64 0 by word)]
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply cmp n one (d::ds) [W64 1] (DFrac.own 1) DFrac.discard (fun _ => nn)
     (by simp [natNormalized]) $$ [$Hn $Ho] as ⟨Hn,-⟩
   rw [onev,Int.sign_eq_one_of_pos (by omega)]
@@ -195,13 +193,9 @@ theorem wp_lucasFor {P : Int → Prop}
   by_cases forty : a = W64 40
   · rw [decide_eq_true forty]
     wp_auto
-    wp_method_call
-    wp_auto
     have rt := root p sn u n us (d::ds) (some (DFrac.own 1)) (by simp [sameInput]) nn size
     simp only [optionalStack,present,productOperand,↓reduceIte] at rt
     wp_apply rt $$ [$Hp $Hu $Huc $Hn $Hnc] as %x ⟨%xs,Hp,Hx,Hxc,⟨Hn,Hnc⟩,%nx,%vx⟩
-    wp_method_call
-    wp_auto
     have square := sqr p sn x x xs xs none (by simp [sameInput]) nx
       (by
         rw [vx]; refine down _ _ ?_ size
@@ -210,8 +204,6 @@ theorem wp_lucasFor {P : Int → Prop}
         exact Int.le_trans (by simpa using Int.mul_le_mul_of_nonneg_left (show 1 ≤ floorRoot (natValue (d::ds)) by omega) (Int.le_of_lt pos)) le)
     simp only [magnitudeSqrAt,optionalStack,present,productOperand,↓reduceIte] at square
     wp_apply square $$ [$Hp $Hx $Hxc] as %y ⟨%ys,Hp,Hy,Hyc,-,%ny,%vy⟩
-    wp_method_call
-    wp_auto
     wp_apply cmp y n ys (d::ds) (DFrac.own 1) (DFrac.own 1) (fun _ => ny) (fun _ => nn)
       $$ [$Hy $Hn] as ⟨Hy,Hn⟩
     wp_if_destruct
@@ -242,8 +234,6 @@ theorem wp_lucasFor {P : Int → Prop}
     · iapply ownSlice_nil
     iapply ownSliceCap_nil
   rw [onev] at vs
-  wp_method_call
-  wp_auto
   wp_apply trailing s ss (DFrac.own 1) ns $$ [$Hs] as %r ⟨Hs,%hr⟩
   rw [vs] at hr
   have re : r.toNat = (N+1).trailingZeros := by unfold N; word
@@ -262,8 +252,6 @@ theorem wp_lucasFor {P : Int → Prop}
       have := Int.le_of_dvd pos (Int.two_pow_trailingZeros_dvd (Int.ne_of_gt pos))
       unfold N at *; omega
     word
-  wp_method_call
-  wp_auto
   have shift := rsh s s ss ss none r (by simp [sameInput]) ns
   simp only [operand] at shift
   wp_apply shift $$ [$Hs $Hscap] as %q ⟨%qs,Hq,Hqc,-,-,%nq,%vq⟩
@@ -288,8 +276,6 @@ theorem wp_lucasFor {P : Int → Prop}
   wp_apply init as %z ⟨Hz,Hzc,-⟩
   · isplitr; · iapply ownSlice_nil
     iapply ownSliceCap_nil
-  wp_method_call
-  wp_auto
   wp_apply bitLen q qs (DFrac.own 1) nq $$ [$Hq] as %bits ⟨Hq,%hbits⟩
   have pq : 0 < natValue qs := by rw [qval]; exact (oddPart_bounds _ (by unfold N; omega)).1
   rw [ite_eq_right (by omega)] at hbits
@@ -323,32 +309,22 @@ theorem wp_lucasFor {P : Int → Prop}
   by_cases active : sint.Z (W64 0) ≤ sint.Z i
   · rw [decide_eq_true active,ite_eq_left rfl]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply bit q qs (DFrac.own 1) i $$ [$Hq] as Hq
     wp_if_destruct
-    · wp_method_call
-      wp_auto
-      have prod := mul p sn t x y ts xs ys (some (DFrac.own 1)) (some (DFrac.own 1))
+    · have prod := mul p sn t x y ts xs ys (some (DFrac.own 1)) (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput]) ny (by rw [vy]; exact reduced _)
       simp only [magnitudeMulAt,optionalStack,present,productOperand,↓reduceIte] at prod
       wp_apply prod $$ [$Hp $Htemp $Htc $Hx $Hxc $Hy $Hyc] as %t'
         ⟨%ts',Hp,Htemp,Htc,⟨Hx,Hxc⟩,⟨Hy,Hyc⟩,%nt',%vt'⟩
-      wp_method_call
-      wp_auto
       have sum := add t' t' n ts' ts' (d::ds) none (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput]) nt' nn t' rfl rfl
       simp only [operand] at sum
       wp_apply sum $$ [$Htemp $Htc $Hn] as %f ⟨%fs,Htemp,Htc,-,-,Hn,%nf,%vf⟩
-      wp_method_call
-      wp_auto
       have diff := sub f f b fs fs [a] none (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput]) nf na
         (by have := natValue_nonneg ts'; unfold N at bound; omega)
       simp only [operand] at diff
       wp_apply diff $$ [$Htemp $Htc $Hb] as %g ⟨%gs,Htemp,Htc,-,-,Hb,%ng,%vg⟩
-      wp_method_call
-      wp_auto
       have frame := division_frame (GF := GF) c y g n cs ys gs (d::ds)
         (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
       have reduce := div p sn _ _ _ _ _ _ _ _ ng nn ne size frame
@@ -363,21 +339,15 @@ theorem wp_lucasFor {P : Int → Prop}
           rw [Int.add_mul_emod_self_left,Int.emod_eq_of_lt (natValue_nonneg _) lt]
         rw [red,vg,vf,vt',vx,vy,av]
         exact lucas_odd N _ k
-      wp_method_call
-      wp_auto
       have square := sqr p sn g x gs xs (some (DFrac.own 1)) (by simp [sameInput]) nx
         (by rw [vx]; exact reduced _)
       simp only [magnitudeSqrAt,optionalStack,present,productOperand,↓reduceIte] at square
       wp_apply square $$ [$Hp $Htemp $Htc $Hx $Hxc] as %h
         ⟨%hs,Hp,Htemp,Htc,⟨Hx,Hxc⟩,%nh,%vh⟩
-      wp_method_call
-      wp_auto
       have plusM := add h h m hs hs ms none (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput]) nh nm h rfl rfl
       simp only [operand] at plusM
       wp_apply plusM $$ [$Htemp $Htc $Hm] as %l ⟨%ls,Htemp,Htc,-,-,Hm,%nl,%vl⟩
-      wp_method_call
-      wp_auto
       have frame2 := division_frame (GF := GF) c' x l n cs' xs ls (d::ds)
         (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
       have reduce2 := div p sn _ _ _ _ _ _ _ _ nl nn ne size frame2
@@ -401,28 +371,20 @@ theorem wp_lucasFor {P : Int → Prop}
       rw [zero,show i.toNat+1 = (sint.Z i+1).toNat by word] at step
       rw [show (sint.Z (i-W64 1)+1).toNat = i.toNat by word,step]
       exact ⟨valEven,valOdd⟩
-    wp_method_call
-    wp_auto
     have prod := mul p sn t x y ts xs ys (some (DFrac.own 1)) (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) ny (by rw [vy]; exact reduced _)
     simp only [magnitudeMulAt,optionalStack,present,productOperand,↓reduceIte] at prod
     wp_apply prod $$ [$Hp $Htemp $Htc $Hx $Hxc $Hy $Hyc] as %t'
       ⟨%ts',Hp,Htemp,Htc,⟨Hx,Hxc⟩,⟨Hy,Hyc⟩,%nt',%vt'⟩
-    wp_method_call
-    wp_auto
     have sum := add t' t' n ts' ts' (d::ds) none (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) nt' nn t' rfl rfl
     simp only [operand] at sum
     wp_apply sum $$ [$Htemp $Htc $Hn] as %f ⟨%fs,Htemp,Htc,-,-,Hn,%nf,%vf⟩
-    wp_method_call
-    wp_auto
     have diff := sub f f b fs fs [a] none (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) nf na
       (by have := natValue_nonneg ts'; unfold N at bound; omega)
     simp only [operand] at diff
     wp_apply diff $$ [$Htemp $Htc $Hb] as %g ⟨%gs,Htemp,Htc,-,-,Hb,%ng,%vg⟩
-    wp_method_call
-    wp_auto
     have frame := division_frame (GF := GF) c x g n cs xs gs (d::ds)
       (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
     have reduce := div p sn _ _ _ _ _ _ _ _ ng nn ne size frame
@@ -437,21 +399,15 @@ theorem wp_lucasFor {P : Int → Prop}
         rw [Int.add_mul_emod_self_left,Int.emod_eq_of_lt (natValue_nonneg _) lt]
       rw [red,vg,vf,vt',vx,vy,av]
       exact lucas_odd N _ k
-    wp_method_call
-    wp_auto
     have square := sqr p sn g y gs ys (some (DFrac.own 1)) (by simp [sameInput]) ny
       (by rw [vy]; exact reduced _)
     simp only [magnitudeSqrAt,optionalStack,present,productOperand,↓reduceIte] at square
     wp_apply square $$ [$Hp $Htemp $Htc $Hy $Hyc] as %h
       ⟨%hs,Hp,Htemp,Htc,⟨Hy,Hyc⟩,%nh,%vh⟩
-    wp_method_call
-    wp_auto
     have plusM := add h h m hs hs ms none (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) nh nm h rfl rfl
     simp only [operand] at plusM
     wp_apply plusM $$ [$Htemp $Htc $Hm] as %l ⟨%ls,Htemp,Htc,-,-,Hm,%nl,%vl⟩
-    wp_method_call
-    wp_auto
     have frame2 := division_frame (GF := GF) c' y l n cs' ys ls (d::ds)
       (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
     have reduce2 := div p sn _ _ _ _ _ _ _ _ nl nn ne size frame2
@@ -481,8 +437,6 @@ theorem wp_lucasFor {P : Int → Prop}
   have exit : sint.Z i = -1 := by word
   rw [exit] at vx vy
   simp only [show (-1+1:Int).toNat = 0 by decide,lucasPrefix,Nat.pow_zero,Nat.div_one,qval] at vx vy
-  wp_method_call
-  wp_auto
   wp_apply cmp x two xs [W64 2] (DFrac.own 1) DFrac.discard (fun _ => nx)
     (by simp [natNormalized]) $$ [$Hx $Ht] as ⟨Hx,-⟩
   rw [twov]
@@ -492,8 +446,6 @@ theorem wp_lucasFor {P : Int → Prop}
     vk_ptr ↦ x ∗ nm2_ptr ↦ m))) $$ [Hx Hm vk nm2]
   · wp_if_destruct
     · iframe; ipureintro; unfold test; rw [decide_eq_true (Or.inl (compare_equal.mp Hif))]
-    wp_method_call
-    wp_auto
     wp_apply cmp x m xs ms (DFrac.own 1) (DFrac.own 1) (fun _ => nx) (fun _ => nm)
       $$ [$Hx $Hm] as ⟨Hx,Hm⟩
     iframe; ipureintro
@@ -515,20 +467,14 @@ theorem wp_lucasFor {P : Int → Prop}
       ihave %wc := ownSlice_wf $$ Hc
       rw [yes]
       wp_auto
-      wp_method_call
-      wp_auto
       have prod := mulBuf p sn t x b ts xs a (some (DFrac.own 1)) (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput])
       simp only [magnitudeMulBackingAt,optionalStack,present,productOperand,↓reduceIte] at prod
       wp_apply prod $$ [$Hp $Htemp $Htc $Hx $Hxc $Hb $Hbc] as %f
         ⟨%fs,Hp,Hbf,Hf,Hfc,⟨Hx,Hxc⟩,⟨Hb,Hbc⟩,%nf,%vf⟩
-      wp_method_call
-      wp_auto
       have shift2 := lsh c y cs ys (some (DFrac.own 1)) (W64 1) (by simp [sameInput]) ny
       simp only [operand] at shift2
       wp_apply shift2 $$ [$Hc $Hcc $Hy] as %g ⟨%gs,Hg,Hgc,Hbg,Hy,%ng,%vg⟩
-      wp_method_call
-      wp_auto
       wp_apply cmp f g fs gs (DFrac.own 1) (DFrac.own 1) (fun _ => nf) (fun _ => ng)
         $$ [$Hf $Hg] as ⟨Hf,Hg⟩
       wp_bind (If _ _ _)
@@ -558,14 +504,10 @@ theorem wp_lucasFor {P : Int → Prop}
       ihave %wl := ownSlice_wf $$ Hl
       ihave %wh := ownSlice_wf $$ Hh
       wp_auto
-      wp_method_call
-      wp_auto
       have diff := sub l l h ls ls hs none (some (DFrac.own 1))
         (by simp [sameInput]) (by simp [sameInput]) nl nh le
       simp only [operand] at diff
       wp_apply diff $$ [$Hl $Hlc $Hh] as %j ⟨%js,Hj,Hjc,Hbj,-,Hh,%nj,%vj⟩
-      wp_method_call
-      wp_auto
       have frame := division_frame (GF := GF) h y j n hs ys js (d::ds)
         (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
       have reduce := div p sn _ _ _ _ _ _ _ _ nj nn ne size frame
@@ -678,15 +620,11 @@ theorem wp_lucasFor {P : Int → Prop}
       wp_for_post
       iapply HΦ; iframe; ipureintro
       exact ⟨_,ha,Or.inr (Or.inr ⟨hit,iff_of_false (by decide) fixed⟩)⟩
-    wp_method_call
-    wp_auto
     have square := sqr p sn w v ws vs (some (DFrac.own 1)) (by simp [sameInput]) nv
       (by rw [vv]; exact reduced _)
     simp only [magnitudeSqrAt,optionalStack,present,productOperand,↓reduceIte] at square
     wp_apply square $$ [$Hp $Hw $Hwc $Hv $Hvc] as %f
       ⟨%fs,Hp,Hw,Hwc,⟨Hv,Hvc⟩,%nf,%vf⟩
-    wp_method_call
-    wp_auto
     have ne1 := lucas_term_ne_one large odd safe.2 hit j.toNat
     have le : natValue [W64 2] ≤ natValue fs := by
       rw [twov,vf]
@@ -696,8 +634,6 @@ theorem wp_lucasFor {P : Int → Prop}
       (by simp [sameInput]) (by simp [sameInput]) nf (by simp [natNormalized]) le
     simp only [operand] at diff
     wp_apply diff $$ [$Hw $Hwc $Ht] as %g ⟨%gs,Hw,Hwc,-,-,-,%ng,%vg⟩
-    wp_method_call
-    wp_auto
     have frame := division_frame (GF := GF) z v g n zs vs gs (d::ds)
       (some (DFrac.own 1)) (some (DFrac.own 1)) (by simp [divisionAlias]) (by simp [divisionAlias])
     have reduce := div p sn _ _ _ _ _ _ _ _ ng nn ne size frame

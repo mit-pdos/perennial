@@ -51,8 +51,6 @@ theorem math.big.Int.GobEncode.wp_proof
     omega
   wp_apply wp_slice_make2 (V := w8) (W64 1 + a.abs'.len * W64 8) as %buf ⟨Hb, Hbc⟩
   · ipureintro; word
-  wp_method_call
-  wp_auto
   rw [hl, show zero_val w8 = W8 0 from rfl]
   wp_apply wp_bytes _ ws _ buf _ hf $$ [$Hs $Hb] as %i ⟨%bs, Hs, Hb, %hv⟩
   obtain ⟨ls, hv, hi, hib, hpad, hfirst⟩ := hv

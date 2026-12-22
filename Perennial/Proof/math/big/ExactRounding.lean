@@ -35,7 +35,6 @@ theorem wp_exactRound
   wp_auto
   wp_if_destruct
   · iapply HΦ; iframe
-  wp_method_call; wp_auto
   let bits := W32 (sint.Z a.mant'.len) * W32 64
   let r := W64 (uint.Z (bits - a.prec' - W32 1))
   have hb : bits.toNat = 64*ws.length := by unfold bits; word
@@ -47,7 +46,6 @@ theorem wp_exactRound
   wp_apply bit a.mant' ws _ r $$ [$Hm] as Hm
   rw [rb]
   wp_auto
-  wp_method_call; wp_auto
   wp_apply sticky a.mant' ws _ r h.normal $$ [$Hm] as Hm
   rw [ite_eq_left sb]
 

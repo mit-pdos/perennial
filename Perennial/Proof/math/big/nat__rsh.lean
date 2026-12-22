@@ -58,9 +58,7 @@ theorem math.big.nat.rsh.wp_proof
     wp_apply wp_alias s x
     wp_if_destruct
     rotate_left
-    · wp_method_call
-      wp_auto
-      wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
+    · wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
       iapply HΦ
       iexists xs
       iframe
@@ -93,8 +91,6 @@ theorem math.big.nat.rsh.wp_proof
       ipureintro
       rw [List.drop_eq_nil_of_le (by word)]
       exact ⟨by unfold natNormalized; decide, by simp [natValue]⟩
-    wp_method_call
-    wp_auto
     let k := u / W64 64
     have hn' : 0 < sint.Z n ∧ sint.Z n ≤ sint.Z x.len := by unfold n; word
     have hk : 0 ≤ sint.Z k ∧ sint.Z k ≤ sint.Z x.len := by unfold k; word
@@ -129,8 +125,6 @@ theorem math.big.nat.rsh.wp_proof
         rw [← len, List.take_left, List.drop_left]
         ihave Hcap := ownSlice_slice_absorb_capacity x _ (W64 0) n
           ⟨by decide, by word, hn'.2⟩ $$ [$Hhi $Hc]
-        wp_method_call
-        wp_auto
         wp_apply math.big.wp_norm_owned wp_norm _ _ $$ [$Hz $Hcap] as %r ⟨%rs, Hr, Hrc, %hv'⟩
         ihave Hb : (backing x r : IProp GF) $$ []
         · unfold backing; ileft; ipureintro; exact hv'.1.trans (by rw [slice_slice_zero _ _ _ _ (by decide)])
@@ -149,8 +143,6 @@ theorem math.big.nat.rsh.wp_proof
         as %c ⟨%vs, Hz, Hhi, %he⟩
       ihave Hcap := ownSlice_slice_absorb_capacity x _ (W64 0) n
         ⟨by decide, by word, hn'.2⟩ $$ [$Hhi $Hc]
-      wp_method_call
-      wp_auto
       wp_apply math.big.wp_norm_owned wp_norm _ _ $$ [$Hz $Hcap] as %r ⟨%rs, Hr, Hrc, %hv'⟩
       ihave Hb : (backing x r : IProp GF) $$ []
       · unfold backing; ileft; ipureintro; exact hv'.1.trans (by rw [slice_slice_zero _ _ _ _ (by decide)])
@@ -177,8 +169,6 @@ theorem math.big.nat.rsh.wp_proof
         wp_auto
       · wp_apply wp_slice_copy z zs _ _ dq $$ [$Hz $Hhi] as %c ⟨-, Hz, Hhi⟩
         simp only [← lz, List.take_length, List.drop_eq_nil_of_le (Nat.le_of_eq lz.symm), List.append_nil]
-        wp_method_call
-        wp_auto
         wp_apply math.big.wp_norm_owned wp_norm _ _ $$ [$Hz $Hc] as %r ⟨%rs, Hr, Hrc, %hv'⟩
         ihave Hb := backing.trans s z r hs $$ [Hback]
         · iframe Hback; unfold backing; ileft; ipureintro; exact hv'.1
@@ -194,8 +184,6 @@ theorem math.big.nat.rsh.wp_proof
       wp_apply wp_rshVU z _ _ zs _ _ dq (u % W64 64) (hsx.trans hr.1.symm) lz pos
         (by word) (fun i w hi => .inr ⟨i, hi, rfl⟩) $$ [$Hz $Hhi]
         as %c ⟨%vs, Hz, Hhi, %he⟩
-      wp_method_call
-      wp_auto
       wp_apply math.big.wp_norm_owned wp_norm _ _ $$ [$Hz $Hc] as %r ⟨%rs, Hr, Hrc, %hv'⟩
       ihave Hb := backing.trans s z r hs $$ [Hback]
       · iframe Hback; unfold backing; ileft; ipureintro; exact hv'.1

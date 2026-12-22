@@ -41,8 +41,6 @@ theorem math.big.Int.Bytes.wp_frac (dq : DFrac)
   have hl : sint.nat (a.abs'.len * W64 8) = 8 * ws.length := by rw [hs.1]; word
   wp_apply wp_slice_make2 (V := w8) (a.abs'.len * W64 8) as %b ⟨Hb, Hbc⟩
   · ipureintro; word
-  wp_method_call
-  wp_auto
   rw [hl, show zero_val w8 = W8 0 from rfl]
   wp_apply wp_bytes _ ws _ b _ (fits_words ws) $$ [$Hs $Hb] as %i ⟨%bs, Hs, Hb, %hv⟩
   obtain ⟨_, hv, hi, hib, hz, hfirst⟩ := hv

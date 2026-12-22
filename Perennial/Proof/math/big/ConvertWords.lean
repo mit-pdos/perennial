@@ -105,7 +105,6 @@ theorem wp_convertWords {recursive : Bool}
     ihave %lv := ownSlice_len $$ Hq
     have more : 8 < vs.length := by word
     have pos := natValue_pos vs (by intro h; simp [h] at more) hv.1
-    wp_method_call; wp_auto
     wp_apply bitlen v vs _ hv.1 $$ [$Hq] as %max ⟨Hq,%hm⟩
     rw [ite_eq_right (by omega)] at hm
 
@@ -156,7 +155,6 @@ theorem wp_convertWords {recursive : Bool}
     · by_cases ge : sint.Z max ≤ sint.Z d.nbits'
       · rw [decide_eq_true ge]; wp_auto
         rw [ite_eq_left hk]; wp_auto
-        wp_method_call; wp_auto
         wp_apply cmp d.bbb' v ws vs DFrac.discard _ (fun _ => hd.normal) (fun _ => hv.1)
           $$ [$Hw $Hq] as ⟨-,Hq⟩
         iframe; ipureintro
@@ -194,7 +192,6 @@ theorem wp_convertWords {recursive : Bool}
     obtain ⟨nn,ub,entry,small⟩ := valid
     iStructNamed Hptr
     rw [ite_eq_left ⟨nn,ub⟩]; wp_auto
-    wp_method_call; wp_auto
     have frame := division_frame (GF := GF) v r v e.bbb' vs rs vs es none (some DFrac.discard)
       (fun _ => .inl ⟨rfl,rfl⟩) (by simp [divisionAlias])
     have call := bigDiv (enabled nil) stk sn _ _ v r v e.bbb' vs es hv.1 entry.normal entry.positive frame
@@ -236,7 +233,6 @@ theorem wp_convertWords {recursive : Bool}
       omega
     rw [ite_eq_left (by unfold h at hl; word)]; wp_auto
     rw [ite_eq_left (by word)]; wp_auto
-    wp_method_call; wp_auto
     icases (ownSlice_split_all h s (DFrac.own 1) bs hl).1 $$ Hs with ⟨Hlo,Hhi⟩
     ihave #Hsub := conversionTable.take t b.toNat ds i ⟨nn,by omega⟩ $$ Ht
     have lenHi : (bs.drop (sint.nat h)).length = e.ndigits'.toNat := by rw [List.length_drop]; word
@@ -301,7 +297,6 @@ theorem wp_convertWords {recursive : Bool}
         iframe; ipureintro; exact state.2
       rw [decide_eq_true more]; first | rw [if_decide_eq] | rw [ite_eq_left rfl]
       wp_auto
-      wp_method_call; wp_auto
       have call := div v v vs vs none bb (fun _ => ⟨rfl,rfl⟩) state.1 bbpos
       simp only [operand] at call
       wp_apply call $$ [$Hq $Hqc] as %t %rem ⟨%ts,Hq,Hqc,Hback,-,%ht⟩

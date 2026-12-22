@@ -111,8 +111,6 @@ theorem wp_mul_ordered
     ihave Hy := Hcy $$ Hy
     ihave Hs := (half_words s ws).2 $$ [$Hlo $Hhi]
     icases productOperand.words a x xs $$ Hx with ⟨Hx, Hcx⟩
-    wp_method_call
-    wp_auto
     wp_apply wp_mulAddWW s x ws xs a w (W64 0) ax $$ [$Hs $Hsc $Hx]
       as %r ⟨%rs, Hr, Hrc, Hb, Hx, %hr⟩
     ihave Hx := Hcx $$ Hx
@@ -148,8 +146,6 @@ theorem wp_mul_ordered
   iintro %ret ⟨%hex, z, y⟩
   subst ret
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply make recv vs (x.len + y.len) (by word) (.inr (by word)) recv rfl rfl $$ [$Hs $Hsc]
     as %z ⟨%zs, Hz, Hzc, Ho, Hoc, %hz⟩
   ihave Hb := backing.make recv z vs (x.len + y.len)
@@ -161,8 +157,6 @@ theorem wp_mul_ordered
   wp_if_destruct
   · wp_apply wp_basicMul z x y zs xs ys dx dy (by word) (by omega) $$ [$Hz $Hx $Hy]
       as ⟨%out, Hz, Hx, Hy, %hv⟩
-    wp_method_call
-    wp_auto
     wp_apply norm z out $$ [$Hz $Hzc] as %r ⟨%rs, Hr, Hrc, %hr⟩
     icases Hret $$ Hx Hxc Hy Hyc with ⟨Horig, Hx, Hy⟩
     ihave Hb := backing.finish s recv z r ws' hr.1 $$ [$Horig $Hb]
@@ -261,8 +255,6 @@ theorem wp_mul_ordered
       iintro %ret ⟨%hex, z, Hstack, He, HF, Hx, Hy, %out, %tmp, Hz, Ht, %ho⟩
       subst ret
       wp_auto
-      first | rw (occs := .pos [3]) [method_unfold] | rw (occs := .pos [2]) [method_unfold]
-      wp_auto
       icases HF with ⟨HG, Hb, Hzc, Hxc, Hyc⟩
       wp_apply norm z out $$ [$Hz $Hzc] as %r ⟨%ans, Hr, Hrc, %hr⟩
       ihave Hrel := release_extension b sb t tmp $$ [$He $Ht]
@@ -274,8 +266,6 @@ theorem wp_mul_ordered
       rw [eq, List.take_length] at hval
       ihave Hz := combine_words z k rs _ lr.1 hk $$ [$Hz $Htail]
       rw [List.drop_eq_nil_of_le (show zs.length ≤ sint.nat k by omega), List.append_nil]
-      first | rw (occs := .pos [2]) [method_unfold] | wp_method_call
-      wp_auto
       icases HF with ⟨HG, Hb, Hzc, Hxc, Hyc⟩
       wp_apply norm z rs $$ [$Hz $Hzc] as %r ⟨%ans, Hr, Hrc, %hr⟩
       have value := hr.2.2.2.trans hval
@@ -324,8 +314,6 @@ theorem wp_magnitudeMulBackingAt
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
   rw [decide_eq_true (show sint.Z x.len < sint.Z y.len by omega)]
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply ordered p _ s y x ws ys xs c a ay ax rev (by omega) (fun _ => large (by omega)) $$ [$Hp $Hs $Hsc $Hy $Hx]
     as %r ⟨%rs, Hp, Hb, Hr, Hrc, Hy, Hx, %hr⟩

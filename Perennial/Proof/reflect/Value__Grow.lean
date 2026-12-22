@@ -34,13 +34,12 @@ theorem reflect.Value.Grow.wp_proof
     rw [hf]; exact h
   wp_start as ⟨Hq, Hs, Hcap⟩
   try wp_auto
-  iterate 6 ((try wp_meth1); (try dsimp only); (try simp only [hb.1, hb.2.1, hb.2.2, decide_true, decide_false, Bool.not_true, Bool.not_false, ne_eq, not_false_eq_true]); (try wp_auto))
+  wp_meth1
+  iterate 2 ((try dsimp only); (try simp only [hb.1, hb.2.1, hb.2.2, decide_true, decide_false, Bool.not_true, Bool.not_false, ne_eq, not_false_eq_true]); (try wp_auto))
   wp_method_call; wp_call
   unfold Slice'
   try wp_auto
   try simp only [hb.2.2]
-  try wp_auto
-  wp_method_call
   try wp_auto
   wp_apply wp_grow (V := V) v q s xs n htyp hptr hn hov $$ [$Hq $Hs $Hcap] as %s' H
   try wp_auto

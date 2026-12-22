@@ -67,9 +67,7 @@ theorem wp_windowedPower {P : Int → Prop}
     | nil => contradiction
     | cons a l => exact low_word_mod_two a l
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply setWord s ws (W64 0) $$ [$Hs $Hsc] as %r ⟨Hr, Hrc, -⟩
+  · wp_apply setWord s ws (W64 0) $$ [$Hs $Hsc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists _
     iframe
@@ -78,9 +76,7 @@ theorem wp_windowedPower {P : Int → Prop}
     simp [natNormalized, natValue]
   have odd : natValue xs % 2 = 1 := by unfold uint.Z at parity; word
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %r ⟨Hr, Hrc, -⟩
+  · wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists _
     iframe
@@ -158,8 +154,6 @@ theorem wp_windowedPower {P : Int → Prop}
   icases He with ⟨%r, %rs, Hslot, Hb, Hr, Hrc, %hb⟩
   icases natOne_of_init $$ Hpkg with ⟨%one, #Hone, #Hwords⟩
   wp_auto
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   have init := set r rs one [W64 1] (some .discard) (by simp [sameInput]) r rfl rfl
   simp only [operand] at init
   wp_apply init $$ [$Hr $Hrc $Hwords] as %r0 ⟨Hr0, Hrc0, Hb0, -⟩
@@ -186,7 +180,6 @@ theorem wp_windowedPower {P : Int → Prop}
   iunfold entry at He
   icases He with ⟨%r, %rs, Hslot, Hb, Hr, Hrc, %hb⟩
   rw [show ((1 : Nat) : _root_.Int) = sint.Z (W64 1) from rfl]
-  rw (occs := .pos [2]) [method_unfold]
   wp_auto
   have first := trunc r x rs xs (some dx) u (by simp [sameInput]) (fun _ => nx) bound
   simp only [operand] at first
@@ -229,8 +222,6 @@ theorem wp_windowedPower {P : Int → Prop}
     wp_auto
     rw [ite_eq_left (by word), ei1]
     wp_auto
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     let G := tablePair A t vs powers_ptr X M i i j ts hi hj dst src
     ihave HG : G $$ [HA Ht Hl Hbs Hm Hbd Hh]
     · unfold G tablePair; iframe
@@ -239,8 +230,6 @@ theorem wp_windowedPower {P : Int → Prop}
     wp_apply sqr p c G dst src ds ss (DFrac.own 1) borrow source.1 (small _ source.2)
       $$ [$Htop $HG $Hdst $Hdcap $Hsrc $Hscap]
       as %out ⟨%os, Htop, HG, Hback, Ho, Hoc, Hsrc, Hscap, %ho⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     have cut := trunc out out os os none u (by simp [sameInput]) (fun _ => ho.1) bound
     simp only [operand] at cut
     wp_apply cut $$ [$Ho $Hoc] as %v ⟨%vws, Hv, Hvc, Hbo, -, %hv⟩
@@ -264,7 +253,6 @@ theorem wp_windowedPower {P : Int → Prop}
     icases Hh with ⟨Hd1, Hh⟩
     iunfold entry at Hd1
     icases Hd1 with ⟨%dst1, %ds1, Hpd1, Hbd1, Hdst1, Hdcap1, %hd1⟩
-    rw (occs := .pos [2]) [method_unfold]
     wp_auto
     let F := adjacent A t vs powers_ptr X M i ts hi hi1 dst1 v
     ihave HF : F $$ [HA Ht Hlo Hbd Hbd1 Hh]
@@ -274,8 +262,6 @@ theorem wp_windowedPower {P : Int → Prop}
       hv.1 (small _ hsq)
       $$ [$Htop $HF $Hdst1 $Hdcap1 $Hv $Hvc $Hx $Hxc]
       as %res ⟨%us, Htop, HF, Hback, Hu, Huc, Hv, Hvc, Hx, Hxc, %hv'⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     have cut := trunc res res us us none u (by simp [sameInput]) (fun _ => hv'.1) bound
     simp only [operand] at cut
     wp_apply cut $$ [$Hu $Huc] as %v1 ⟨%vws1, Hv1, Hvc1, Hbo, -, %hv1⟩
@@ -335,8 +321,6 @@ theorem wp_windowedPower {P : Int → Prop}
     rw [ite_eq_right (by assumption)]; iframe
   iintro %ret ⟨%hex, i, mtop⟩
   subst ret
-  wp_auto
-  rw (occs := .pos [2]) [method_unfold]
   wp_auto
   wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %z0 ⟨Hz, Hzc, -⟩
   have firstWord : sint.Z start + 1 = words.length := by unfold start; split <;> word
@@ -431,45 +415,29 @@ theorem wp_windowedPower {P : Int → Prop}
           iexists acc, tmp, accs, tmps
           iframe; ipureintro; exact hacc
         · wp_auto
-          wp_method_call
-          wp_auto
           wp_apply wp_windowSquare sqr frame p powers_ptr X M (even j) tmp acc tmps accs tc tw (e) hacc.2
             hacc.1 (small _ hacc.2)
             $$ [$Htop $HA $HE $Hb $Htmp $Htmpc $Hacc $Haccc]
             as %out ⟨%os, Htop, HA, HE, Hb, Ho, Hoc, Hacc, Haccc, %ho⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowTrunc trunc t (!(even j)) acc out os u tc tw bound X ((e)*2) ho
             $$ [$Hb $Ho $Hoc] as %v1 ⟨%v1s, Hb, Hv1, Hv1c, %hv1⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowSquare sqr frame p powers_ptr X M (!(even j)) acc v1 accs v1s tc tw (e*2) hv1.2
             hv1.1 (small _ hv1.2)
             $$ [$Htop $HA $HE $Hb $Hacc $Haccc $Hv1 $Hv1c]
             as %out ⟨%os, Htop, HA, HE, Hb, Ho, Hoc, Hv1, Hv1c, %ho⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowTrunc trunc t (!(!(even j))) v1 out os u tc tw bound X ((e*2)*2) ho
             $$ [$Hb $Ho $Hoc] as %v2 ⟨%v2s, Hb, Hv2, Hv2c, %hv2⟩
           simp only [Bool.not_not]
-          wp_method_call
-          wp_auto
           wp_apply wp_windowSquare sqr frame p powers_ptr X M (even j) v1 v2 v1s v2s tc tw (e*2*2) hv2.2
             hv2.1 (small _ hv2.2)
             $$ [$Htop $HA $HE $Hb $Hv1 $Hv1c $Hv2 $Hv2c]
             as %out ⟨%os, Htop, HA, HE, Hb, Ho, Hoc, Hv2, Hv2c, %ho⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowTrunc trunc t (!(even j)) v2 out os u tc tw bound X ((e*2*2)*2) ho
             $$ [$Hb $Ho $Hoc] as %v3 ⟨%v3s, Hb, Hv3, Hv3c, %hv3⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowSquare sqr frame p powers_ptr X M (!(even j)) v2 v3 v2s v3s tc tw (e*2*2*2) hv3.2
             hv3.1 (small _ hv3.2)
             $$ [$Htop $HA $HE $Hb $Hv2 $Hv2c $Hv3 $Hv3c]
             as %out ⟨%os, Htop, HA, HE, Hb, Ho, Hoc, Hv3, Hv3c, %ho⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_windowTrunc trunc t (!(!(even j))) v3 out os u tc tw bound X ((e*2*2*2)*2) ho
             $$ [$Hb $Ho $Hoc] as %v4 ⟨%v4s, Hb, Hv4, Hv4c, %hv4⟩
           rw [show e*16 = e*2*2*2*2 by omega]
@@ -494,14 +462,10 @@ theorem wp_windowedPower {P : Int → Prop}
       iunfold entry at He
       icases He with ⟨%f, %fs, Hpf, Hbf, Hf, Hfc, %hf⟩
       wp_auto
-      rw (occs := .pos [2]) [method_unfold]
-      wp_auto
       wp_apply wp_windowProduct prod frame p powers_ptr X M (even j) tmp acc f tmps accs fs tc tw
         (e*16) hacc.2 hacc.1 (small _ hacc.2) (windowDigit v) hv' hf.1 (hf.2.2 hv).2
         $$ [$Htop $HA $Hl $Hbf $Hh $Hb $Htmp $Htmpc $Hacc $Haccc $Hf $Hfc]
         as %out ⟨%os, Htop, HA, Hl, Hbf, Hh, Hb, Ho, Hoc, Hacc, Haccc, Hf, Hfc, %ho⟩
-      rw (occs := .pos [2]) [method_unfold]
-      wp_auto
       wp_apply wp_windowTrunc trunc t (!(even j)) acc out os u tc tw bound X (e*16+windowDigit v) ho
         $$ [$Hb $Ho $Hoc] as %r ⟨%rs, Hb, Hr, Hrc, %hr⟩
       ihave He : entry powers_ptr X M 16 (windowDigit v) ts[windowDigit v] $$ [Hpf Hbf Hf Hfc]
@@ -549,8 +513,6 @@ theorem wp_windowedPower {P : Int → Prop}
   rw [hend, List.drop_zero]
   unfold pair windowPair
   icases HP with ⟨%acc, %tmp, %accs, %tmps, z, zz, Hb, Htmp, Htmpc, Hacc, Haccc, %hacc⟩
-  wp_auto
-  rw (occs := .pos [2]) [method_unfold]
   wp_auto
   wp_apply wp_norm_owned norm acc accs $$ [$Hacc $Haccc] as %ans ⟨%rs, Hr, Hrc, %hr⟩
   simp only [pairBacking, ↓reduceIte]

@@ -33,8 +33,6 @@ theorem math.big.nat.set.wp_proof
     ihave %hx := ownSlice_wf $$ Hs
     ihave %hl := ownSlice_len $$ Hs
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_make x xs x.len hx.1 (.inl hx.2) recv hp hc $$ [$Hs $Hc] as %r ⟨%vs, Hr, Hrc, -, -, %hr⟩
     obtain ⟨rfl, hv⟩ := hr.2 hx.2
     rw [← slice_slice_trivial (V := w64)]
@@ -50,8 +48,6 @@ theorem math.big.nat.set.wp_proof
     ihave %hx := ownSlice_len $$ Hx
     ihave %hb := words_bound x dq xs $$ Hx
     unfold maxAddr at hb
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_make s ws x.len hx.2 (.inr (by omega)) recv hp hc $$ [$Hs $Hc] as %r ⟨%vs, Hr, Hrc, Hold, Holdc, %hr⟩
     ihave %hv := ownSlice_len $$ Hr

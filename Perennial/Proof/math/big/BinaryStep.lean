@@ -22,7 +22,7 @@ def binaryBody [GooseExts] [GoGlobalContext] (stk x m z zz q r v : Loc) : val :=
       let: "$a0" := ![stack.ty.PointerType] #stk in
         let: "$a1" := ![nat.ty] #z in
           let: "$a2" := ![nat.ty] #x in
-            ((((MethodResolve nat.ty.PointerType go!"mul") #zz) "$a0") "$a1") "$a2" in
+            ((((MethodResolve nat.ty go!"mul") (![nat.ty] #zz)) "$a0") "$a1") "$a2" in
       do: #zz <-[nat.ty] "$r0" ;;; swap
   let reduce : Expr :=
     let: "__p" :=
@@ -30,7 +30,7 @@ def binaryBody [GooseExts] [GoGlobalContext] (stk x m z zz q r v : Loc) : val :=
         let: "$a1" := ![nat.ty] #r in
           let: "$a2" := ![nat.ty] #z in
             let: "$a3" := ![nat.ty] #m in
-              (((((MethodResolve nat.ty.PointerType go!"div") #zz) "$a0") "$a1") "$a2") "$a3" in
+              (((((MethodResolve nat.ty go!"div") (![nat.ty] #zz)) "$a0") "$a1") "$a2") "$a3" in
       let: "$ret0" := (Fst (Var "__p")) in
         let: "$ret1" := (Snd (Var "__p")) in
           let: "$r0" := "$ret0" in
@@ -49,7 +49,7 @@ def binaryBody [GooseExts] [GoGlobalContext] (stk x m z zz q r v : Loc) : val :=
     let: "$r0" :=
       let: "$a0" := ![stack.ty.PointerType] #stk in
         let: "$a1" := ![nat.ty] #z in
-          (((MethodResolve nat.ty.PointerType go!"sqr") #zz) "$a0") "$a1" in
+          (((MethodResolve nat.ty go!"sqr") (![nat.ty] #zz)) "$a0") "$a1" in
       do: #zz <-[nat.ty] "$r0" ;;;
       let: "$r0" := ![nat.ty] #z in
       let: "$r1" := ![nat.ty] #zz in
@@ -124,8 +124,6 @@ theorem wp_binaryBody {P : Int → Prop}
     Hb, Hbc, %ns, %hs, -, %reduced⟩
   unfold binaryBody
   wp_auto
-  wp_method_call
-  wp_auto
   have small : P (natValue ss) := by
     rcases reduced with he | he
     · rw [he]; exact bound.base
@@ -157,8 +155,6 @@ theorem wp_binaryBody {P : Int → Prop}
       have := v.isLt
       unfold highBit at *
       omega
-    wp_method_call
-    wp_auto
     have call := mul p sn s t' x ss ts' xs (some (DFrac.own 1)) (some dx)
       (by simp [sameInput]) (by simp [sameInput]) nx bound.base
     simp only [magnitudeMulAt, productOperand] at call
@@ -192,8 +188,6 @@ theorem wp_binaryBody {P : Int → Prop}
     intro hz
     simp only [hz, List.length_nil] at lm
     word
-  wp_method_call
-  wp_auto
   have frame := division_frame (GF := GF) f b d m fs vs ds ms (some (DFrac.own 1)) (some dm)
     (by simp [divisionAlias]) (by simp [divisionAlias])
   have call := div p sn _ _ _ _ _ _ _ _ nd nm ne bound.modulus frame

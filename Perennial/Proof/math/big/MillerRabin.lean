@@ -68,8 +68,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
     · iapply ownSlice_nil
     iapply ownSliceCap_nil
   rw [onev] at vu
-  wp_method_call
-  wp_auto
   wp_apply trailing u us (DFrac.own 1) nu $$ [$Hu] as %k ⟨Hu,%hk⟩
   rw [vu] at hk
   have ke : k.toNat = (N-1).trailingZeros := by unfold N; word
@@ -109,8 +107,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
     have ne : vs ≠ [] := by rintro he; rw [he,natValue] at vv; omega
     have := List.length_pos_iff.mpr ne
     word
-  wp_method_call
-  wp_auto
   wp_apply bitLen v vs (DFrac.own 1) nv $$ [$Hv] as %bits ⟨Hv,%hb⟩
   have bl : 0 ≤ sint.Z bits := by rw [hb]; split <;> omega
   let count := sint.nat reps
@@ -153,25 +149,19 @@ theorem wp_millerRabinFor {P : Int → Prop}
       iintro %ret ⟨%hr,force2⟩
       subst ret
       wp_if_destruct
-      · wp_method_call
-        wp_auto
-        have copy := set a as1 two [W64 2] (some DFrac.discard) (by simp [sameInput]) a rfl rfl
+      · have copy := set a as1 two [W64 2] (some DFrac.discard) (by simp [sameInput]) a rfl rfl
         simp only [operand] at copy
         wp_apply copy $$ [$Ha $Hac $Ht] as %w ⟨Ha,Hac,-,-⟩
         iframe Hr Hv force2 rand nm3 nm3Len
         isplitr; · ipureintro; rfl
         iexists w,[W64 2]; iframe
         ipureintro; rw [twov]; exact ⟨by simp [natNormalized],by decide,by unfold N; omega,fun _ _ => rfl⟩
-      wp_method_call
-      wp_auto
       wp_apply random a v vs (DFrac.own 1) rand bits vl bl $$ [Hr Hv Ha Hac] as
         %w ⟨Hr,Hv,%rs,Hr1,Hrc,%nr,%lt⟩
       · iframe Hr Hv
         split
         · ipureintro; trivial
         iexists as1; iframe
-      wp_method_call
-      wp_auto
       have plus := add w w two rs rs [W64 2] none (some DFrac.discard) (by simp [sameInput])
         (by simp [sameInput]) nr (by simp [natNormalized]) w rfl rfl
       simp only [operand] at plus
@@ -185,8 +175,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
     iintro %ret ⟨%hr,Hr,Hv,force2,rand,nm3,nm3Len,%z,%zs,x,Ha,Hac,%nz,%base⟩
     subst ret
     wp_auto
-    wp_method_call
-    wp_auto
     have call := power p sn b z q n bs zs qs (d::ds) (DFrac.own 1) (DFrac.own 1)
       dn false nz nq nn
       ⟨down _ _ (by have := base.2.1; unfold N at *; omega) size,size,by intro; omega⟩
@@ -196,8 +184,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
     · iframe; unfold powerBuffer; ileft; iframe
     have initial : natValue as0 = millerValue N (natValue zs) 0 := by
       rw [val,qval,millerValue_zero]
-    wp_method_call
-    wp_auto
     wp_apply cmp a0 one as0 [W64 1] (DFrac.own 1) DFrac.discard (fun _ => nb)
       (by simp [natNormalized]) $$ [$Hb $Ho] as ⟨Hb,-⟩
     rw [onev]
@@ -210,8 +196,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
       exact ⟨by word,by omega,passedRounds.next hi.2.2 base pass⟩
     have first : millerValue N (natValue zs) 0 ≠ 1 := by
       rw [← initial]; exact mt compare_equal.mpr Hif
-    wp_method_call
-    wp_auto
     wp_apply cmp a0 u as0 us (DFrac.own 1) (DFrac.own 1) (fun _ => nb) (fun _ => nu)
       $$ [$Hb $Hu] as ⟨Hb,Hu⟩
     rw [vu]
@@ -239,14 +223,10 @@ theorem wp_millerRabinFor {P : Int → Prop}
     by_cases next : uint.Z j < uint.Z k
     · rw [decide_eq_true next,ite_eq_left rfl]
       wp_auto
-      wp_method_call
-      wp_auto
       have square := sqr p sn y y ys ys none (by simp [sameInput]) normY
         (by rw [hj.2]; exact down _ _ (Int.le_of_lt (Int.emod_lt_of_pos _ (by omega))) size)
       simp only [magnitudeSqrAt,optionalStack,present,productOperand,↓reduceIte] at square
       wp_apply square $$ [$Hp $Hb $Hbc] as %w ⟨%ww,Hp,Hb,Hbc,-,%nw,%hw⟩
-      wp_method_call
-      wp_auto
       have frame := division_frame (GF := GF) q w w n qs ww ww (d::ds) none (some dn)
         (by simp [divisionAlias]) (by simp [divisionAlias])
       have reduce := div p sn _ _ _ _ _ _ _ _ nw nn ne size frame
@@ -259,8 +239,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
           unfold N
           rw [Int.add_mul_emod_self_left,Int.emod_eq_of_lt (natValue_nonneg _) lt]
         rw [red,hw,hj.2,← miller_square,Nat.sub_add_cancel hj.1.positive]
-      wp_method_call
-      wp_auto
       wp_apply cmp y' u ys' us (DFrac.own 1) (DFrac.own 1) (fun _ => ny) (fun _ => nu)
         $$ [$Hb $Hu] as ⟨Hb,Hu⟩
       rw [vu]
@@ -276,8 +254,6 @@ theorem wp_millerRabinFor {P : Int → Prop}
         exact ⟨by word,by omega,passedRounds.next hi.2.2 base pass⟩
       have miss : millerValue N (natValue zs) j.toNat ≠ N-1 := by
         rw [← value]; exact mt compare_equal.mpr Hif
-      wp_method_call
-      wp_auto
       wp_apply cmp y' one ys' [W64 1] (DFrac.own 1) DFrac.discard (fun _ => ny)
         (by simp [natNormalized]) $$ [$Hb $Ho] as ⟨Hb,-⟩
       rw [onev]

@@ -43,8 +43,6 @@ theorem wp_mul_headers {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
   wp_auto
   rw [decide_eq_false hne]
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_mul_scratch mul p b F z z x y zs xs ys dx dy (slice_slice_trivial _)
     hx hy hl hn frame $$ [$Hp $HF $Hz $Hx $Hy] as %r ⟨%rs, Hp, HF, Hz, Hx, Hy, %hr⟩
   have hb := hr.bounds

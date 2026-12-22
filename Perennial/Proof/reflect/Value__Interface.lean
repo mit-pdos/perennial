@@ -45,17 +45,12 @@ theorem reflect.Value.Interface.wp_proof
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     rw [hk]
     wp_auto
     wp_func_call; wp_call
     wp_auto
     wp_func_call; wp_call
-    wp_auto
-    wp_method_call; wp_call
     wp_auto
     wp_method_call; wp_call
     wp_auto
@@ -82,17 +77,12 @@ theorem reflect.Value.Interface.wp_proof
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
     wp_if_destruct <;> try (first | exact absurd Hif ‹_› | exact absurd ‹_› Hif)
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     rw [hk]
     wp_auto
     wp_func_call; wp_call
     wp_auto
     wp_func_call; wp_call
-    wp_auto
-    wp_method_call; wp_call
     wp_auto
     wp_method_call; wp_call
     wp_auto

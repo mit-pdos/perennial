@@ -45,8 +45,6 @@ theorem math.big.nat.mulAddWW.wp_proof
       have hzero : natValue xs * uint.Z (W64 0) = 0 := by simp [uint.Z]
   rotate_left
   focus
-    wp_method_call
-    wp_auto
     unfold maxAddr at hx
     let k := x.len + W64 1
     let m := sint.nat x.len
@@ -88,7 +86,6 @@ theorem math.big.nat.mulAddWW.wp_proof
     obtain ⟨w, hw⟩ := List.length_eq_one_iff.mp
       (show (vs.drop m).length = 1 by rw [List.length_drop]; omega)
     rw [hw, List.set_append_right _ _ (Nat.le_of_eq he), he, Nat.sub_self, show [w].set 0 c = [c] from rfl]
-    wp_method_call
     wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z (rs ++ [c]) $$ [$Hz $Hzc] as %r ⟨%us, Hr, Hrc, %hu⟩
     ihave Hother : math.big.oldHalf s ws k $$ [Hother]
@@ -104,8 +101,6 @@ theorem math.big.nat.mulAddWW.wp_proof
     rw [natValue_snoc, he, ← lx, ← le]
     exact hv
   all_goals
-    wp_method_call
-    wp_auto
     wp_apply wp_setWord s ws a $$ [$Hs $Hc] as %r ⟨Hr, Hrc, Hb⟩
     iapply HΦ
     iexists _

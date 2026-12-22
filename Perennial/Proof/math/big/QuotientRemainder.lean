@@ -71,8 +71,6 @@ theorem wp_quoRem_readyFor {P : Int → Prop} (div : magnitudeDivFor (GF := GF) 
   icases Hq with ⟨Hqn, Hqa, -⟩
   icases Hr with ⟨Hrn, Hra, -⟩
   wp_auto
-  wp_method_call
-  wp_auto
   ihave Hp : (p ↦{DFrac.own (1 : Qp).half} a : IProp GF) $$ [Hpn Hpa]
   · iapply typedPointsto_combine _ _ _ np
     simp only [TypedPointsto.typedPointstoDef]; iframe

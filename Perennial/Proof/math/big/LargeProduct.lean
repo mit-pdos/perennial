@@ -83,8 +83,6 @@ theorem wp_mul_large {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
   wp_apply wp_alias s y
   rw [decide_eq_false hy]
   wp_auto
-  wp_method_call
-  wp_auto
   have he : x.len + y.len = z.len := by word
   rw [he]
   rw [hc] at wz
@@ -163,8 +161,6 @@ theorem wp_mul_large {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
     iintro %ret ⟨%hex, z, Hp, He, HF, Hx, Hy, %out, %buf, Hz, Ht, %ho⟩
     subst ret
     wp_auto
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_norm z out _ $$ Hz as %r ⟨Hz, %hr⟩
     ihave Hrel := release_extension b sb t buf $$ [$He $Ht]
     wp_apply wp_release wp_restore p b sb $$ [$Hp $Hrel] as Hp
@@ -177,8 +173,6 @@ theorem wp_mul_large {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
   rw [eq, List.take_length] at hval
   ihave Hz := combine_words z k rs _ lr.1 hk $$ [$Hz $Htail]
   rw [List.drop_eq_nil_of_le (show zs.length ≤ sint.nat k by omega), List.append_nil]
-  wp_method_call
-  wp_auto
   wp_apply wp_norm z rs _ $$ Hz as %r ⟨Hz, %hr⟩
   iapply HΦ
   iexists rs
@@ -218,8 +212,6 @@ theorem fixedMul_succ {N : Nat} (mul : fixedMul (GF := GF) (hG := hG) N)
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
   rw [decide_eq_true (show sint.Z x.len < sint.Z y.len by word)]
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply ordered p b F s z y x zs ys xs dy dx hs hy hx (by omega) (by omega) (by omega) hN
     frame.swap $$ [$Hp $HF $Hz $Hy $Hx] as %r ⟨%rs, Hp, HF, Hz, Hy, Hx, %hr⟩

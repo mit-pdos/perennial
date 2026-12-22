@@ -90,8 +90,6 @@ theorem wp_evenPowerFor {P : Int → Prop}
   unfold maxAddr at len
   icases natOne_of_init $$ Hpkg with ⟨%one, #Hone, #Hwords⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply tz m ms dm nm $$ [$Hm] as %n ⟨Hm, %hn⟩
   have ht : n.toNat = (natValue ms).trailingZeros := by unfold uint.Z at hn; omega
   obtain ⟨hn', split, hb, odd⟩ := power_factors _ hm even notpow _ ht
@@ -147,13 +145,9 @@ theorem wp_evenPowerFor {P : Int → Prop}
     isplitr
     · iapply ownSlice_nil
     iapply ownSliceCap_nil
-  wp_method_call
-  wp_auto
   have copy := set s ws z2 vs (some (DFrac.own 1)) (by simp [sameInput]) s rfl rfl
   simp only [operand] at copy
   wp_apply copy $$ [$Hs $Hsc $Hv] as %z ⟨Hz, Hzc, -, Hv⟩
-  wp_method_call
-  wp_auto
   rw [v1] at vu
   wp_apply sub z1 z2 us vs n nu nv bound (by rw [vu]; apply Int.emod_lt_of_pos; omega)
     $$ [$Hu $Huc $Hv $Hvc] as %delta ⟨%ds, Hd, Hdc, Hv, Hvc, %nd, %vd⟩
@@ -166,27 +160,19 @@ theorem wp_evenPowerFor {P : Int → Prop}
     isplitr
     · iapply ownSlice_nil
     iapply ownSliceCap_nil
-  wp_method_call
-  wp_auto
   have mul1 := mul p sn z2 delta inv vs ds is' (some (DFrac.own 1)) (some (DFrac.own 1))
     (by simp [sameInput]) (by simp [sameInput]) ni (down _ _ (Int.le_of_lt li) sa)
   simp only [magnitudeMulAt, productOperand] at mul1
   wp_apply mul1 $$ [$Hp $Hv $Hvc $Hd $Hdc $Hi $Hic]
     as %v ⟨%vs', Hp, Hv, Hvc, ⟨Hd, Hdc⟩, -, %nv', %vv'⟩
-  wp_method_call
-  wp_auto
   have cut := trunc v v vs' vs' none n (by simp [sameInput]) (fun _ => nv') bound
   simp only [operand] at cut
   wp_apply cut $$ [$Hv $Hvc] as %k ⟨%ks, Hk, Hkc, -, -, %nk, %vk⟩
-  wp_method_call
-  wp_auto
   have mul2 := mul p sn delta k m2 ds ks bs (some (DFrac.own 1)) (some (DFrac.own 1))
     (by simp [sameInput]) (by simp [sameInput]) n2 sb
   simp only [magnitudeMulAt, productOperand] at mul2
   wp_apply mul2 $$ [$Hp $Hd $Hdc $Hk $Hkc $H2 $H2c]
     as %q ⟨%qs, Hp, Hq, -, -, -, %nq, %vq⟩
-  wp_method_call
-  wp_auto
   have sum := add z z q vs vs qs none (some (DFrac.own 1)) (by simp [sameInput])
     (by simp [sameInput]) nv nq z rfl rfl
   simp only [operand] at sum

@@ -31,8 +31,6 @@ theorem math.big.nat.modW.wp_proof
   ihave %hb := words_bound $$ Hx
   unfold maxAddr at hb
   wp_auto
-  wp_method_call
-  wp_auto
   ihave Hs : (slice.nil ↦* ([] : List w64) : IProp GF) $$ []
   · iapply ownSlice_nil
   ihave Hc : (ownSliceCap w64 slice.nil (DFrac.own 1) : IProp GF) $$ []

@@ -106,8 +106,6 @@ theorem wp_karatsubaSqr_step
   have lr' : rs.length = sint.nat k := by rw [lr.1, (slice_prefix_len _ _).1]
   have atX := apart_slice t z (W64 0) k (by word) atZ
   have fr := (frame.prefix_output k (zs.drop (sint.nat k)) pk).difference sb t rs ht'
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   wp_apply wp_square_half square p sb _ t tx r ts rs _ atX (by word) (by omega)
     hr.1 hr.2.1 fr $$ [$Hp $He $HF $Htail $Hx $Ht $Htx]
     as %m ⟨%ms, Hp, ⟨He, ⟨HF,Htail⟩, Hx⟩, Ht, Htx, %hm⟩
@@ -130,8 +128,6 @@ theorem wp_karatsubaSqr_step
   icases clo.1 $$ Hx with ⟨Hpre,Hxl,Hxh⟩
   have al := apart_slice zl x (W64 0) k (by word)
     (apart_slice x z (W64 0) d (by word) apartZX.symm).symm
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   wp_apply wp_square_half square p sb _ zl xl a left (xs.take (sint.nat k)) dx al
     (by rw [List.length_take]; omega) (by rw [List.length_take]; omega) ca.eq ca.bounds fl
     $$ [$Hp $He $HF $Ht $Hzh $Hpre $Hxh $Hzl $Hxl]
@@ -145,8 +141,6 @@ theorem wp_karatsubaSqr_step
   icases chi.1 $$ Hx with ⟨Hxl,Hxh,Hpost⟩
   have ah := apart_slice zh x k x.len (by word)
     (apart_slice x z d z.len (by word) apartZX.symm).symm
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   wp_apply wp_square_half square p sb _ zh xh c right (xs.drop (sint.nat k)) dx ah
     (by rw [List.length_drop]; omega) (by rw [List.length_drop]; omega) cc.eq cc.bounds fh
     $$ [$Hp $He $HF $Ht $Hzl $Hxl $Hpost $Hzh $Hxh]

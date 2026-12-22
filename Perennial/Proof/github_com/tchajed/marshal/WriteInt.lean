@@ -6,7 +6,7 @@ module
 public import Perennial.Spec.github_com.tchajed.marshal.WriteInt
 public import Perennial.Spec.github_com.tchajed.marshal.reserve
 public import Perennial.Spec.encoding.binary.littleEndian__PutUint64
-public import Perennial.Proof.encoding.binary.PtrMethods
+public import Perennial.Proof.encoding.binary.Base
 
 @[expose] public section
 
@@ -35,6 +35,8 @@ theorem github_com.tchajed.marshal.WriteInt.wp_proof
   wp_start as ⟨Hs, Hcap⟩
   ihave #Hbin : isPkgInit (PROP := IProp GF) pkg_id.encoding.binary $$ []
   · iPkgInit
+  ihave #Hinit := encoding.binary.isInit_access $$ Hbin
+  icases Hinit with ⟨#Hle, -⟩
   wp_auto
   wp_apply wp_reserve s (W64 8) vs Hbound $$ [$Hs $Hcap] as %s2 ⟨%Hroom, Hs, Hcap⟩
   ihave %Hsz := ownSlice_len _ _ _ $$ Hs
@@ -62,7 +64,7 @@ theorem github_com.tchajed.marshal.WriteInt.wp_proof
     (by rw [hBlen]; omega) $$ Hb3 with ⟨H0, Hput⟩
   rw [← List.append_nil vs_cap]
   wp_auto
-  wp_apply encoding.binary.wp_LittleEndian_PutUint64_of wp_littleEndian_PutUint64 _ vs_cap [] x hvc $$ [$Hput]
+  wp_apply wp_littleEndian_PutUint64 _ _ vs_cap [] x hvc $$ [$Hput]
     as Hput
   iapply HΦ
   iframe Hb3cap

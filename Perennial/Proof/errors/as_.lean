@@ -145,9 +145,6 @@ theorem errors.«as».wp_proof
           obtain ⟨x, hx⟩ := h (by first | rfl | trivial); exact ⟨x, hx⟩
         subst hx
         wp_apply wp_ValueOf.1 (V := T') (t := ty) ki ni bi x hki hIi hdi as %xv Hxv
-        rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"Elem")]
-        wp_call
-        try wp_auto
         wp_apply wp_Value_Elem (errors.asTargetVal ty l) ty ki l hki rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
         rw [ite_eq_right hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
         wp_apply wp_Value_Set.1 (V := T') ki l _ x xv hki hIi hNi ((hdty hI).1 rfl) $$ [$Hl $Hxv] as Hl
@@ -168,9 +165,6 @@ theorem errors.«as».wp_proof
         simp only at hx
         subst hx
         wp_apply wp_ValueOf.1 (V := W) (t := ty) ki ni bi x hki hIi hdi as %xv Hxv
-        rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"Elem")]
-        wp_call
-        try wp_auto
         wp_apply wp_Value_Elem (errors.asTargetVal T l) T 20 l
           (by rw [hUT]; exact internal.reflectlite.kindOf_interface) rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
         rw [ite_eq_right hl, internal.reflectlite.elem_flag 20 (by omega)]
@@ -329,9 +323,6 @@ theorem errors.«as».wp_proof
         obtain ⟨x, hx⟩ := h (by first | rfl | trivial); exact ⟨x, hx⟩
       subst hx
       wp_apply wp_ValueOf.1 (V := T') (t := ty) ki ni bi x hki hIi hdi as %xv Hxv
-      rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"Elem")]
-      wp_call
-      try wp_auto
       wp_apply wp_Value_Elem (errors.asTargetVal ty l) ty ki l hki rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
       rw [ite_eq_right hl, internal.reflectlite.elem_flag ki (internal.reflectlite.kindOf_lt hki)]
       wp_apply wp_Value_Set.1 (V := T') ki l _ x xv hki hIi hNi ((hdty hI).1 rfl) $$ [$Hl $Hxv] as Hl
@@ -353,9 +344,6 @@ theorem errors.«as».wp_proof
       simp only at hx
       subst hx
       wp_apply wp_ValueOf.1 (V := W) (t := ty) ki ni bi x hki hIi hdi as %xv Hxv
-      rw [MethodUnfold.method_unfold (t := go.PointerType internal.reflectlite.Value.ty) (m := go!"Elem")]
-      wp_call
-      try wp_auto
       wp_apply wp_Value_Elem (errors.asTargetVal T l) T 20 l
         (by rw [hUT]; exact internal.reflectlite.kindOf_interface) rfl rfl (by show W64 22 &&& W64 31 = W64 22; decide) (by show W64 22 &&& W64 128 = W64 0; decide)
       rw [ite_eq_right hl, internal.reflectlite.elem_flag 20 (by omega)]

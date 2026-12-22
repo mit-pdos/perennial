@@ -48,11 +48,9 @@ theorem fmt.pp.printValue.wp_proof
     iunfold isPrinterA at Hp
     icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply wp_Kind
     rw [hk]
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply (wp_Bool (T := T) v q dq b hind) $$ [$Hq] as Hq
     wp_apply (wp_fmtBool p interface.nil bs wid prec b verb hv) $$
       [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
@@ -68,14 +66,12 @@ theorem fmt.pp.printValue.wp_proof
     iunfold isPrinterA at Hp
     icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply wp_Kind
     have hk' := hk
     simp only [List.mem_cons, List.not_mem_nil, _root_.or_false] at hk
     rcases hk with hk | hk | hk | hk | hk <;>
     · rw [hfk, hk]
       wp_auto
-      wp_method_call; wp_call; wp_auto
       wp_apply (wp_Int (V := V) (T := T) (u := u) v q dq x y hni hnn heT hind hk') $$ [$Hq] as Hq
       simp only [signed]
       wp_apply (wp_fmtInteger p interface.nil bs md y true verb hio) $$
@@ -92,14 +88,12 @@ theorem fmt.pp.printValue.wp_proof
     iunfold isPrinterA at Hp
     icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply wp_Kind
     have hk' := hk
     simp only [List.mem_cons, List.not_mem_nil, _root_.or_false] at hk
     rcases hk with hk | hk | hk | hk | hk | hk <;>
     · rw [hfk, hk]
       wp_auto
-      wp_method_call; wp_call; wp_auto
       wp_apply (wp_Uint (V := V) (T := T) (u := u) v q dq x y hni hnn heT hind hk') $$ [$Hq] as Hq
       simp only [unsigned]
       wp_apply (wp_fmtInteger p interface.nil bs md y false verb hio) $$
@@ -116,11 +110,9 @@ theorem fmt.pp.printValue.wp_proof
     iunfold isPrinterA at Hp
     icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply wp_Kind
     rw [hk]
     wp_auto
-    wp_method_call; wp_call; wp_auto
     wp_apply (wp_String.1 (T := T) v q dq s hind) $$ [$Hq] as Hq
     wp_apply (wp_fmtString p interface.nil bs wid prec s verb hv hlen) $$
       [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as ⟨%o, %Ho, Hp⟩

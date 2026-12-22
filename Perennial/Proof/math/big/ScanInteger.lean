@@ -79,8 +79,6 @@ theorem wp_scanInteger
   iunfold ownInt at Hp
   icases Hp with ⟨%v,%ws,Hp,Hw,Hc,%hx,%nw,%nz⟩
   wp_auto
-  wp_method_call
-  wp_auto
   rw [show (if bs.head? = some (W8 45) ∨ bs.head? = some (W8 43) then 0+1 else 0) = signLength bs by rfl]
   wp_apply scan v.abs' ws r S bs eof (signLength bs) base valid len
     (by rw [parseNumber,ite_eq_right empty] at okBase; exact okBase)

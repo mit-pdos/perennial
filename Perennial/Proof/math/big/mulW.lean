@@ -31,8 +31,6 @@ theorem math.big.mulW.wp_proof
   · subst q
     simp only [↓reduceIte]
     wp_auto
-    wp_method_call
-    wp_auto
     have h := wp_mulAddWW b.abs' b.abs' xs xs none w (W64 0) (by simp [sameInput])
     simp only [operand] at h
     wp_apply h $$ [$Hxs $Hxc] as %r ⟨%rs, Hr, Hrc, -, -, %hr⟩
@@ -44,8 +42,6 @@ theorem math.big.mulW.wp_proof
     exact ⟨signed_scale _ _ _ _ _ _ hx.1 hr.2, hr.1⟩
   simp only [ite_eq_right he]
   icases Hp with ⟨%a, %ws, Hp, Hws, Hwc, -⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have h := wp_mulAddWW a.abs' b.abs' ws xs (some (DFrac.own 1)) w (W64 0) (by simp [sameInput])
   simp only [operand] at h

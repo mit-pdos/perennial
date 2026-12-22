@@ -69,8 +69,8 @@ def correctionLoop [GooseExts] [GoGlobalContext] (last : Bool)
     (Val glv(λ: <>, ![go.int] #i_ptr <⟨go.int⟩ #(W64 2))))
     (Val glv(λ: <>,
       let: "$r0" :=
-        let: "$a0" := ((MethodResolve nat.ty.PointerType go!"norm") #u_ptr) #() in
-          ((MethodResolve nat.ty.PointerType go!"cmp") #qhatv_ptr) "$a0" in
+        let: "$a0" := ((MethodResolve nat.ty go!"norm") (![nat.ty] #u_ptr)) #() in
+          ((MethodResolve nat.ty go!"cmp") (![nat.ty] #qhatv_ptr)) "$a0" in
         let: "e" := (GoAlloc go.int) ((GoZeroVal go.int) #()) in
           do: "e" <-[go.int] "$r0" ;;; test)))
     (Val glv(λ: <>, do: #i_ptr <-[go.int] ![go.int] #i_ptr +⟨go.int⟩ #(W64 1)))
@@ -144,11 +144,7 @@ theorem wp_correctionLoop
     exact ⟨⟨hd.product, hd.compare, hd.division, hd.bound, fun h => by omega⟩, ready⟩
   have hj := Hif
   have hd := Hj.2.2.1
-  wp_method_call
-  wp_auto
   wp_apply wp_norm u rem _ $$ Hu as %a ⟨Hu, %ha⟩
-  wp_method_call
-  wp_auto
   wp_apply wp_cmp_window wp_cmp r u a prod rem hd.compare ha $$ [$Hp $Hu] as ⟨Hp, Hu⟩
   by_cases hle : natValue prod ≤ natValue rem
   · have hcmp : ¬sint.Z (W64 0) < sint.Z (W64 (natValue prod - natValue rem).sign) := by

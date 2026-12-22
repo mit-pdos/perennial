@@ -47,8 +47,6 @@ theorem math.big.Int.Lsh.wp_proof
   · subst q
     simp only [↓reduceIte]
     wp_auto
-    wp_method_call
-    wp_auto
     have h := wp_lsh b.abs' b.abs' xs xs none u (by simp [sameInput]) nx
     simp only [operand] at h
     wp_apply h $$ [Hxs Hxc] as %r ⟨%rs, Hr, Hrc, -, -, %hr⟩
@@ -61,8 +59,6 @@ theorem math.big.Int.Lsh.wp_proof
     exact result rs hr
   simp only [ite_eq_right he]
   icases Hp with ⟨%a, %ws, Hp, Hws, Hwc, -⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have h := wp_lsh a.abs' b.abs' ws xs (some (DFrac.own 1)) u (by simp [sameInput]) nx
   simp only [operand] at h

@@ -38,9 +38,7 @@ theorem math.big.nat.trunc.wp_proof
   have hn : 0 ≤ sint.Z n := by unfold n; word
   have hc : sint.nat n = (u.toNat + 63)/64 := by unfold n; word
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
+  · wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
     have h : xs.length < sint.nat n := by unfold n; word
     have hb := natValue_lt_radix xs
     unfold radix at hb
@@ -53,8 +51,6 @@ theorem math.big.nat.trunc.wp_proof
     ipureintro; exact ⟨nx (by omega), (Int.emod_eq_of_lt (natValue_nonneg _) (by omega)).symm⟩
   have hle : sint.nat n ≤ xs.length := by unfold n; word
   have hl : sint.Z n ≤ sint.Z x.len := by word
-  wp_method_call
-  wp_auto
   wp_apply wp_make s n hn (.inr (by omega)) as %z Hz
   wp_bind (App (App (Val #(functions go.copy [nat.ty])) _) _)
   iapply (wp_wand (Φ := fun ret => iprop(∃ a : w64, ⌜ret = #a⌝ ∗ z ↦* (xs.take (sint.nat n)) ∗
@@ -154,8 +150,6 @@ theorem math.big.nat.trunc.wp_proof
     exact mask_mod xs k _ lt (by word)
   iintro %ret ⟨%hr, z, %zs, Hz, %hv⟩
   subst ret
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply wp_norm_owned wp_norm z zs $$ [$Hz $Hc] as %r ⟨%rs, Hr, Hrc, %hr⟩
   ihave Hbr : backing z r $$ []

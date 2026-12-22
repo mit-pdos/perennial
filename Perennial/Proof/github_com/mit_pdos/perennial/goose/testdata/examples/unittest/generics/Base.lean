@@ -1,7 +1,6 @@
 /-
 Shared definitions of the proofs of the goose generics unit tests: the `isPkgInit`s of
-`generics` and `generics/helpers`, and the triple of the value-receiver method `Box.Get`
-(`Box.wp_Get'`), which the pointer-receiver `(*Box).Get` (`Box.Get.spec`) calls.
+`generics` and `generics/helpers`.
 -/
 module
 
@@ -43,23 +42,6 @@ instance get_isPkgInit_wf_inst :
   build_get_is_pkg_init_wf
 
 local notation "pkg" => pkg_id.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics
-
-section generic_proofs
-variable {T' : Type} [ZeroVal T'] [TypedPointsto (GF := GF) T'] {T : go.GoType}
-  [IntoValTyped (GF := GF) T' T]
-
-/-- The value-receiver method `Box.Get`. Kept as a shared lemma beside `Box.Get.spec`
-(the pointer-receiver `(*Box).Get`, whose method set goose derives from this one), since a
-Go method has one spec file `Box__Get`. -/
-theorem Box.wp_Get' (b : Box T') :
-    {{ isPkgInit (PROP := IProp GF) pkg }}
-      (App (Val (b @!! Box.ty T @!! go!"Get")) (Val #()))
-    {{ RET #(b.Value'); True }} := by
-  wp_start as _
-  wp_auto
-  wp_end
-
-end generic_proofs
 
 end wps
 

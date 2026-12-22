@@ -252,8 +252,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
         rw [Int.mul_one] at h3
         omega
       have hc : sint.Z m.len ≤ sint.Z zz.cap := by word
-      wp_method_call
-      wp_auto
       wp_apply wp_make_owned make zz ps m.len lm.2 (.inl hc) zz rfl rfl
         $$ [$Hzz $Hzzc] as %t ⟨%ts, Ht, Htc, -, -, %ht⟩
       ihave %lt := ownSlice_len $$ Ht
@@ -301,7 +299,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
   ihave HT := slots_start powers_ptr $$ powers
   icases slots_next powers_ptr 0 (by decide) $$ HT with ⟨He, HT⟩
   rw [show ((0 : Nat) : _root_.Int) = sint.Z (W64 0) from rfl]
-  wp_method_call
   wp_auto
   let os := W64 1 :: List.replicate (ms.length - 1) (W64 0)
   have vo : natValue os = 1 := natValue_pad [W64 1] _
@@ -331,7 +328,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
     (by rw [Int.pow_zero]; exact rep0) $$ [$Hnil $He $H0]
   icases slots_next powers_ptr 1 (by decide) $$ HT with ⟨He1, HT⟩
   rw [show ((1 : Nat) : _root_.Int) = sint.Z (W64 1) from rfl]
-  wp_method_call
   wp_auto
   wp_apply mont slice.nil b rr' m [] vs rrs ms df _ _ (-k) m.len lb lrr rfl lenM pos hk
     $$ [Hx Hrr Hm] as %s1 ⟨%ws1, H1, -, -, Hx, Hrr, Hm, %l1, %h1, -⟩
@@ -380,8 +376,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
     try wp_auto
     rw [ite_eq_left (by word)]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply mont slice.nil f s1 m [] fs ws1 ms DFrac.discard DFrac.discard dm (-k) m.len
       lf l1 rfl lenM pos hk $$ [Hm] as %g ⟨%gs, Hg, -, -, -, -, Hm, %lg, %hg, -⟩
     · iframe Hfs H1 Hm
@@ -410,8 +404,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
   rw [show sint.nat j = 16 by word]
   ihave #Htable := HP
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_make_owned make s ws m.len lm.2 (.inr (by omega)) s rfl rfl $$ [$Hs $Hsc] as
     %z ⟨%zs, Hz, Hzc, -, -, %hz⟩
   try rw [show sint.Z (W64 0) = ((0 : Nat) : _root_.Int) from rfl]
@@ -419,8 +411,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
   ihave %lz := ownSlice_len $$ Hz
   wp_apply wp_slice_copy z zs s0 ws0 DFrac.discard $$ [$Hz $H0] as %len ⟨-, Hz, -⟩
   ihave %lz0 := ownSlice_len $$ H0
-  wp_method_call
-  wp_auto
   wp_apply wp_make_owned make tmp ts m.len lm.2 (.inr (by omega)) tmp rfl rfl $$ [$Htmp $Htc] as
     %t0 ⟨%ts0, Ht, Htc, -, -, %ht⟩
   have eqz : zs.length = ws0.length := by rw [lz.1, lz0.1, hz.1, l0]
@@ -481,20 +471,12 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
       · unfold pair montPair
         icases HP with ⟨%u, %t, %us, %ts, z, zz, Hu, Huc, Ht, Htc, %lu, %hu⟩
         wp_if_destruct
-        · wp_method_call
-          wp_auto
-          wp_apply wp_montSquare mont t u m ts us ms dm (-k) lu lenM pos hk _ _ hu
+        · wp_apply wp_montSquare mont t u m ts us ms dm (-k) lu lenM pos hk _ _ hu
             $$ [$Ht $Htc $Hu $Hm] as %t1 ⟨%ts1, Ht, Htc, Hu, Hm, %lt1, %ht1⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_montSquare mont u t1 m us ts1 ms dm (-k) lt1 lenM pos hk _ _ ht1
             $$ [$Hu $Huc $Ht $Hm] as %u2 ⟨%us2, Hu, Huc, Ht, Hm, %lu2, %hu2⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_montSquare mont t1 u2 m ts1 us2 ms dm (-k) lu2 lenM pos hk _ _ hu2
             $$ [$Ht $Htc $Hu $Hm] as %t3 ⟨%ts3, Ht, Htc, Hu, Hm, %lt3, %ht3⟩
-          wp_method_call
-          wp_auto
           wp_apply wp_montSquare mont u2 t3 m us2 ts3 ms dm (-k) lt3 lenM pos hk _ _ ht3
             $$ [$Hu $Huc $Ht $Hm] as %u4 ⟨%us4, Hu, Huc, Ht, Hm, %lu4, %hu4⟩
           iframe
@@ -523,8 +505,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
       rw [ite_eq_left (by omega), ev]
       icases powers_get powers_ptr _ _ _ _ (windowDigit v) digit $$ Htable
         with ⟨%f, %fs, #Hf, #Hfs, %lf, %hf⟩
-      wp_auto
-      wp_method_call
       wp_auto
       wp_apply mont t u f m ts us fs ms _ DFrac.discard dm (-k) m.len lu lf rfl lenM pos hk
         $$ [$Ht $Htc $Hu $Hfs $Hm] as %r' ⟨%rs', Hr, Hrc, -, Hu, -, Hm, %lr', %hr', -⟩
@@ -558,8 +538,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
   unfold pair montPair
   icases HP with ⟨%u, %t, %us, %ts, z, zz, Hu, Huc, Ht, Htc, %lu, %hu⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply mont t u one m ts us os ms _ _ dm (-k) m.len lu lone rfl lenM pos hk
     $$ [$Ht $Htc $Hu $Ho $Hm] as %f ⟨%fs, Hf, Hfc, -, -, -, Hm, %lf, %hf, %bound⟩
   have ble := bound vo
@@ -571,23 +549,17 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
   iapply (wp_wand (Φ := fun ret => iprop(⌜ret = executeVal⌝ ∗ m ↦*{dm} ms ∗
       ∃ (o : GoSlice) (os : List w64), zz_ptr ↦ o ∗ o ↦* os ∗ ownSliceCap w64 o (DFrac.own 1) ∗
         ⌜natValue os = natValue fs % natValue ms⌝))) $$ [zz m Hf Hfc Hm]
-  · wp_method_call
-    wp_auto
-    wp_apply cmp f m fs ms _ dm (by omega) (fun _ => nm) $$ [$Hf $Hm] as ⟨Hf, Hm⟩
+  · wp_apply cmp f m fs ms _ dm (by omega) (fun _ => nm) $$ [$Hf $Hm] as ⟨Hf, Hm⟩
     wp_if_destruct
     · have eqf : natValue fs = natValue ms := by
         by_cases hlt : natValue fs < natValue ms
         · rw [Int.sign_eq_neg_one_of_neg (by omega)] at Hif; contradiction
         omega
       have nf := normalized_equal fs ms nm length eqf
-      wp_method_call
-      wp_auto
       have call := sub f f m fs fs ms none (some dm) (by simp [sameInput])
         (by simp [sameInput]) nf nm (Int.le_of_eq eqf.symm)
       simp only [operand] at call
       wp_apply call $$ [$Hf $Hfc $Hm] as %o ⟨%os, Ho, Hoc, -, -, Hm, %no, %ho⟩
-      wp_method_call
-      wp_auto
       wp_apply cmp o m os ms _ dm (fun _ => no) (fun _ => nm) $$ [$Ho $Hm] as ⟨Ho, Hm⟩
       rw [Int.sign_eq_neg_one_of_neg (by omega)]
       wp_auto
@@ -601,8 +573,6 @@ theorem wp_montgomeryPowerFor {P : Int → Prop}
     ipureintro; exact (Int.emod_eq_of_lt (natValue_nonneg _) lt).symm
   iintro %ret ⟨%hr, Hm, %o, %os', zz, Ho, Hoc, %ho⟩
   subst ret
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply wp_norm_owned norm o os' $$ [$Ho $Hoc] as %r' ⟨%rs', Hr, Hrc, %he⟩
   iapply HΦ

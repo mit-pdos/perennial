@@ -126,8 +126,6 @@ theorem wp_divLargeFor {P : Int → Prop}
     as %v ⟨%vs, %sb, Hv, -, %hv, Htop, Hs, Hextra⟩
   ihave HF := Hframe $$ Hs
   icases hf.1 $$ HF with ⟨Ht, Htc, Hx, Hy, Hz⟩
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   let n := x.len + W64 1
   wp_apply wp_make_owned wp_make t ts n (by unfold n; word) (.inr (by unfold n; word)) t rfl rfl
     $$ [$Ht $Htc] as %u ⟨%us, Hu, Huc, Ho, -, %hu⟩
@@ -234,8 +232,6 @@ theorem wp_divLargeFor {P : Int → Prop}
   iintro %ret ⟨%he, %w, %ws', z, Hw, Hwc, Hzw⟩
   subst ret
   wp_auto
-  rw (occs := .pos [2]) [method_unfold]
-  wp_auto
   let k := x.len - y.len + W64 1
   wp_apply wp_make_owned wp_make w ws' k (by unfold k; word) (.inr (by unfold k; word)) w rfl rfl
     $$ [$Hw $Hwc] as %q ⟨%qs, Hq, Hqc, Ho, Hoc, %hq⟩
@@ -282,8 +278,6 @@ theorem wp_divLargeFor {P : Int → Prop}
     $$ [q stk u v Htop Hextra HR Hzq Hqc Hq Hu Hv]
   · wp_if_destruct
     all_goals
-      wp_method_call
-      wp_auto
       ihave HG : G $$ [Hextra HR Hzq Hqc]
       · unfold G; iframe
     focus
@@ -299,8 +293,6 @@ theorem wp_divLargeFor {P : Int → Prop}
       ipureintro; exact ⟨rfl, hdiv⟩
   iintro %ret ⟨%he, q, u, Hp, ⟨Hextra, HR, Hzq, Hqc⟩, Hv, %out, %rem, Hq, Hu, %hdiv⟩
   subst ret
-  wp_auto
-  rw (occs := .pos [2]) [method_unfold]
   wp_auto
   wp_apply wp_norm_owned wp_norm q out $$ [$Hq $Hqc] as %q' ⟨%out', Hq, Hqc, %ho⟩
   ihave Hzq := backing.trans z q q' wz $$ [Hzq]
@@ -323,8 +315,6 @@ theorem wp_divLargeFor {P : Int → Prop}
     simp
   iintro %ret ⟨%he, u, %rs, Hu, %hr⟩
   subst ret
-  wp_auto
-  rw (occs := .pos [2]) [method_unfold]
   wp_auto
   wp_apply wp_norm_owned wp_norm u rs $$ [$Hu $Huc] as %r' ⟨%rs', Hu, Huc, %hr'⟩
   wp_apply wp_pop wp_restore p s sb v bs $$ [$Hp $Hextra $Hv] as Hp

@@ -38,9 +38,7 @@ theorem math.big.nat.divW.wp_proof
   rw [decide_eq_false (show y ≠ W64 0 by word)]
   wp_auto
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %q ⟨Hq, Hqc, Hb, Hx⟩
+  · wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %q ⟨Hq, Hqc, Hb, Hx⟩
     iapply HΦ
     iexists xs
     iframe
@@ -63,8 +61,6 @@ theorem math.big.nat.divW.wp_proof
     have he : xs = [] := List.eq_nil_of_length_eq_zero (by word)
     rw [he]
     exact ⟨by unfold natNormalized; decide, by rw [show uint.Z (zero_val w64) = 0 from rfl]; simp [natValue], hy⟩
-  wp_method_call
-  wp_auto
   wp_apply math.big.wp_make_owned wp_make s ws x.len (by word) (.inr (by word)) s rfl rfl
     $$ [$Hs $Hc] as %z ⟨%zs, Hz, Hzc, Ho, Hoc, %hr⟩
   ihave %hz := ownSlice_len $$ Hz
@@ -82,8 +78,6 @@ theorem math.big.nat.divW.wp_proof
     as %r ⟨%rs, Hz, Hx, %hv⟩
   ihave Hx := Hback $$ Hx
   icases Hrestore $$ Hx with ⟨Hx, Hhalf⟩
-  wp_method_call
-  wp_auto
   wp_apply math.big.wp_norm_owned wp_norm z rs $$ [$Hz $Hzc] as %q ⟨%qs, Hq, Hqc, %hu⟩
   iapply HΦ
   iexists qs

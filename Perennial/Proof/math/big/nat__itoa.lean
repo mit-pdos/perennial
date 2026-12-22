@@ -50,14 +50,14 @@ theorem math.big.nat.itoa.wp_proof
   rcases domain with ⟨packed, size⟩ | ⟨_, small⟩
   · exact math.big.wp_itoaAt (recursive := true) base (by simp) (math.big.wp_packedLog log size packed.bounds.2)
       get free set maxpow (fun ne => absurd packed.bounds.2 ne) bitlen tz
-  rcases small with small | ⟨ne, size⟩
+  rcases small with small | ⟨_, size⟩
   · exact math.big.wp_smallRadix base (by
       rw [math.big.radix, ← _root_.Int.pow_mul]; omega) log get free set maxpow bitlen tz div cmp
   have exp : math.big.magnitudePower (GF := GF) (hG := hG) 1 :=
     fun p sn s x y m ws xs ys ms dx dy dm slow nx ny nm _ =>
       power p sn s x y m ws xs ys ms dx dy dm slow nx ny nm ⟨trivial, trivial, by simp⟩
   refine math.big.wp_itoaAt (recursive := true) base (by simp) ?_ get free set maxpow
-    (fun _ => ⟨math.big.wp_divisors base (fun eq => absurd eq ne) exp square setWord set bitlen
+    (fun _ => ⟨math.big.wp_divisors base exp square setWord set bitlen
       mulAdd lock unlock, math.big.wp_convertWords div bitlen cmp (fun _ => bigDiv)⟩) bitlen tz
   intro n lo hi _ bits
   iintro %Φ #Hpkg HΦ

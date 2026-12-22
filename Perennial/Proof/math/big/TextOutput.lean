@@ -48,8 +48,6 @@ theorem wp_text
   iunfold ownInt at H
   icases H with ⟨%a,%ws,Hp,Hs,Hc,%hx,%hn⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply itoa a.abs' ws (DFrac.own 1) a.neg' (by rw [hx]; split <;> simp) hn.1 (valid Hif).1 (valid Hif).2
     $$ [$Hs] as %b ⟨Hs,Hb,-⟩
   rw [← hx]
@@ -90,8 +88,6 @@ theorem wp_append
   simp only [optionalInt,receiverText,Hif,↓reduceIte]
   iunfold ownInt at H
   icases H with ⟨%a,%ws,Hp,Hs,Hc,%hx,%hn⟩
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply itoa a.abs' ws (DFrac.own 1) a.neg' (by rw [hx]; split <;> simp) hn.1 (valid Hif).1 (valid Hif).2
     $$ [$Hs] as %b ⟨Hs,Hb,-⟩
@@ -140,8 +136,6 @@ theorem wp_marshalJSON (p : Loc) (x : Int) (itoa : decimalText (GF := GF) (hG :=
   simp only [optionalInt,Hif,↓reduceIte]
   iunfold ownInt at H
   icases H with ⟨%a,%ws,Hp,Hs,Hc,%hx,%hn⟩
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply itoa a.abs' ws (DFrac.own 1) a.neg' (by rw [hx]; split <;> simp) hn.1 (by decide) (by decide)
     $$ [$Hs] as %b ⟨Hs,Hb,Hbc⟩

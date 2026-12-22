@@ -1,14 +1,11 @@
 /-
 Results of `encoding/binary` derived from the linked ones, under their old names: the value
 methods of `littleEndian` and `bigEndian` (`wp_littleEndian_Uint64`, ..., the Link's
-`littleEndian.wp_Uint64`, ...), and the methods of `*littleEndian` and `*bigEndian` on the
-globals `LittleEndian` and `BigEndian` (`wp_LittleEndian_Uint64`, ..., `wp_BigEndian_PutUint32`):
-each the shared `_of` lemma of `PtrMethods.lean` applied to the linked results.
+`littleEndian.wp_Uint64`, ...).
 -/
 module
 
 public import Perennial.Proof.encoding.binary.Link
-public import Perennial.Proof.encoding.binary.PtrMethods
 
 @[expose] public section
 
@@ -61,78 +58,6 @@ theorem wp_bigEndian_Uint32 : bigEndian.Uint32.spec (GF := GF) (hG := hG) :=
 /-- `bigEndian.wp_PutUint32` under its old name. -/
 theorem wp_bigEndian_PutUint32 : bigEndian.PutUint32.spec (GF := GF) (hG := hG) :=
   bigEndian.wp_PutUint32
-
-/-- `(*littleEndian).Uint64` on the global `LittleEndian`. -/
-theorem wp_LittleEndian_Uint64 (b : GoSlice) (bs : List w8) (dq : DFrac) (rem : List w8)
-    (Hlen : bs.length = 8) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦*{dq} (bs ++ rem) }}
-      (App (Val ((globalAddr LittleEndian) @!! go.GoType.PointerType littleEndian.ty @!! go!"Uint64"))
-        (Val #b))
-    {{ RET #(leToU64 bs); b ↦*{dq} (bs ++ rem) }} :=
-  wp_LittleEndian_Uint64_of littleEndian.wp_Uint64 b bs dq rem Hlen
-
-/-- `(*littleEndian).PutUint64` on the global `LittleEndian`. -/
-theorem wp_LittleEndian_PutUint64 (b : GoSlice) (space rem : List w8) (v : w64)
-    (Hlen : space.length = 8) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦* (space ++ rem) }}
-      (App (App (Val ((globalAddr LittleEndian) @!! go.GoType.PointerType littleEndian.ty @!! go!"PutUint64"))
-        (Val #b)) (Val #v))
-    {{ RET #(); b ↦* (u64Le v ++ rem) }} :=
-  wp_LittleEndian_PutUint64_of littleEndian.wp_PutUint64 b space rem v Hlen
-
-/-- `(*littleEndian).Uint32` on the global `LittleEndian`. -/
-theorem wp_LittleEndian_Uint32 (b : GoSlice) (bs : List w8) (dq : DFrac) (rem : List w8)
-    (Hlen : bs.length = 4) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦*{dq} (bs ++ rem) }}
-      (App (Val ((globalAddr LittleEndian) @!! go.GoType.PointerType littleEndian.ty @!! go!"Uint32"))
-        (Val #b))
-    {{ RET #(leToU32 bs); b ↦*{dq} (bs ++ rem) }} :=
-  wp_LittleEndian_Uint32_of littleEndian.wp_Uint32 b bs dq rem Hlen
-
-/-- `(*littleEndian).PutUint32` on the global `LittleEndian`. -/
-theorem wp_LittleEndian_PutUint32 (b : GoSlice) (space rem : List w8) (v : w32)
-    (Hlen : space.length = 4) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦* (space ++ rem) }}
-      (App (App (Val ((globalAddr LittleEndian) @!! go.GoType.PointerType littleEndian.ty @!! go!"PutUint32"))
-        (Val #b)) (Val #v))
-    {{ RET #(); b ↦* (u32Le v ++ rem) }} :=
-  wp_LittleEndian_PutUint32_of littleEndian.wp_PutUint32 b space rem v Hlen
-
-/-- `(*bigEndian).Uint64` on the global `BigEndian`. -/
-theorem wp_BigEndian_Uint64 (b : GoSlice) (bs : List w8) (dq : DFrac) (rem : List w8)
-    (Hlen : bs.length = 8) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦*{dq} (bs ++ rem) }}
-      (App (Val ((globalAddr BigEndian) @!! go.GoType.PointerType bigEndian.ty @!! go!"Uint64"))
-        (Val #b))
-    {{ RET #(leToU64 bs.reverse); b ↦*{dq} (bs ++ rem) }} :=
-  wp_BigEndian_Uint64_of bigEndian.wp_Uint64 b bs dq rem Hlen
-
-/-- `(*bigEndian).PutUint64` on the global `BigEndian`. -/
-theorem wp_BigEndian_PutUint64 (b : GoSlice) (space rem : List w8) (v : w64)
-    (Hlen : space.length = 8) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦* (space ++ rem) }}
-      (App (App (Val ((globalAddr BigEndian) @!! go.GoType.PointerType bigEndian.ty @!! go!"PutUint64"))
-        (Val #b)) (Val #v))
-    {{ RET #(); b ↦* ((u64Le v).reverse ++ rem) }} :=
-  wp_BigEndian_PutUint64_of bigEndian.wp_PutUint64 b space rem v Hlen
-
-/-- `(*bigEndian).Uint32` on the global `BigEndian`. -/
-theorem wp_BigEndian_Uint32 (b : GoSlice) (bs : List w8) (dq : DFrac) (rem : List w8)
-    (Hlen : bs.length = 4) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦*{dq} (bs ++ rem) }}
-      (App (Val ((globalAddr BigEndian) @!! go.GoType.PointerType bigEndian.ty @!! go!"Uint32"))
-        (Val #b))
-    {{ RET #(leToU32 bs.reverse); b ↦*{dq} (bs ++ rem) }} :=
-  wp_BigEndian_Uint32_of bigEndian.wp_Uint32 b bs dq rem Hlen
-
-/-- `(*bigEndian).PutUint32` on the global `BigEndian`. -/
-theorem wp_BigEndian_PutUint32 (b : GoSlice) (space rem : List w8) (v : w32)
-    (Hlen : space.length = 4) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.encoding.binary ∗ b ↦* (space ++ rem) }}
-      (App (App (Val ((globalAddr BigEndian) @!! go.GoType.PointerType bigEndian.ty @!! go!"PutUint32"))
-        (Val #b)) (Val #v))
-    {{ RET #(); b ↦* ((u32Le v).reverse ++ rem) }} :=
-  wp_BigEndian_PutUint32_of bigEndian.wp_PutUint32 b space rem v Hlen
 
 end results
 

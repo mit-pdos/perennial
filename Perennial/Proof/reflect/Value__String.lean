@@ -34,9 +34,6 @@ theorem reflect.Value.String.wp_proof
   · intro T _ _ v q dq s ⟨hptr, hk⟩
     wp_start as Hq
     wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     rw [hk]
     wp_auto
@@ -56,17 +53,9 @@ theorem reflect.Value.String.wp_proof
   · intro v hk
     wp_start as #Hinit
     wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     rw [hk]
     wp_auto
-    wp_method_call; wp_call
-    wp_auto
-    wp_method_call; wp_call
-    wp_auto
-    wp_method_call; wp_call
     wp_method_call; wp_call
     wp_auto
     wp_apply wp_flag_kind

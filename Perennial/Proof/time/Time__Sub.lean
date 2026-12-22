@@ -10,7 +10,6 @@ public import Perennial.Spec.time.Time__Add
 public import Perennial.Spec.time.Time__Equal
 public import Perennial.Spec.time.Time__Before
 public import Perennial.Spec.time.subMono
-public import Perennial.Proof.time.PtrMethods
 
 @[expose] public section
 
@@ -27,7 +26,6 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-/-- Uses the methods of `*Time` lifted from `Add` and `Before` (`PtrMethods.lean`). -/
 theorem time.Time.Sub.wp_proof
     (wp_Time_sec : time.Time.sec.spec (GF := GF) (hG := hG))
     (wp_Time_nsec : time.Time.nsec.spec (GF := GF) (hG := hG))
@@ -46,14 +44,14 @@ theorem time.Time.Sub.wp_proof
     wp_apply wp_Time_sec $$ [$u] as u
     wp_apply wp_Time_nsec $$ [$t] as t
     wp_apply wp_Time_nsec $$ [$u] as u
-    wp_apply Time.wp_ptr_Add_post_of wp_Time_Add $$ [$u] as %u' ⟨u, %Hu'⟩
+    wp_apply wp_Time_Add as %u' %Hu'
     wp_apply wp_Time_Equal
     wp_if_destruct
     · wp_end
       ipureintro
       refine ⟨fun h => (by rw [hb] at h; cases h), fun _ hnt hnu => ?_⟩
       exact (Time.sub_wall rfl hb Hu'.2.1 hnt hnu (Hu'.2.2 hnu)).1 Hif
-    · wp_apply Time.wp_ptr_Before_post_of wp_Time_Before $$ [$t] as t
+    · wp_apply wp_Time_Before
       wp_if_destruct <;> (try simp only [time.minDuration, time.maxDuration]) <;> wp_auto <;> wp_end
       all_goals
         ipureintro

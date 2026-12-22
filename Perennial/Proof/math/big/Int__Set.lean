@@ -37,8 +37,6 @@ theorem math.big.Int.Set.wp_frac (dq : DFrac)
   icases H with ⟨⟨%a, %xs, Hq, Hxs, Hxc, %hx⟩, %b, %ws, Hp, Hws, Hwc, -⟩
   icases readIntHeader _ _ _ $$ Hq with ⟨Hqn, Hqa, Hback⟩
   wp_auto
-  wp_method_call
-  wp_auto
   have hset := wp_set b.abs' ws a.abs' xs (some dq) (by intro h; contradiction) b.abs' rfl rfl
   simp only [operand] at hset
   wp_apply hset $$ [$Hws $Hwc $Hxs] as %r ⟨Hr, Hrc, -, Hxs⟩

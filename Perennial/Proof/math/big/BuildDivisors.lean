@@ -46,21 +46,9 @@ theorem wp_leafDivisors (b : w64) :
   have := small rfl
   word
 
-/-- The promotion wrappers that Goose currently emits only for named structs. -/
-def cacheMethod (method : GoString) : val :=
-  LamV "$r" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType sync.Mutex.ty) method)))
-    (App (Val (GoInstruction (StructFieldRef «struct#e2440350».underlying go!"Mutex"))) (Var "$r")))
-
-/-- Only base ten reaches the promoted methods of the anonymous cache. -/
-def cacheMethods : Prop :=
-  MethodUnfold (go.GoType.PointerType «struct#e2440350».underlying)
-    go!"Lock" (cacheMethod go!"Lock") ∧
-  MethodUnfold (go.GoType.PointerType «struct#e2440350».underlying)
-    go!"Unlock" (cacheMethod go!"Unlock")
-
 set_option maxHeartbeats 20000000 in
 set_option maxRecDepth 16384 in
-theorem wp_divisors (b : w64) (cache : b = W64 10 → cacheMethods (sem := sem))
+theorem wp_divisors (b : w64)
     (power : magnitudePower (GF := GF) (hG := hG) 1)
     (square : magnitudeSqr (GF := GF) (hG := hG))
     (setWord : nat.setWord.spec (GF := GF) (hG := hG))
@@ -109,9 +97,7 @@ theorem wp_divisors (b : w64) (cache : b = W64 10 → cacheMethods (sem := sem))
       (if b = W64 10 then iprop(⌜full = full10⌝ ∗ sync.ownMutex γ mutex) else iprop(True)) ∗
       ⌜sint.Z k ≤ sint.Z full.len ∧ ds.length ≤ full.len.toNat⌝))) $$ [k table]
   · by_cases dec : b = W64 10
-    · haveI := (cache dec).1
-      rw [decide_eq_true dec]; wp_auto
-      wp_method_call; unfold cacheMethod; wp_auto
+    · rw [decide_eq_true dec]; wp_auto
       wp_apply lock γ mutex decimalCache $$ [$Hmutex] as ⟨Hlock,Hcache⟩
       iunfold decimalCache at Hcache
       icases Hcache with ⟨%ds,%le,Htable,Hunused⟩
@@ -281,7 +267,6 @@ theorem wp_divisors (b : w64) (cache : b = W64 10 → cacheMethods (sem := sem))
         iexists z,us,ys,m; iframe; ipureintro; exact step
       rw [decide_eq_true carry,if_decide_eq]; wp_auto
       rw [ite_eq_left (by word),addr]; wp_auto
-      wp_method_call; wp_auto
       have cp := set z us v ys (some (DFrac.own 1)) (by simp [sameInput]) z rfl rfl
       simp only [operand] at cp
       wp_apply cp $$ [$Hw $Hwc $Hl] as %z' ⟨Hw,Hwc,-,Hl⟩
@@ -296,7 +281,6 @@ theorem wp_divisors (b : w64) (cache : b = W64 10 → cacheMethods (sem := sem))
     iintro %ret ⟨%he,table,i,b,larger,%z,%us,%ys,%m,Hslot,Hw,Hwc,Hlarger,Hcap,%step⟩
     subst ret; wp_auto
     rw [ite_eq_left (by word),addr]; wp_auto
-    wp_method_call; wp_auto
     iapply wp_fupd
     wp_apply bits z us _ step.normal $$ [$Hw] as %bl ⟨Hw,%hbl⟩
     rw [ite_eq_left (by word),addr]; wp_auto
@@ -321,10 +305,9 @@ theorem wp_divisors (b : w64) (cache : b = W64 10 → cacheMethods (sem := sem))
   wp_bind (If _ _ _)
   iapply (wp_wand (Φ := fun ret => iprop(⌜ret = executeVal⌝))) $$ [Hlock Hrest]
   · by_cases ten : b = W64 10
-    · haveI := (cache ten).2
-      rw [decide_eq_true ten,ite_eq_left ten]
+    · rw [decide_eq_true ten,ite_eq_left ten]
       icases Hlock with ⟨%eq,Hlock⟩
-      wp_auto; wp_method_call; unfold cacheMethod; wp_auto
+      wp_auto
       wp_apply unlock γ mutex decimalCache $$ [$Hmutex $Hlock Hrest]
       · inext
         unfold decimalCache

@@ -50,8 +50,6 @@ theorem wp_set_one (wp_set : nat.set.spec (GF := GF) (hG := hG))
   simp only [TypedPointsto.typedPointstoDef]
   icases Hq with ⟨Hqn, Hqa, -⟩
   wp_auto
-  wp_method_call
-  wp_auto
   have call := wp_set a.abs' ws s [W64 1] (some DFrac.discard) (by simp [sameInput]) a.abs' rfl rfl
   simp only [operand] at call
   wp_apply call $$ [$Hw $Hwc $Hs] as %r ⟨Hr, Hrc, -, -⟩

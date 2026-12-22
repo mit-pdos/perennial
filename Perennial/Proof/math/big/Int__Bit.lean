@@ -70,8 +70,6 @@ theorem math.big.Int.Bit.wp_frac (dq : DFrac)
   cases ha : a.neg'
   · simp only [ha, Bool.false_eq_true, ↓reduceIte] at hx
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_bit a.abs' ws _ i $$ Hs as Hs
     rw [hx]
     ihave Hp := Hpc $$ Hpn Hpa
@@ -93,8 +91,6 @@ theorem math.big.Int.Bit.wp_frac (dq : DFrac)
     isplitr
     · iapply ownSlice_nil
     iapply ownSliceCap_nil
-  wp_method_call
-  wp_auto
   wp_apply wp_bit t vs _ i $$ Ht as -
   have he : x = -natValue ws := by simpa [ha] using hx
   rw [he, bitAt_neg _ hp, hv.2, vo]

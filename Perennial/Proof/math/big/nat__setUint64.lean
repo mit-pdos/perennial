@@ -26,8 +26,6 @@ theorem math.big.nat.setUint64.wp_proof
     math.big.nat.setUint64.spec (GF := GF) (hG := hG) := fun s ws x => by
   wp_start as H
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_setWord $$ H as %r Hr
   iapply HΦ $$ Hr
 

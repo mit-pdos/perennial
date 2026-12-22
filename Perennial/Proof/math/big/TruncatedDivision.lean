@@ -75,8 +75,6 @@ theorem wp_quotientSharesFor {P : Int → Prop} (div : magnitudeDivFor (GF := GF
   ihave Hq := Hqc $$ Hqn Hqa
   ihave Hr := Hrc $$ Hrn Hra
   icases Hback $$ Hp Hq Hr with ⟨Hp, Hq, Hr⟩
-  wp_method_call
-  wp_auto
   have frame := division_frame (GF := GF) a.abs' slice.nil b.abs' c.abs' ws [] xs ys dx dy
     (fun h => .inl (ax h)) (fun h => .inl (ay h))
   have call := div null (W64 0) _ _ _ _ _ _ _ _ bx.2.1 cy.2.1 (nonempty_divisor _ _ _ cy.1 hne) (by rw [← divisor_value _ _ _ cy.1]; exact ok) frame

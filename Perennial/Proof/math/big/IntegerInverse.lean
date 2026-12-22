@@ -96,8 +96,6 @@ theorem wp_cmp_one (cmp : nat.cmp.spec (GF := GF) (hG := hG))
   simp only [TypedPointsto.typedPointstoDef]
   icases Hq with ⟨Hqn, Hqa, -⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply cmp _ _ ws [W64 1] _ _ (fun _ => h.2.1) (by simp [natNormalized]) $$ [$Hw $Hs] as ⟨Hw,-⟩
   rw [hn, hv, show natValue [W64 1] = 1 by rfl]
   wp_auto

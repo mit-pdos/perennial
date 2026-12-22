@@ -221,8 +221,6 @@ theorem wp_jacobiArgsFor {P : Int → Prop}
   have pr : 0 < a%b := by
     rw [← eq]; apply natValue_pos _ _ hr.2.1
     intro he; simp [he] at lr; word
-  wp_method_call
-  wp_auto
   wp_apply trailing vr.abs' rs (DFrac.own 1) hr.2.1 $$ [$Hrs] as %k ⟨Hrs,%hk⟩
   rw [eq] at hk
   ihave Ha : ownInt a_ptr (a%b) $$ [Ha Hrs Hrc]

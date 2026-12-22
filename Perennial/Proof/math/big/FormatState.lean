@@ -121,8 +121,6 @@ theorem wp_unsignedText
         b ↦* radixMagnitude (sint.nat base) (natValue ws).natAbs ∗ ownSliceCap w8 b (DFrac.own 1) }} := by
   wp_start as Hs
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply itoa s ws dq false rfl norm lo hi $$ [$Hs] as %b ⟨Hs,Hb,Hc⟩
   simp only [↓reduceIte,radixText,Int.not_lt.mpr (natValue_nonneg ws),List.nil_append]
   iapply HΦ; iframe

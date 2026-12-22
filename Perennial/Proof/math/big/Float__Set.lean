@@ -39,7 +39,6 @@ theorem math.big.Float.Set.wp_proof
   wp_auto
   rw [decide_eq_false eq]; wp_auto
   rw [decide_eq_true form]; wp_auto
-  wp_method_call; wp_auto
   have copy := set slice.nil [] a.mant' ws (some (DFrac.own 1)) (by simp [sameInput]) slice.nil rfl rfl
   simp only [operand] at copy
   wp_apply copy $$ [$Hm] as %m ⟨Hn,Hc,-,Hm⟩

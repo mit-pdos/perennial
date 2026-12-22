@@ -28,8 +28,6 @@ theorem math.big.Int.SetUint64.wp_proof
   unfold ownInt
   icases H with ⟨%a, %ws, Hp, Hws, Hc, -⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_setUint64 $$ [$Hws $Hc] as %r ⟨Hr, Hrc, -⟩
   iapply HΦ
   iexists _, _

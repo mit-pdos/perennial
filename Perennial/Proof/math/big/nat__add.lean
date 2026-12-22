@@ -50,8 +50,6 @@ theorem math.big.nat.add.wp_proof
       wp_auto
       rw [decide_eq_true hm]
       wp_auto
-      wp_method_call
-      wp_auto
       wp_apply ordered s y x ws ys xs dy dx ay ax ny nx (by omega) recv hp hc $$ [$Hs $Hc $Hy $Hx]
         as %r ⟨%vs, Hr, Hrc, Hback, Hy, Hx, %hn⟩
       iapply HΦ
@@ -95,8 +93,6 @@ theorem math.big.nat.add.wp_proof
   by_cases ey : y.len = W64 0
   · rw [decide_eq_true ey]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_set s ws x xs dx ax recv hp hc $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hback, Hx⟩
     iapply HΦ
     iexists xs
@@ -105,8 +101,6 @@ theorem math.big.nat.add.wp_proof
     have hy0 : ys = [] := List.eq_nil_of_length_eq_zero (by word)
     exact ⟨nx, by simp [hy0, natValue]⟩
   rw [decide_eq_false ey]
-  wp_auto
-  wp_method_call
   wp_auto
   have hb := hx.2.2
   unfold maxAddr at hb
@@ -219,7 +213,6 @@ theorem math.big.nat.add.wp_proof
     have hset : ((lo ++ hi) ++ vs.drop m).set m f = (lo ++ hi) ++ [f] := by
       rw [hw, List.set_append_right _ _ (Nat.le_of_eq lsum), lsum, Nat.sub_self]; rfl
     rw [hset]
-    wp_method_call
     wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%rs, Hr, Hrc, %hn⟩
     ihave Hback := backing.normalize s z r ws k (fun h => (hr.2 h).1) hn.1 $$ [$Hox $Hoy $Hoc]
@@ -244,7 +237,6 @@ theorem math.big.nat.add.wp_proof
     have hset : (lo ++ vs.drop m).set m c = lo ++ [c] := by
       rw [hw, List.set_append_right _ _ (Nat.le_of_eq (llo.trans ln)), llo, ln, Nat.sub_self]; rfl
     rw [hset]
-    wp_method_call
     wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%rs, Hr, Hrc, %hn⟩
     ihave Hback := backing.normalize s z r ws k (fun h => (hr.2 h).1) hn.1 $$ [$Hox $Hoy $Hoc]

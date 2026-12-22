@@ -194,8 +194,6 @@ theorem wp_lehmerSharesFor {P : Int → Prop} (da db : DFrac)
   icases Hi with ⟨%ia, %xs, Hi, Hxs, Hxc, %hx⟩
   icases Hj with ⟨%jb, %ys, Hj, Hys, Hyc, %hy⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply cmp _ _ xs ys _ _ (fun _ => hx.2.1) (fun _ => hy.2.1) $$ [$Hxs $Hys] as ⟨Hxs, Hys⟩
   let a : Int := a0.natAbs
   let b : Int := b0.natAbs

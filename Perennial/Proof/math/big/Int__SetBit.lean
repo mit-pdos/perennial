@@ -41,7 +41,6 @@ theorem math.big.Int.SetBit.wp_proof
     wp_auto
     icases open_unary p q z x a xs hx nx zx $$ [$Hq $Hxs $Hxc $Hp] with
       ⟨%c, %ws, %d, Hp, Hws, Hwc, Hx, %ax, Hkeep⟩
-    wp_method_call
     wp_auto
   · wp_apply wp_setBit _ _ ws xs d i b ax nx hb $$ [$Hws $Hwc $Hx]
       as %u ⟨%us, Hu, Huc, Hx, %hn⟩
@@ -67,16 +66,12 @@ theorem math.big.Int.SetBit.wp_proof
   wp_apply wp_sub _ _ _ ws xs _ d (some DFrac.discard) ax (by simp [sameInput]) nx no (by omega)
     $$ [$Hws $Hwc $Hx $Ho] as %u ⟨%us, Hu, Huc, -, Hx, Ho, %hn⟩
   ihave Hkeep := Hkeep $$ Hx
-  wp_method_call
-  wp_auto
   have flip : uint.Z (b ^^^ W64 1) = 1 - uint.Z b := by
     rcases (show b = W64 0 ∨ b = W64 1 by word) with h | h <;> rw [h] <;> rfl
   ihave Hnil : (operand none u us : IProp GF) $$ []
   · unfold operand; ipureintro; trivial
   wp_apply wp_setBit u u us us none i (b ^^^ W64 1) (by simp [sameInput]) hn.1 (by rw [flip]; word)
     $$ [$Hu $Huc $Hnil] as %v ⟨%vs, Hv, Hvc, -, %hv⟩
-  wp_method_call
-  wp_auto
   ihave Hnil : (operand none v vs : IProp GF) $$ []
   · unfold operand; ipureintro; trivial
   wp_apply wp_add v v one vs vs _ none (some DFrac.discard) (by simp [sameInput])

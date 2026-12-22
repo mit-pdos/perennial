@@ -40,15 +40,15 @@ theorem reflect.Value.Len.wp_proof
   have hU : _root_.Perennial.underlying S = go.SliceType E := go.is_underlying
   wp_start as Hq
   try wp_auto
-  iterate 3 ((try wp_meth1); (try dsimp only); (try simp only [hk]); (try wp_auto); (try wp_apply wp_flag_kind); (try simp only [hk]); (try wp_auto))
+  wp_apply wp_flag_kind
+  simp only [hk]
+  wp_auto
   wp_meth1
   rw [htyp]
   have he : go.typeQuery .elem S 0 = some #(go.tok E) := by
     simp [go.typeQuery, go.is_underlying, go.NotLayoutModelled.not_layout_modelled]
   unfold go.tok at he ⊢
   wp_apply wp_TypeElem S null _ he
-  wp_meth1
-  wp_meth1
   wp_meth1
   wp_meth1
   rw [htyp]

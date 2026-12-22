@@ -40,7 +40,6 @@ theorem wp_roundSignificand
   wp_auto
   rw [decide_eq_true form]; wp_auto
   rw [prec,decide_eq_false (by word)]; wp_auto
-  wp_method_call; wp_auto
   let m := W32 (sint.Z a.mant'.len)
   let r := W64 (uint.Z (m * W32 64 - W32 53 - W32 1))
   have hr : r.toNat = 64*ws.length-54 := by unfold r m; word
@@ -60,7 +59,6 @@ theorem wp_roundSignificand
     rw [decide_eq_false zero]; unfold ToNearestEven; wp_auto
     rw [decide_eq_true mode]; iframe; ipureintro; rfl
   iintro %ret ⟨%eq,z,Hz⟩; subst ret; wp_auto
-  wp_method_call; wp_auto
   wp_apply sticky a.mant' ws _ r norm $$ [$Hm] as Hm
   have stick : W64 (if natValue ws % 2^r.toNat = 0 then 0 else 1) &&& W64 1 = b.sticky := by
     rw [hr]; unfold b roundingBits; dsimp only; split <;> decide

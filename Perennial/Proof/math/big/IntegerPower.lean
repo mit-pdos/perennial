@@ -259,8 +259,6 @@ theorem wp_signedPowerFor {P : Int → Prop}
   icases Hbuf $$ [$Hd $Hdc] with ⟨Hbuf,Hy,Hyc,Hret⟩
   ihave %ly := ownSlice_len $$ Hy
   wp_auto
-  wp_method_call
-  wp_auto
   have bound : BinaryBound P (natValue ws) (natValue ms) (natValue ys).toNat := by
     rw [hm.2,hy.2,Int.toNat_natCast]
     have base := hu.2.2
@@ -338,8 +336,6 @@ theorem wp_signedPowerFor {P : Int → Prop}
         rw [eq, hm.2]
         have := Int.emod_lt (natValue ws ^ y.natAbs) (show (n.natAbs : Int) ≠ 0 by omega)
         omega
-      wp_method_call
-      wp_auto
       have diff := sub r t r rs ms rs (some (DFrac.own 1)) none (by simp [sameInput])
         (by simp [sameInput]) hm.1 h.1 (by omega)
       simp only [operand] at diff

@@ -36,8 +36,6 @@ theorem math.big.nat.setBytes.wp_proof
   ihave %hb := byte_buffer_bound b bs dq $$ Hb
   unfold maxAddr at hb
   wp_auto
-  wp_method_call
-  wp_auto
   let n := BitVec.sdiv (b.len + W64 8 - W64 1) (W64 8)
   have lb : (bs.length : _root_.Int) = sint.Z b.len := by rw [hl.1]; word
   have hn : sint.Z n = (sint.Z b.len + 7) / 8 := by unfold n; word
@@ -134,8 +132,6 @@ theorem math.big.nat.setBytes.wp_proof
     rw [ite_eq_left hidx]
     wp_apply wp_store_slice_index z (sint.Z (z.len - W64 1)) rs d $$ [Hz] as Hz
     · iframe; ipureintro; word
-    wp_method_call
-    wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%vs, Hr, Hrc, %hnorm⟩
     iapply HΦ
     iexists vs
@@ -149,8 +145,6 @@ theorem math.big.nat.setBytes.wp_proof
   have hlen : rs.length = sint.nat k := by word
   rw [show sint.nat i = 0 by word, List.take_zero, show byteValue [] = 0 from rfl,
     Int.mul_zero, Int.add_zero, ← hlen, List.take_length] at hv
-  wp_method_call
-  wp_auto
   wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%vs, Hr, Hrc, %hnorm⟩
   iapply HΦ
   iexists vs

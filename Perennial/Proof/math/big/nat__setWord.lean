@@ -37,8 +37,6 @@ theorem math.big.nat.setWord.wp_proof
     iapply HΦ
     iframe
     unfold math.big.backing; ileft; ipureintro; rw [(slice_prefix_len _ _).1]
-  wp_method_call
-  wp_auto
   wp_apply wp_make s ws (W64 1) (by decide) (.inr (by decide)) s rfl rfl $$ [$Hs $Hc]
     as %r ⟨%vs, Hr, Hrc, Ho, Hoc, %hr⟩
   ihave Hb := math.big.backing.make s r ws (W64 1) (fun h => by

@@ -48,8 +48,6 @@ theorem math.big.wp_add_framed
   rotate_left
   -- Compare magnitudes before the two subtraction branches.
   focus
-    wp_method_call
-    wp_auto
     icases (half_words _ _).1 $$ Hws with ⟨Hs₁, Hs₂⟩
     icases read_operand _ _ _ _ _ ax $$ [$Hs₁ $Hx] with ⟨Hx, Hrx⟩
     icases read_operand _ _ _ _ _ ay $$ [$Hs₂ $Hy] with ⟨Hy, Hry⟩
@@ -68,7 +66,6 @@ theorem math.big.wp_add_framed
       simp only [TypedPointsto.typedPointstoDef]
       iframe
     icases Hclose $$ Hq Hr with ⟨Hp, Hkeep⟩
-    wp_method_call
     wp_auto
   focus
     have hle : natValue ys ≤ natValue xs := by
@@ -145,8 +142,6 @@ theorem math.big.wp_sub_framed
   wp_if_destruct
   -- Compare magnitudes before the two subtraction branches.
   focus
-    wp_method_call
-    wp_auto
     icases (half_words _ _).1 $$ Hws with ⟨Hs₁, Hs₂⟩
     icases read_operand _ _ _ _ _ ax $$ [$Hs₁ $Hx] with ⟨Hx, Hrx⟩
     icases read_operand _ _ _ _ _ ay $$ [$Hs₂ $Hy] with ⟨Hy, Hry⟩
@@ -165,7 +160,6 @@ theorem math.big.wp_sub_framed
       simp only [TypedPointsto.typedPointstoDef]
       iframe
     icases Hclose $$ Hq Hr with ⟨Hp, Hkeep⟩
-    wp_method_call
     wp_auto
   focus
     have hle : natValue ys ≤ natValue xs := by

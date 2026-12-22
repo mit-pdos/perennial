@@ -21,7 +21,6 @@ public import Perennial.Proof.context.CancelCtxCells
 public import Perennial.Proof.context.TimerCtx
 public import Perennial.Proof.context.PropagateCancel
 public import Perennial.Proof.context.WithCancelGen
-public import Perennial.Proof.time.PtrMethods
 
 @[expose] public section
 
@@ -63,7 +62,6 @@ theorem context.WithDeadlineCause.wp_proof
   have wp_WithCancel_any := wp_WithCancel_any_of wp_withCancel wp_cancelCtx_cancel
       wp_propagateCancel wp_cancelCtx_Done wp_cancelCtx_Err wp_cancelCtx_Value wp_VLoad
   have wp_propagateCancel_any := wp_propagateCancel_any_of wp_propagateCancel
-  have wp_ptr_Before := time.Time.wp_ptr_Before_of wp_Before
   wp_start as #Hctx
   ihave #Hctx2 := Hctx
   iunfold isContext at Hctx2
@@ -80,7 +78,8 @@ theorem context.WithDeadlineCause.wp_proof
   | some cur =>
     dsimp only [Option.getD]
     wp_auto
-    wp_apply wp_ptr_Before $$ [$cur] as %b cur
+    wp_apply wp_Before
+    generalize time.Time.before _ _ = b
     cases b
     case true =>
       wp_auto

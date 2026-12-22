@@ -35,8 +35,6 @@ theorem math.big.Int.CmpAbs.wp_frac (dq dr : DFrac)
     icases Hq with %hxy
     subst y
     wp_auto
-    wp_method_call
-    wp_auto
     obtain ⟨f, hf⟩ := split_share dq
     have halves : (a.abs' ↦*{dq} xs : IProp GF) ⊣⊢
         a.abs' ↦*{f} xs ∗ a.abs' ↦*{f} xs := by
@@ -58,8 +56,6 @@ theorem math.big.Int.CmpAbs.wp_frac (dq dr : DFrac)
   simp only [ite_eq_right he]
   icases Hq with ⟨%b, %ys, Hq, Hys, Hyc, %hy, %hny, %hzy⟩
   icases readIntHeader _ _ _ $$ Hq with ⟨Hqn, Hqa, Hqc⟩
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply wp_cmp _ _ xs ys _ _ (fun _ => hnx) (fun _ => hny) $$ [$Hxs $Hys] as ⟨Hxs, Hys⟩
   have ax : (x.natAbs : _root_.Int) = natValue xs := by

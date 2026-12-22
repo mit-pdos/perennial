@@ -152,8 +152,6 @@ theorem wp_probablyPrimeFor {P : Int → Prop}
     ipureintro
     rw [probableResult,ite_eq_right (by omega),ite_eq_left (Or.inl (by word))]
   have odd : x%2 = 1 := by word
-  wp_method_call
-  wp_auto
   wp_apply rem v.abs' (d::ds) (DFrac.own 1) (W64 16294579238595022365) (by decide)
     $$ [$Hw] as %r ⟨Hw,%hr⟩
   rw [← val] at hr
@@ -212,9 +210,6 @@ theorem wp_probablyPrimeFor {P : Int → Prop}
   rw [clean]
   wp_auto
   wp_apply get as %stk Hstk
-  rw [method_unfold (t := go.GoType.PointerType nat.ty)]
-  try iPkgInit
-  wp_auto
   wp_apply miller stk (W64 0) v.abs' (d::ds) (DFrac.own 1) (reps+W64 1) true nw
     (by omega) (by omega) (val ▸ size) $$ [$Hstk $Hw] as %mr ⟨Hstk,Hw,%pass⟩
   rw [← val] at pass
@@ -227,9 +222,6 @@ theorem wp_probablyPrimeFor {P : Int → Prop}
     ipureintro
     rw [probableResult,ite_eq_right (by omega),ite_eq_right (by simp [clean,odd])]
     exact ⟨false,pass,rfl⟩
-  wp_auto
-  rw [method_unfold (t := go.GoType.PointerType nat.ty)]
-  try iPkgInit
   wp_auto
   have three : x%3 ≠ 0 := by
     intro e

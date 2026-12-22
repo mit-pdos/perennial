@@ -31,8 +31,6 @@ theorem reflect.Value.Addr.wp_proof
   wp_auto
   wp_method_call; wp_call
   wp_auto
-  wp_method_call; wp_call
-  wp_auto
   rw [htyp]
   unfold go.tok
   wp_apply wp_PtrTok

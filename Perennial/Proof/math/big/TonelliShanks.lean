@@ -90,7 +90,6 @@ theorem wp_tonelli {P : Int → Prop}
   ihave %len := ownSlice_len $$ Hws
   unfold maxAddr at bound
   have hv : natValue ws = p-1 := by have := power_magnitude hs.1; omega
-  wp_method_call
   wp_auto
   wp_apply trailing v.abs' ws (DFrac.own 1) hs.2.1 $$ [$Hws] as %e ⟨Hws,%he⟩
   rw [hv] at he

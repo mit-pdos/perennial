@@ -27,8 +27,6 @@ theorem math.big.byteReader.ReadByte.wp_proof
     math.big.byteReader.ReadByte.spec (GF := GF) (hG := hG) := fun r P Q call => by
   wp_start as HP
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply call $$ [$HP] as %ch %size %err HQ
   by_cases one : size = W64 1
   · rw [decide_eq_true one]; wp_auto

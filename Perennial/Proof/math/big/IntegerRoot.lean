@@ -39,8 +39,6 @@ theorem wp_integerRootFor {Q : Int → Prop} (root : magnitudeRootFor (GF := GF)
   · subst q
     simp only [↓reduceIte]
     wp_auto
-    wp_method_call
-    wp_auto
     have call := root null (W64 0) b.abs' b.abs' xs xs none (by simp [sameInput]) nx (val ▸ size)
     simp only [optionalStack, ↓reduceIte, productOperand] at call
     wp_apply call $$ [$Hxs $Hxc] as %r ⟨%rs, -, Hr, Hrc, -, %hr⟩
@@ -52,8 +50,6 @@ theorem wp_integerRootFor {Q : Int → Prop} (root : magnitudeRootFor (GF := GF)
     exact ⟨by simp [hr.2, val], hr.1, fun _ => rfl⟩
   simp only [ite_eq_right he]
   icases Hp with ⟨%a, %ws, Hp, Hws, Hwc, -⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have call := root null (W64 0) a.abs' b.abs' ws xs (some (DFrac.own 1)) (by simp [sameInput]) nx (val ▸ size)
   simp only [optionalStack, ↓reduceIte, productOperand] at call

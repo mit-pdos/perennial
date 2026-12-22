@@ -30,8 +30,6 @@ theorem math.big.Int.BitLen.wp_frac (dq : DFrac)
   icases H with ⟨%a, %ws, Hp, Hws, Hc, %hz, %hn⟩
   icases readIntHeader _ _ _ $$ Hp with ⟨Hpn, Hpa, Hpc⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_bitLen _ ws _ hn.1 $$ [$Hws] as %r ⟨Hws, %hr⟩
   ihave Hp := Hpc $$ Hpn Hpa
   iapply HΦ

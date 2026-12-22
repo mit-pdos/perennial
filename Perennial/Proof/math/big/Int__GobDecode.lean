@@ -57,8 +57,6 @@ theorem math.big.Int.GobDecode.wp_proof
   wp_if_destruct
   · rw [ite_eq_left (by word)]
     wp_auto
-    wp_method_call
-    wp_auto
     have h1 : 0 ≤ sint.Z (W64 1) ∧ sint.Z (W64 1) ≤ sint.Z b.len := by word
     icases (ownSlice_split_all (W64 1) b dq _ h1).1 $$ Hb with ⟨Hhead, Htail⟩
     rw [show (h :: vs).drop (sint.nat (W64 1)) = vs from rfl]

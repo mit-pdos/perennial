@@ -76,7 +76,6 @@ theorem math.big.Int.AndNot.wp_proof
       simp only [TypedPointsto.typedPointstoDef, hc]
       iframe
     icases Hclose $$ Hq Hr with ⟨Hp, Hkeep⟩
-    wp_method_call
     wp_auto
   -- Both nonnegative.
   · wp_apply wp_andNot _ _ _ ws xs ys dx dy
@@ -121,8 +120,6 @@ theorem math.big.Int.AndNot.wp_proof
       (by simp [sameInput]) ay $$ [$Hws $Hwc $Hu $Hy]
       as %t ⟨%ts, Ht, Htc, -, Hy, Hold, %ht⟩
     ihave Hkeep := Hkeep $$ Hx Hy
-    wp_method_call
-    wp_auto
     wp_apply wp_successor wp_add _ _ one ws ts ht.1 $$ [$Hwords $Hold $Ht $Htc]
       as %o ⟨%os, Ho, Hoc, %ho⟩
     have hpos : 0 < natValue os := by have := natValue_nonneg ts; omega

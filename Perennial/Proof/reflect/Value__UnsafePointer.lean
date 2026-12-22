@@ -30,8 +30,6 @@ theorem reflect.Value.UnsafePointer.wp_proof
   intro E _ v l htyp hptr hk hi
   wp_start
   try wp_auto
-  wp_meth1
-  wp_meth1
   wp_apply wp_flag_kind
   try wp_auto
   rw [hk]

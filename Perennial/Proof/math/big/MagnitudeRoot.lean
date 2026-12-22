@@ -73,8 +73,6 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
   icases read_operand z x zs xs dx ax $$ [$Hz $Hx] with ⟨Hx, Hback⟩
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
-  wp_method_call
-  wp_auto
   wp_apply wp_cmp x one xs [W64 1] _ DFrac.discard (fun _ => nx) (by simp [natNormalized])
     $$ [$Hx $Hwords] as ⟨Hx, -⟩
   icases Hback $$ Hx with ⟨Hz, Hx⟩
@@ -85,8 +83,6 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
       apply Int.le_of_not_gt
       intro h
       rw [Int.sign_eq_one_of_pos (by omega)] at Hif; contradiction
-    wp_method_call
-    wp_auto
     wp_apply wp_set z zs x xs dx ax z rfl rfl $$ [$Hz $Hzc $Hx] as %r ⟨Hr, Hrc, -, Hx⟩
     ihave Hx := Hclose $$ Hx
     iapply HΦ
@@ -134,15 +130,9 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
     let len := sn
   rotate_left
   all_goals
-    first | rw (occs := .pos [2]) [method_unfold] | wp_method_call
-    wp_auto
     wp_apply wp_setUint64 recv ws (W64 1) $$ [$Hs $Hc] as %a ⟨Ha, Hac, Hsa⟩
-    first | rw (occs := .pos [2]) [method_unfold] | wp_method_call
-    wp_auto
     wp_apply wp_bitLen x xs _ nx $$ [$Hx] as %b ⟨Hx, %hb⟩
     rw [ite_eq_right (by omega)] at hb
-    first | rw (occs := .pos [2]) [method_unfold] | wp_method_call
-    wp_auto
     let k := (b + W64 1) / W64 2
     have lsh := wp_lsh a a [W64 1] [W64 1] none k (by simp [sameInput]) (by simp [natNormalized])
     simp only [operand] at lsh
@@ -179,7 +169,6 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
       · iapply ownSliceCap_nil
       ipureintro; exact ⟨hv.1, bound, Int.le_of_eq init⟩
     wp_for HI
-    first | (wp_method_call; wp_auto) | (rw (occs := .pos [2]) [method_unfold]; wp_auto)
     have px : 0 < natValue xs := by omega
     have pu : 0 < natValue us := Int.lt_of_lt_of_le (floorRoot_pos px) hu.2.1
     have ne : us ≠ [] := by intro h; simp [h, natValue] at pu
@@ -197,20 +186,17 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
     have hq : natValue xs / natValue us = natValue qs := by
       rw [hdiv.2.2.1, Int.add_comm, Int.add_mul_ediv_right _ _ (by omega),
         Int.ediv_eq_zero_of_lt (natValue_nonneg rs) hdiv.2.2.2, Int.zero_add]
-    first | (wp_method_call; wp_auto) | (rw (occs := .pos [2]) [method_unfold]; wp_auto)
     have add := wp_add q q u qs qs us none (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) hdiv.1 hu.1 q rfl rfl
     simp only [operand] at add
     wp_apply add $$ [$Hq $Hqc $Hu] as %d ⟨%ds, Hd, Hdc, Hqd, -, Hu, %hd⟩
     ihave Hwd := backing.trans w q d ww $$ [$Hwq $Hqd]
-    first | (wp_method_call; wp_auto) | (rw (occs := .pos [2]) [method_unfold]; wp_auto)
     have rsh := wp_rsh d d ds ds none (W64 1) (by simp [sameInput]) hd.1
     simp only [operand] at rsh
     wp_apply rsh $$ [$Hd $Hdc] as %e ⟨%es, He, Hec, Hde, -, %he⟩
     ihave Hwe := backing.trans w d e ww $$ [$Hwd $Hde]
     have step : natValue es = (natValue xs / natValue us + natValue us) / 2 := by
       rw [he.2, hd.2, hq]; rfl
-    first | (wp_method_call; wp_auto) | (rw (occs := .pos [2]) [method_unfold]; wp_auto)
     wp_apply wp_cmp e u es us _ _ (fun _ => he.1) (fun _ => hu.1) $$ [$He $Hu] as ⟨He, Hu⟩
     wp_if_destruct
 
@@ -247,7 +233,6 @@ theorem wp_magnitudeRootFor {P Q : Int → Prop}
       rw [ite_eq_right Hif]
       ihave Hbuf := backing.trans recv w e wf $$ [$Hbuf $Hwe]
       icases backing.recover recv e es wf $$ [$Hbuf $He $Hec] with ⟨%old, Hz, Hzc⟩
-      first | (wp_method_call; wp_auto) | (rw (occs := .pos [2]) [method_unfold]; wp_auto)
       have copy := wp_set recv old u us (some (DFrac.own 1)) (by simp [sameInput]) recv rfl rfl
       simp only [operand] at copy
       wp_apply copy $$ [$Hz $Hzc $Hu] as %out ⟨Hu, Huc, -, -⟩

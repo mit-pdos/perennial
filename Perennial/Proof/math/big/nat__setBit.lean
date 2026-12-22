@@ -48,8 +48,6 @@ theorem math.big.nat.setBit.wp_proof
     wp_auto
     wp_if_destruct
   focus
-    wp_method_call
-    wp_auto
     let n := j + W64 1
     have hn : sint.nat n = i.toNat / 64 + 1 := by rw [← hj']; unfold n; word
     wp_apply wp_make s ws n (by unfold n; word) (.inr (by unfold n; word)) s rfl rfl $$ [$Hs $Hc]
@@ -90,8 +88,6 @@ theorem math.big.nat.setBit.wp_proof
     have hvv : natValue vs = natValue xs := natValue_pad _ _
   all_goals
     try
-      wp_method_call
-      wp_auto
       wp_apply wp_make s ws x.len (by omega) (.inr (by omega)) s rfl rfl $$ [$Hs $Hc]
         as %z ⟨%zs, Hz, Hzc, Ho, -, %hr⟩
       ihave %lz := ownSlice_len $$ Hz
@@ -138,8 +134,6 @@ theorem math.big.nat.setBit.wp_proof
   · let v := w &&& ~~~(W64 1 <<< k)
     wp_apply wp_store_slice_index z (sint.Z j) vs v $$ [Hz] as Hz
     · iframe; ipureintro; word
-    wp_method_call
-    wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%rs, Hr, Hrc, %hn⟩
     iapply HΦ
     iexists rs

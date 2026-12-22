@@ -37,9 +37,6 @@ theorem internal.reflectlite.Value.Elem.wp_proof
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
   wp_start as #Hinit
   wp_auto
-  wp_method_call; wp_call
-  wp_method_call; wp_call
-  wp_auto
   wp_apply wp_flag_kind
   rw [hkind, internal.reflectlite.u8_lit22]
   wp_auto

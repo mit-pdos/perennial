@@ -40,8 +40,6 @@ theorem wp_set_fixed (wp_make : nat.make.spec (GF := GF) (hG := hG))
   rw [hc] at wz
   have he : x.len = z.len := by word
   wp_auto
-  wp_method_call
-  wp_auto
   rw [he]
   wp_apply wp_make s z.len wz.1 (.inl wz.2) as %a Ha
   rw [ite_eq_left wz.2]
@@ -101,8 +99,6 @@ theorem wp_sub_fixed
   by_cases ey : y.len = W64 0
   · rw [decide_eq_true ey]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_set_fixed wp_make s z x zs xs dx hs le $$ [$Hz $Hx] as ⟨Hz, Hx⟩
     iapply HΦ
     iexists xs
@@ -114,8 +110,6 @@ theorem wp_sub_fixed
     exact ⟨slice_slice_trivial _, ⟨wz.1, Int.le_refl _⟩, by rw [l, List.take_length]; exact nx,
       by rw [l, List.take_length], fun _ => rfl⟩
   rw [decide_eq_false ey]
-  wp_auto
-  wp_method_call
   wp_auto
   rw [← hr]
   wp_apply wp_make s z.len wz.1 (.inl (by rw [← hc]; exact wz.2)) as %a Ha
@@ -179,8 +173,6 @@ theorem wp_sub_fixed
     ihave Hx := (ownSlice_split_all y.len x dx xs bx).2 $$ [$Hx₁ $Hx₂]
     rw [decide_eq_true he]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_norm z _ _ $$ Hz as %r ⟨Hz, %hn⟩
     iapply HΦ
     iexists _
@@ -196,8 +188,6 @@ theorem wp_sub_fixed
     ihave Hx := (ownSlice_split_all y.len x dx xs bx).2 $$ [$Hx₁ $Hx₂]
     have ez : zl = z := by unfold zl; rw [heq, ← hr, ← slice_slice_trivial (V := w64)]
     rw [ez, decide_eq_true he]
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_norm z _ _ $$ Hlo as %r ⟨Hz, %hn⟩
     iapply HΦ

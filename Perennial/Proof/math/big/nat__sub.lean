@@ -68,8 +68,6 @@ theorem math.big.nat.sub.wp_proof
   by_cases ey : y.len = W64 0
   · rw [decide_eq_true ey]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply wp_set s ws x xs dx ax s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hback, Hx⟩
     iapply HΦ
     iexists xs
@@ -78,8 +76,6 @@ theorem math.big.nat.sub.wp_proof
     have hy0 : ys = [] := List.eq_nil_of_length_eq_zero (by word)
     exact ⟨nx, by simp [hy0, natValue]⟩
   rw [decide_eq_false ey]
-  wp_auto
-  wp_method_call
   wp_auto
   have hb := hx.2.2
   unfold maxAddr at hb
@@ -170,8 +166,6 @@ theorem math.big.nat.sub.wp_proof
     icases HreturnX $$ Hx with ⟨Hx, Hox⟩
     rw [decide_eq_true he]
     wp_auto
-    wp_method_call
-    wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hz $Hzc] as %r ⟨%vs, Hr, Hrc, %hn⟩
     ihave Hback := backing.normalize s z r ws x.len (fun h => (hr.2 h).1) hn.1 $$ [$Hox $Hoy $Hoc]
     iapply HΦ
@@ -189,8 +183,6 @@ theorem math.big.nat.sub.wp_proof
     icases HreturnX $$ Hx with ⟨Hx, Hox⟩
     have ez : zl = z := by unfold zl; rw [heq, ← hr.1, ← slice_slice_trivial (V := w64)]
     rw [ez, decide_eq_true he]
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z _ $$ [$Hlo $Hzc] as %r ⟨%vs, Hr, Hrc, %hn⟩
     ihave Hback := backing.normalize s z r ws x.len (fun h => (hr.2 h).1) hn.1 $$ [$Hox $Hoy $Hoc]

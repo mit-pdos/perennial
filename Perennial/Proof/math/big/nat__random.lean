@@ -60,8 +60,6 @@ theorem math.big.nat.random.wp_proof
   iintro %ret ⟨%he, %t, %ws, z, Hs, Hc⟩
   subst ret
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply math.big.wp_make_owned wp_make t ws x.len (by omega) (.inr (by omega)) t rfl rfl
     $$ [$Hs $Hc] as %u ⟨%us, Hu, Hc, -, -, %hu⟩
   wp_bind (If _ _ _)
@@ -112,8 +110,6 @@ theorem math.big.nat.random.wp_proof
   · iframe; ipureintro; exact List.getElem?_eq_getElem hi
   wp_apply wp_store_slice_index u _ rs _ $$ [Hu] as Hu
   · iframe; ipureintro; word
-  wp_method_call
-  wp_auto
   -- Equal lengths let cmp inspect the candidate before leading zeroes are removed.
   ihave %hl' := ownSlice_len $$ Hu
   ihave %lx := ownSlice_len $$ Hx
@@ -126,8 +122,6 @@ theorem math.big.nat.random.wp_proof
     iexists _
     iframe
   wp_for_post
-  wp_method_call
-  wp_auto
   wp_apply math.big.wp_norm_owned wp_norm u _ $$ [$Hu $Hc] as %v ⟨%ys, Hv, Hc, %hv⟩
   iapply HΦ
   iframe

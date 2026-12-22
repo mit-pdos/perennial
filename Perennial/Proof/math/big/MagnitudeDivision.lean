@@ -111,12 +111,8 @@ theorem wp_divideAt {P : Int → Prop}
     · iframe; ipureintro; rfl
     ihave HF := Hback $$ Hx Hy
     icases frame.short $$ HF with ⟨%zs, %ts, %d, %ax, Hz, Hzc, Hx, Hret⟩
-    wp_method_call
-    wp_auto
     wp_apply wp_divW z x zs xs d w ax nx pos $$ [$Hz $Hzc $Hx] as %q %u ⟨%qs, Hq, Hqc, Hback, Hx, %hv⟩
     icases Hret $$ Hx with ⟨HR, Ht, Htc⟩
-    wp_method_call
-    wp_auto
     wp_apply wp_setWord t ts u $$ [$Ht $Htc] as %r ⟨Hr, Hrc, -⟩
     iapply HΦ
     iexists qs, (if u = W64 0 then [] else [u])
@@ -130,8 +126,6 @@ theorem wp_divideAt {P : Int → Prop}
     split
     · subst u; simpa only [natValue, Int.mul_zero, Int.add_zero, show uint.Z (W64 0) = 0 from rfl] using hv.2
     simpa [natValue] using hv.2
-  wp_method_call
-  wp_auto
   wp_apply wp_cmp x y xs ys a b (fun _ => nx) (fun _ => ny) $$ [$Hx $Hy] as ⟨Hx, Hy⟩
   ihave HF := Hback $$ Hx Hy
   wp_if_destruct
@@ -146,8 +140,6 @@ theorem wp_divideAt {P : Int → Prop}
       ihave %wf := ownSlice_wf $$ Hz
       ipureintro; omega
     rw [ite_eq_left (by word)]
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_set t ts x xs dx ha.1 t rfl rfl $$ [$Ht $Htc $Hx] as %r ⟨Hr, Hrc, -, Hx⟩
     icases Hret $$ Hx Hy with ⟨HR, %zs, Hz, Hzc⟩
@@ -171,14 +163,10 @@ theorem wp_divideAt {P : Int → Prop}
   wp_if_destruct
   · wp_apply wp_get as %ptr Hstack
     icases frame.long $$ HF with ⟨%ts, %dx, %dy, %ha, Ht, Htc, Hx, Hy, Hret⟩
-    rw (occs := .pos [2]) [method_unfold]
-    wp_auto
     wp_apply wp_divLarge_owned large ptr (W64 0) R z t x y ts xs ys dx dy ha.1 ha.2 ny hn hl ok
       $$ [$Hstack $Ht $Htc $Hx $Hy $Hret] as %q %r ⟨%qs, %rs, Hstack, HR, Hq, Hqc, Hback, Hr, Hrc, %hv⟩
     wp_apply wp_free ptr (W64 0) $$ [$Hstack]
     iapply HΦ; iexists qs, rs; iframe; ipureintro; exact hv
-  wp_method_call
-  wp_auto
   have call := run Hif hn hl
   unfold largeAt at call
   wp_apply call $$ [$Hp $HF] as %q %r ⟨%qs, %rs, Hp, HR, Hq, Hqc, Hback, Hr, Hrc, %hv⟩

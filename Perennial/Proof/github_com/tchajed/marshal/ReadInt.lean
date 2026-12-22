@@ -5,7 +5,7 @@ module
 
 public import Perennial.Spec.github_com.tchajed.marshal.ReadInt
 public import Perennial.Spec.encoding.binary.littleEndian__Uint64
-public import Perennial.Proof.encoding.binary.PtrMethods
+public import Perennial.Proof.encoding.binary.Base
 
 @[expose] public section
 
@@ -35,8 +35,10 @@ theorem github_com.tchajed.marshal.ReadInt.wp_proof
   ihave %Hwf := ownSlice_wf _ _ _ $$ Hs
   ihave #Hbin : isPkgInit (PROP := IProp GF) pkg_id.encoding.binary $$ []
   · iPkgInit
+  ihave #Hinit := encoding.binary.isInit_access $$ Hbin
+  icases Hinit with ⟨#Hle, -⟩
   wp_auto
-  wp_apply encoding.binary.wp_LittleEndian_Uint64_of wp_littleEndian_Uint64 s (u64Le x) dq tail
+  wp_apply wp_littleEndian_Uint64 _ s (u64Le x) tail dq
     (u64Le_length x) $$ [$Hs] as Hs
   rw [u64Le_to_word]
   simp only [List.length_append, u64Le_length] at Hlen

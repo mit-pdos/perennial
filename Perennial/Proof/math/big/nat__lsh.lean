@@ -58,9 +58,7 @@ theorem math.big.nat.lsh.wp_proof
     wp_apply wp_alias s x
     wp_if_destruct
     rotate_left
-    · wp_method_call
-      wp_auto
-      wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
+    · wp_apply wp_set s ws x xs d ha s rfl rfl $$ [$Hs $Hc $Hx] as %r ⟨Hr, Hrc, Hb, Hx⟩
       iapply HΦ
       iexists xs
       iframe
@@ -86,8 +84,6 @@ theorem math.big.nat.lsh.wp_proof
       ipureintro
       have he : xs = [] := List.eq_nil_of_length_eq_zero (by word)
       exact ⟨by unfold natNormalized; decide, by simp [he, natValue]⟩
-    wp_method_call
-    wp_auto
     let k := u / W64 64
     let n := x.len + k
     have hk : 0 ≤ sint.Z k := by unfold k; word
@@ -155,8 +151,6 @@ theorem math.big.nat.lsh.wp_proof
       wp_apply wp_slice_clear $$ Hlo as Hlo
       ihave Hz := combine_words z k _ _ (by rw [List.length_replicate, le]) ⟨hk, by omega⟩
         $$ [$Hlo $Hhi]
-      wp_method_call
-      wp_auto
       wp_apply math.big.wp_norm_owned wp_norm _ _ $$ [$Hz $Hc] as %r ⟨%vs, Hr, Hrc, %he'⟩
       icases Hrestore $$ Hx with ⟨Hx, Hhalf⟩
       ihave Hb := backing.normalize s z r ws (n + W64 1) (fun h => (hr.2 h).1) he'.1 $$ [$Hhalf $Hother $Hoc]

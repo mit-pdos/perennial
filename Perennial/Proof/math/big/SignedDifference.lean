@@ -43,13 +43,8 @@ theorem wp_sub_headers
            natValue xs - natValue ys⌝ }} := by
   wp_start as ⟨Hu, Hv, Hw, Hz, Hx, Hy⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_cmp x y xs ys dx dy (fun _ => nx) (fun _ => ny) $$ [$Hx $Hy] as ⟨Hx, Hy⟩
   wp_if_destruct
-  all_goals
-    wp_method_call
-    wp_auto
   focus
     have hle : natValue ys ≤ natValue xs := by
       apply Int.le_of_not_gt

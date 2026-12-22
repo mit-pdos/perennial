@@ -39,7 +39,6 @@ theorem math.big.Int.Not.wp_proof
     wp_auto
     icases open_unary p q z x b xs hx nx zx $$ [$Hq $Hxs $Hxc $Hp] with
       ⟨%a, %ws, %d, Hp, Hws, Hwc, Hx, %ax, Hkeep⟩
-    wp_method_call
     wp_auto
     ihave Ho : (operand (some DFrac.discard) one [W64 1] : IProp GF) $$ []
     · simp only [operand]; iexact Hwords

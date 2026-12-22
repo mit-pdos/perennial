@@ -1,5 +1,5 @@
 /-
-The proof of `generics.(*Box).Get`.
+The proof of `generics.Box.Get`.
 -/
 module
 
@@ -22,14 +22,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Assumptions]
 
-/-- Loads the box and calls the value-receiver `Box.Get` (the shared `Box.wp_Get'`). -/
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Box.Get.wp_proof :
     github_com.mit_pdos.perennial.goose.testdata.examples.unittest.generics.Box.Get.spec
       (GF := GF) (hG := hG) := by
-  intro T' _ _ T _ l b
-  wp_start
+  intro T' _ _ T _ b
+  wp_start as _
   wp_auto
-  wp_apply Box.wp_Get'
   wp_end
 
 end proof

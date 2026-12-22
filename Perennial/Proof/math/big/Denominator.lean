@@ -68,7 +68,6 @@ theorem wp_scaleDenomAt
   by_cases alias : p = q
   · subst p
     simp only [↓reduceIte]
-    wp_method_call
     wp_auto
     have h := wp_mul b.abs' b.abs' xs xs none
       (by simp [sameInput]) hx.2.1 vx
@@ -82,7 +81,6 @@ theorem wp_scaleDenomAt
     exact scaled_sign _ _ _ _ _ hx hf hne hr
   simp only [alias, ↓reduceIte]
   icases Hp with ⟨%a, %zs, Hp, Hz, Hc, -⟩
-  wp_method_call
   wp_auto
   have h := wp_mul a.abs' b.abs' zs xs (some (DFrac.own 1))
     (by simp [sameInput]) hx.2.1 vx

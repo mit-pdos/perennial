@@ -119,8 +119,6 @@ theorem wp_square_lent
     icases Hret $$ Hx with ⟨Hlo, Hx⟩
     ihave Hx := Hclose $$ Hx
     ihave Hz := (half_words z zs).2 $$ [$Hlo $Hhi]
-    wp_method_call
-    wp_auto
     wp_apply make z zs (W64 2) (by decide) (.inr (by decide)) z rfl rfl $$ [$Hz $Hzc]
       as %t ⟨%ts, Ht, Htc, Ho, Hoc, %ht⟩
     ihave Hb := backing.make z t zs (W64 2) (by intro h; rw [(ht.2 h).1, (slice_prefix_len _ _).1]) $$ [$Ho $Hoc]
@@ -134,8 +132,6 @@ theorem wp_square_lent
     · iframe; ipureintro; word
     wp_apply wp_store_slice_index t (sint.Z (W64 0)) _ lo $$ [Ht] as Ht
     · iframe; ipureintro; rw [List.length_set]; word
-    wp_method_call
-    wp_auto
     wp_apply norm t _ $$ [$Ht $Htc] as %r ⟨%rs, Hr, Hrc, %hr⟩
     ihave Hbr : backing t r $$ []
     · unfold backing; ileft; ipureintro; exact hr.1
@@ -168,8 +164,6 @@ theorem wp_square_lent
   iintro %ret ⟨%hex, z⟩
   subst ret
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply make recv ws (W64 2 * x.len) (by word) (.inr (by word)) recv rfl rfl $$ [$Hs $Hc]
     as %t ⟨%ts, Ht, Htc, Ho, Hoc, %ht⟩
   ihave Hb := backing.make recv t ws (W64 2 * x.len)
@@ -194,8 +188,6 @@ theorem wp_square_lent
     wp_apply wp_basicMul t x x ts xs xs d e (by omega) (by word) $$ [$Ht $Hx $Hy]
       as ⟨%out, Ht, Hx, Hy, %hv⟩
     ihave Hx := split.2 $$ [$Hx $Hy]
-    wp_method_call
-    wp_auto
     wp_apply norm t out $$ [$Ht $Htc] as %r ⟨%rs, Hr, Hrc, %hr⟩
     icases square_return z x recv t r zs xs dx ax he hr.1 $$ [$Hb $Hx $Hxc] with ⟨Hb, Hx⟩
     iapply HΦ
@@ -228,8 +220,6 @@ theorem wp_square_lent
     all_goals
       wp_apply dispatch $$ [$Hstack $Hb $Ht $Htc $Hx $Hxc]
         as ⟨%out, Hstack, Hb, Ht, Htc, Hx, Hxc, %hv⟩
-      first | rw (occs := .pos [2]) [method_unfold] | wp_method_call
-      wp_auto
       wp_apply norm t out $$ [$Ht $Htc] as %r ⟨%rs, Hr, Hrc, %hr⟩
       icases square_return z x recv t r zs xs dx ax he hr.1 $$ [$Hb $Hx $Hxc] with ⟨Hb, Hx⟩
       try wp_apply wp_free ptr (W64 0) $$ [$Hstack]

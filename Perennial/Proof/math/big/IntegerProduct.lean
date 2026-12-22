@@ -60,8 +60,6 @@ theorem wp_signedMulAt (stk : Loc) (n : w64) (p q r : Loc) (x y : Int)
       specialize hd rfl; subst d
       simp only [↓reduceIte]
       wp_auto
-      wp_method_call
-      wp_auto
       have h := wp_sqr b.abs' b.abs' xs xs none (by simp [sameInput]) hx.2.1 vx
       simp only [magnitudeSqrAt,productOperand] at h
       wp_apply h $$ [$Hstk $Hx $Hxc] as %a ⟨%rs, Hstk, Hz, Hc, -, %hr⟩
@@ -76,8 +74,6 @@ theorem wp_signedMulAt (stk : Loc) (n : w64) (p q r : Loc) (x y : Int)
     simp only [ite_eq_right alias]
     icases Hp with ⟨%z, %a, %zs, Hp, Hz, Hc, -⟩
     icases readIntHeader _ _ _ $$ Hq with ⟨Hqn, Hqa, Hqc⟩
-    wp_auto
-    wp_method_call
     wp_auto
     have h := wp_sqr a.abs' b.abs' zs xs (some d) (by simp [sameInput]) hx.2.1 vx
     simp only [magnitudeSqrAt,productOperand] at h
@@ -107,8 +103,6 @@ theorem wp_signedMulAt (stk : Loc) (n : w64) (p q r : Loc) (x y : Int)
     specialize hd rfl; subst d
     simp only [same, ↓reduceIte, _root_.true_or]
     icases readIntHeader _ _ _ $$ Hr with ⟨Hrn, Hra, Hrc⟩
-    wp_auto
-    wp_method_call
     wp_auto
     have h := wp_mul same b.abs' b.abs' c.abs' xs xs ys none (some e)
       (by simp [sameInput]) (by simp [sameInput]) hx.2.1 hy.2.1 vx vy
@@ -142,8 +136,6 @@ theorem wp_signedMulAt (stk : Loc) (n : w64) (p q r : Loc) (x y : Int)
     simp only [↓reduceIte]
     icases readIntHeader _ _ _ $$ Hq with ⟨Hqn, Hqa, Hqc⟩
     wp_auto
-    wp_method_call
-    wp_auto
     have h := wp_mul same c.abs' b.abs' c.abs' ys xs ys (some d) none
       (by simp [sameInput]) (by simp [sameInput]) hx.2.1 hy.2.1 vx vy
     simp only [magnitudeMulAt,productOperand] at h
@@ -173,8 +165,6 @@ theorem wp_signedMulAt (stk : Loc) (n : w64) (p q r : Loc) (x y : Int)
   icases Hp with ⟨%z, %a, %zs, Hp, Hz, Hc, -⟩
   icases readIntHeader _ _ _ $$ Hq with ⟨Hqn, Hqa, Hqc⟩
   icases readIntHeader _ _ _ $$ Hr with ⟨Hrn, Hra, Hrc⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have h := wp_mul same a.abs' b.abs' c.abs' zs xs ys (some d) (some e)
     (by simp [sameInput]) (by simp [sameInput]) hx.2.1 hy.2.1 vx vy

@@ -50,8 +50,6 @@ theorem math.big.nat.montgomery.wp_proof
   wp_auto
   rw [em, decide_eq_true rfl]
   wp_auto
-  wp_method_call
-  wp_auto
   have hw : 0 ≤ sint.Z (n * W64 2) ∧ sint.Z (n * W64 2) + 4 < 2^63 := by word
   wp_apply wp_make_owned wp_make s ws (n*W64 2) hw.1 (.inr hw.2) s rfl rfl $$ [$Hs $Hc] as
     %z ⟨%zs, Hz, Hzc, Ho, Hoc, %hz⟩

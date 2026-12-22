@@ -46,21 +46,19 @@ theorem reflect.Value.SetLen.wp_proof
     rw [hf]; exact h
   wp_start as Hq
   try wp_auto
-  iterate 6 ((try wp_meth1); (try dsimp only); (try simp only [hb.1, hb.2.1, hb.2.2, decide_true, decide_false, Bool.not_true, Bool.not_false, ne_eq, not_false_eq_true]); (try wp_auto))
+  wp_meth1
+  iterate 2 ((try dsimp only); (try simp only [hb.1, hb.2.1, hb.2.2, decide_true, decide_false, Bool.not_true, Bool.not_false, ne_eq, not_false_eq_true]); (try wp_auto))
   wp_method_call; wp_call
   unfold Slice'
   try wp_auto
   try simp only [hb.2.2]
   try wp_auto
   wp_meth1
-  try wp_meth1
   rw [htyp]
   have he : go.typeQuery .elem S 0 = some #(go.tok E) := by
     simp [go.typeQuery, go.is_underlying, go.NotLayoutModelled.not_layout_modelled]
   unfold go.tok at he ⊢
   wp_apply wp_TypeElem S null _ he
-  wp_meth1
-  wp_meth1
   wp_meth1
   wp_meth1
   rw [htyp]

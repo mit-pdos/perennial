@@ -28,8 +28,6 @@ theorem math.big.Int.SetBytes.wp_proof
   unfold ownInt
   icases Hp with ⟨%a, %ws, Hp, Hs, Hc, -⟩
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_setBytes _ ws b bs dq $$ [$Hs $Hc $Hb] as %r ⟨%vs, Hr, Hrc, Hb, %hv⟩
   iapply HΦ
   iframe Hb

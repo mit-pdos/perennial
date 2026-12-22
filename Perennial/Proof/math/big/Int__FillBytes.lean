@@ -35,8 +35,6 @@ theorem math.big.Int.FillBytes.wp_frac (dq : DFrac)
   rw [he] at hf
   wp_auto
   wp_apply wp_slice_clear $$ Hb as Hb
-  wp_method_call
-  wp_auto
   rw [show zero_val w8 = W8 0 from rfl]
   wp_apply wp_bytes _ ws _ b bs.length hf $$ [$Hs $Hb] as %i ⟨%vs, Hs, Hb, %hv⟩
   ihave Hp := Hpc $$ Hpn Hpa

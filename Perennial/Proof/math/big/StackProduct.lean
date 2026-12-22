@@ -109,8 +109,6 @@ theorem wp_stackProduct {P : Int → Prop}
   wp_apply wp_with_defer as %defer Hdefer
   rw [decide_eq_true (show sint.Z x.len < sint.Z y.len by word)]
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply prod $$ [$Hp $HG $Hs $Hsc $Hy $Hyc $Hx $Hxc]
     as %r ⟨%rs, ⟨Hp, HG⟩, Hb, Hr, Hrc, ⟨Hy, Hyc⟩, ⟨Hx, Hxc⟩, %hr⟩
   iapply HΦ; iexists rs; iframe

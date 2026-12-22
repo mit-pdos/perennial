@@ -30,9 +30,6 @@ theorem internal.reflectlite.Value.IsNil.wp_proof
   intro v t e _ _ l hk hi hptr
   wp_start as #Hinit
   wp_auto
-  wp_method_call; wp_call
-  wp_method_call; wp_call
-  wp_auto
   wp_apply wp_flag_kind
   rw [hk, internal.reflectlite.u8_lit22]
   wp_auto

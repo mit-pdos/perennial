@@ -150,9 +150,7 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   unfold testOne at test
   wp_apply test $$ [$m $Hm] as ⟨m,Hm⟩
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply setWord s ws (W64 0) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
+  · wp_apply setWord s ws (W64 0) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
     iapply HΦ; iexists _; iframe; ipureintro
     simp [natValue, natNormalized, Hif]
   have one : (1 : _root_.Int) % natValue ms = 1 := by
@@ -162,16 +160,12 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
     exact Int.emod_eq_of_lt (by decide) (by omega)
   wp_if_destruct
   · have he := List.eq_nil_of_length_eq_zero (show ys.length = 0 by word)
-    wp_method_call
-    wp_auto
     wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
     iapply HΦ; iexists _; iframe; ipureintro
     simp [he, natValue, natNormalized, one]; rfl
   have py := natValue_pos ys (by rintro rfl; simp at ly; word) ny
   wp_if_destruct
   · have he := List.eq_nil_of_length_eq_zero (show xs.length = 0 by word)
-    wp_method_call
-    wp_auto
     wp_apply setWord s ws (W64 0) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
     iapply HΦ; iexists _; iframe; ipureintro
     rw [show (natValue ys).toNat = ((natValue ys).toNat - 1) + 1 by omega, Int.pow_succ]; simp [he,natValue,natNormalized]
@@ -179,9 +173,7 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   unfold testOne at test
   wp_apply test $$ [$x $Hx] as ⟨x,Hx⟩
   wp_if_destruct
-  · wp_method_call
-    wp_auto
-    wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
+  · wp_apply setWord s ws (W64 1) $$ [$Hs $Hsc] as %r ⟨Hr,Hrc,-⟩
     iapply HΦ; iexists _; iframe; ipureintro
     simp [Hif, natValue, natNormalized, one, Int.one_pow]; rfl
   have testY := wp_testOne (GF := GF) y_ptr y ys dy ny
@@ -191,8 +183,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   · rw [decide_eq_true direct.1]
     wp_auto
     rw [decide_eq_true direct.2]
-    wp_auto
-    wp_method_call
     wp_auto
     have call := set s ws x xs (some dx) (by simp [sameInput]) s rfl rfl
     simp only [operand] at call
@@ -233,8 +223,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
       rintro rfl
       apply direct
       exact ⟨by assumption,by simp at lm; word⟩
-    wp_method_call
-    wp_auto
     wp_apply rem ptr len s x m ws xs ms dx dm nx nm ne size.modulus $$ [$Hp $Hs $Hsc $Hx $Hxc $Hm]
       as %r ⟨%rs,Hp,Hr,Hrc,Hx,Hxc,Hm,%h⟩
     wp_apply wp_powerCleanup free p ptr sn len f clean $$ [$Hp] as Hp
@@ -243,8 +231,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   have ey := Hif
   by_cases fast : m.len ≠ W64 0 ∧ sint.Z (W64 1) < sint.Z y.len ∧ slow = false
   · rw [decide_eq_false fast.1]
-    wp_auto
-    wp_method_call
     wp_auto
     wp_apply wp_make_owned make s ws m.len lm.2 (.inr (by omega)) s rfl rfl $$ [$Hs $Hsc] as
       %z ⟨%zs, Hz, Hzc, -, -, %hz⟩
@@ -259,8 +245,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
     · iframe; ipureintro; rfl
     wp_if_destruct
     · have odd : natValue (a::l) % 2 = 1 := by rw [low_word_mod_two]; word
-      wp_method_call
-      wp_auto
       have call := montgomery ptr len z x y m
         zs xs ys (a::l) dx dy dm nx nm odd size.modulus
       simp only [optionalStack, present, ↓reduceIte] at call
@@ -271,13 +255,9 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
       have h := low_word_mod_two a l
       have hne : uint.Z (a &&& W64 1) ≠ 1 := by word
       omega
-    wp_method_call
-    wp_auto
     wp_apply isPow2 m (a::l) dm nm ne $$ [$Hm] as %n %ok ⟨Hm,%ho,%hn⟩
     wp_if_destruct
     · have np := mt ho.mpr (by decide : ¬ false = true)
-      wp_method_call
-      wp_auto
       have call := evenPath ptr len
         z x y m zs xs ys (a::l) dx dy dm nx ny nm (natValue_pos _ ne nm) even np
         size.base size.modulus (ih _ lt)
@@ -302,8 +282,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
           exact_mod_cast Nat.pow_le_pow_right (by decide : 0 < 2) h
         omega
       word
-    wp_method_call
-    wp_auto
     wp_apply window ptr len
       z x y zs xs ys dx dy n nx (by rintro rfl; simp at lx; word) ny (by have := fast.2.1; word)
       pos bound (pow ▸ size.modulus) $$ [$Hp $Hz $Hzc $Hx $Hxc $Hy] as %r ⟨%rs,Hp,Hx,Hxc,Hy,Hr,Hrc,%h⟩
@@ -315,9 +293,7 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   · wp_if_destruct
     · isplit; · ipureintro; trivial
       iexists s,ws; iframe
-    · wp_method_call
-      wp_auto
-      wp_apply wp_make_owned make s ws m.len lm.2 (.inr (by omega)) s rfl rfl $$ [$Hs $Hsc] as
+    · wp_apply wp_make_owned make s ws m.len lm.2 (.inr (by omega)) s rfl rfl $$ [$Hs $Hsc] as
         %z ⟨%zs, Hz, Hzc, -, -, %hz⟩
       wp_if_destruct
       · have hf : slow = true := by cases slow <;> first | rfl | exact False.elim (fast ⟨by assumption,Hif,rfl⟩)
@@ -329,8 +305,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
       iexists z,zs; iframe
   iintro %ret ⟨%hr,%z,%zs,z,Hz,Hzc,y,m⟩
   subst ret
-  wp_auto
-  wp_method_call
   wp_auto
   have call := set z zs x xs (some dx) (by simp [sameInput]) z rfl rfl
   simp only [operand] at call
@@ -438,8 +412,6 @@ theorem wp_magnitudePowerFor {P : Int → Prop}
   unfold state power words binaryState
   rw [List.drop_zero]
   icases H with ⟨%acc,%tmp,%qa,%ra,%accs,%ts,%qs,%rs,z,zz,q,r,Hacc,Haccc,-,-,-,-,-,-,%hacc⟩
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply wp_norm_owned norm acc accs $$ [$Hacc $Haccc] as %ans ⟨%out,Hr,Hrc,%hr⟩
   wp_apply wp_powerCleanup free p ptr sn len f clean $$ [$Hp] as Hp

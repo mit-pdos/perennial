@@ -45,7 +45,6 @@ theorem wp_expWW (power : magnitudePower (GF := GF) (hG := hG) 1)
     rename_i nz
     simp only [natNormalized,natValue,List.getLast?_singleton,Option.some.injEq,ne_eq,Int.mul_zero,Int.add_zero]
     exact ⟨nz,trivial⟩
-  wp_method_call; wp_auto
   wp_apply power p sn s a c slice.nil ws _ _ [] _ _ (DFrac.own 1) false
     (single x).1 (single y).1 (by simp [natNormalized]) (by decide)
     $$ [$Hp $Ha $Hac $Hc $Hcc Hs Hsc] as %r ⟨%rs,Hp,Hr,Hrc,-,-,-,-,-,%hr⟩

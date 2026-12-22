@@ -37,9 +37,6 @@ theorem reflect.Value.IsNil.wp_proof
       rw [show W64 128 = W64 640 &&& W64 128 by decide, ← BitVec.and_assoc, hf]; simp
     wp_start as #Hinit
     wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     rw [hk]
     wp_auto
@@ -53,9 +50,6 @@ theorem reflect.Value.IsNil.wp_proof
     itrivial
   · intro v t e _ _ q dq s hk hptr
     wp_start as Hq
-    wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
     wp_auto
     wp_apply wp_flag_kind
     rw [hk]
@@ -71,18 +65,12 @@ theorem reflect.Value.IsNil.wp_proof
     iintro ⟨#Hinit, HΦ⟩
     wp_method_call; wp_call
     wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     repeat (first
       | (simp only [decide_eq_false h18, decide_eq_false h19, decide_eq_false h20,
           decide_eq_false h21, decide_eq_false h22, decide_eq_false h23, decide_eq_false h26]
          wp_auto)
       | wp_auto)
-    wp_method_call; wp_call
-    wp_method_call; wp_call
-    wp_auto
     wp_apply wp_flag_kind
     wp_alloc l as Hl
     wp_auto
@@ -91,9 +79,6 @@ theorem reflect.Value.IsNil.wp_proof
     iexact Hl
   · intro v t e _ _ q dq l hk hm hi hptr
     wp_start as Hq
-    wp_auto
-    wp_method_call; wp_call
-    wp_method_call; wp_call
     wp_auto
     wp_apply wp_flag_kind
     rw [hk]

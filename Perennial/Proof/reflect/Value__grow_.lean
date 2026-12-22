@@ -44,14 +44,11 @@ theorem reflect.Value.grow.wp_proof
   ihave %Hwf := ownSlice_wf $$ Hs
   try wp_auto
   wp_meth1
-  try wp_meth1
   rw [htyp]
   have he : go.typeQuery .elem S 0 = some #(go.tok E) := by
     simp [go.typeQuery, go.is_underlying, go.NotLayoutModelled.not_layout_modelled]
   unfold go.tok at he ⊢
   wp_apply wp_TypeElem S null _ he
-  wp_meth1
-  wp_meth1
   wp_meth1
   wp_meth1
   rw [htyp]

@@ -49,8 +49,6 @@ theorem math.big.nat.andNot.wp_proof
     have hm : 0 ≤ sint.Z m ∧ sint.Z m + 4 < 2 ^ 63 := by unfold m; omega
     have hn : 0 ≤ sint.Z n ∧ sint.Z n ≤ sint.Z m ∧
         sint.Z n ≤ sint.Z x.len ∧ sint.Z n ≤ sint.Z y.len := by unfold n m; omega
-    wp_method_call
-    wp_auto
     wp_apply wp_make s ws m hm.1 (.inr hm.2) s rfl rfl $$ [$Hs $Hc] as %z ⟨%zs, Hz, Hzc, Ho, Hoc, %hr⟩
     ihave %hz := ownSlice_len $$ Hz
     have lz : zs.length = sint.nat m := by rw [hz.1, hr.1]
@@ -147,8 +145,6 @@ theorem math.big.nat.andNot.wp_proof
       simp
     icases Hrx $$ Hx with ⟨Hx, Ho₁⟩
     icases Hry $$ Hy with ⟨Hy, Ho₂⟩
-    wp_method_call
-    wp_auto
     wp_apply math.big.wp_norm_owned wp_norm z us $$ [$Hz $Hzc] as %r ⟨%vs, Hr, Hrc, %hres⟩
     ihave Hold := recover_storage s z r ws m hs (fun h => (hr.2 h).1) hres.1 $$ [$Ho₁ $Ho₂ $Hoc]
     iapply HΦ

@@ -84,8 +84,6 @@ theorem wp_itoaAt {recursive : Bool} {magnitude : Nat} (base : w64)
   have lpos : 0 < ws.length := by cases ws with | nil => contradiction | cons => exact Nat.zero_lt_succ _
   rw [decide_eq_false (by word)]
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply bitlen x ws dq norm $$ [$Hx] as %n ⟨Hx,%hn⟩
 
   rw [ite_eq_right (by omega)] at hn
@@ -356,7 +354,6 @@ theorem wp_itoaAt {recursive : Bool} {magnitude : Nat} (base : w64)
       iintro Hp
       wp_apply free p (W64 0) $$ [$Hp]
       ipureintro; rfl
-    wp_method_call; wp_auto
     wp_apply call $$ [$Hp $Hy $Hyc $Hs $Ht $Hleaf] as ⟨Hp,Hs,-⟩
     have layout := (radixMagnitude_fit _ _ _ blo enough (by omega)).2
     rw [sl] at layout

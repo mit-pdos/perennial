@@ -39,13 +39,9 @@ theorem math.big.nat.subMod2N.wp_proof
   wp_start as ⟨Hx, Hxc, Hy, Hyc⟩
   ihave %hxy := apart_owned x y xs ys _ $$ [$Hx $Hxc $Hy $Hyc]
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_bitLen x xs _ nx $$ [$Hx] as %a ⟨Hx, %ha⟩
   have le := (bit_length_fits (natValue_nonneg xs) a n ha).mpr hx
   rw [decide_eq_false (show ¬ uint.Z n < uint.Z a by omega)]
-  wp_auto
-  wp_method_call
   wp_auto
   wp_apply wp_bitLen y ys _ ny $$ [$Hy] as %b ⟨Hy, %hb⟩
   have fit := bit_length_fits (natValue_nonneg ys) b n hb
@@ -84,8 +80,6 @@ theorem math.big.nat.subMod2N.wp_proof
   iintro %ret ⟨%hr, z, n, %r, %rs, y, Hr, Hback, %nr, %vr⟩
   subst ret
   wp_auto
-  wp_method_call
-  wp_auto
   wp_apply wp_cmp x r xs rs _ _ (fun _ => nx) (fun _ => nr) $$ [$Hx $Hr] as ⟨Hx, Hr⟩
   have hr : natValue rs < M := by rw [vr]; exact Int.emod_lt_of_pos _ hm
   have hv : (natValue xs - natValue ys) % M = (natValue xs - natValue rs) % M := by
@@ -96,8 +90,6 @@ theorem math.big.nat.subMod2N.wp_proof
       apply Classical.byContradiction; intro h
       rw [Int.sign_eq_neg_one_of_neg (by omega)] at Hif
       word
-    wp_method_call
-    wp_auto
     have call := wp_sub x x r xs xs rs none (some (DFrac.own 1))
       (by simp [sameInput]) (by simp [sameInput]) nx nr ge
     simp only [operand] at call
@@ -115,8 +107,6 @@ theorem math.big.nat.subMod2N.wp_proof
     · rw [e, Int.sub_self, Int.sign_zero] at Hif; exact Hif (by decide)
     rw [Int.sign_eq_one_of_pos (by omega)] at Hif
     exact Hif (by decide)
-  wp_method_call
-  wp_auto
   have call := wp_sub x r x xs rs xs (some (DFrac.own 1)) none
     (by simp [sameInput]) (by simp [sameInput]) nr nx (by omega)
   simp only [operand] at call
@@ -196,14 +186,10 @@ theorem math.big.nat.subMod2N.wp_proof
   rw [decide_eq_false step, ite_eq_right (by decide), ite_eq_right (by decide)]
   rw [show sint.nat j = vs.length by word, ← hu, List.take_length, hu, List.take_length] at hev
   wp_auto
-  wp_method_call
-  wp_auto
   have trunc := wp_trunc p p us us none n (by simp [sameInput]) (by omega) hn
   simp only [operand] at trunc
   wp_apply trunc $$ [$Hp $Hpc] as %q ⟨%qs, Hq, Hqc, -, -, %hq⟩
   icases natOne_of_init $$ Hpkg with ⟨%one, #Hone, #Hwords⟩
-  wp_auto
-  wp_method_call
   wp_auto
   have add := wp_add q q one qs qs [W64 1] none (some DFrac.discard) (by simp [sameInput])
     (by simp [sameInput]) hq.1 (by simp [natNormalized]) q rfl rfl

@@ -279,8 +279,6 @@ theorem wp_scanMagnitude {allowed : Nat → Prop}
         iframe; ipureintro
         exact ⟨rfl,grp.flush g d (by omega) full _ (fun _ => rfl) (fun h => False.elim (h packed))⟩
       rw [decide_eq_false packed]; wp_auto
-      wp_method_call
-      wp_auto
       wp_apply mulAdd s s ws ws none bn (word*b+d) (fun _ => ⟨rfl,rfl⟩) $$ [$Hz $Hzc] as %v ⟨%vs,Hz,Hzc,-,-,%hv⟩
       · simp only [operand]; ipureintro; trivial
       iframe; ipureintro
@@ -374,7 +372,6 @@ theorem wp_scanMagnitude {allowed : Nat → Prop}
       by_cases more : sint.Z (W64 0) < sint.Z idx
       · rw [decide_eq_true more]; wp_auto
         wp_apply power b idx
-        wp_method_call; wp_auto
         have call := mulAdd s s ws ws none (b^sint.nat idx) word (fun _ => ⟨rfl,rfl⟩)
         simp only [operand] at call
         wp_apply call $$ [$Hz $Hzc] as %v ⟨%vs,Hz,Hzc,-,-,%hv⟩
@@ -408,7 +405,6 @@ theorem wp_scanMagnitude {allowed : Nat → Prop}
     rw [result] at okBase
     simp only [finishDigits,noLone,Bool.false_eq_true,↓reduceIte] at okBase
     wp_apply rev _ okBase (reverseBase packed) v vs $$ [$Hz] as Hz
-    wp_method_call; wp_auto
     wp_apply wp_norm_owned norm v vs.reverse $$ [$Hz $Hzc] as %t ⟨%ts,Hz,Hzc,%ht⟩
     by_cases pos : sint.Z (W64 0) < sint.Z idx
     case neg =>
@@ -422,7 +418,6 @@ theorem wp_scanMagnitude {allowed : Nat → Prop}
       unfold vs; rw [ite_eq_right pos]
     rw [decide_eq_true pos]; wp_auto
     rw [ite_eq_right (by word)]; wp_auto
-    wp_method_call; wp_auto
     let shift := (n - idx) * BitVec.sdiv (W64 64) n
     have sh : shift.toNat = (n.toNat-idx.toNat)*(64/n.toNat) := by
       have msb : n.msb = false := BitVec.msb_eq_false_iff_two_mul_lt.mpr (by omega)

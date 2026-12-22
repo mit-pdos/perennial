@@ -74,14 +74,12 @@ theorem reflect.Value.Set.wp_proof
     ⟨hF.1, hF.2.2.2.2⟩
   have hxf : xv.flag' ≠ W64 0 ∧ xv.flag' &&& W64 96 = W64 0 := ⟨hF.2.1, hF.2.2.2.1⟩
   try wp_auto
-  iterate 3 (try wp_meth1)
-  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
-  iterate 3 (try wp_meth1)
-  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
-  iterate 3 (try wp_meth1)
-  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
-  iterate 2 (try wp_meth1)
   wp_meth1
+  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
+  wp_meth1
+  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
+  wp_meth1
+  iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
   wp_apply wp_assignTo kT xv _ _ hkT hid hf.1 hf.2 as %fl %hfl
   unfold reflect.valueOfRepr
   icases Hx with (⟨%hd, %hxv⟩ | ⟨%q, ⟨%hd, %hxv⟩, Hq⟩)

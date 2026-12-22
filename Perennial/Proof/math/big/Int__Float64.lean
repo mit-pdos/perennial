@@ -40,7 +40,6 @@ theorem math.big.Int.Float64.wp_proof
   have val : (x.natAbs : _root_.Int) = natValue ws := by split at hx <;> omega
   have abs : x.natAbs = (natValue ws).toNat := by omega
   wp_auto
-  wp_method_call; wp_auto
   wp_apply bitlen a.abs' ws _ hw.1 $$ [$Hws] as %n ⟨Hws,%hn⟩
   by_cases zero : natValue ws = 0
   · rw [ite_eq_left zero] at hn
@@ -72,7 +71,6 @@ theorem math.big.Int.Float64.wp_proof
       iframe; ipureintro
       rw [decide_eq_false (show ¬directBinary64 x.natAbs from fun h => by have := h.1; word)]
     rw [decide_eq_true fits]; wp_auto
-    wp_method_call; wp_auto
     wp_apply trailing a.abs' ws _ hw.1 $$ [$Hws] as %t ⟨Hws,%ht⟩
     rw [← val] at ht
     have tz := trailing_bound x.natAbs pos

@@ -51,11 +51,7 @@ theorem math.big.Int.Rand.wp_proof
         have hp : 0 < sint.Z a.abs'.len := by word
         have hne : ws ≠ [] := by intro he; simp [he] at hlen; omega
         have hpos := natValue_pos ws hne hn
-        wp_method_call
-        wp_auto
         wp_apply wp_bitLen _ ws _ hn $$ [$Hws] as %b ⟨Hws, %hb⟩
-        wp_method_call
-        wp_auto
         have hb0 : 0 ≤ sint.Z b := by split at hb <;> omega
         first
         | wp_apply wp_random _ _ ws _ r b hp hb0 $$ [$Hr $Hws Hvs Hvc]
