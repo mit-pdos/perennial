@@ -2068,3 +2068,37 @@ On the guarded domain the constants and arithmetic operations match.
 
 **Sign-off.** The user approved the guarded overlay and requested that the
 model comment explain the restriction.
+
+## Case 64 — ACCEPTED — goose: a method value saves its receiver when it is made (branch `goose-method-value-receiver`, #758)
+
+**Symptom.** Translation wrong (unsound). For an addressable `x`, `x.M` was the method of `&x`, whose
+generated wrapper loads the receiver, or the embedded pointer or interface a promoted method goes through,
+when the method is called. A method value, `defer x.M()` or `go x.M()` saw the writes made in between.
+
+**Witness.**
+
+```go
+v := T{x: 1}; f := v.get; v.x = 2
+f() // Go: 1; the model: 2
+
+e := struct{ *T }{&T{x: 1}}; g := e.ptrGet; e.T = &T{x: 2}
+g() // Go: 1; the model: 2, although ptrGet has a pointer receiver
+```
+
+**Taken.** `methodVal` selects the method's own receiver, as the Go spec defines a selector: the operand
+after the implicit selections of embedded fields (with the helpers field selectors use), then its address
+for a pointer receiver, or the value it points to for a value receiver. Calls, method values, `defer` and
+`go` share it. The wrappers remain, for the method sets that interfaces use. Cost: one goose function
+rewritten, 0 semantics rules, 0 negative tests, 10 semantics tests; regenerated translations; proofs lose
+the steps that unfolded the wrappers.
+
+**Not taken.**
+* Load the receiver only when the method has a value receiver (the issue's suggestion): misses a pointer
+  method promoted through an embedded pointer.
+* The new translation for method values, `defer` and `go` only, with calls left as they were: correct, and
+  116 changed lines in etcd-grove's translations instead of about 4,300, but two translations of one
+  expression, chosen by the context it appears in.
+
+**Why.** The user, choosing the uniform translation over the smaller diff: "i don't care much about
+etcd-grove changes; that's fine. i care about having the code in Perennial/goose be clean and the right
+thing."
