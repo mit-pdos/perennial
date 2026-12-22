@@ -1652,7 +1652,7 @@ noncomputable def Duration.String.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "d" (App (Val (GoInstruction (GoAlloc Duration.ty))) (Var "d"))
   (Let "arr" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 32 go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 32 go.byte)))) (Val #())))
   (Let "$r0" (Let "$a0" (Var "arr")
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Duration.ty) go!"format"))) (Var "d")) (Var "$a0")))
+  (App (App (Val (GoInstruction (MethodResolve Duration.ty go!"format"))) (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))) (Var "$a0")))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.SliceType go.byte) go.string))) (Let "$s" (Var "arr")
@@ -2187,7 +2187,7 @@ noncomputable def Time.Sub.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$sw" (Val #true)
   (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))
   (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Equal"))) (Let "$a0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Add"))) (Var "u")) (Var "$a0")))) (Var "$a0")))))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Add"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "u"))) (Var "$a0")))) (Var "$a0")))))
   (Let "$r0" (App (Val (GoInstruction (GoLoad Duration.ty))) (Var "d"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -2195,7 +2195,7 @@ noncomputable def Time.Sub.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore Duration.ty))) (Pair (Var "$res0") (Var "$r0"))))))
   (If (App (Val (GoInstruction (GoOp GoEquals go.bool))) (Pair (Var "$sw") (Let "$a0" (App (Val (GoInstruction (GoLoad Time.ty))) (Var "u"))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Before"))) (Var "t")) (Var "$a0")))))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Before"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))) (Var "$a0")))))
   (Let "$r0" (Val minDuration)
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -2305,7 +2305,7 @@ noncomputable def Until.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "t" (App (Val (GoInstruction (GoAlloc Time.ty))) (Var "t"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (App (Val (GoInstruction (FuncResolve Now []))) (Val #())) (Val #()))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Time.ty) go!"Sub"))) (Var "t")) (Var "$a0")))
+  (App (App (Val (GoInstruction (MethodResolve Time.ty go!"Sub"))) (App (Val (GoInstruction (GoLoad Time.ty))) (Var "t"))) (Var "$a0")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))

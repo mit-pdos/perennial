@@ -359,6 +359,36 @@ noncomputable def msRenamed.ty [GooseExts] [GoGlobalContext] («A#tp» : go.GoTy
 
 attribute [irreducible] msRenamed.ty
 
+noncomputable def savedReceiver.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedReceiver" [])
+
+attribute [irreducible] savedReceiver.ty
+
+noncomputable def savedGetter.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedGetter" [])
+
+attribute [irreducible] savedGetter.ty
+
+noncomputable def savedEmbed.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbed" [])
+
+attribute [irreducible] savedEmbed.ty
+
+noncomputable def savedEmbedPtr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedPtr" [])
+
+attribute [irreducible] savedEmbedPtr.ty
+
+noncomputable def savedEmbedInterface.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedInterface" [])
+
+attribute [irreducible] savedEmbedInterface.ty
+
+noncomputable def savedEmbedNested.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedNested" [])
+
+attribute [irreducible] savedEmbedNested.ty
+
 noncomputable def rangeStr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.rangeStr" [])
 
@@ -1372,6 +1402,42 @@ noncomputable def testMethodSetAssertPanics [GooseExts] [GoGlobalContext] : GoSt
 
 noncomputable def testMethodSetRenamedParams [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodSetRenamedParams"
+
+noncomputable def testMethodValueVar [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueVar"
+
+noncomputable def testMethodValuePtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValuePtr"
+
+noncomputable def testMethodValuePtrMethod [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValuePtrMethod"
+
+noncomputable def testMethodValueEmbedded [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbedded"
+
+noncomputable def testMethodValueEmbeddedPtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedPtr"
+
+noncomputable def testMethodValueEmbeddedInterface [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedInterface"
+
+noncomputable def testMethodValueEmbeddedNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedNested"
+
+noncomputable def testMethodValueInterfacePtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueInterfacePtr"
+
+noncomputable def savedEmbedPtrOf [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedPtrOf"
+
+noncomputable def testMethodValueNotAddressable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueNotAddressable"
+
+noncomputable def deferPut [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.deferPut"
+
+noncomputable def testMethodValueDefer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueDefer"
 
 noncomputable def multReturnTwo [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.multReturnTwo"
@@ -2967,6 +3033,111 @@ noncomputable instance equals_unfold_msRenamed [GooseExts] [GoGlobalContext] («
 
 @[reducible] noncomputable def msRenamed.underlying [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
   (go.GoType.StructType (msRenamed.fields «A#tp» «B#tp»))
+
+structure savedReceiver [GooseExts] where
+  mk ::
+  x' : w64
+
+noncomputable instance savedReceiver.zero_val [GooseExts] : ZeroVal savedReceiver :=
+  ⟨savedReceiver.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedReceiver.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"x" go.uint64)]
+
+@[irreducible] noncomputable def savedReceiver.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedReceiver.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedReceiver [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedReceiver.fields savedReceiver.fieldsUnsealed :=
+  ⟨by unfold savedReceiver.fields; rfl⟩
+
+@[reducible] noncomputable def savedReceiver.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedReceiver.fields)
+
+abbrev savedGetter [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def savedGetter.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get" (go.signature.Signature [] false [go.uint64]))])
+
+structure savedEmbed [GooseExts] where
+  mk ::
+  savedReceiver' : savedReceiver
+
+noncomputable instance savedEmbed.zero_val [GooseExts] : ZeroVal savedEmbed :=
+  ⟨savedEmbed.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbed.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedReceiver" savedReceiver.ty)]
+
+@[irreducible] noncomputable def savedEmbed.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbed.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbed [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbed.fields savedEmbed.fieldsUnsealed :=
+  ⟨by unfold savedEmbed.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbed.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbed.fields)
+
+structure savedEmbedPtr [GooseExts] where
+  mk ::
+  savedReceiver' : Loc
+
+noncomputable instance savedEmbedPtr.zero_val [GooseExts] : ZeroVal savedEmbedPtr :=
+  ⟨savedEmbedPtr.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedPtr.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedReceiver" (go.GoType.PointerType savedReceiver.ty))]
+
+@[irreducible] noncomputable def savedEmbedPtr.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedPtr.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedPtr [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedPtr.fields savedEmbedPtr.fieldsUnsealed :=
+  ⟨by unfold savedEmbedPtr.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedPtr.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedPtr.fields)
+
+structure savedEmbedInterface [GooseExts] where
+  mk ::
+  savedGetter' : savedGetter
+
+noncomputable instance savedEmbedInterface.zero_val [GooseExts] : ZeroVal savedEmbedInterface :=
+  ⟨savedEmbedInterface.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedInterface.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedGetter" savedGetter.ty)]
+
+@[irreducible] noncomputable def savedEmbedInterface.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedInterface.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedInterface [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedInterface.fields savedEmbedInterface.fieldsUnsealed :=
+  ⟨by unfold savedEmbedInterface.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedInterface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedInterface.fields)
+
+structure savedEmbedNested [GooseExts] where
+  mk ::
+  savedEmbedPtr' : savedEmbedPtr
+
+noncomputable instance savedEmbedNested.zero_val [GooseExts] : ZeroVal savedEmbedNested :=
+  ⟨savedEmbedNested.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedNested.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedEmbedPtr" savedEmbedPtr.ty)]
+
+@[irreducible] noncomputable def savedEmbedNested.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedNested.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedNested [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedNested.fields savedEmbedNested.fieldsUnsealed :=
+  ⟨by unfold savedEmbedNested.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedNested.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedNested.fields)
 
 abbrev rangeStr [GooseExts] : Type := GoString
 

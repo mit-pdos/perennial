@@ -1261,13 +1261,13 @@ noncomputable def onceError.Store.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Unlock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))
+  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #()))))))))))))
   (App (Val doExecute)
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Lock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))) (Val #()))))))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))) (Val #()))))))))
   (Val #()))))
 
 /-- go: pipe.go:29:21 -/
@@ -1287,13 +1287,13 @@ noncomputable def onceError.Load.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Unlock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))
+  (Let "$f" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Unlock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
   (Seq (App (Var "$f") (Val #()))
   (App (Var "$oldf") (Val #()))))))))))))
   (App (Val doExecute)
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType onceError.ty) go!"Lock"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a"))) (Val #())))))))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.sync.Mutex.ty) go!"Lock"))) (App (Val (GoInstruction (StructFieldRef onceError.ty go!"Mutex"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType onceError.ty)))) (Var "a")))) (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.error))) (Var "$res0"))))))
 
 /-- go: pipe.go:50:16 -/

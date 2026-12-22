@@ -779,9 +779,9 @@ noncomputable def Read.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res0") (Var "$r0"))))))
   (App (Val doExecute)
   (Val #()))))))
-  (Let "$sw" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.reflect.Value.ty) go!"Kind"))) (Var "v")) (Val #()))
+  (Let "$sw" (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.reflect.Value.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.reflect.Value.ty))) (Var "v"))) (Val #()))
   (If (App (Val (GoInstruction (GoOp GoEquals _root_.Perennial.reflect.Kind.ty))) (Pair (Var "$sw") (Val #(W64 22))))
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.reflect.Value.ty) go!"Elem"))) (Var "v")) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.reflect.Value.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.reflect.Value.ty))) (Var "v"))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad _root_.Perennial.reflect.Value.ty))) (Var "v"))
   (App (App (Val (GoInstruction (FuncResolve dataSize []))) (Val #())) (Var "$a0")))

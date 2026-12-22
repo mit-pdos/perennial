@@ -250,6 +250,126 @@ noncomputable instance msEmbedGeneric_access_store_v {«T#tp'» : Type} [TypedPo
 end def_
 end msEmbedGeneric
 
+namespace savedEmbed
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance savedEmbed_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed where
+  typedPointstoDef l v dq := iprop(
+    "savedReceiver" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed go!"savedReceiver" l) v.savedReceiver' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance savedEmbed_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance savedEmbed_access_load_savedReceiver (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed go!"savedReceiver" l) v.savedReceiver' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed go!"savedReceiver" l) v.savedReceiver' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedEmbed_access_store_savedReceiver (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed) (savedReceiver' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedReceiver) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed go!"savedReceiver" l) v.savedReceiver' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed go!"savedReceiver" l) savedReceiver' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with savedReceiver' := savedReceiver' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbed) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end savedEmbed
+
+namespace savedEmbedInterface
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance savedEmbedInterface_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface where
+  typedPointstoDef l v dq := iprop(
+    "savedGetter" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface go!"savedGetter" l) v.savedGetter' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance savedEmbedInterface_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance savedEmbedInterface_access_load_savedGetter (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface go!"savedGetter" l) v.savedGetter' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface go!"savedGetter" l) v.savedGetter' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedEmbedInterface_access_store_savedGetter (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface) (savedGetter' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedGetter) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface go!"savedGetter" l) v.savedGetter' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface go!"savedGetter" l) savedGetter' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with savedGetter' := savedGetter' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedInterface) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end savedEmbedInterface
+
+namespace savedEmbedNested
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance savedEmbedNested_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested where
+  typedPointstoDef l v dq := iprop(
+    "savedEmbedPtr" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested go!"savedEmbedPtr" l) v.savedEmbedPtr' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance savedEmbedNested_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance savedEmbedNested_access_load_savedEmbedPtr (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested go!"savedEmbedPtr" l) v.savedEmbedPtr' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested go!"savedEmbedPtr" l) v.savedEmbedPtr' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance savedEmbedNested_access_store_savedEmbedPtr (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested) (savedEmbedPtr' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedPtr) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested go!"savedEmbedPtr" l) v.savedEmbedPtr' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested go!"savedEmbedPtr" l) savedEmbedPtr' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with savedEmbedPtr' := savedEmbedPtr' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.savedEmbedNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end savedEmbedNested
+
 namespace Foo
 section def_
 

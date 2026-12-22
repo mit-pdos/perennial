@@ -425,7 +425,7 @@ noncomputable def As.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectlite.ValueOf []))) (Val #())) (Var "$a0")))
   (Let "val" (App (Val (GoInstruction (GoAlloc _root_.Perennial.internal.reflectlite.Value.ty))) (App (Val (GoInstruction (GoZeroVal _root_.Perennial.internal.reflectlite.Value.ty))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.reflectlite.Value.ty) go!"Type"))) (Var "val")) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"Type"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Value.ty))) (Var "val"))) (Val #()))
   (Let "typ" (App (Val (GoInstruction (GoAlloc _root_.Perennial.internal.reflectlite.Type'.ty))) (App (Val (GoInstruction (GoZeroVal _root_.Perennial.internal.reflectlite.Type'.ty))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -452,7 +452,7 @@ noncomputable def As.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore _root_.Perennial.internal.reflectlite.Type'.ty))) (Pair (Var "targetType") (Var "$r0")))))))))
-  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals _root_.Perennial.internal.abi.Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Type'.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Type'.ty))) (Var "typ"))) (Val #())) (Val #(W8 22))))) (Val #true) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.reflectlite.Value.ty) go!"IsNil"))) (Var "val")) (Val #())))
+  (If (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals _root_.Perennial.internal.abi.Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Type'.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Type'.ty))) (Var "typ"))) (Val #())) (Val #(W8 22))))) (Val #true) (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"IsNil"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Value.ty))) (Var "val"))) (Val #())))
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"errors: target must be a non-nil pointer")))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
@@ -598,7 +598,7 @@ noncomputable def «as».impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Let "$a0" (Let "$a0" (App (Val (GoInstruction (Convert go.error go.any))) (App (Val (GoInstruction (GoLoad go.error))) (Var "err")))
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectlite.ValueOf []))) (Val #())) (Var "$a0")))
-  (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"Set"))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.reflectlite.Value.ty) go!"Elem"))) (Var "targetVal")) (Val #()))) (Var "$a0")))))
+  (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"Set"))) (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Value.ty))) (Var "targetVal"))) (Val #()))) (Var "$a0")))))
   (App (Val doExecute)
   (Val #()))))))
   (Lam BAnon

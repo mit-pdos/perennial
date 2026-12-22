@@ -723,6 +723,46 @@ func (suite *GoTestSuite) TestMethodSetRenamedParams() {
 	suite.Equal(true, testMethodSetRenamedParams())
 }
 
+func (suite *GoTestSuite) TestMethodValueVar() {
+	suite.Equal(true, testMethodValueVar())
+}
+
+func (suite *GoTestSuite) TestMethodValuePtr() {
+	suite.Equal(true, testMethodValuePtr())
+}
+
+func (suite *GoTestSuite) TestMethodValuePtrMethod() {
+	suite.Equal(true, testMethodValuePtrMethod())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbedded() {
+	suite.Equal(true, testMethodValueEmbedded())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedPtr() {
+	suite.Equal(true, testMethodValueEmbeddedPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedInterface() {
+	suite.Equal(true, testMethodValueEmbeddedInterface())
+}
+
+func (suite *GoTestSuite) TestMethodValueEmbeddedNested() {
+	suite.Equal(true, testMethodValueEmbeddedNested())
+}
+
+func (suite *GoTestSuite) TestMethodValueInterfacePtr() {
+	suite.Equal(true, testMethodValueInterfacePtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueNotAddressable() {
+	suite.Equal(true, testMethodValueNotAddressable())
+}
+
+func (suite *GoTestSuite) TestMethodValueDefer() {
+	suite.Equal(true, testMethodValueDefer())
+}
+
 func (suite *GoTestSuite) TestAssignTwo() {
 	suite.Equal(true, testAssignTwo())
 }

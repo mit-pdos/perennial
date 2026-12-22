@@ -3772,7 +3772,7 @@ noncomputable def testGenericBlankParams.impl [GooseExts] [GoGlobalContext] : va
   (Let "f" (App (Val (GoInstruction (GoAlloc (blankParamField.ty go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankParamField.ty go.bool)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (blankPair.ty go.uint64 go.bool)) go!"first"))) (Var "p")) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (blankPair.ty go.uint64 go.bool) go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty go.uint64 go.bool)))) (Var "p"))) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -4368,7 +4368,7 @@ noncomputable def testGenericRenamedParams.impl [GooseExts] [GoGlobalContext] : 
   (Let "r" (App (Val (GoInstruction (GoAlloc (renamedParams.ty go.uint64 go.bool go.uint32)))) (App (Val (GoInstruction (GoZeroVal (renamedParams.ty go.uint64 go.bool go.uint32)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (renamedParams.ty go.uint64 go.bool go.uint32)) go!"getV"))) (Var "r")) (Val #())) (Val #(W64 3)))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"t"))) (Var "r"))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"i"))) (Var "r"))) (Val #(W32 6)))) (Val #false))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (renamedParams.ty go.uint64 go.bool go.uint32) go!"getV"))) (App (Val (GoInstruction (GoLoad (renamedParams.ty go.uint64 go.bool go.uint32)))) (Var "r"))) (Val #())) (Val #(W64 3)))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"t"))) (Var "r"))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"i"))) (Var "r"))) (Val #(W32 6)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -6849,7 +6849,7 @@ noncomputable def testForLoopWait.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
   (Let "$a0" (Val #(W64 3))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType LoopStruct.ty) go!"forLoopWait"))) (Var "ls")) (Var "$a0")))))))
+  (App (App (Val (GoInstruction (MethodResolve LoopStruct.ty go!"forLoopWait"))) (App (Val (GoInstruction (GoLoad LoopStruct.ty))) (Var "ls"))) (Var "$a0")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore LoopStruct.ty))) (Pair (Var "ls") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))

@@ -4,6 +4,7 @@ module
 public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
 public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk1
 public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk2
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk3
 
 @[expose] public section
 
@@ -1138,6 +1139,159 @@ attribute [instance] msRenamed.TypeAssumptions.type_repr
   msRenamed.TypeAssumptions.ptr_Get_unfold
   msRenamed.TypeAssumptions.ptr_Set_unfold
 
+class savedReceiver.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying savedReceiver.underlying savedReceiver
+  underlying : go.UnderlyingDirectedEq savedReceiver.ty savedReceiver.underlying
+  get_x : ∀ (x : savedReceiver), go.IsGoStepPureDetTagged under (StructFieldGet savedReceiver.underlying go!"x") #x (Val #(x.x'))
+  set_x : ∀ (x : savedReceiver) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet savedReceiver.underlying go!"x") (PairV #x #y) (Val #(({ x with x' := y } : savedReceiver)))
+  method_set : go.MethodSetIs savedReceiver.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedReceiver.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  get_unfold : MethodUnfold savedReceiver.ty go!"get" savedReceiver.get.impl
+  put_unfold : MethodUnfold savedReceiver.ty go!"put" savedReceiver.put.impl
+  ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "$r"))))
+  ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"ptrGet" savedReceiver.ptrGet.impl
+  ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"put"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "$r"))))
+
+attribute [instance] savedReceiver.TypeAssumptions.type_repr
+  savedReceiver.TypeAssumptions.underlying
+  savedReceiver.TypeAssumptions.get_x
+  savedReceiver.TypeAssumptions.set_x
+  savedReceiver.TypeAssumptions.method_set
+  savedReceiver.TypeAssumptions.ptr_method_set
+  savedReceiver.TypeAssumptions.get_unfold
+  savedReceiver.TypeAssumptions.put_unfold
+  savedReceiver.TypeAssumptions.ptr_get_unfold
+  savedReceiver.TypeAssumptions.ptr_ptrGet_unfold
+  savedReceiver.TypeAssumptions.ptr_put_unfold
+
+class savedGetter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq savedGetter.ty savedGetter.underlying
+  method_set : go.MethodSetIs savedGetter.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedGetter.ty) []
+
+attribute [instance] savedGetter.TypeAssumptions.underlying
+  savedGetter.TypeAssumptions.method_set
+  savedGetter.TypeAssumptions.ptr_method_set
+
+class savedEmbed.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying savedEmbed.underlying savedEmbed
+  underlying : go.UnderlyingDirectedEq savedEmbed.ty savedEmbed.underlying
+  get_savedReceiver : ∀ (x : savedEmbed), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbed.underlying go!"savedReceiver") #x (Val #(x.savedReceiver'))
+  set_savedReceiver : ∀ (x : savedEmbed) (y : savedReceiver), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbed.underlying go!"savedReceiver") (PairV #x #y) (Val #(({ x with savedReceiver' := y } : savedEmbed)))
+  method_set : go.MethodSetIs savedEmbed.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbed.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  get_unfold : MethodUnfold savedEmbed.ty go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  put_unfold : MethodUnfold savedEmbed.ty go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"ptrGet" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+
+attribute [instance] savedEmbed.TypeAssumptions.type_repr
+  savedEmbed.TypeAssumptions.underlying
+  savedEmbed.TypeAssumptions.get_savedReceiver
+  savedEmbed.TypeAssumptions.set_savedReceiver
+  savedEmbed.TypeAssumptions.method_set
+  savedEmbed.TypeAssumptions.ptr_method_set
+  savedEmbed.TypeAssumptions.get_unfold
+  savedEmbed.TypeAssumptions.put_unfold
+  savedEmbed.TypeAssumptions.ptr_get_unfold
+  savedEmbed.TypeAssumptions.ptr_ptrGet_unfold
+  savedEmbed.TypeAssumptions.ptr_put_unfold
+
+class savedEmbedPtr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying savedEmbedPtr.underlying savedEmbedPtr
+  underlying : go.UnderlyingDirectedEq savedEmbedPtr.ty savedEmbedPtr.underlying
+  get_savedReceiver : ∀ (x : savedEmbedPtr), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbedPtr.underlying go!"savedReceiver") #x (Val #(x.savedReceiver'))
+  set_savedReceiver : ∀ (x : savedEmbedPtr) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbedPtr.underlying go!"savedReceiver") (PairV #x #y) (Val #(({ x with savedReceiver' := y } : savedEmbedPtr)))
+  method_set : go.MethodSetIs savedEmbedPtr.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedPtr.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  get_unfold : MethodUnfold savedEmbedPtr.ty go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
+  ptrGet_unfold : MethodUnfold savedEmbedPtr.ty go!"ptrGet" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
+  put_unfold : MethodUnfold savedEmbedPtr.ty go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
+  ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
+  ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"ptrGet" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
+  ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
+
+attribute [instance] savedEmbedPtr.TypeAssumptions.type_repr
+  savedEmbedPtr.TypeAssumptions.underlying
+  savedEmbedPtr.TypeAssumptions.get_savedReceiver
+  savedEmbedPtr.TypeAssumptions.set_savedReceiver
+  savedEmbedPtr.TypeAssumptions.method_set
+  savedEmbedPtr.TypeAssumptions.ptr_method_set
+  savedEmbedPtr.TypeAssumptions.get_unfold
+  savedEmbedPtr.TypeAssumptions.ptrGet_unfold
+  savedEmbedPtr.TypeAssumptions.put_unfold
+  savedEmbedPtr.TypeAssumptions.ptr_get_unfold
+  savedEmbedPtr.TypeAssumptions.ptr_ptrGet_unfold
+  savedEmbedPtr.TypeAssumptions.ptr_put_unfold
+
+class savedEmbedInterface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying savedEmbedInterface.underlying savedEmbedInterface
+  underlying : go.UnderlyingDirectedEq savedEmbedInterface.ty savedEmbedInterface.underlying
+  get_savedGetter : ∀ (x : savedEmbedInterface), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbedInterface.underlying go!"savedGetter") #x (Val #(x.savedGetter'))
+  set_savedGetter : ∀ (x : savedEmbedInterface) (y : savedGetter), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbedInterface.underlying go!"savedGetter") (PairV #x #y) (Val #(({ x with savedGetter' := y } : savedEmbedInterface)))
+  method_set : go.MethodSetIs savedEmbedInterface.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedInterface.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64])))]
+  get_unfold : MethodUnfold savedEmbedInterface.ty go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedGetter.ty go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbedInterface.ty go!"savedGetter"))) (Var "$r"))))
+  ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbedInterface.ty) go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedGetter.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedGetter.ty))) (App (Val (GoInstruction (StructFieldRef savedEmbedInterface.ty go!"savedGetter"))) (Var "$r")))))
+
+attribute [instance] savedEmbedInterface.TypeAssumptions.type_repr
+  savedEmbedInterface.TypeAssumptions.underlying
+  savedEmbedInterface.TypeAssumptions.get_savedGetter
+  savedEmbedInterface.TypeAssumptions.set_savedGetter
+  savedEmbedInterface.TypeAssumptions.method_set
+  savedEmbedInterface.TypeAssumptions.ptr_method_set
+  savedEmbedInterface.TypeAssumptions.get_unfold
+  savedEmbedInterface.TypeAssumptions.ptr_get_unfold
+
+class savedEmbedNested.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying savedEmbedNested.underlying savedEmbedNested
+  underlying : go.UnderlyingDirectedEq savedEmbedNested.ty savedEmbedNested.underlying
+  get_savedEmbedPtr : ∀ (x : savedEmbedNested), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbedNested.underlying go!"savedEmbedPtr") #x (Val #(x.savedEmbedPtr'))
+  set_savedEmbedPtr : ∀ (x : savedEmbedNested) (y : savedEmbedPtr), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbedNested.underlying go!"savedEmbedPtr") (PairV #x #y) (Val #(({ x with savedEmbedPtr' := y } : savedEmbedNested)))
+  method_set : go.MethodSetIs savedEmbedNested.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedNested.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  get_unfold : MethodUnfold savedEmbedNested.ty go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  ptrGet_unfold : MethodUnfold savedEmbedNested.ty go!"ptrGet" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"ptrGet"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  put_unfold : MethodUnfold savedEmbedNested.ty go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"get" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"get"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"ptrGet" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"put" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"put"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+
+attribute [instance] savedEmbedNested.TypeAssumptions.type_repr
+  savedEmbedNested.TypeAssumptions.underlying
+  savedEmbedNested.TypeAssumptions.get_savedEmbedPtr
+  savedEmbedNested.TypeAssumptions.set_savedEmbedPtr
+  savedEmbedNested.TypeAssumptions.method_set
+  savedEmbedNested.TypeAssumptions.ptr_method_set
+  savedEmbedNested.TypeAssumptions.get_unfold
+  savedEmbedNested.TypeAssumptions.ptrGet_unfold
+  savedEmbedNested.TypeAssumptions.put_unfold
+  savedEmbedNested.TypeAssumptions.ptr_get_unfold
+  savedEmbedNested.TypeAssumptions.ptr_ptrGet_unfold
+  savedEmbedNested.TypeAssumptions.ptr_put_unfold
+
 class rangeStr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq rangeStr.ty rangeStr.underlying
   method_set : go.MethodSetIs rangeStr.ty []
@@ -1604,6 +1758,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   msEmbedGenericPtr_instance : msEmbedGenericPtr.TypeAssumptions
   msHidden_instance : msHidden.TypeAssumptions
   msRenamed_instance : msRenamed.TypeAssumptions
+  savedReceiver_instance : savedReceiver.TypeAssumptions
+  savedGetter_instance : savedGetter.TypeAssumptions
+  savedEmbed_instance : savedEmbed.TypeAssumptions
+  savedEmbedPtr_instance : savedEmbedPtr.TypeAssumptions
+  savedEmbedInterface_instance : savedEmbedInterface.TypeAssumptions
+  savedEmbedNested_instance : savedEmbedNested.TypeAssumptions
   rangeStr_instance : rangeStr.TypeAssumptions
   catcher_instance : catcher.TypeAssumptions
   BoolTest_instance : BoolTest.TypeAssumptions
@@ -1876,6 +2036,18 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testMethodSetTypeSwitch_unfold : FuncUnfold testMethodSetTypeSwitch [] testMethodSetTypeSwitch.impl
   testMethodSetAssertPanics_unfold : FuncUnfold testMethodSetAssertPanics [] testMethodSetAssertPanics.impl
   testMethodSetRenamedParams_unfold : FuncUnfold testMethodSetRenamedParams [] testMethodSetRenamedParams.impl
+  testMethodValueVar_unfold : FuncUnfold testMethodValueVar [] testMethodValueVar.impl
+  testMethodValuePtr_unfold : FuncUnfold testMethodValuePtr [] testMethodValuePtr.impl
+  testMethodValuePtrMethod_unfold : FuncUnfold testMethodValuePtrMethod [] testMethodValuePtrMethod.impl
+  testMethodValueEmbedded_unfold : FuncUnfold testMethodValueEmbedded [] testMethodValueEmbedded.impl
+  testMethodValueEmbeddedPtr_unfold : FuncUnfold testMethodValueEmbeddedPtr [] testMethodValueEmbeddedPtr.impl
+  testMethodValueEmbeddedInterface_unfold : FuncUnfold testMethodValueEmbeddedInterface [] testMethodValueEmbeddedInterface.impl
+  testMethodValueEmbeddedNested_unfold : FuncUnfold testMethodValueEmbeddedNested [] testMethodValueEmbeddedNested.impl
+  testMethodValueInterfacePtr_unfold : FuncUnfold testMethodValueInterfacePtr [] testMethodValueInterfacePtr.impl
+  savedEmbedPtrOf_unfold : FuncUnfold savedEmbedPtrOf [] savedEmbedPtrOf.impl
+  testMethodValueNotAddressable_unfold : FuncUnfold testMethodValueNotAddressable [] testMethodValueNotAddressable.impl
+  deferPut_unfold : FuncUnfold deferPut [] deferPut.impl
+  testMethodValueDefer_unfold : FuncUnfold testMethodValueDefer [] testMethodValueDefer.impl
   multReturnTwo_unfold : FuncUnfold multReturnTwo [] multReturnTwo.impl
   testAssignTwo_unfold : FuncUnfold testAssignTwo [] testAssignTwo.impl
   multReturnThree_unfold : FuncUnfold multReturnThree [] multReturnThree.impl
@@ -2131,6 +2303,12 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.msEmbedGenericPtr_instance
   Assumptions.msHidden_instance
   Assumptions.msRenamed_instance
+  Assumptions.savedReceiver_instance
+  Assumptions.savedGetter_instance
+  Assumptions.savedEmbed_instance
+  Assumptions.savedEmbedPtr_instance
+  Assumptions.savedEmbedInterface_instance
+  Assumptions.savedEmbedNested_instance
   Assumptions.rangeStr_instance
   Assumptions.catcher_instance
   Assumptions.BoolTest_instance
@@ -2403,6 +2581,18 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testMethodSetTypeSwitch_unfold
   Assumptions.testMethodSetAssertPanics_unfold
   Assumptions.testMethodSetRenamedParams_unfold
+  Assumptions.testMethodValueVar_unfold
+  Assumptions.testMethodValuePtr_unfold
+  Assumptions.testMethodValuePtrMethod_unfold
+  Assumptions.testMethodValueEmbedded_unfold
+  Assumptions.testMethodValueEmbeddedPtr_unfold
+  Assumptions.testMethodValueEmbeddedInterface_unfold
+  Assumptions.testMethodValueEmbeddedNested_unfold
+  Assumptions.testMethodValueInterfacePtr_unfold
+  Assumptions.savedEmbedPtrOf_unfold
+  Assumptions.testMethodValueNotAddressable_unfold
+  Assumptions.deferPut_unfold
+  Assumptions.testMethodValueDefer_unfold
   Assumptions.multReturnTwo_unfold
   Assumptions.testAssignTwo_unfold
   Assumptions.multReturnThree_unfold
@@ -2957,6 +3147,36 @@ noncomputable def msRenamed.ty [GooseExts] [GoGlobalContext] («A#tp» : go.GoTy
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msRenamed" [«A#tp», «B#tp»])
 
 attribute [irreducible] msRenamed.ty
+
+noncomputable def savedReceiver.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedReceiver" [])
+
+attribute [irreducible] savedReceiver.ty
+
+noncomputable def savedGetter.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedGetter" [])
+
+attribute [irreducible] savedGetter.ty
+
+noncomputable def savedEmbed.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbed" [])
+
+attribute [irreducible] savedEmbed.ty
+
+noncomputable def savedEmbedPtr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedPtr" [])
+
+attribute [irreducible] savedEmbedPtr.ty
+
+noncomputable def savedEmbedInterface.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedInterface" [])
+
+attribute [irreducible] savedEmbedInterface.ty
+
+noncomputable def savedEmbedNested.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedNested" [])
+
+attribute [irreducible] savedEmbedNested.ty
 
 noncomputable def rangeStr.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.rangeStr" [])
@@ -3971,6 +4191,42 @@ noncomputable def testMethodSetAssertPanics [GooseExts] [GoGlobalContext] : GoSt
 
 noncomputable def testMethodSetRenamedParams [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodSetRenamedParams"
+
+noncomputable def testMethodValueVar [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueVar"
+
+noncomputable def testMethodValuePtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValuePtr"
+
+noncomputable def testMethodValuePtrMethod [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValuePtrMethod"
+
+noncomputable def testMethodValueEmbedded [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbedded"
+
+noncomputable def testMethodValueEmbeddedPtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedPtr"
+
+noncomputable def testMethodValueEmbeddedInterface [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedInterface"
+
+noncomputable def testMethodValueEmbeddedNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueEmbeddedNested"
+
+noncomputable def testMethodValueInterfacePtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueInterfacePtr"
+
+noncomputable def savedEmbedPtrOf [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedPtrOf"
+
+noncomputable def testMethodValueNotAddressable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueNotAddressable"
+
+noncomputable def deferPut [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.deferPut"
+
+noncomputable def testMethodValueDefer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueDefer"
 
 noncomputable def multReturnTwo [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.multReturnTwo"
@@ -5566,6 +5822,111 @@ noncomputable instance equals_unfold_msRenamed [GooseExts] [GoGlobalContext] («
 
 @[reducible] noncomputable def msRenamed.underlying [GooseExts] [GoGlobalContext] («A#tp» : go.GoType) («B#tp» : go.GoType) : go.GoType :=
   (go.GoType.StructType (msRenamed.fields «A#tp» «B#tp»))
+
+structure savedReceiver [GooseExts] where
+  mk ::
+  x' : w64
+
+noncomputable instance savedReceiver.zero_val [GooseExts] : ZeroVal savedReceiver :=
+  ⟨savedReceiver.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedReceiver.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"x" go.uint64)]
+
+@[irreducible] noncomputable def savedReceiver.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedReceiver.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedReceiver [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedReceiver.fields savedReceiver.fieldsUnsealed :=
+  ⟨by unfold savedReceiver.fields; rfl⟩
+
+@[reducible] noncomputable def savedReceiver.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedReceiver.fields)
+
+abbrev savedGetter [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def savedGetter.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get" (go.signature.Signature [] false [go.uint64]))])
+
+structure savedEmbed [GooseExts] where
+  mk ::
+  savedReceiver' : savedReceiver
+
+noncomputable instance savedEmbed.zero_val [GooseExts] : ZeroVal savedEmbed :=
+  ⟨savedEmbed.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbed.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedReceiver" savedReceiver.ty)]
+
+@[irreducible] noncomputable def savedEmbed.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbed.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbed [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbed.fields savedEmbed.fieldsUnsealed :=
+  ⟨by unfold savedEmbed.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbed.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbed.fields)
+
+structure savedEmbedPtr [GooseExts] where
+  mk ::
+  savedReceiver' : Loc
+
+noncomputable instance savedEmbedPtr.zero_val [GooseExts] : ZeroVal savedEmbedPtr :=
+  ⟨savedEmbedPtr.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedPtr.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedReceiver" (go.GoType.PointerType savedReceiver.ty))]
+
+@[irreducible] noncomputable def savedEmbedPtr.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedPtr.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedPtr [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedPtr.fields savedEmbedPtr.fieldsUnsealed :=
+  ⟨by unfold savedEmbedPtr.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedPtr.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedPtr.fields)
+
+structure savedEmbedInterface [GooseExts] where
+  mk ::
+  savedGetter' : savedGetter
+
+noncomputable instance savedEmbedInterface.zero_val [GooseExts] : ZeroVal savedEmbedInterface :=
+  ⟨savedEmbedInterface.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedInterface.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedGetter" savedGetter.ty)]
+
+@[irreducible] noncomputable def savedEmbedInterface.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedInterface.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedInterface [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedInterface.fields savedEmbedInterface.fieldsUnsealed :=
+  ⟨by unfold savedEmbedInterface.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedInterface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedInterface.fields)
+
+structure savedEmbedNested [GooseExts] where
+  mk ::
+  savedEmbedPtr' : savedEmbedPtr
+
+noncomputable instance savedEmbedNested.zero_val [GooseExts] : ZeroVal savedEmbedNested :=
+  ⟨savedEmbedNested.mk zeroValDef⟩
+
+@[reducible] noncomputable def savedEmbedNested.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.EmbeddedField go!"savedEmbedPtr" savedEmbedPtr.ty)]
+
+@[irreducible] noncomputable def savedEmbedNested.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  savedEmbedNested.fieldsUnsealed
+
+noncomputable instance equals_unfold_savedEmbedNested [GooseExts] [GoGlobalContext] :
+    EqualsUnfold savedEmbedNested.fields savedEmbedNested.fieldsUnsealed :=
+  ⟨by unfold savedEmbedNested.fields; rfl⟩
+
+@[reducible] noncomputable def savedEmbedNested.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType savedEmbedNested.fields)
 
 abbrev rangeStr [GooseExts] : Type := GoString
 
@@ -9697,7 +10058,7 @@ noncomputable def testGenericBlankParams.impl [GooseExts] [GoGlobalContext] : va
   (Let "f" (App (Val (GoInstruction (GoAlloc (blankParamField.ty go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankParamField.ty go.bool)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (blankPair.ty go.uint64 go.bool)) go!"first"))) (Var "p")) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (blankPair.ty go.uint64 go.bool) go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty go.uint64 go.bool)))) (Var "p"))) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -10293,7 +10654,7 @@ noncomputable def testGenericRenamedParams.impl [GooseExts] [GoGlobalContext] : 
   (Let "r" (App (Val (GoInstruction (GoAlloc (renamedParams.ty go.uint64 go.bool go.uint32)))) (App (Val (GoInstruction (GoZeroVal (renamedParams.ty go.uint64 go.bool go.uint32)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType (renamedParams.ty go.uint64 go.bool go.uint32)) go!"getV"))) (Var "r")) (Val #())) (Val #(W64 3)))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"t"))) (Var "r"))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"i"))) (Var "r"))) (Val #(W32 6)))) (Val #false))
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (renamedParams.ty go.uint64 go.bool go.uint32) go!"getV"))) (App (Val (GoInstruction (GoLoad (renamedParams.ty go.uint64 go.bool go.uint32)))) (Var "r"))) (Val #())) (Val #(W64 3)))) (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"t"))) (Var "r"))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint32))) (Pair (App (Val (GoInstruction (GoLoad go.uint32))) (App (Val (GoInstruction (StructFieldRef (renamedParams.ty go.uint64 go.bool go.uint32) go!"i"))) (Var "r"))) (Val #(W32 6)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))
@@ -12774,7 +13135,7 @@ noncomputable def testForLoopWait.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
   (Let "$a0" (Val #(W64 3))
-  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType LoopStruct.ty) go!"forLoopWait"))) (Var "ls")) (Var "$a0")))))))
+  (App (App (Val (GoInstruction (MethodResolve LoopStruct.ty go!"forLoopWait"))) (App (Val (GoInstruction (GoLoad LoopStruct.ty))) (Var "ls"))) (Var "$a0")))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore LoopStruct.ty))) (Pair (Var "ls") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
@@ -14971,6 +15332,381 @@ noncomputable def testMethodSetRenamedParams.impl [GooseExts] [GoGlobalContext] 
   (Var "$r0")))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "i") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:5:24 -/
+noncomputable def savedReceiver.get.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Var "r"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (Var "r")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- go: method_values.go:7:24 -/
+noncomputable def savedReceiver.put.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam "p"
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Var "r"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint64)))) (Var "p"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (Var "r")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "p")) (Var "$r0"))))))))
+  (Val #()))))
+
+/-- go: method_values.go:9:25 -/
+noncomputable def savedReceiver.ptrGet.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType savedReceiver.ty)))) (Var "r"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "r"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- go: method_values.go:21:6 -/
+noncomputable def testMethodValueVar.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "v" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (App (Val (GoInstruction (GoZeroVal savedReceiver.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "v")))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (Var "v")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedReceiver.ty))) (Pair (Var "v") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:28:6 -/
+noncomputable def testMethodValuePtr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType savedReceiver.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "p"))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType savedReceiver.ty)))) (Pair (Var "p") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:35:6 -/
+noncomputable def testMethodValuePtrMethod.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "v" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (App (Val (GoInstruction (GoZeroVal savedReceiver.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (Var "v"))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 2))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (Var "v")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedReceiver.ty))) (Pair (Var "v") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:42:6 -/
+noncomputable def testMethodValueEmbedded.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbed.ty))) (LiteralValue [(KeyedElement none (ElementExpression savedReceiver.ty (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc savedEmbed.ty))) (App (Val (GoInstruction (GoZeroVal savedEmbed.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "e"))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "e")))
+  (Let "g" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "g")) (Val #())) (Val #(W64 2)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "e"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "g") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbed.ty))) (Pair (Var "e") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:50:6 -/
+noncomputable def testMethodValueEmbeddedPtr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType savedReceiver.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "r"))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedPtr.ty))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType savedReceiver.ty) (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc savedEmbedPtr.ty))) (App (Val (GoInstruction (GoZeroVal savedEmbedPtr.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "e")))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "e"))))
+  (Let "g" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 3))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "g")) (Val #())) (Val #(W64 2)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "r"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType savedReceiver.ty)))) (Pair (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "e")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "g") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbedPtr.ty))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType savedReceiver.ty)))) (Pair (Var "r") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:60:6 -/
+noncomputable def testMethodValueEmbeddedInterface.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedInterface.ty))) (LiteralValue [(KeyedElement none (ElementExpression savedReceiver.ty (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc savedEmbedInterface.ty))) (App (Val (GoInstruction (GoZeroVal savedEmbedInterface.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedGetter.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedGetter.ty))) (App (Val (GoInstruction (StructFieldRef savedEmbedInterface.ty go!"savedGetter"))) (Var "e"))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert savedReceiver.ty savedGetter.ty))) (Let "$v0" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedGetter.ty))) (Pair (App (Val (GoInstruction (StructFieldRef savedEmbedInterface.ty go!"savedGetter"))) (Var "e")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbedInterface.ty))) (Pair (Var "e") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:67:6 -/
+noncomputable def testMethodValueEmbeddedNested.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Let "$v0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedPtr.ty))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType savedReceiver.ty) (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedNested.ty))) (LiteralValue [(KeyedElement none (ElementExpression savedEmbedPtr.ty (Var "$v0")))])))
+  (Let "e" (App (Val (GoInstruction (GoAlloc savedEmbedNested.ty))) (App (Val (GoInstruction (GoZeroVal savedEmbedNested.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "e")))))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedPtr.ty))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType savedReceiver.ty) (Var "$v0")))])))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbedPtr.ty))) (Pair (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "e")) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbedNested.ty))) (Pair (Var "e") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- The interface value is saved, not what the pointer in it points to.
+
+    go: method_values.go:75:6 -/
+noncomputable def testMethodValueInterfacePtr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType savedReceiver.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.PointerType savedReceiver.ty) savedGetter.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "p")))
+  (Let "i" (App (Val (GoInstruction (GoAlloc savedGetter.ty))) (App (Val (GoInstruction (GoZeroVal savedGetter.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (MethodResolve savedGetter.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedGetter.ty))) (Var "i")))
+  (Let "f" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (App (Val (GoInstruction (GoZeroVal (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Var "f")) (Val #())) (Val #(W64 2))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (Var "p"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64]))))) (Pair (Var "f") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedGetter.ty))) (Pair (Var "i") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType savedReceiver.ty)))) (Pair (Var "p") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:83:6 -/
+noncomputable def savedEmbedPtrOf.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc savedEmbedPtr.ty))) (App (Val (GoInstruction (GoZeroVal savedEmbedPtr.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "x"))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (App (Val (GoInstruction (CompositeLiteral savedEmbedPtr.ty))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.PointerType savedReceiver.ty) (Var "$v0")))])))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedEmbedPtr.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad savedEmbedPtr.ty))) (Var "$res0")))))
+
+/-- go: method_values.go:87:6 -/
+noncomputable def testMethodValueNotAddressable.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Let "$a0" (Val #(W64 1))
+  (App (App (Val (GoInstruction (FuncResolve savedEmbedPtrOf []))) (Val #())) (Var "$a0")))))) (Val #())) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Let "$a0" (Val #(W64 2))
+  (App (App (Val (GoInstruction (FuncResolve savedEmbedPtrOf []))) (Val #())) (Var "$a0"))))) (Val #())) (Val #(W64 2)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: method_values.go:91:6 -/
+noncomputable def deferPut.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "p"
+  (Seq (App (Val wrapDefer)
+  (Lam "$defer"
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint64)))) (Var "p"))
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral savedReceiver.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
+  (Let "v" (App (Val (GoInstruction (GoAlloc savedReceiver.ty))) (App (Val (GoInstruction (GoZeroVal savedReceiver.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 2))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef savedReceiver.ty go!"x"))) (Var "v")) (Var "$r0")))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "p"))
+  (Let "$f" (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"put"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "v")))
+  (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
+  (Lam BAnon
+  (Seq (App (Var "$f") (Var "$a0"))
+  (App (Var "$oldf") (Val #())))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore savedReceiver.ty))) (Pair (Var "v") (Var "$r0"))))))))))
+  (Val #())))
+
+/-- go: method_values.go:97:6 -/
+noncomputable def testMethodValueDefer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "out" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "out")) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Var "out")
+  (App (App (Val (GoInstruction (FuncResolve deferPut []))) (Val #())) (Var "$a0")))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: multiple_assign.go:3:6 -/
@@ -19362,7 +20098,7 @@ noncomputable def testStructUpdates.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef TwoInts.ty go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType TwoInts.ty)))) (Var "b3")))) (Val #(W64 1)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (StructFieldGet TwoInts.ty go!"x"))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType S.ty) go!"readBVal"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType S.ty)))) (Var "ns"))) (Val #()))) (Val #(W64 4)))) (Val #false))
+  (Let "$r0" (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (StructFieldGet TwoInts.ty go!"x"))) (App (App (Val (GoInstruction (MethodResolve S.ty go!"readBVal"))) (App (Val (GoInstruction (GoLoad S.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType S.ty)))) (Var "ns")))) (Val #()))) (Val #(W64 4)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -20683,6 +21419,30 @@ noncomputable def testAddressOfLocal.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk3
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: vars.go:16:6 -/
 noncomputable def testAnonymousAssign.impl [GooseExts] [GoGlobalContext] : val :=

@@ -69,7 +69,7 @@ noncomputable def W.Get.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "w" (App (Val (GoInstruction (GoAlloc W.ty))) (Var "w"))
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType W.ty) go!"get"))) (Var "w")) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve counter.ty go!"get"))) (App (Val (GoInstruction (GoLoad counter.ty))) (App (Val (GoInstruction (StructFieldRef W.ty go!"counter"))) (Var "w")))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
   (Val #()))))

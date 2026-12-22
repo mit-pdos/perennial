@@ -112,6 +112,16 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetValueReceiver
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetVariadic
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbedded
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedInterface
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedPtr
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueInterfacePtr
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueNotAddressable
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtr
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtrMethod
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueVar
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMinGeneric
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMinMaxNamed
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMinUint64
@@ -513,6 +523,36 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testM
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodSetWrongSignature : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueDefer : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueEmbedded : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbedded.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbedded.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueEmbeddedInterface : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedInterface.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedInterface.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueEmbeddedNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedNested.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedNested.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueEmbeddedPtr : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedPtr.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedPtr.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueInterfacePtr : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueInterfacePtr.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueInterfacePtr.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueNotAddressable : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueNotAddressable.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueNotAddressable.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValuePtr : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtr.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtr.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValuePtrMethod : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtrMethod.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValuePtrMethod.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueVar : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueVar.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueVar.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMinGeneric : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMinGeneric.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMinGeneric.wp_proof

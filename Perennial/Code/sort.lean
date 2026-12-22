@@ -490,7 +490,7 @@ noncomputable def SliceIsSorted.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectlite.ValueOf []))) (Val #())) (Var "$a0")))
   (Let "rv" (App (Val (GoInstruction (GoAlloc _root_.Perennial.internal.reflectlite.Value.ty))) (App (Val (GoInstruction (GoZeroVal _root_.Perennial.internal.reflectlite.Value.ty))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType _root_.Perennial.internal.reflectlite.Value.ty) go!"Len"))) (Var "rv")) (Val #()))
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve _root_.Perennial.internal.reflectlite.Value.ty go!"Len"))) (App (Val (GoInstruction (GoLoad _root_.Perennial.internal.reflectlite.Value.ty))) (Var "rv"))) (Val #()))
   (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon

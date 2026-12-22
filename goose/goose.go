@@ -730,27 +730,40 @@ func (ctx *Ctx) selectorExpr(e *ast.SelectorExpr) glang.Expr {
 }
 
 // methodVal translates the method value e (of the selection selection) as the
-// method named name of e.X's type.
+// method named name of its receiver: e.X after the implicit selections of
+// embedded fields, or its address if the method has a pointer receiver, or what
+// it points to if it is a pointer and the method has a value receiver.
 func (ctx *Ctx) methodVal(e *ast.SelectorExpr, selection *types.Selection, name string) glang.Expr {
-	// 2*2 cases: receiver type could be (T) or (*T), and e.X type
-	// (including embedded fields) could be (T) or (*T).
+	index, curType := selection.Index(), selection.Recv()
+	index = index[:len(index)-1]
 
-	f := selection.Obj().(*types.Func)
-	receiverType := types.Unalias(ctx.typeOf(e.X))
-	receiver := ctx.expr(e.X)
-	methodExpr := glang.StringLiteral{Value: name}
+	var receiver glang.Expr
+	isAddr := ctx.info.Types[e.X].Addressable()
+	if isAddr {
+		receiver = ctx.exprAddr(e.X)
+	} else {
+		receiver = ctx.expr(e.X)
+		ctx.fieldSelection(e.X, &index, &curType, &receiver)
+		isAddr = len(index) > 0
+	}
+	ctx.fieldAddrSelection(e.X, index, &curType, &receiver)
 
-	// If x is addressable and &x's method set contains m, x.m() is shorthand for (&x).m().
-	if ctx.info.Types[e.X].Addressable() {
-		ptrType := types.NewPointer(receiverType)
-		if obj, _, _ := types.LookupFieldOrMethod(ptrType, false, f.Pkg(), f.Name()); obj != nil {
-			receiverType = ptrType
-			receiver = ctx.exprAddr(e.X)
+	ptrType, isPtr := types.Unalias(curType).(*types.Pointer)
+	_, ptrMethod := types.Unalias(selection.Obj().(*types.Func).Signature().Recv().Type()).(*types.Pointer)
+	if isAddr {
+		if ptrMethod && !isPtr {
+			curType = types.NewPointer(curType)
+		} else {
+			receiver = glang.DerefExpr{X: receiver, Ty: ctx.glangType(e.X, curType)}
 		}
 	}
-	typeExpr := ctx.glangType(e.X, receiverType)
+	if isPtr && !ptrMethod {
+		curType = ptrType.Elem()
+		receiver = glang.DerefExpr{X: receiver, Ty: ctx.glangType(e.X, curType)}
+	}
 
-	return glang.NewCallExpr(glang.VerbatimExpr("MethodResolve"), typeExpr, methodExpr, receiver)
+	return glang.NewCallExpr(glang.VerbatimExpr("MethodResolve"), ctx.glangType(e.X, curType),
+		glang.StringLiteral{Value: name}, receiver)
 }
 
 type compositeBinding struct {
