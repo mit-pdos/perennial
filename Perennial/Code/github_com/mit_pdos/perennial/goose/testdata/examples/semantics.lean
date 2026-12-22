@@ -2046,6 +2046,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testMethodValueInterfacePtr_unfold : FuncUnfold testMethodValueInterfacePtr [] testMethodValueInterfacePtr.impl
   savedEmbedPtrOf_unfold : FuncUnfold savedEmbedPtrOf [] savedEmbedPtrOf.impl
   testMethodValueNotAddressable_unfold : FuncUnfold testMethodValueNotAddressable [] testMethodValueNotAddressable.impl
+  savedEmbedAliasOf_unfold : FuncUnfold savedEmbedAliasOf [] savedEmbedAliasOf.impl
+  testMethodValueAlias_unfold : FuncUnfold testMethodValueAlias [] testMethodValueAlias.impl
   deferPut_unfold : FuncUnfold deferPut [] deferPut.impl
   testMethodValueDefer_unfold : FuncUnfold testMethodValueDefer [] testMethodValueDefer.impl
   multReturnTwo_unfold : FuncUnfold multReturnTwo [] multReturnTwo.impl
@@ -2591,6 +2593,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testMethodValueInterfacePtr_unfold
   Assumptions.savedEmbedPtrOf_unfold
   Assumptions.testMethodValueNotAddressable_unfold
+  Assumptions.savedEmbedAliasOf_unfold
+  Assumptions.testMethodValueAlias_unfold
   Assumptions.deferPut_unfold
   Assumptions.testMethodValueDefer_unfold
   Assumptions.multReturnTwo_unfold

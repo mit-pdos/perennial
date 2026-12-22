@@ -80,12 +80,28 @@ func testMethodValueInterfacePtr() bool {
 	return f() == 2
 }
 
-func savedEmbedPtrOf(x uint64) savedEmbedPtr {
-	return savedEmbedPtr{&savedReceiver{x: x}}
+func savedEmbedPtrOf(r *savedReceiver) savedEmbedPtr {
+	return savedEmbedPtr{r}
 }
 
 func testMethodValueNotAddressable() bool {
-	return savedEmbedPtrOf(1).get() == 1 && savedEmbedPtrOf(2).ptrGet() == 2
+	r := &savedReceiver{x: 1}
+	f := savedEmbedPtrOf(r).get
+	g := savedEmbedPtrOf(r).ptrGet
+	r.x = 2
+	return f() == 1 && g() == 2
+}
+
+type savedEmbedAlias = *savedEmbed
+
+func savedEmbedAliasOf(e *savedEmbed) savedEmbedAlias { return e }
+
+func testMethodValueAlias() bool {
+	e := &savedEmbed{savedReceiver{x: 1}}
+	f := savedEmbedAliasOf(e).get
+	g := savedEmbedAliasOf(e).ptrGet
+	e.x = 2
+	return f() == 1 && g() == 2 && savedEmbedAliasOf(e).x == 2
 }
 
 func deferPut(p *uint64) {

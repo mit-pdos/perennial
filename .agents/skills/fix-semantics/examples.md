@@ -2089,8 +2089,9 @@ g() // Go: 1; the model: 2, although ptrGet has a pointer receiver
 after the implicit selections of embedded fields (with the helpers field selectors use), then its address
 for a pointer receiver, or the value it points to for a value receiver. Calls, method values, `defer` and
 `go` share it. The wrappers remain, for the method sets that interfaces use. Cost: one goose function
-rewritten, 0 semantics rules, 0 negative tests, 10 semantics tests; regenerated translations; proofs lose
-the steps that unfolded the wrappers.
+rewritten, 0 semantics rules, 0 negative tests, 11 semantics tests; regenerated translations; proofs lose
+the steps that unfolded the wrappers. A method value with a value receiver of a nil pointer, which the
+wrapper accepted until it was called, is now stuck where Go panics: when it is made.
 
 **Not taken.**
 * Load the receiver only when the method has a value receiver (the issue's suggestion): misses a pointer

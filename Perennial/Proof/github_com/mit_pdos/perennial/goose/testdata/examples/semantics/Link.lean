@@ -112,6 +112,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetValueReceiver
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetVariadic
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueAlias
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbedded
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueEmbeddedInterface
@@ -523,6 +524,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testM
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodSetWrongSignature : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodSetWrongSignature.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueAlias : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueAlias.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueAlias.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMethodValueDefer : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMethodValueDefer.wp_proof

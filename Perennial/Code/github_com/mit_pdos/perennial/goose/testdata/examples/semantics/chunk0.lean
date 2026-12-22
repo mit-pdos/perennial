@@ -650,6 +650,9 @@ noncomputable instance «equals_unfold_struct#568e4f73» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def MultipleArgsType.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.FunctionType (go.signature.Signature [go.uint64, go.bool] false [go.uint64]))
 
+@[reducible] noncomputable def savedEmbedAlias.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.PointerType savedEmbed.ty)
+
 @[reducible] noncomputable def TwoIntsAlias.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   TwoInts.ty
 
@@ -1432,6 +1435,12 @@ noncomputable def savedEmbedPtrOf [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testMethodValueNotAddressable [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueNotAddressable"
+
+noncomputable def savedEmbedAliasOf [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.savedEmbedAliasOf"
+
+noncomputable def testMethodValueAlias [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueAlias"
 
 noncomputable def deferPut [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.deferPut"

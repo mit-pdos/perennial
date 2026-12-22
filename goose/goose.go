@@ -643,7 +643,7 @@ func (ctx *Ctx) fieldSelection(n locatable, index *[]int, curType *types.Type, e
 
 		if info.throughPointer {
 			// XXX: this is to feed into fieldAddrSelection (see comment above this func).
-			*curType = (*curType).(*types.Pointer).Elem()
+			*curType = (*curType).Underlying().(*types.Pointer).Elem()
 			return
 		}
 		v := info.structType.Field(i)
