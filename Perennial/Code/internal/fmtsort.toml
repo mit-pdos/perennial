@@ -1,6 +1,9 @@
-# internal/fmtsort: types only (`SortedMap`, `KeyValue`) and names-only `Sort`, for `fmt`'s
-# `pp.printValue` (which calls `fmtsort.Sort` on map values; `compare` uses the `real`/`imag`
-# built-ins and `Sort` uses unmodelled `reflect.Value.MapRange`).
-translate = ["!*"]
-imports = ["!*", "reflect"]
+# fmt.pp.printValue calls Sort. Reflection cannot yet read a map's length
+# or iterate its entries, so the model stops before those operations.
+translate = ["Sort"]
+imports = ["!*", "reflect", "internal/gomodel"]
 translate_types = true
+
+[model]
+dir = "goose/model/overlay/internal/fmtsort"
+replaces = ["Sort"]

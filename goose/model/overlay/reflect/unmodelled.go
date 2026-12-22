@@ -377,11 +377,6 @@ func ArrayOf(length int, elem Type) Type {
 
 // value.go
 
-func (v Value) Bytes() []byte {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) Call(in []Value) []Value {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -397,16 +392,6 @@ func (v Value) Close() {
 }
 
 func (v Value) CanComplex() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Complex() complex128 {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Field(i int) Value {
 	gomodel.Stuck()
 	panic("unreachable")
 }
@@ -432,11 +417,6 @@ func (v Value) FieldByNameFunc(match func(string) bool) Value {
 }
 
 func (v Value) CanFloat() bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) Float() float64 {
 	gomodel.Stuck()
 	panic("unreachable")
 }
@@ -471,11 +451,6 @@ func (v Value) NumMethod() int {
 }
 
 func (v Value) MethodByName(name string) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) NumField() int {
 	gomodel.Stuck()
 	panic("unreachable")
 }

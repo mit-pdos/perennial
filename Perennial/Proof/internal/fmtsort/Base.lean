@@ -1,5 +1,5 @@
 /-
-Package initialization of `internal/fmtsort` (types only, for `fmt.pp.printValue`): its `isPkgInit`.
+Package initialization of `internal/fmtsort`: its `isPkgInit`.
 -/
 module
 

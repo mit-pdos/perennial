@@ -122,8 +122,9 @@
 # internal/reflectlite (errors imports it) and reflect (encoding/json, imported
 # by the syscall and os tests), whose reflection primitives
 # (internal/reflectcore) have placeholder Go bodies that panic or block: the
-# script drops both from the overlay, so the tests run over the real packages
-# (the models' evidence is goose/model/reflect/harness).
+# script runs these tests with real reflection and its internal/fmtsort
+# client. The latter stops at the model's missing map operations. All three
+# models have differential tests in goose/model/reflect/harness.
 #
 # usage: etc/model-tests.sh
 set -euo pipefail
@@ -133,7 +134,8 @@ trap 'rm -rf "$OUT"' EXIT
 cd "$ROOT/goose"
 go build -o "$OUT/goose" ./cmd/goose
 drop_reflect() {
-  python3 - "$1" "$(go env GOROOT)/src/internal/reflectlite/" "$(go env GOROOT)/src/reflect/" <<'PY'
+  python3 - "$1" "$(go env GOROOT)/src/internal/reflectlite/" "$(go env GOROOT)/src/reflect/" \
+    "$(go env GOROOT)/src/internal/fmtsort/" <<'PY'
 import json, sys
 path, drops = sys.argv[1], tuple(sys.argv[2:])
 with open(path) as f:

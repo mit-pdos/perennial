@@ -7,6 +7,8 @@
 #   reflectlitemodel/       the reflectlite model (overlay internal/reflectlite/*.go) likewise, and
 #                           its import of internal/abi rewritten to the harness's abi (Kind);
 #   errorsmodel/            the real errors/wrap.go (of the go on PATH) over reflectlitemodel.
+#   fmtsortreal/            the real internal/fmtsort (an internal package, so copied).
+#   fmtsortmodel/           its types and the overlay's Sort over reflectmodel.
 # and checks that the harness declares every stub of the overlay's reflectcore and gomodel.
 #
 # Usage: gen.sh [overlay dir]   (default: this checkout's goose/model/overlay)
@@ -44,6 +46,16 @@ mkdir "$here/errorsmodel"
 sed -e 's/^package errors$/package errorsmodel/' \
 	-e "s#\"internal/reflectlite\"#reflectlite \"$mod/reflectlitemodel\"#" \
 	"$(go env GOROOT)/src/errors/wrap.go" >"$here/errorsmodel/wrap.go"
+
+fmtsort="$(go env GOROOT)/src/internal/fmtsort/sort.go"
+mkdir -p "$here/fmtsortreal" "$here/fmtsortmodel"
+cp "$fmtsort" "$here/fmtsortreal/sort.go"
+{
+	sed -e "s#\"reflect\"#reflect \"$mod/reflectmodel\"#" \
+		-e "s#\"internal/gomodel\"#\"$mod/gomodel\"#" \
+		"$overlay/internal/fmtsort/sort.go"
+	sed -n '/^type SortedMap /p; /^type KeyValue struct {/,/^}/p' "$fmtsort"
+} >"$here/fmtsortmodel/sort.go"
 
 # signatures: `func Name(params) results`, without the body
 sigs() { grep -o '^func [A-Z][^{]*' "$1" | sed 's/ *$//'; }
