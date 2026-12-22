@@ -105,9 +105,20 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   slicing through a nil pointer are defined in the model (`structFieldRef_step`,
   `Golang/Defn/PostLang.lean:424-429`, with its FIXME; `index_ref_array`, `slice_array_step`,
   `fullSlice_array_step_pure`, `Golang/Defn/Array.lean:92,141,150`), while Go panics. So
-  `p.z` with `p` nil and `z` of zero size loads a value where Go panics. The fix makes
-  every pure step through a field address need `l ≠ null`, so it touches many proofs.
+  `p.z` with `p` nil and `z` of zero size loads a value where Go panics. Likewise goose
+  translates the address of `*p` as `p` (`exprAddr`, `goose/goose.go`), so `&*p` with `p` nil
+  is nil, and `(*p).M()` or `f := (*p).M` with a pointer method `M` gets a nil receiver, where
+  Go panics (`p.M()` does not). The fix makes every pure step through a field address need
+  `l ≠ null`, so it touches many proofs, and gives `&*p` a nil check.
   (mit-pdos/perennial#638, item S9b.)
+
+- **A nil dereference is stuck, not recoverable (incomplete, sound).** Loading or storing
+  a struct through nil is a run-time panic, `Panic "nil pointer dereference"` (`load_struct`,
+  `store_struct`, `Golang/Defn/PostLang.lean`), which never unwinds; a primitive value's load or
+  store at nil has no step (`load_primitive`, `store_primitive`). So a proof shows both
+  unreachable, even under a `recover()`, which catches it in Go. Witnesses: semantics
+  `testMethodValueNilPtr`, `testMethodValueNilEmbeddedPtr` (`method_values.go`), which pass
+  in Go and have no Lean proof.
 
 - **Calling a nil function does not panic (unsound).** A nil function value is
   `func.nil`, a lambda whose body is `Poison` (`GooseLang/Lang.lean:381`), and goose

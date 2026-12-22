@@ -1144,15 +1144,18 @@ class savedReceiver.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContex
   underlying : go.UnderlyingDirectedEq savedReceiver.ty savedReceiver.underlying
   get_x : ∀ (x : savedReceiver), go.IsGoStepPureDetTagged under (StructFieldGet savedReceiver.underlying go!"x") #x (Val #(x.x'))
   set_x : ∀ (x : savedReceiver) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet savedReceiver.underlying go!"x") (PairV #x #y) (Val #(({ x with x' := y } : savedReceiver)))
-  method_set : go.MethodSetIs savedReceiver.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedReceiver.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  method_set : go.MethodSetIs savedReceiver.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedReceiver.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
   get_unfold : MethodUnfold savedReceiver.ty go!"get" savedReceiver.get.impl
   put_unfold : MethodUnfold savedReceiver.ty go!"put" savedReceiver.put.impl
+  send_unfold : MethodUnfold savedReceiver.ty go!"send" savedReceiver.send.impl
   ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "$r"))))
   ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"ptrGet" savedReceiver.ptrGet.impl
   ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"put"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "$r"))))
+  ptr_send_unfold : MethodUnfold (go.GoType.PointerType savedReceiver.ty) go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"send"))) (App (Val (GoInstruction (GoLoad savedReceiver.ty))) (Var "$r"))))
 
 attribute [instance] savedReceiver.TypeAssumptions.type_repr
   savedReceiver.TypeAssumptions.underlying
@@ -1162,9 +1165,11 @@ attribute [instance] savedReceiver.TypeAssumptions.type_repr
   savedReceiver.TypeAssumptions.ptr_method_set
   savedReceiver.TypeAssumptions.get_unfold
   savedReceiver.TypeAssumptions.put_unfold
+  savedReceiver.TypeAssumptions.send_unfold
   savedReceiver.TypeAssumptions.ptr_get_unfold
   savedReceiver.TypeAssumptions.ptr_ptrGet_unfold
   savedReceiver.TypeAssumptions.ptr_put_unfold
+  savedReceiver.TypeAssumptions.ptr_send_unfold
 
 class savedGetter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq savedGetter.ty savedGetter.underlying
@@ -1180,18 +1185,22 @@ class savedEmbed.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] 
   underlying : go.UnderlyingDirectedEq savedEmbed.ty savedEmbed.underlying
   get_savedReceiver : ∀ (x : savedEmbed), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbed.underlying go!"savedReceiver") #x (Val #(x.savedReceiver'))
   set_savedReceiver : ∀ (x : savedEmbed) (y : savedReceiver), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbed.underlying go!"savedReceiver") (PairV #x #y) (Val #(({ x with savedReceiver' := y } : savedEmbed)))
-  method_set : go.MethodSetIs savedEmbed.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbed.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  method_set : go.MethodSetIs savedEmbed.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbed.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
   get_unfold : MethodUnfold savedEmbed.ty go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
   put_unfold : MethodUnfold savedEmbed.ty go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  send_unfold : MethodUnfold savedEmbed.ty go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedReceiver.ty go!"send"))) (App (Val (GoInstruction (StructFieldGet savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
   ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
   ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"ptrGet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
   ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
+  ptr_send_unfold : MethodUnfold (go.GoType.PointerType savedEmbed.ty) go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"send"))) (App (Val (GoInstruction (StructFieldRef savedEmbed.ty go!"savedReceiver"))) (Var "$r"))))
 
 attribute [instance] savedEmbed.TypeAssumptions.type_repr
   savedEmbed.TypeAssumptions.underlying
@@ -1201,29 +1210,35 @@ attribute [instance] savedEmbed.TypeAssumptions.type_repr
   savedEmbed.TypeAssumptions.ptr_method_set
   savedEmbed.TypeAssumptions.get_unfold
   savedEmbed.TypeAssumptions.put_unfold
+  savedEmbed.TypeAssumptions.send_unfold
   savedEmbed.TypeAssumptions.ptr_get_unfold
   savedEmbed.TypeAssumptions.ptr_ptrGet_unfold
   savedEmbed.TypeAssumptions.ptr_put_unfold
+  savedEmbed.TypeAssumptions.ptr_send_unfold
 
 class savedEmbedPtr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying savedEmbedPtr.underlying savedEmbedPtr
   underlying : go.UnderlyingDirectedEq savedEmbedPtr.ty savedEmbedPtr.underlying
   get_savedReceiver : ∀ (x : savedEmbedPtr), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbedPtr.underlying go!"savedReceiver") #x (Val #(x.savedReceiver'))
   set_savedReceiver : ∀ (x : savedEmbedPtr) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbedPtr.underlying go!"savedReceiver") (PairV #x #y) (Val #(({ x with savedReceiver' := y } : savedEmbedPtr)))
-  method_set : go.MethodSetIs savedEmbedPtr.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedPtr.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  method_set : go.MethodSetIs savedEmbedPtr.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedPtr.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
   get_unfold : MethodUnfold savedEmbedPtr.ty go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
   ptrGet_unfold : MethodUnfold savedEmbedPtr.ty go!"ptrGet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
   put_unfold : MethodUnfold savedEmbedPtr.ty go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
+  send_unfold : MethodUnfold savedEmbedPtr.ty go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"send"))) (App (Val (GoInstruction (StructFieldGet savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r"))))
   ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"get"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
   ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"ptrGet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"ptrGet"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
   ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"put"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
+  ptr_send_unfold : MethodUnfold (go.GoType.PointerType savedEmbedPtr.ty) go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedReceiver.ty) go!"send"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType savedReceiver.ty)))) (App (Val (GoInstruction (StructFieldRef savedEmbedPtr.ty go!"savedReceiver"))) (Var "$r")))))
 
 attribute [instance] savedEmbedPtr.TypeAssumptions.type_repr
   savedEmbedPtr.TypeAssumptions.underlying
@@ -1234,9 +1249,11 @@ attribute [instance] savedEmbedPtr.TypeAssumptions.type_repr
   savedEmbedPtr.TypeAssumptions.get_unfold
   savedEmbedPtr.TypeAssumptions.ptrGet_unfold
   savedEmbedPtr.TypeAssumptions.put_unfold
+  savedEmbedPtr.TypeAssumptions.send_unfold
   savedEmbedPtr.TypeAssumptions.ptr_get_unfold
   savedEmbedPtr.TypeAssumptions.ptr_ptrGet_unfold
   savedEmbedPtr.TypeAssumptions.ptr_put_unfold
+  savedEmbedPtr.TypeAssumptions.ptr_send_unfold
 
 class savedEmbedInterface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying savedEmbedInterface.underlying savedEmbedInterface
@@ -1264,20 +1281,24 @@ class savedEmbedNested.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalCon
   underlying : go.UnderlyingDirectedEq savedEmbedNested.ty savedEmbedNested.underlying
   get_savedEmbedPtr : ∀ (x : savedEmbedNested), go.IsGoStepPureDetTagged under (StructFieldGet savedEmbedNested.underlying go!"savedEmbedPtr") #x (Val #(x.savedEmbedPtr'))
   set_savedEmbedPtr : ∀ (x : savedEmbedNested) (y : savedEmbedPtr), go.IsGoStepPureDetTagged under (StructFieldSet savedEmbedNested.underlying go!"savedEmbedPtr") (PairV #x #y) (Val #(({ x with savedEmbedPtr' := y } : savedEmbedNested)))
-  method_set : go.MethodSetIs savedEmbedNested.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedNested.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false [])))]
+  method_set : go.MethodSetIs savedEmbedNested.ty [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType savedEmbedNested.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.get", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptrGet", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.put", (some (go.signature.Signature [(go.GoType.PointerType go.uint64)] false []))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.send", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [])))]
   get_unfold : MethodUnfold savedEmbedNested.ty go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"get"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
   ptrGet_unfold : MethodUnfold savedEmbedNested.ty go!"ptrGet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"ptrGet"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
   put_unfold : MethodUnfold savedEmbedNested.ty go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"put"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  send_unfold : MethodUnfold savedEmbedNested.ty go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve savedEmbedPtr.ty go!"send"))) (App (Val (GoInstruction (StructFieldGet savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
   ptr_get_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"get" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"get"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
   ptr_ptrGet_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"ptrGet" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"ptrGet"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
   ptr_put_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"put" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"put"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
+  ptr_send_unfold : MethodUnfold (go.GoType.PointerType savedEmbedNested.ty) go!"send" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve (go.GoType.PointerType savedEmbedPtr.ty) go!"send"))) (App (Val (GoInstruction (StructFieldRef savedEmbedNested.ty go!"savedEmbedPtr"))) (Var "$r"))))
 
 attribute [instance] savedEmbedNested.TypeAssumptions.type_repr
   savedEmbedNested.TypeAssumptions.underlying
@@ -1288,9 +1309,11 @@ attribute [instance] savedEmbedNested.TypeAssumptions.type_repr
   savedEmbedNested.TypeAssumptions.get_unfold
   savedEmbedNested.TypeAssumptions.ptrGet_unfold
   savedEmbedNested.TypeAssumptions.put_unfold
+  savedEmbedNested.TypeAssumptions.send_unfold
   savedEmbedNested.TypeAssumptions.ptr_get_unfold
   savedEmbedNested.TypeAssumptions.ptr_ptrGet_unfold
   savedEmbedNested.TypeAssumptions.ptr_put_unfold
+  savedEmbedNested.TypeAssumptions.ptr_send_unfold
 
 class rangeStr.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq rangeStr.ty rangeStr.underlying
@@ -2050,6 +2073,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testMethodValueAlias_unfold : FuncUnfold testMethodValueAlias [] testMethodValueAlias.impl
   deferPut_unfold : FuncUnfold deferPut [] deferPut.impl
   testMethodValueDefer_unfold : FuncUnfold testMethodValueDefer [] testMethodValueDefer.impl
+  deferPutEmbedded_unfold : FuncUnfold deferPutEmbedded [] deferPutEmbedded.impl
+  testMethodValueDeferEmbeddedPtr_unfold : FuncUnfold testMethodValueDeferEmbeddedPtr [] testMethodValueDeferEmbeddedPtr.impl
+  testMethodValueGo_unfold : FuncUnfold testMethodValueGo [] testMethodValueGo.impl
+  testMethodValueRange_unfold : FuncUnfold testMethodValueRange [] testMethodValueRange.impl
+  nilPtrMethodValue_unfold : FuncUnfold nilPtrMethodValue [] nilPtrMethodValue.impl
+  testMethodValueNilPtr_unfold : FuncUnfold testMethodValueNilPtr [] testMethodValueNilPtr.impl
+  nilEmbeddedPtrMethodValue_unfold : FuncUnfold nilEmbeddedPtrMethodValue [] nilEmbeddedPtrMethodValue.impl
+  testMethodValueNilEmbeddedPtr_unfold : FuncUnfold testMethodValueNilEmbeddedPtr [] testMethodValueNilEmbeddedPtr.impl
   multReturnTwo_unfold : FuncUnfold multReturnTwo [] multReturnTwo.impl
   testAssignTwo_unfold : FuncUnfold testAssignTwo [] testAssignTwo.impl
   multReturnThree_unfold : FuncUnfold multReturnThree [] multReturnThree.impl
@@ -2597,6 +2628,14 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testMethodValueAlias_unfold
   Assumptions.deferPut_unfold
   Assumptions.testMethodValueDefer_unfold
+  Assumptions.deferPutEmbedded_unfold
+  Assumptions.testMethodValueDeferEmbeddedPtr_unfold
+  Assumptions.testMethodValueGo_unfold
+  Assumptions.testMethodValueRange_unfold
+  Assumptions.nilPtrMethodValue_unfold
+  Assumptions.testMethodValueNilPtr_unfold
+  Assumptions.nilEmbeddedPtrMethodValue_unfold
+  Assumptions.testMethodValueNilEmbeddedPtr_unfold
   Assumptions.multReturnTwo_unfold
   Assumptions.testAssignTwo_unfold
   Assumptions.multReturnThree_unfold

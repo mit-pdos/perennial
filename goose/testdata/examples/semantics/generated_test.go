@@ -759,8 +759,32 @@ func (suite *GoTestSuite) TestMethodValueNotAddressable() {
 	suite.Equal(true, testMethodValueNotAddressable())
 }
 
+func (suite *GoTestSuite) TestMethodValueAlias() {
+	suite.Equal(true, testMethodValueAlias())
+}
+
 func (suite *GoTestSuite) TestMethodValueDefer() {
 	suite.Equal(true, testMethodValueDefer())
+}
+
+func (suite *GoTestSuite) TestMethodValueDeferEmbeddedPtr() {
+	suite.Equal(true, testMethodValueDeferEmbeddedPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueGo() {
+	suite.Equal(true, testMethodValueGo())
+}
+
+func (suite *GoTestSuite) TestMethodValueRange() {
+	suite.Equal(true, testMethodValueRange())
+}
+
+func (suite *GoTestSuite) TestMethodValueNilPtr() {
+	suite.Equal(true, testMethodValueNilPtr())
+}
+
+func (suite *GoTestSuite) TestMethodValueNilEmbeddedPtr() {
+	suite.Equal(true, testMethodValueNilEmbeddedPtr())
 }
 
 func (suite *GoTestSuite) TestAssignTwo() {

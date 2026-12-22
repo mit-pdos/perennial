@@ -6,6 +6,8 @@ func (r savedReceiver) get() uint64 { return r.x }
 
 func (r savedReceiver) put(p *uint64) { *p = r.x }
 
+func (r savedReceiver) send(ch chan uint64) { ch <- r.x }
+
 func (r *savedReceiver) ptrGet() uint64 { return r.x }
 
 type savedGetter interface{ get() uint64 }
@@ -114,4 +116,68 @@ func testMethodValueDefer() bool {
 	var out uint64
 	deferPut(&out)
 	return out == 1
+}
+
+func deferPutEmbedded(p *uint64) {
+	e := savedEmbedPtr{&savedReceiver{x: 1}}
+	defer e.put(p)
+	e.savedReceiver = &savedReceiver{x: 2}
+}
+
+func testMethodValueDeferEmbeddedPtr() bool {
+	var out uint64
+	deferPutEmbedded(&out)
+	return out == 1
+}
+
+func testMethodValueGo() bool {
+	v := savedReceiver{x: 1}
+	ch := make(chan uint64)
+	go v.send(ch)
+	v.x = 2
+	return <-ch == 1
+}
+
+func testMethodValueRange() bool {
+	vs := []savedReceiver{{x: 1}, {x: 2}, {x: 3}}
+	var fs []func() uint64
+	for _, v := range vs {
+		fs = append(fs, v.get)
+	}
+	return len(fs) == 3 && fs[0]() == 1 && fs[1]() == 2 && fs[2]() == 3
+}
+
+// Making a method value with a value receiver from a nil pointer panics: f is
+// never called. The model is stuck there (run-time panics are not recoverable),
+// so this test and the next have no Lean proof.
+func nilPtrMethodValue() (ok bool) {
+	made := false
+	defer func() {
+		ok = recover() != nil && !made
+	}()
+	var p *savedReceiver
+	f := p.get
+	made = true
+	_ = f
+	return false
+}
+
+func testMethodValueNilPtr() bool {
+	return nilPtrMethodValue()
+}
+
+func nilEmbeddedPtrMethodValue() (ok bool) {
+	made := false
+	defer func() {
+		ok = recover() != nil && !made
+	}()
+	var e savedEmbedPtr
+	f := e.get
+	made = true
+	_ = f
+	return false
+}
+
+func testMethodValueNilEmbeddedPtr() bool {
+	return nilEmbeddedPtrMethodValue()
 }

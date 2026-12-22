@@ -12,6 +12,10 @@ recovers a failed type assertion, which steps (by the method sets) to the run-ti
 `Panic "type assert failed"`, and a run-time panic is stuck in the model. In
 `testMethodSetUnnamedStruct`, a value of a struct type literal with fields does not step, and
 the method set of such a type is unconstrained (`docs/KNOWN_LIMITATIONS.md`, "Struct types").
+
+`testMethodValueNilPtr` and `testMethodValueNilEmbeddedPtr` (`method_values.go`) are not stated
+for the same reason as `testMethodSetAssertPanics`: they recover a nil dereference, which steps to
+the run-time panic `Panic "nil pointer dereference"`.
 -/
 module
 

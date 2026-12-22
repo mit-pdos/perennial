@@ -1448,6 +1448,30 @@ noncomputable def deferPut [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def testMethodValueDefer [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueDefer"
 
+noncomputable def deferPutEmbedded [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.deferPutEmbedded"
+
+noncomputable def testMethodValueDeferEmbeddedPtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueDeferEmbeddedPtr"
+
+noncomputable def testMethodValueGo [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueGo"
+
+noncomputable def testMethodValueRange [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueRange"
+
+noncomputable def nilPtrMethodValue [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.nilPtrMethodValue"
+
+noncomputable def testMethodValueNilPtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueNilPtr"
+
+noncomputable def nilEmbeddedPtrMethodValue [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.nilEmbeddedPtrMethodValue"
+
+noncomputable def testMethodValueNilEmbeddedPtr [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMethodValueNilEmbeddedPtr"
+
 noncomputable def multReturnTwo [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.multReturnTwo"
 
