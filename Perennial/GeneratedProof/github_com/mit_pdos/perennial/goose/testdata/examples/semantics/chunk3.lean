@@ -79,6 +79,171 @@ noncomputable instance «struct#6b601a4b_access_store_b» (l : Loc) (v : github_
 end def_
 end «struct#6b601a4b»
 
+namespace cmpNested
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance cmpNested_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested where
+  typedPointstoDef l v dq := iprop(
+    "id" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"id" l) v.id' dq ∗
+    "pair" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"pair" l) v.pair' dq ∗
+    "name" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"name" l) v.name' dq ∗
+    "p" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"p" l) v.p' dq ∗
+    "v" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"v" l) v.v' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance cmpNested_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance cmpNested_access_load_id (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"id" l) v.id' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"id" l) v.id' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_store_id (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (id' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpId) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"id" l) v.id' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"id" l) id' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with id' := id' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_load_pair (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"pair" l) v.pair' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"pair" l) v.pair' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_store_pair (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (pair' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpPair) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"pair" l) v.pair' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"pair" l) pair' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with pair' := pair' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_load_name (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"name" l) v.name' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"name" l) v.name' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_store_name (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (name' : GoString) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"name" l) v.name' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"name" l) name' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with name' := name' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_load_p (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"p" l) v.p' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"p" l) v.p' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_store_p (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (p' : Loc) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"p" l) v.p' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"p" l) p' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with p' := p' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_load_v (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"v" l) v.v' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpNested_access_store_v (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (v' : GoInterface) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpNested) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end cmpNested
+
+namespace cmpArray
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance cmpArray_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray where
+  typedPointstoDef l v dq := iprop(
+    "n" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"n" l) v.n' dq ∗
+    "ids" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"ids" l) v.ids' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance cmpArray_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance cmpArray_access_load_n (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"n" l) v.n' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"n" l) v.n' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpArray_access_store_n (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (n' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"n" l) v.n' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"n" l) n' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with n' := n' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpArray_access_load_ids (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"ids" l) v.ids' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"ids" l) v.ids' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance cmpArray_access_store_ids (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (ids' : (GoArray github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpId 2)) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"ids" l) v.ids' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray go!"ids" l) ids' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with ids' := ids' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.cmpArray) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end cmpArray
+
 namespace msEmbedVal
 section def_
 

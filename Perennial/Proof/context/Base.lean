@@ -683,7 +683,7 @@ def keyEqOk (k key : GoInterface) : IProp GF :=
     ⌜(k = GoInterface.ok ki ∧ key = GoInterface.ok kk ∨ k = GoInterface.ok kk ∧
       key = GoInterface.ok ki) ∧ ki.ty = kk.ty⌝ -∗
     Φ #(decide (ki.v = kk.v)) -∗
-    WP gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, kk.v))) {{ Φ }})
+    WP gl(CheckComparable ki.ty #() ;; GoOp GoEquals ki.ty glv((ki.v, kk.v))) {{ Φ }})
 
 instance keyEqOk_persistent (k key : GoInterface) : Persistent (keyEqOk (GF := GF) k key) := by
   unfold keyEqOk; infer_instance

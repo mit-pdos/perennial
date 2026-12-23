@@ -86,6 +86,11 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIndexGenericString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat32
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareStruct
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUncomparableOtherType
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUnsafePointer
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceNilWithType
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLabeledBreak
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLabeledContinue
@@ -449,6 +454,21 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testI
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIntToFloat64 : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareArrayField : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareNested.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareNested.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareStruct : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareStruct.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareStruct.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareUncomparableOtherType : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUncomparableOtherType.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUncomparableOtherType.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareUnsafePointer : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUnsafePointer.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareUnsafePointer.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceNilWithType : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceNilWithType.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceNilWithType.wp_proof

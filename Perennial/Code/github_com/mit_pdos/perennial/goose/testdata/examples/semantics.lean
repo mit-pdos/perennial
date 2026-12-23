@@ -488,6 +488,122 @@ attribute [instance] Uint32.TypeAssumptions.underlying
   Uint32.TypeAssumptions.method_set
   Uint32.TypeAssumptions.ptr_method_set
 
+class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
+  method_set : go.MethodSetIs cmpId.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
+
+attribute [instance] cmpId.TypeAssumptions.underlying
+  cmpId.TypeAssumptions.method_set
+  cmpId.TypeAssumptions.ptr_method_set
+
+class cmpPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpPair.underlying cmpPair
+  underlying : go.UnderlyingDirectedEq cmpPair.ty cmpPair.underlying
+  get_a : ∀ (x : cmpPair), go.IsGoStepPureDetTagged under (StructFieldGet cmpPair.underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : cmpPair) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpPair.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : cmpPair)))
+  get_b : ∀ (x : cmpPair), go.IsGoStepPureDetTagged under (StructFieldGet cmpPair.underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : cmpPair) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpPair.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : cmpPair)))
+  method_set : go.MethodSetIs cmpPair.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpPair.ty) []
+
+attribute [instance] cmpPair.TypeAssumptions.type_repr
+  cmpPair.TypeAssumptions.underlying
+  cmpPair.TypeAssumptions.get_a
+  cmpPair.TypeAssumptions.set_a
+  cmpPair.TypeAssumptions.get_b
+  cmpPair.TypeAssumptions.set_b
+  cmpPair.TypeAssumptions.method_set
+  cmpPair.TypeAssumptions.ptr_method_set
+
+class cmpNested.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpNested.underlying cmpNested
+  underlying : go.UnderlyingDirectedEq cmpNested.ty cmpNested.underlying
+  get_id : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"id") #x (Val #(x.id'))
+  set_id : ∀ (x : cmpNested) (y : cmpId), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"id") (PairV #x #y) (Val #(({ x with id' := y } : cmpNested)))
+  get_pair : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"pair") #x (Val #(x.pair'))
+  set_pair : ∀ (x : cmpNested) (y : cmpPair), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"pair") (PairV #x #y) (Val #(({ x with pair' := y } : cmpNested)))
+  get_name : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"name") #x (Val #(x.name'))
+  set_name : ∀ (x : cmpNested) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"name") (PairV #x #y) (Val #(({ x with name' := y } : cmpNested)))
+  get_p : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : cmpNested) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : cmpNested)))
+  get_v : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"v") #x (Val #(x.v'))
+  set_v : ∀ (x : cmpNested) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"v") (PairV #x #y) (Val #(({ x with v' := y } : cmpNested)))
+  method_set : go.MethodSetIs cmpNested.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpNested.ty) []
+
+attribute [instance] cmpNested.TypeAssumptions.type_repr
+  cmpNested.TypeAssumptions.underlying
+  cmpNested.TypeAssumptions.get_id
+  cmpNested.TypeAssumptions.set_id
+  cmpNested.TypeAssumptions.get_pair
+  cmpNested.TypeAssumptions.set_pair
+  cmpNested.TypeAssumptions.get_name
+  cmpNested.TypeAssumptions.set_name
+  cmpNested.TypeAssumptions.get_p
+  cmpNested.TypeAssumptions.set_p
+  cmpNested.TypeAssumptions.get_v
+  cmpNested.TypeAssumptions.set_v
+  cmpNested.TypeAssumptions.method_set
+  cmpNested.TypeAssumptions.ptr_method_set
+
+class cmpArray.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpArray.underlying cmpArray
+  underlying : go.UnderlyingDirectedEq cmpArray.ty cmpArray.underlying
+  get_n : ∀ (x : cmpArray), go.IsGoStepPureDetTagged under (StructFieldGet cmpArray.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpArray) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpArray.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpArray)))
+  get_ids : ∀ (x : cmpArray), go.IsGoStepPureDetTagged under (StructFieldGet cmpArray.underlying go!"ids") #x (Val #(x.ids'))
+  set_ids : ∀ (x : cmpArray) (y : (GoArray cmpId 2)), go.IsGoStepPureDetTagged under (StructFieldSet cmpArray.underlying go!"ids") (PairV #x #y) (Val #(({ x with ids' := y } : cmpArray)))
+  method_set : go.MethodSetIs cmpArray.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpArray.ty) []
+
+attribute [instance] cmpArray.TypeAssumptions.type_repr
+  cmpArray.TypeAssumptions.underlying
+  cmpArray.TypeAssumptions.get_n
+  cmpArray.TypeAssumptions.set_n
+  cmpArray.TypeAssumptions.get_ids
+  cmpArray.TypeAssumptions.set_ids
+  cmpArray.TypeAssumptions.method_set
+  cmpArray.TypeAssumptions.ptr_method_set
+
+class cmpUnsafe.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpUnsafe.underlying cmpUnsafe
+  underlying : go.UnderlyingDirectedEq cmpUnsafe.ty cmpUnsafe.underlying
+  get_n : ∀ (x : cmpUnsafe), go.IsGoStepPureDetTagged under (StructFieldGet cmpUnsafe.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpUnsafe) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpUnsafe.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpUnsafe)))
+  get_p : ∀ (x : cmpUnsafe), go.IsGoStepPureDetTagged under (StructFieldGet cmpUnsafe.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : cmpUnsafe) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cmpUnsafe.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : cmpUnsafe)))
+  method_set : go.MethodSetIs cmpUnsafe.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpUnsafe.ty) []
+
+attribute [instance] cmpUnsafe.TypeAssumptions.type_repr
+  cmpUnsafe.TypeAssumptions.underlying
+  cmpUnsafe.TypeAssumptions.get_n
+  cmpUnsafe.TypeAssumptions.set_n
+  cmpUnsafe.TypeAssumptions.get_p
+  cmpUnsafe.TypeAssumptions.set_p
+  cmpUnsafe.TypeAssumptions.method_set
+  cmpUnsafe.TypeAssumptions.ptr_method_set
+
+class cmpList.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpList.underlying cmpList
+  underlying : go.UnderlyingDirectedEq cmpList.ty cmpList.underlying
+  get_n : ∀ (x : cmpList), go.IsGoStepPureDetTagged under (StructFieldGet cmpList.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpList) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpList.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpList)))
+  get_list : ∀ (x : cmpList), go.IsGoStepPureDetTagged under (StructFieldGet cmpList.underlying go!"list") #x (Val #(x.list'))
+  set_list : ∀ (x : cmpList) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet cmpList.underlying go!"list") (PairV #x #y) (Val #(({ x with list' := y } : cmpList)))
+  method_set : go.MethodSetIs cmpList.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpList.ty) []
+
+attribute [instance] cmpList.TypeAssumptions.type_repr
+  cmpList.TypeAssumptions.underlying
+  cmpList.TypeAssumptions.get_n
+  cmpList.TypeAssumptions.set_n
+  cmpList.TypeAssumptions.get_list
+  cmpList.TypeAssumptions.set_list
+  cmpList.TypeAssumptions.method_set
+  cmpList.TypeAssumptions.ptr_method_set
+
 class geometryInterface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq geometryInterface.ty geometryInterface.underlying
   method_set : go.MethodSetIs geometryInterface.ty [(go!"Square", (some (go.signature.Signature [] false [go.uint64]))), (go!"Volume", (some (go.signature.Signature [] false [go.uint64])))]
@@ -1704,6 +1820,19 @@ attribute [instance] «struct#448f9a0d».TypeAssumptions.type_repr
   «struct#448f9a0d».TypeAssumptions.«get__#0»
   «struct#448f9a0d».TypeAssumptions.«set__#0»
 
+class «struct#3273c538».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying «struct#3273c538».underlying «struct#3273c538»
+  get_a : ∀ (x : «struct#3273c538»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3273c538».underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : «struct#3273c538») (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3273c538».underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : «struct#3273c538»)))
+  get_b : ∀ (x : «struct#3273c538»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3273c538».underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : «struct#3273c538») (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3273c538».underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : «struct#3273c538»)))
+
+attribute [instance] «struct#3273c538».TypeAssumptions.type_repr
+  «struct#3273c538».TypeAssumptions.get_a
+  «struct#3273c538».TypeAssumptions.set_a
+  «struct#3273c538».TypeAssumptions.get_b
+  «struct#3273c538».TypeAssumptions.set_b
+
 class «struct#568e4f73».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying «struct#568e4f73».underlying «struct#568e4f73»
   get_msValRecv : ∀ (x : «struct#568e4f73»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#568e4f73».underlying go!"msValRecv") #x (Val #(x.msValRecv'))
@@ -1743,6 +1872,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   namedObject_instance : namedObject.TypeAssumptions
   renamedParams_instance : renamedParams.TypeAssumptions
   Uint32_instance : Uint32.TypeAssumptions
+  cmpId_instance : cmpId.TypeAssumptions
+  cmpPair_instance : cmpPair.TypeAssumptions
+  cmpNested_instance : cmpNested.TypeAssumptions
+  cmpArray_instance : cmpArray.TypeAssumptions
+  cmpUnsafe_instance : cmpUnsafe.TypeAssumptions
+  cmpList_instance : cmpList.TypeAssumptions
   geometryInterface_instance : geometryInterface.TypeAssumptions
   SquareStruct_instance : SquareStruct.TypeAssumptions
   NumStruct_instance : NumStruct.TypeAssumptions
@@ -1817,6 +1952,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «struct#50e5a5ff_instance» : «struct#50e5a5ff».TypeAssumptions
   «struct#3e1ef20f_instance» : «struct#3e1ef20f».TypeAssumptions
   «struct#448f9a0d_instance» : «struct#448f9a0d».TypeAssumptions
+  «struct#3273c538_instance» : «struct#3273c538».TypeAssumptions
   «struct#568e4f73_instance» : «struct#568e4f73».TypeAssumptions
   findKey_unfold : FuncUnfold findKey [] findKey.impl
   allocate_unfold : FuncUnfold allocate [] allocate.impl
@@ -1953,6 +2089,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testU32Len_unfold : FuncUnfold testU32Len [] testU32Len.impl
   testU32NewtypeLen_unfold : FuncUnfold testU32NewtypeLen [] testU32NewtypeLen.impl
   testUint32Untyped_unfold : FuncUnfold testUint32Untyped [] testUint32Untyped.impl
+  testInterfaceCompareStruct_unfold : FuncUnfold testInterfaceCompareStruct [] testInterfaceCompareStruct.impl
+  testInterfaceCompareNested_unfold : FuncUnfold testInterfaceCompareNested [] testInterfaceCompareNested.impl
+  testInterfaceCompareArrayField_unfold : FuncUnfold testInterfaceCompareArrayField [] testInterfaceCompareArrayField.impl
+  testInterfaceCompareUnsafePointer_unfold : FuncUnfold testInterfaceCompareUnsafePointer [] testInterfaceCompareUnsafePointer.impl
+  testInterfaceCompareUncomparableOtherType_unfold : FuncUnfold testInterfaceCompareUncomparableOtherType [] testInterfaceCompareUncomparableOtherType.impl
+  interfaceCompareUncomparable_unfold : FuncUnfold interfaceCompareUncomparable [] interfaceCompareUncomparable.impl
   measureArea_unfold : FuncUnfold measureArea [] measureArea.impl
   measureVolumePlusNM_unfold : FuncUnfold measureVolumePlusNM [] measureVolumePlusNM.impl
   measureVolume_unfold : FuncUnfold measureVolume [] measureVolume.impl
@@ -2298,6 +2440,12 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.namedObject_instance
   Assumptions.renamedParams_instance
   Assumptions.Uint32_instance
+  Assumptions.cmpId_instance
+  Assumptions.cmpPair_instance
+  Assumptions.cmpNested_instance
+  Assumptions.cmpArray_instance
+  Assumptions.cmpUnsafe_instance
+  Assumptions.cmpList_instance
   Assumptions.geometryInterface_instance
   Assumptions.SquareStruct_instance
   Assumptions.NumStruct_instance
@@ -2372,6 +2520,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.«struct#50e5a5ff_instance»
   Assumptions.«struct#3e1ef20f_instance»
   Assumptions.«struct#448f9a0d_instance»
+  Assumptions.«struct#3273c538_instance»
   Assumptions.«struct#568e4f73_instance»
   Assumptions.findKey_unfold
   Assumptions.allocate_unfold
@@ -2508,6 +2657,12 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testU32Len_unfold
   Assumptions.testU32NewtypeLen_unfold
   Assumptions.testUint32Untyped_unfold
+  Assumptions.testInterfaceCompareStruct_unfold
+  Assumptions.testInterfaceCompareNested_unfold
+  Assumptions.testInterfaceCompareArrayField_unfold
+  Assumptions.testInterfaceCompareUnsafePointer_unfold
+  Assumptions.testInterfaceCompareUncomparableOtherType_unfold
+  Assumptions.interfaceCompareUncomparable_unfold
   Assumptions.measureArea_unfold
   Assumptions.measureVolumePlusNM_unfold
   Assumptions.measureVolume_unfold

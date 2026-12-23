@@ -2105,3 +2105,30 @@ the model cannot recover a run-time panic, so they have no Lean proof.
 **Why.** The user, choosing the uniform translation over the smaller diff: "i don't care much about
 etcd-grove changes; that's fine. i care about having the code in Perennial/goose be clean and the right
 thing."
+
+## Case 65 — ACCEPTED (plan) — `==` of interfaces checks that the dynamic type is comparable (branch `iface-comparable`, #762)
+
+**Symptom.** Unsound. `go_eq_interface` stepped to `CheckComparable i1.ty ;; ...`, which is a value: the
+check was never applied, so it never ran. Struct `==` then stopped at the first field that differs.
+
+**Witness.**
+
+```go
+type cmpList struct { n uint64; list []uint64 }
+var a any = cmpList{n: 1}
+var b any = cmpList{n: 2}
+a != b // Go: panic "comparing uncomparable type"; the model: true
+```
+
+**Taken.** Apply the check (`CheckComparable i1.ty #()`), and complete its rules, which nothing had run:
+`struct_is_comparable` unseals the field list as `go_eq_struct` does; it and `equals_array` ask for `⤳` of
+the field or element type, which a named type has, instead of `⤳[under]`; and `unsafe.Pointer`, the one type
+with a general `==` and no `CheckComparable` rule, gets one. Cost: 3 rules changed, 1 added, 0 goose changes.
+
+**Not taken.** The first line alone: sound, but `==` gets stuck on interfaces that hold any generated struct.
+
+**Left out.** `==` of arrays has no rule (incomplete); a map key's check, `k == k`, can still miss an
+uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
+
+**Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
+and sent as a pull request.

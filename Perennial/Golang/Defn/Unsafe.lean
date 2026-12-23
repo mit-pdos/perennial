@@ -70,6 +70,7 @@ end goose_lang
 
 class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions] : Prop where
   go_zero_val_Pointer : go.TypeReprUnderlying Pointer Loc
+  comparable_Pointer : ⟦CheckComparable Pointer, #()⟧ ⤳[under] #()
   go_eq_Pointer : go.IsStrictlyComparable Pointer Loc
   underlying_pointer : unsafe.Pointer ↓u unsafe.Pointer
   convert_pointer_to_unsafe (elem : go.GoType) (l : Loc) :
@@ -133,13 +134,13 @@ class Semantics [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunct
            (λ: "i" "_v", do: StartRead (IndexRef (go.SliceType go.uint8) ("b", "i"))) ;;
          Convert (go.SliceType go.uint8) go.string "b" : val)
 
-attribute [instance] Semantics.go_zero_val_Pointer Semantics.go_eq_Pointer
+attribute [instance] Semantics.go_zero_val_Pointer Semantics.comparable_Pointer Semantics.go_eq_Pointer
   Semantics.underlying_pointer Semantics.convert_pointer_to_unsafe
   Semantics.convert_nil_unsafe_pointer Semantics.convert_unsafe_to_pointer
   Semantics.convert_unsafe_nil_to_pointer Semantics.convert_unsafe_to_uintptr
   Semantics.add_unfold Semantics.slice_unfold
   Semantics.slice_data_unfold Semantics.string_unfold
-export Semantics (go_zero_val_Pointer go_eq_Pointer underlying_pointer convert_pointer_to_unsafe
+export Semantics (go_zero_val_Pointer comparable_Pointer go_eq_Pointer underlying_pointer convert_pointer_to_unsafe
   convert_nil_unsafe_pointer convert_unsafe_to_pointer convert_unsafe_nil_to_pointer
   convert_unsafe_to_uintptr add_unfold slice_unfold slice_data_unfold
   string_unfold)

@@ -488,6 +488,122 @@ attribute [instance] Uint32.TypeAssumptions.underlying
   Uint32.TypeAssumptions.method_set
   Uint32.TypeAssumptions.ptr_method_set
 
+class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
+  method_set : go.MethodSetIs cmpId.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
+
+attribute [instance] cmpId.TypeAssumptions.underlying
+  cmpId.TypeAssumptions.method_set
+  cmpId.TypeAssumptions.ptr_method_set
+
+class cmpPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpPair.underlying cmpPair
+  underlying : go.UnderlyingDirectedEq cmpPair.ty cmpPair.underlying
+  get_a : ∀ (x : cmpPair), go.IsGoStepPureDetTagged under (StructFieldGet cmpPair.underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : cmpPair) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpPair.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : cmpPair)))
+  get_b : ∀ (x : cmpPair), go.IsGoStepPureDetTagged under (StructFieldGet cmpPair.underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : cmpPair) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpPair.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : cmpPair)))
+  method_set : go.MethodSetIs cmpPair.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpPair.ty) []
+
+attribute [instance] cmpPair.TypeAssumptions.type_repr
+  cmpPair.TypeAssumptions.underlying
+  cmpPair.TypeAssumptions.get_a
+  cmpPair.TypeAssumptions.set_a
+  cmpPair.TypeAssumptions.get_b
+  cmpPair.TypeAssumptions.set_b
+  cmpPair.TypeAssumptions.method_set
+  cmpPair.TypeAssumptions.ptr_method_set
+
+class cmpNested.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpNested.underlying cmpNested
+  underlying : go.UnderlyingDirectedEq cmpNested.ty cmpNested.underlying
+  get_id : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"id") #x (Val #(x.id'))
+  set_id : ∀ (x : cmpNested) (y : cmpId), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"id") (PairV #x #y) (Val #(({ x with id' := y } : cmpNested)))
+  get_pair : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"pair") #x (Val #(x.pair'))
+  set_pair : ∀ (x : cmpNested) (y : cmpPair), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"pair") (PairV #x #y) (Val #(({ x with pair' := y } : cmpNested)))
+  get_name : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"name") #x (Val #(x.name'))
+  set_name : ∀ (x : cmpNested) (y : GoString), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"name") (PairV #x #y) (Val #(({ x with name' := y } : cmpNested)))
+  get_p : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : cmpNested) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : cmpNested)))
+  get_v : ∀ (x : cmpNested), go.IsGoStepPureDetTagged under (StructFieldGet cmpNested.underlying go!"v") #x (Val #(x.v'))
+  set_v : ∀ (x : cmpNested) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet cmpNested.underlying go!"v") (PairV #x #y) (Val #(({ x with v' := y } : cmpNested)))
+  method_set : go.MethodSetIs cmpNested.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpNested.ty) []
+
+attribute [instance] cmpNested.TypeAssumptions.type_repr
+  cmpNested.TypeAssumptions.underlying
+  cmpNested.TypeAssumptions.get_id
+  cmpNested.TypeAssumptions.set_id
+  cmpNested.TypeAssumptions.get_pair
+  cmpNested.TypeAssumptions.set_pair
+  cmpNested.TypeAssumptions.get_name
+  cmpNested.TypeAssumptions.set_name
+  cmpNested.TypeAssumptions.get_p
+  cmpNested.TypeAssumptions.set_p
+  cmpNested.TypeAssumptions.get_v
+  cmpNested.TypeAssumptions.set_v
+  cmpNested.TypeAssumptions.method_set
+  cmpNested.TypeAssumptions.ptr_method_set
+
+class cmpArray.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpArray.underlying cmpArray
+  underlying : go.UnderlyingDirectedEq cmpArray.ty cmpArray.underlying
+  get_n : ∀ (x : cmpArray), go.IsGoStepPureDetTagged under (StructFieldGet cmpArray.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpArray) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpArray.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpArray)))
+  get_ids : ∀ (x : cmpArray), go.IsGoStepPureDetTagged under (StructFieldGet cmpArray.underlying go!"ids") #x (Val #(x.ids'))
+  set_ids : ∀ (x : cmpArray) (y : (GoArray cmpId 2)), go.IsGoStepPureDetTagged under (StructFieldSet cmpArray.underlying go!"ids") (PairV #x #y) (Val #(({ x with ids' := y } : cmpArray)))
+  method_set : go.MethodSetIs cmpArray.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpArray.ty) []
+
+attribute [instance] cmpArray.TypeAssumptions.type_repr
+  cmpArray.TypeAssumptions.underlying
+  cmpArray.TypeAssumptions.get_n
+  cmpArray.TypeAssumptions.set_n
+  cmpArray.TypeAssumptions.get_ids
+  cmpArray.TypeAssumptions.set_ids
+  cmpArray.TypeAssumptions.method_set
+  cmpArray.TypeAssumptions.ptr_method_set
+
+class cmpUnsafe.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpUnsafe.underlying cmpUnsafe
+  underlying : go.UnderlyingDirectedEq cmpUnsafe.ty cmpUnsafe.underlying
+  get_n : ∀ (x : cmpUnsafe), go.IsGoStepPureDetTagged under (StructFieldGet cmpUnsafe.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpUnsafe) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpUnsafe.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpUnsafe)))
+  get_p : ∀ (x : cmpUnsafe), go.IsGoStepPureDetTagged under (StructFieldGet cmpUnsafe.underlying go!"p") #x (Val #(x.p'))
+  set_p : ∀ (x : cmpUnsafe) (y : Loc), go.IsGoStepPureDetTagged under (StructFieldSet cmpUnsafe.underlying go!"p") (PairV #x #y) (Val #(({ x with p' := y } : cmpUnsafe)))
+  method_set : go.MethodSetIs cmpUnsafe.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpUnsafe.ty) []
+
+attribute [instance] cmpUnsafe.TypeAssumptions.type_repr
+  cmpUnsafe.TypeAssumptions.underlying
+  cmpUnsafe.TypeAssumptions.get_n
+  cmpUnsafe.TypeAssumptions.set_n
+  cmpUnsafe.TypeAssumptions.get_p
+  cmpUnsafe.TypeAssumptions.set_p
+  cmpUnsafe.TypeAssumptions.method_set
+  cmpUnsafe.TypeAssumptions.ptr_method_set
+
+class cmpList.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying cmpList.underlying cmpList
+  underlying : go.UnderlyingDirectedEq cmpList.ty cmpList.underlying
+  get_n : ∀ (x : cmpList), go.IsGoStepPureDetTagged under (StructFieldGet cmpList.underlying go!"n") #x (Val #(x.n'))
+  set_n : ∀ (x : cmpList) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet cmpList.underlying go!"n") (PairV #x #y) (Val #(({ x with n' := y } : cmpList)))
+  get_list : ∀ (x : cmpList), go.IsGoStepPureDetTagged under (StructFieldGet cmpList.underlying go!"list") #x (Val #(x.list'))
+  set_list : ∀ (x : cmpList) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet cmpList.underlying go!"list") (PairV #x #y) (Val #(({ x with list' := y } : cmpList)))
+  method_set : go.MethodSetIs cmpList.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpList.ty) []
+
+attribute [instance] cmpList.TypeAssumptions.type_repr
+  cmpList.TypeAssumptions.underlying
+  cmpList.TypeAssumptions.get_n
+  cmpList.TypeAssumptions.set_n
+  cmpList.TypeAssumptions.get_list
+  cmpList.TypeAssumptions.set_list
+  cmpList.TypeAssumptions.method_set
+  cmpList.TypeAssumptions.ptr_method_set
+
 class geometryInterface.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq geometryInterface.ty geometryInterface.underlying
   method_set : go.MethodSetIs geometryInterface.ty [(go!"Square", (some (go.signature.Signature [] false [go.uint64]))), (go!"Volume", (some (go.signature.Signature [] false [go.uint64])))]
@@ -1704,6 +1820,19 @@ attribute [instance] «struct#448f9a0d».TypeAssumptions.type_repr
   «struct#448f9a0d».TypeAssumptions.«get__#0»
   «struct#448f9a0d».TypeAssumptions.«set__#0»
 
+class «struct#3273c538».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying «struct#3273c538».underlying «struct#3273c538»
+  get_a : ∀ (x : «struct#3273c538»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3273c538».underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : «struct#3273c538») (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3273c538».underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : «struct#3273c538»)))
+  get_b : ∀ (x : «struct#3273c538»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#3273c538».underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : «struct#3273c538») (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet «struct#3273c538».underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : «struct#3273c538»)))
+
+attribute [instance] «struct#3273c538».TypeAssumptions.type_repr
+  «struct#3273c538».TypeAssumptions.get_a
+  «struct#3273c538».TypeAssumptions.set_a
+  «struct#3273c538».TypeAssumptions.get_b
+  «struct#3273c538».TypeAssumptions.set_b
+
 class «struct#568e4f73».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying «struct#568e4f73».underlying «struct#568e4f73»
   get_msValRecv : ∀ (x : «struct#568e4f73»), go.IsGoStepPureDetTagged under (StructFieldGet «struct#568e4f73».underlying go!"msValRecv") #x (Val #(x.msValRecv'))
@@ -1743,6 +1872,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   namedObject_instance : namedObject.TypeAssumptions
   renamedParams_instance : renamedParams.TypeAssumptions
   Uint32_instance : Uint32.TypeAssumptions
+  cmpId_instance : cmpId.TypeAssumptions
+  cmpPair_instance : cmpPair.TypeAssumptions
+  cmpNested_instance : cmpNested.TypeAssumptions
+  cmpArray_instance : cmpArray.TypeAssumptions
+  cmpUnsafe_instance : cmpUnsafe.TypeAssumptions
+  cmpList_instance : cmpList.TypeAssumptions
   geometryInterface_instance : geometryInterface.TypeAssumptions
   SquareStruct_instance : SquareStruct.TypeAssumptions
   NumStruct_instance : NumStruct.TypeAssumptions
@@ -1817,6 +1952,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «struct#50e5a5ff_instance» : «struct#50e5a5ff».TypeAssumptions
   «struct#3e1ef20f_instance» : «struct#3e1ef20f».TypeAssumptions
   «struct#448f9a0d_instance» : «struct#448f9a0d».TypeAssumptions
+  «struct#3273c538_instance» : «struct#3273c538».TypeAssumptions
   «struct#568e4f73_instance» : «struct#568e4f73».TypeAssumptions
   findKey_unfold : FuncUnfold findKey [] findKey.impl
   allocate_unfold : FuncUnfold allocate [] allocate.impl
@@ -1953,6 +2089,12 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testU32Len_unfold : FuncUnfold testU32Len [] testU32Len.impl
   testU32NewtypeLen_unfold : FuncUnfold testU32NewtypeLen [] testU32NewtypeLen.impl
   testUint32Untyped_unfold : FuncUnfold testUint32Untyped [] testUint32Untyped.impl
+  testInterfaceCompareStruct_unfold : FuncUnfold testInterfaceCompareStruct [] testInterfaceCompareStruct.impl
+  testInterfaceCompareNested_unfold : FuncUnfold testInterfaceCompareNested [] testInterfaceCompareNested.impl
+  testInterfaceCompareArrayField_unfold : FuncUnfold testInterfaceCompareArrayField [] testInterfaceCompareArrayField.impl
+  testInterfaceCompareUnsafePointer_unfold : FuncUnfold testInterfaceCompareUnsafePointer [] testInterfaceCompareUnsafePointer.impl
+  testInterfaceCompareUncomparableOtherType_unfold : FuncUnfold testInterfaceCompareUncomparableOtherType [] testInterfaceCompareUncomparableOtherType.impl
+  interfaceCompareUncomparable_unfold : FuncUnfold interfaceCompareUncomparable [] interfaceCompareUncomparable.impl
   measureArea_unfold : FuncUnfold measureArea [] measureArea.impl
   measureVolumePlusNM_unfold : FuncUnfold measureVolumePlusNM [] measureVolumePlusNM.impl
   measureVolume_unfold : FuncUnfold measureVolume [] measureVolume.impl
@@ -2298,6 +2440,12 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.namedObject_instance
   Assumptions.renamedParams_instance
   Assumptions.Uint32_instance
+  Assumptions.cmpId_instance
+  Assumptions.cmpPair_instance
+  Assumptions.cmpNested_instance
+  Assumptions.cmpArray_instance
+  Assumptions.cmpUnsafe_instance
+  Assumptions.cmpList_instance
   Assumptions.geometryInterface_instance
   Assumptions.SquareStruct_instance
   Assumptions.NumStruct_instance
@@ -2372,6 +2520,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.«struct#50e5a5ff_instance»
   Assumptions.«struct#3e1ef20f_instance»
   Assumptions.«struct#448f9a0d_instance»
+  Assumptions.«struct#3273c538_instance»
   Assumptions.«struct#568e4f73_instance»
   Assumptions.findKey_unfold
   Assumptions.allocate_unfold
@@ -2508,6 +2657,12 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testU32Len_unfold
   Assumptions.testU32NewtypeLen_unfold
   Assumptions.testUint32Untyped_unfold
+  Assumptions.testInterfaceCompareStruct_unfold
+  Assumptions.testInterfaceCompareNested_unfold
+  Assumptions.testInterfaceCompareArrayField_unfold
+  Assumptions.testInterfaceCompareUnsafePointer_unfold
+  Assumptions.testInterfaceCompareUncomparableOtherType_unfold
+  Assumptions.interfaceCompareUncomparable_unfold
   Assumptions.measureArea_unfold
   Assumptions.measureVolumePlusNM_unfold
   Assumptions.measureVolume_unfold
@@ -3001,6 +3156,36 @@ noncomputable def Uint32.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Uint32.ty
 
+noncomputable def cmpId.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpId" [])
+
+attribute [irreducible] cmpId.ty
+
+noncomputable def cmpPair.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpPair" [])
+
+attribute [irreducible] cmpPair.ty
+
+noncomputable def cmpNested.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpNested" [])
+
+attribute [irreducible] cmpNested.ty
+
+noncomputable def cmpArray.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpArray" [])
+
+attribute [irreducible] cmpArray.ty
+
+noncomputable def cmpUnsafe.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpUnsafe" [])
+
+attribute [irreducible] cmpUnsafe.ty
+
+noncomputable def cmpList.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpList" [])
+
+attribute [irreducible] cmpList.ty
+
 noncomputable def geometryInterface.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.geometryInterface" [])
 
@@ -3463,6 +3648,20 @@ noncomputable instance «equals_unfold_struct#448f9a0d» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#448f9a0d».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#448f9a0d».fields)
 
+@[reducible] noncomputable def «struct#3273c538».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64)]
+
+@[irreducible] noncomputable def «struct#3273c538».fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  «struct#3273c538».fieldsUnsealed
+
+noncomputable instance «equals_unfold_struct#3273c538» [GooseExts] [GoGlobalContext] :
+    EqualsUnfold «struct#3273c538».fields «struct#3273c538».fieldsUnsealed :=
+  ⟨by unfold «struct#3273c538».fields; rfl⟩
+
+@[reducible] noncomputable def «struct#3273c538».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType «struct#3273c538».fields)
+
 @[reducible] noncomputable def «struct#568e4f73».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
   [(go.field_decl.EmbeddedField go!"msValRecv" msValRecv.ty)]
 
@@ -3919,6 +4118,24 @@ noncomputable def testU32NewtypeLen [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testUint32Untyped [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUint32Untyped"
+
+noncomputable def testInterfaceCompareStruct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareStruct"
+
+noncomputable def testInterfaceCompareNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareNested"
+
+noncomputable def testInterfaceCompareArrayField [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareArrayField"
+
+noncomputable def testInterfaceCompareUnsafePointer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareUnsafePointer"
+
+noncomputable def testInterfaceCompareUncomparableOtherType [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareUncomparableOtherType"
+
+noncomputable def interfaceCompareUncomparable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.interfaceCompareUncomparable"
 
 noncomputable def measureArea [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.measureArea"
@@ -5343,6 +5560,127 @@ abbrev Uint32 [GooseExts] : Type := w32
 @[reducible] noncomputable def Uint32.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint32
 
+abbrev cmpId [GooseExts] : Type := w64
+
+@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.uint64
+
+structure cmpPair [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+
+noncomputable instance cmpPair.zero_val [GooseExts] : ZeroVal cmpPair :=
+  ⟨cmpPair.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpPair.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64)]
+
+@[irreducible] noncomputable def cmpPair.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpPair.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpPair [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpPair.fields cmpPair.fieldsUnsealed :=
+  ⟨by unfold cmpPair.fields; rfl⟩
+
+@[reducible] noncomputable def cmpPair.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpPair.fields)
+
+structure cmpNested [GooseExts] where
+  mk ::
+  id' : cmpId
+  pair' : cmpPair
+  name' : GoString
+  p' : Loc
+  v' : GoInterface
+
+noncomputable instance cmpNested.zero_val [GooseExts] : ZeroVal cmpNested :=
+  ⟨cmpNested.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpNested.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"id" cmpId.ty),
+(go.field_decl.FieldDecl go!"pair" cmpPair.ty),
+(go.field_decl.FieldDecl go!"name" go.string),
+(go.field_decl.FieldDecl go!"p" (go.GoType.PointerType go.uint64)),
+(go.field_decl.FieldDecl go!"v" go.any)]
+
+@[irreducible] noncomputable def cmpNested.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpNested.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpNested [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpNested.fields cmpNested.fieldsUnsealed :=
+  ⟨by unfold cmpNested.fields; rfl⟩
+
+@[reducible] noncomputable def cmpNested.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpNested.fields)
+
+structure cmpArray [GooseExts] where
+  mk ::
+  n' : w64
+  ids' : (GoArray cmpId 2)
+
+noncomputable instance cmpArray.zero_val [GooseExts] : ZeroVal cmpArray :=
+  ⟨cmpArray.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpArray.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"ids" (go.GoType.ArrayType 2 cmpId.ty))]
+
+@[irreducible] noncomputable def cmpArray.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpArray.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpArray [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpArray.fields cmpArray.fieldsUnsealed :=
+  ⟨by unfold cmpArray.fields; rfl⟩
+
+@[reducible] noncomputable def cmpArray.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpArray.fields)
+
+structure cmpUnsafe [GooseExts] where
+  mk ::
+  n' : w64
+  p' : Loc
+
+noncomputable instance cmpUnsafe.zero_val [GooseExts] : ZeroVal cmpUnsafe :=
+  ⟨cmpUnsafe.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpUnsafe.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"p" «unsafe».Pointer)]
+
+@[irreducible] noncomputable def cmpUnsafe.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpUnsafe.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpUnsafe [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpUnsafe.fields cmpUnsafe.fieldsUnsealed :=
+  ⟨by unfold cmpUnsafe.fields; rfl⟩
+
+@[reducible] noncomputable def cmpUnsafe.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpUnsafe.fields)
+
+structure cmpList [GooseExts] where
+  mk ::
+  n' : w64
+  list' : GoSlice
+
+noncomputable instance cmpList.zero_val [GooseExts] : ZeroVal cmpList :=
+  ⟨cmpList.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpList.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"list" (go.GoType.SliceType go.uint64))]
+
+@[irreducible] noncomputable def cmpList.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpList.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpList [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpList.fields cmpList.fieldsUnsealed :=
+  ⟨by unfold cmpList.fields; rfl⟩
+
+@[reducible] noncomputable def cmpList.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpList.fields)
+
 abbrev geometryInterface [GooseExts] : Type := GoInterface
 
 @[reducible] noncomputable def geometryInterface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
@@ -6346,6 +6684,14 @@ structure «struct#448f9a0d» [GooseExts] where
 
 noncomputable instance «struct#448f9a0d».zero_val [GooseExts] : ZeroVal «struct#448f9a0d» :=
   ⟨«struct#448f9a0d».mk zeroValDef⟩
+
+structure «struct#3273c538» [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+
+noncomputable instance «struct#3273c538».zero_val [GooseExts] : ZeroVal «struct#3273c538» :=
+  ⟨«struct#3273c538».mk zeroValDef zeroValDef⟩
 
 structure «struct#568e4f73» [GooseExts] where
   mk ::
@@ -10978,6 +11324,235 @@ noncomputable def testUint32Untyped.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore Uint32.ty))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+/-- go: interface_compare.go:34:6 -/
+noncomputable def testInterfaceCompareStruct.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpPair.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpPair.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpPair.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 3))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert «struct#3273c538».underlying go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral «struct#3273c538».underlying))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert «struct#3273c538».underlying go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral «struct#3273c538».underlying))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "e" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "c"))))) (Val #false)) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "d"))))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "d")) (App (Val (GoInstruction (GoLoad go.any))) (Var "e")))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "e") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: interface_compare.go:43:6 -/
+noncomputable def testInterfaceCompareNested.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Val #(W64 5))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpNested.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Let "$v0" (Val #(W64 2))
+  (Let "$v1" (Val #(W64 3))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "$v2" (Val #(go!"x"))
+  (Let "$v3" (Var "x")
+  (Let "$v4" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral cmpNested.ty))) (LiteralValue [(KeyedElement none (ElementExpression cmpId.ty (Var "$v0"))), (KeyedElement none (ElementExpression cmpPair.ty (Var "$v1"))), (KeyedElement none (ElementExpression go.string (Var "$v2"))), (KeyedElement none (ElementExpression (go.GoType.PointerType go.uint64) (Var "$v3"))), (KeyedElement none (ElementExpression cmpId.ty (Var "$v4")))]))))))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpNested.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Let "$v0" (Val #(W64 2))
+  (Let "$v1" (Val #(W64 3))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "$v2" (Val #(go!"x"))
+  (Let "$v3" (Var "x")
+  (Let "$v4" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral cmpNested.ty))) (LiteralValue [(KeyedElement none (ElementExpression cmpId.ty (Var "$v0"))), (KeyedElement none (ElementExpression cmpPair.ty (Var "$v1"))), (KeyedElement none (ElementExpression go.string (Var "$v2"))), (KeyedElement none (ElementExpression (go.GoType.PointerType go.uint64) (Var "$v3"))), (KeyedElement none (ElementExpression cmpId.ty (Var "$v4")))]))))))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpNested.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Let "$v0" (Val #(W64 2))
+  (Let "$v1" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "$v2" (Val #(go!"x"))
+  (Let "$v3" (Var "x")
+  (Let "$v4" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral cmpNested.ty))) (LiteralValue [(KeyedElement none (ElementExpression cmpId.ty (Var "$v0"))), (KeyedElement none (ElementExpression cmpPair.ty (Var "$v1"))), (KeyedElement none (ElementExpression go.string (Var "$v2"))), (KeyedElement none (ElementExpression (go.GoType.PointerType go.uint64) (Var "$v3"))), (KeyedElement none (ElementExpression cmpId.ty (Var "$v4")))]))))))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b")))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "c"))))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- The model has no rule for == of arrays, so n differs.
+
+    go: interface_compare.go:52:6 -/
+noncomputable def testInterfaceCompareArrayField.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpArray.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral cmpArray.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"n")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpArray.ty go.any))) (Let "$v0" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral cmpArray.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"n")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: interface_compare.go:58:6 -/
+noncomputable def testInterfaceCompareUnsafePointer.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Val #(W64 5))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.PointerType go.uint64) «unsafe».Pointer))) (Var "x"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc «unsafe».Pointer))) (App (Val (GoInstruction (GoZeroVal «unsafe».Pointer))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert «unsafe».Pointer go.any))) (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p")))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert «unsafe».Pointer go.any))) (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p")))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpUnsafe.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p"))
+  (App (Val (GoInstruction (CompositeLiteral cmpUnsafe.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression «unsafe».Pointer (Var "$v1")))])))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpUnsafe.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad «unsafe».Pointer))) (Var "p"))
+  (App (Val (GoInstruction (CompositeLiteral cmpUnsafe.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression «unsafe».Pointer (Var "$v1")))])))))
+  (Let "d" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b")))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "c")) (App (Val (GoInstruction (GoLoad go.any))) (Var "d")))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "d") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "c") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «unsafe».Pointer))) (Pair (Var "p") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: interface_compare.go:68:6 -/
+noncomputable def testInterfaceCompareUncomparableOtherType.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpList.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral cmpList.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"n")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpPair.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral cmpPair.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))])))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b"))))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (Convert go.untypedNil go.any))) (Val UntypedNil))))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- interfaceCompareUncomparable panics.
+
+    go: interface_compare.go:75:6 -/
+noncomputable def interfaceCompareUncomparable.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpList.ty go.any))) (Let "$v0" (Val #(W64 1))
+  (App (Val (GoInstruction (CompositeLiteral cmpList.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"n")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert cmpList.ty go.any))) (Let "$v0" (Val #(W64 2))
+  (App (Val (GoInstruction (CompositeLiteral cmpList.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"n")) (ElementExpression go.uint64 (Var "$v0")))]))))
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.any))) (Pair (App (Val (GoInstruction (GoLoad go.any))) (Var "a")) (App (Val (GoInstruction (GoLoad go.any))) (Var "b")))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "b") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "a") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
 /-- go: interfaces.go:12:6 -/
 noncomputable def measureArea.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
@@ -13689,6 +14264,30 @@ noncomputable def testLoopVarClosures.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0"))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk2
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
 /-- go: loopvars.go:17:6 -/
 noncomputable def testLoopVarAddress.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -13880,30 +14479,6 @@ noncomputable def testRangeVarClosures.impl [GooseExts] [GoGlobalContext] : val 
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType (go.GoType.FunctionType (go.signature.Signature [] false [go.uint64])))))) (Pair (Var "fs") (Var "$r0"))))))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk2
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: loopvars.go:57:6 -/
 noncomputable def testRangeVarAddress.impl [GooseExts] [GoGlobalContext] : val :=
@@ -21280,6 +21855,30 @@ noncomputable def testUnsafeSliceData.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "subNil") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk3
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
 /-- go: unsafe.go:28:6 -/
 noncomputable def testUnsafeString.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -21434,30 +22033,6 @@ noncomputable def testUntypedComplementMask.impl [GooseExts] [GoGlobalContext] :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "size") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk3
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- `^` of a typed operand is unchanged: all ones at an unsigned type, -x-1 at a signed one.
 

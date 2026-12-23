@@ -173,7 +173,7 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
           iapply HΦ; iexact Hrest
         | ok ki =>
           simp only [↓reduceIte]
-          wp_bind gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, ki.v)))
+          wp_bind gl(CheckComparable ki.ty #() ;; GoOp GoEquals ki.ty glv((ki.v, ki.v)))
           iapply Heq $$ %ki %ki
           · ipureintro; exact ⟨Or.inl ⟨rfl, rfl⟩, rfl⟩
           wp_auto
@@ -201,7 +201,7 @@ theorem wp_value_chain (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
           | ok kk =>
             by_cases hty : ki.ty = kk.ty
             · simp only []; rw [ite_eq_left hty]
-              wp_bind gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, kk.v)))
+              wp_bind gl(CheckComparable ki.ty #() ;; GoOp GoEquals ki.ty glv((ki.v, kk.v)))
               iapply Heq $$ %ki %kk
               · ipureintro; exact ⟨Or.inl ⟨rfl, rfl⟩, hty⟩
               rw [decide_eq_false (hfalse ki kk rfl rfl hty)]
@@ -309,7 +309,7 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
           iapply HΦ; iexact Hrest
         | ok ki =>
           simp only [↓reduceIte]
-          wp_bind gl(CheckComparable ki.ty ;; GoOp GoEquals ki.ty glv((ki.v, ki.v)))
+          wp_bind gl(CheckComparable ki.ty #() ;; GoOp GoEquals ki.ty glv((ki.v, ki.v)))
           iapply Heq $$ %ki %ki
           · ipureintro; exact ⟨Or.inl ⟨rfl, rfl⟩, rfl⟩
           wp_auto
@@ -338,7 +338,7 @@ theorem ctxChain_Value (k : GoInterface) (R : GoInterface → Prop) (l : List Ct
           | ok kk =>
             by_cases hty : kk.ty = ki.ty
             · simp only []; rw [ite_eq_left hty]
-              wp_bind gl(CheckComparable kk.ty ;; GoOp GoEquals kk.ty glv((kk.v, ki.v)))
+              wp_bind gl(CheckComparable kk.ty #() ;; GoOp GoEquals kk.ty glv((kk.v, ki.v)))
               iapply Heq $$ %kk %ki
               · ipureintro; exact ⟨Or.inr ⟨rfl, rfl⟩, hty⟩
               rw [decide_eq_false (hfalse ki kk rfl rfl hty.symm)]

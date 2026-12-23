@@ -403,6 +403,26 @@ func (suite *GoTestSuite) TestUint32Untyped() {
 	suite.Equal(true, testUint32Untyped())
 }
 
+func (suite *GoTestSuite) TestInterfaceCompareStruct() {
+	suite.Equal(true, testInterfaceCompareStruct())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareNested() {
+	suite.Equal(true, testInterfaceCompareNested())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareArrayField() {
+	suite.Equal(true, testInterfaceCompareArrayField())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareUnsafePointer() {
+	suite.Equal(true, testInterfaceCompareUnsafePointer())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareUncomparableOtherType() {
+	suite.Equal(true, testInterfaceCompareUncomparableOtherType())
+}
+
 func (suite *GoTestSuite) TestBasicInterface() {
 	suite.Equal(true, testBasicInterface())
 }

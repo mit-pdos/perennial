@@ -23,7 +23,7 @@ class ArraySemantics [GoSemanticsFunctions] : Prop where
     ⟦ArrayLength, (ArrayV vs)⟧ ⤳
     (if vs.length < 2 ^ 63 then #(W64 vs.length) else AngelicExit #())
 
-  equals_array (n : Int) (t : go.GoType) [H : ⟦CheckComparable t, #()⟧ ⤳[under] #()] :
+  equals_array (n : Int) (t : go.GoType) [H : ⟦CheckComparable t, #()⟧ ⤳ #()] :
     ⟦CheckComparable (go.ArrayType n t), #()⟧ ⤳[under] #()
 
   type_repr_array (ty : go.GoType) (V : Type) (n : Int) [ZeroVal V] [TypeRepr ty V] :

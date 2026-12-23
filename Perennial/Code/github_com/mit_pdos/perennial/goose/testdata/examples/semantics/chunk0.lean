@@ -169,6 +169,36 @@ noncomputable def Uint32.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] Uint32.ty
 
+noncomputable def cmpId.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpId" [])
+
+attribute [irreducible] cmpId.ty
+
+noncomputable def cmpPair.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpPair" [])
+
+attribute [irreducible] cmpPair.ty
+
+noncomputable def cmpNested.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpNested" [])
+
+attribute [irreducible] cmpNested.ty
+
+noncomputable def cmpArray.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpArray" [])
+
+attribute [irreducible] cmpArray.ty
+
+noncomputable def cmpUnsafe.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpUnsafe" [])
+
+attribute [irreducible] cmpUnsafe.ty
+
+noncomputable def cmpList.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpList" [])
+
+attribute [irreducible] cmpList.ty
+
 noncomputable def geometryInterface.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.geometryInterface" [])
 
@@ -631,6 +661,20 @@ noncomputable instance «equals_unfold_struct#448f9a0d» [GooseExts] [GoGlobalCo
 @[reducible] noncomputable def «struct#448f9a0d».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType «struct#448f9a0d».fields)
 
+@[reducible] noncomputable def «struct#3273c538».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64)]
+
+@[irreducible] noncomputable def «struct#3273c538».fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  «struct#3273c538».fieldsUnsealed
+
+noncomputable instance «equals_unfold_struct#3273c538» [GooseExts] [GoGlobalContext] :
+    EqualsUnfold «struct#3273c538».fields «struct#3273c538».fieldsUnsealed :=
+  ⟨by unfold «struct#3273c538».fields; rfl⟩
+
+@[reducible] noncomputable def «struct#3273c538».underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType «struct#3273c538».fields)
+
 @[reducible] noncomputable def «struct#568e4f73».fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
   [(go.field_decl.EmbeddedField go!"msValRecv" msValRecv.ty)]
 
@@ -1087,6 +1131,24 @@ noncomputable def testU32NewtypeLen [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def testUint32Untyped [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testUint32Untyped"
+
+noncomputable def testInterfaceCompareStruct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareStruct"
+
+noncomputable def testInterfaceCompareNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareNested"
+
+noncomputable def testInterfaceCompareArrayField [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareArrayField"
+
+noncomputable def testInterfaceCompareUnsafePointer [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareUnsafePointer"
+
+noncomputable def testInterfaceCompareUncomparableOtherType [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareUncomparableOtherType"
+
+noncomputable def interfaceCompareUncomparable [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.interfaceCompareUncomparable"
 
 noncomputable def measureArea [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.measureArea"
@@ -2511,6 +2573,127 @@ abbrev Uint32 [GooseExts] : Type := w32
 @[reducible] noncomputable def Uint32.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint32
 
+abbrev cmpId [GooseExts] : Type := w64
+
+@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.uint64
+
+structure cmpPair [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+
+noncomputable instance cmpPair.zero_val [GooseExts] : ZeroVal cmpPair :=
+  ⟨cmpPair.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpPair.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64)]
+
+@[irreducible] noncomputable def cmpPair.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpPair.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpPair [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpPair.fields cmpPair.fieldsUnsealed :=
+  ⟨by unfold cmpPair.fields; rfl⟩
+
+@[reducible] noncomputable def cmpPair.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpPair.fields)
+
+structure cmpNested [GooseExts] where
+  mk ::
+  id' : cmpId
+  pair' : cmpPair
+  name' : GoString
+  p' : Loc
+  v' : GoInterface
+
+noncomputable instance cmpNested.zero_val [GooseExts] : ZeroVal cmpNested :=
+  ⟨cmpNested.mk zeroValDef zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpNested.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"id" cmpId.ty),
+(go.field_decl.FieldDecl go!"pair" cmpPair.ty),
+(go.field_decl.FieldDecl go!"name" go.string),
+(go.field_decl.FieldDecl go!"p" (go.GoType.PointerType go.uint64)),
+(go.field_decl.FieldDecl go!"v" go.any)]
+
+@[irreducible] noncomputable def cmpNested.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpNested.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpNested [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpNested.fields cmpNested.fieldsUnsealed :=
+  ⟨by unfold cmpNested.fields; rfl⟩
+
+@[reducible] noncomputable def cmpNested.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpNested.fields)
+
+structure cmpArray [GooseExts] where
+  mk ::
+  n' : w64
+  ids' : (GoArray cmpId 2)
+
+noncomputable instance cmpArray.zero_val [GooseExts] : ZeroVal cmpArray :=
+  ⟨cmpArray.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpArray.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"ids" (go.GoType.ArrayType 2 cmpId.ty))]
+
+@[irreducible] noncomputable def cmpArray.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpArray.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpArray [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpArray.fields cmpArray.fieldsUnsealed :=
+  ⟨by unfold cmpArray.fields; rfl⟩
+
+@[reducible] noncomputable def cmpArray.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpArray.fields)
+
+structure cmpUnsafe [GooseExts] where
+  mk ::
+  n' : w64
+  p' : Loc
+
+noncomputable instance cmpUnsafe.zero_val [GooseExts] : ZeroVal cmpUnsafe :=
+  ⟨cmpUnsafe.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpUnsafe.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"p" «unsafe».Pointer)]
+
+@[irreducible] noncomputable def cmpUnsafe.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpUnsafe.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpUnsafe [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpUnsafe.fields cmpUnsafe.fieldsUnsealed :=
+  ⟨by unfold cmpUnsafe.fields; rfl⟩
+
+@[reducible] noncomputable def cmpUnsafe.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpUnsafe.fields)
+
+structure cmpList [GooseExts] where
+  mk ::
+  n' : w64
+  list' : GoSlice
+
+noncomputable instance cmpList.zero_val [GooseExts] : ZeroVal cmpList :=
+  ⟨cmpList.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def cmpList.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"n" go.uint64),
+(go.field_decl.FieldDecl go!"list" (go.GoType.SliceType go.uint64))]
+
+@[irreducible] noncomputable def cmpList.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  cmpList.fieldsUnsealed
+
+noncomputable instance equals_unfold_cmpList [GooseExts] [GoGlobalContext] :
+    EqualsUnfold cmpList.fields cmpList.fieldsUnsealed :=
+  ⟨by unfold cmpList.fields; rfl⟩
+
+@[reducible] noncomputable def cmpList.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType cmpList.fields)
+
 abbrev geometryInterface [GooseExts] : Type := GoInterface
 
 @[reducible] noncomputable def geometryInterface.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
@@ -3514,6 +3697,14 @@ structure «struct#448f9a0d» [GooseExts] where
 
 noncomputable instance «struct#448f9a0d».zero_val [GooseExts] : ZeroVal «struct#448f9a0d» :=
   ⟨«struct#448f9a0d».mk zeroValDef⟩
+
+structure «struct#3273c538» [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+
+noncomputable instance «struct#3273c538».zero_val [GooseExts] : ZeroVal «struct#3273c538» :=
+  ⟨«struct#3273c538».mk zeroValDef zeroValDef⟩
 
 structure «struct#568e4f73» [GooseExts] where
   mk ::

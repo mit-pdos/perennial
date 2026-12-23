@@ -306,9 +306,9 @@ class CoreComparisonSemantics [GoSemanticsFunctions] : Prop where
   go_eq_channel (t : go.ChanDir) (dir : go.GoType) :
     IsStrictlyComparable (go.ChannelType t dir) Loc
 
-  struct_is_comparable (fds : List go.field_decl)
+  struct_is_comparable {fds fds_unsealed : List go.field_decl} [fds =→ fds_unsealed]
     [TCForall (fun fd => ⟦CheckComparable (match fd with
-      | go.field_decl.Field _ t _ | go.field_decl.Embedded _ t _ => t), #()⟧ ⤳[under] #()) fds] :
+      | go.field_decl.Field _ t _ | go.field_decl.Embedded _ t _ => t), #()⟧ ⤳ #()) fds_unsealed] :
     ⟦CheckComparable (go.StructType fds), #()⟧ ⤳[under] #()
   go_eq_struct {fds fds_unsealed : List go.field_decl} [fds =→ fds_unsealed] (v1 v2 : val) :
     ⟦GoOp GoEquals (go.StructType fds), (v1, v2)⟧ ⤳[under]

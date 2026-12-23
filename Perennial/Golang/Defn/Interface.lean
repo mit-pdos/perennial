@@ -75,7 +75,7 @@ class InterfaceSemantics : Prop where
        | interface.nil, interface.nil => #true
        | (interface.ok i1), (interface.ok i2) =>
            if i1.ty = i2.ty then
-             gl(CheckComparable i1.ty ;;
+             gl(CheckComparable i1.ty #() ;;
               GoOp GoEquals i1.ty glv((i1.v, i2.v)))
            else #false
        | _, _ => #false)

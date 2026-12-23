@@ -19,6 +19,7 @@ for each proved function `F`. By Go source file:
 * `generic_renamed.go`: a generic type whose type parameters are named like names goose
   renames (`Val`, `Index`): field reads and writes, methods, and instantiations that differ
   only in the order of their arguments being different types.
+* `interface_compare.go`: `==` of interfaces that hold structs, and an `unsafe.Pointer`.
 * `interfaces_complex.go`, `type_equality.go`, `structs.go`, `new.go`, `slices.go`.
 * `labels.go`: labeled `break` and `continue` (`catchLabel` at the labeled statement): out
   of inner loops and `switch`es (`doPrintf`'s shape), of a labeled `switch`, and of labeled
