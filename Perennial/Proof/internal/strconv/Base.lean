@@ -32,10 +32,23 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : internal.strconv.Assumptions]
 
+/-- The package-initialized state (persistent; Go never writes these variables after
+initialization): what formatting a `float64` reads. `optimize` is `true`, `float64info` is the
+format of a `float64`, and `pow10Tab` has its 696 entries (only their number is kept: what
+`pow10`'s indexing needs). -/
+abbrev isInit : IProp GF :=
+  iprop("#Hoptimize" ∷ globalAddr optimize ↦□ true ∗
+  "#Hfloat64info" ∷ globalAddr float64info ↦□ floatInfo.mk (W64 52) (W64 11) (W64 (-1023)) ∗
+  "#Hpow10Tab" ∷ ∃ tab : GoArray uint128 696, globalAddr pow10Tab ↦□ tab ∗ ⌜tab.arr.length = 696⌝)
+
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.internal.strconv :=
-  define_is_pkg_init iprop(True)
+  define_is_pkg_init isInit
 instance get_isPkgInit_wf_inst : GetIsPkgInitWf (IProp GF) pkg_id.internal.strconv :=
   build_get_is_pkg_init_wf
+
+theorem isInit_access :
+    isPkgInit (PROP := IProp GF) pkg_id.internal.strconv ⊢ isInit (GF := GF) := by
+  with_unfolding_all exact isPkgInit_access (PROP := IProp GF) pkg_id.internal.strconv
 
 end wps
 

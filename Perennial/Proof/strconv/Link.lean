@@ -9,6 +9,7 @@ public import Perennial.Proof.errors.Link
 public import Perennial.Proof.internal.strconv.Link
 public import Perennial.Proof.internal.stringslite.Link
 public import Perennial.Proof.strconv.AppendBool
+public import Perennial.Proof.strconv.AppendFloat
 public import Perennial.Proof.strconv.AppendInt
 public import Perennial.Proof.strconv.AppendQuote
 public import Perennial.Proof.strconv.AppendUint
@@ -49,6 +50,9 @@ variable [package_sem : strconv.Assumptions]
 
 theorem strconv.wp_AppendBool : strconv.AppendBool.spec (GF := GF) (hG := hG) :=
   strconv.AppendBool.wp_proof internal.strconv.wp_AppendBool
+
+theorem strconv.wp_AppendFloat : strconv.AppendFloat.spec (GF := GF) (hG := hG) :=
+  strconv.AppendFloat.wp_proof internal.strconv.wp_AppendFloat
 
 theorem strconv.wp_AppendInt : strconv.AppendInt.spec (GF := GF) (hG := hG) :=
   strconv.AppendInt.wp_proof internal.strconv.wp_AppendInt

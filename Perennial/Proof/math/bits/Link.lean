@@ -16,6 +16,7 @@ public import Perennial.Proof.math.bits.Len64
 public import Perennial.Proof.math.bits.Mul
 public import Perennial.Proof.math.bits.Mul64
 public import Perennial.Proof.math.bits.RotateLeft32
+public import Perennial.Proof.math.bits.RotateLeft64
 public import Perennial.Proof.math.bits.Sub
 public import Perennial.Proof.math.bits.Sub64
 public import Perennial.Proof.math.bits.TrailingZeros
@@ -69,6 +70,9 @@ theorem math.bits.wp_Mul : math.bits.Mul.spec (GF := GF) (hG := hG) :=
 
 theorem math.bits.wp_RotateLeft32 : math.bits.RotateLeft32.spec (GF := GF) (hG := hG) :=
   math.bits.RotateLeft32.wp_proof
+
+theorem math.bits.wp_RotateLeft64 : math.bits.RotateLeft64.spec (GF := GF) (hG := hG) :=
+  math.bits.RotateLeft64.wp_proof
 
 theorem math.bits.wp_Sub64 : math.bits.Sub64.spec (GF := GF) (hG := hG) :=
   math.bits.Sub64.wp_proof
