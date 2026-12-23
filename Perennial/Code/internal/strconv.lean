@@ -503,6 +503,39 @@ noncomputable def FormatBool.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
 
+/-- AppendBool appends "true" or "false", according to the value of b,
+    to dst and returns the extended buffer.
+
+    go: atob.go:30:6 -/
+noncomputable def AppendBool.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "b"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedString (go.GoType.SliceType go.byte)))) (Val #(go!"false")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "b"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (Convert go.untypedString (go.GoType.SliceType go.byte)))) (Val #(go!"true")))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0"))))))
+
 /-- go: atoi.go:25:16 -/
 noncomputable def Error.Error.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "e"
@@ -7735,6 +7768,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   uint128_instance : uint128.TypeAssumptions
   ParseBool_unfold : FuncUnfold ParseBool [] ParseBool.impl
   FormatBool_unfold : FuncUnfold FormatBool [] FormatBool.impl
+  AppendBool_unfold : FuncUnfold AppendBool [] AppendBool.impl
   lower_unfold : FuncUnfold lower [] lower.impl
   ParseUint_unfold : FuncUnfold ParseUint [] ParseUint.impl
   ParseInt_unfold : FuncUnfold ParseInt [] ParseInt.impl
@@ -7808,6 +7842,7 @@ attribute [instance] Assumptions.Error_instance
   Assumptions.uint128_instance
   Assumptions.ParseBool_unfold
   Assumptions.FormatBool_unfold
+  Assumptions.AppendBool_unfold
   Assumptions.lower_unfold
   Assumptions.ParseUint_unfold
   Assumptions.ParseInt_unfold
