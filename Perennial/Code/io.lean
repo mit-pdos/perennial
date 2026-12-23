@@ -881,6 +881,48 @@ noncomputable def SectionReader.Read.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
 
+/-- go: io.go:647:16 -/
+noncomputable def discard.Write.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Lam "p"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "p"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
+
+/-- go: io.go:651:16 -/
+noncomputable def discard.WriteString.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Lam "s"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [go.string]))) (Val #())) (Var "$a0")))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
+
 /-- go: io.go:662:16 -/
 noncomputable def discard.ReadFrom.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -2431,15 +2473,25 @@ class discard.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [Go
   method_set : go.MethodSetIs discard.ty [(go!"ReadFrom", (some (go.signature.Signature [Reader.ty] false [go.int64, go.error]))), (go!"Write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"WriteString", (some (go.signature.Signature [go.string] false [go.int, go.error])))]
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType discard.ty) [(go!"ReadFrom", (some (go.signature.Signature [Reader.ty] false [go.int64, go.error]))), (go!"Write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"WriteString", (some (go.signature.Signature [go.string] false [go.int, go.error])))]
   ReadFrom_unfold : MethodUnfold discard.ty go!"ReadFrom" discard.ReadFrom.impl
+  Write_unfold : MethodUnfold discard.ty go!"Write" discard.Write.impl
+  WriteString_unfold : MethodUnfold discard.ty go!"WriteString" discard.WriteString.impl
   ptr_ReadFrom_unfold : MethodUnfold (go.GoType.PointerType discard.ty) go!"ReadFrom" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve discard.ty go!"ReadFrom"))) (App (Val (GoInstruction (GoLoad discard.ty))) (Var "$r"))))
+  ptr_Write_unfold : MethodUnfold (go.GoType.PointerType discard.ty) go!"Write" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve discard.ty go!"Write"))) (App (Val (GoInstruction (GoLoad discard.ty))) (Var "$r"))))
+  ptr_WriteString_unfold : MethodUnfold (go.GoType.PointerType discard.ty) go!"WriteString" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve discard.ty go!"WriteString"))) (App (Val (GoInstruction (GoLoad discard.ty))) (Var "$r"))))
 
 attribute [instance] discard.TypeAssumptions.type_repr
   discard.TypeAssumptions.underlying
   discard.TypeAssumptions.method_set
   discard.TypeAssumptions.ptr_method_set
   discard.TypeAssumptions.ReadFrom_unfold
+  discard.TypeAssumptions.Write_unfold
+  discard.TypeAssumptions.WriteString_unfold
   discard.TypeAssumptions.ptr_ReadFrom_unfold
+  discard.TypeAssumptions.ptr_Write_unfold
+  discard.TypeAssumptions.ptr_WriteString_unfold
 
 structure nopCloser [GooseExts] where
   mk ::

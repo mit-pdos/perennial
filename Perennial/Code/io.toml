@@ -10,6 +10,8 @@ translate = [
   "Discard",
   "discard",
   "discard.ReadFrom",
+  "discard.Write",
+  "discard.WriteString",
   "multiReader",
   "multiReader.Read",
   "MultiReader",

@@ -9,7 +9,9 @@ public import Perennial.Proof.errors.Link
 public import Perennial.Proof.internal.strconv.Link
 public import Perennial.Proof.internal.stringslite.Link
 public import Perennial.Proof.strconv.AppendBool
+public import Perennial.Proof.strconv.AppendInt
 public import Perennial.Proof.strconv.AppendQuote
+public import Perennial.Proof.strconv.AppendUint
 public import Perennial.Proof.strconv.Atoi
 public import Perennial.Proof.strconv.FormatBool
 public import Perennial.Proof.strconv.FormatInt
@@ -48,6 +50,9 @@ variable [package_sem : strconv.Assumptions]
 theorem strconv.wp_AppendBool : strconv.AppendBool.spec (GF := GF) (hG := hG) :=
   strconv.AppendBool.wp_proof internal.strconv.wp_AppendBool
 
+theorem strconv.wp_AppendInt : strconv.AppendInt.spec (GF := GF) (hG := hG) :=
+  strconv.AppendInt.wp_proof internal.strconv.wp_AppendInt
+
 theorem strconv.wp_bsearch : strconv.bsearch.spec (GF := GF) (hG := hG) :=
   strconv.bsearch.wp_proof
 
@@ -62,6 +67,9 @@ theorem strconv.wp_appendQuotedWith : strconv.appendQuotedWith.spec (GF := GF) (
 
 theorem strconv.wp_AppendQuote : strconv.AppendQuote.spec (GF := GF) (hG := hG) :=
   strconv.AppendQuote.wp_proof strconv.wp_appendQuotedWith
+
+theorem strconv.wp_AppendUint : strconv.AppendUint.spec (GF := GF) (hG := hG) :=
+  strconv.AppendUint.wp_proof internal.strconv.wp_AppendUint
 
 theorem strconv.wp_syntaxError : strconv.syntaxError.spec (GF := GF) (hG := hG) :=
   strconv.syntaxError.wp_proof internal.stringslite.wp_Clone

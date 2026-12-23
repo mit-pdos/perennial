@@ -135,7 +135,13 @@ theorem internal.strconv.FormatInt.wp_proof
       rw [ite_eq_left (by omega)]
       iapply HΦ
       itrivial
-  · wp_apply wp_formatBits i base (decide (sint.Z i < sint.Z (W64 0))) hb1 hb2 Hif
+  · wp_apply wp_formatBits slice.nil [] i base (decide (sint.Z i < sint.Z (W64 0))) false hb1 hb2 Hif
+      $$ [] as %d %str H
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      itrivial
+    icases H with ⟨%Hd, %Hs⟩
+    subst Hd Hs
+    unfold internal.strconv.fmtBits
     have : (if decide (sint.Z i < sint.Z (W64 0)) = true then W8 45 :: internal.strconv.fmtUint (-i) base
         else internal.strconv.fmtUint i base) = internal.strconv.fmtInt i base := by
       unfold internal.strconv.fmtInt; rw [h0]; simp

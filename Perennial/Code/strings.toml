@@ -11,13 +11,17 @@
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
 # `IndexFunc` and `indexFunc` (a range loop); `SplitN`, over `genSplit` and `explode`.
+# `TrimSpace` (over `asciiSpace`; its non-ASCII paths over unicode's `IsSpace`), `TrimFunc`,
+# `TrimLeftFunc` (over `indexFunc`), `TrimRightFunc` and `lastIndexFunc` (over utf8's
+# `DecodeLastRuneInString`).
 translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
   "EqualFold", "Fields", "FieldsFunc",
   "CutPrefix", "trimLeftUnicode", "ContainsRune",
-  "IndexFunc", "indexFunc", "SplitN", "genSplit", "explode"]
+  "IndexFunc", "indexFunc", "SplitN", "genSplit", "explode",
+  "TrimSpace", "TrimFunc", "TrimLeftFunc", "TrimRightFunc", "lastIndexFunc"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 
 # An opaque body (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about it; the pin

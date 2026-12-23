@@ -101,8 +101,8 @@ theorem internal.strconv.formatBits.wp_proof
     (wp_isPowerOfTwo : internal.strconv.isPowerOfTwo.spec (GF := GF) (hG := hG))
     (wp_TrailingZeros : math.bits.TrailingZeros.spec (GF := GF) (hG := hG)) :
     internal.strconv.formatBits.spec (GF := GF) (hG := hG) := by
-  intro u base neg hb1 hb2 hb10
-  wp_start
+  intro dst bs u base neg app hb1 hb2 hb10
+  wp_start as Hdst
   wp_auto
   rw [decide_eq_false (show ¬ sint.Z base < sint.Z (W64 2) by word)]
   wp_auto
@@ -349,24 +349,41 @@ theorem internal.strconv.formatBits.wp_proof
   have hkz : (sint.nat k' : Int) = sint.Z k' := by word
   have hlen65 : (List.replicate (sint.nat k') (zero_val w8) ++ str).length = 65 := by
     rw [List.length_append, List.length_replicate]; omega
-  rw [ite_eq_left (show 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z (W64 65) ∧ sint.Z (W64 65) ≤ 65 from
-    ⟨Hk'.1, by word, by word⟩)]
   ihave Hsl := slice_array (GF := GF) a_ptr _ _ (by show (List.replicate _ _ ++ str).length < 2 ^ 63; omega)
     $$ a
   ihave Hsl := (ownSlice_trivial_slice (V := w8) _ _ _).1 $$ Hsl
   ihave ⟨Hpre, Hsuf⟩ := (ownSlice_split (V := w8) k' _ _ _ (W64 0) _ ⟨by word, by word, by word⟩).1 $$ Hsl
   rw [show sint.nat (W64 0) = 0 from rfl, Nat.sub_zero,
-    List.drop_left' (List.length_replicate (n := sint.nat k') (a := zero_val w8)),
-    show slice.mk (arrayIndexRef w8 (sint.Z k') a_ptr) (W64 65 - k') (W64 65 - k') =
-      slice.slice (slice.mk a_ptr (W64 65) (W64 65)) w8 k' (slice.mk a_ptr (W64 65) (W64 65)).len
-      from rfl]
-  wp_apply wp_bytes_to_string _ _ _ $$ Hsuf as Hsuf
-  have hstr : str = if neg then W8 45 :: internal.strconv.fmtUint (-u) base
-      else internal.strconv.fmtUint u base := by
+    List.drop_left' (List.length_replicate (n := sint.nat k') (a := zero_val w8))]
+  have hstr : str = internal.strconv.fmtBits u base neg := by
+    unfold internal.strconv.fmtBits
     rw [Hk'.2.2, HU]; cases neg <;> rfl
-  rw [hstr]
-  iapply HΦ
-  itrivial
+  rw [← hstr]
+  cases app
+  · wp_auto
+    rw [ite_eq_left (show 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z (W64 65) ∧ sint.Z (W64 65) ≤ 65 from
+      ⟨Hk'.1, by word, by word⟩),
+      show slice.mk (arrayIndexRef w8 (sint.Z k') a_ptr) (W64 65 - k') (W64 65 - k') =
+        slice.slice (slice.mk a_ptr (W64 65) (W64 65)) w8 k' (slice.mk a_ptr (W64 65) (W64 65)).len
+        from rfl]
+    wp_apply wp_bytes_to_string _ _ _ $$ Hsuf as Hsuf
+    iapply HΦ
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    ipureintro
+    simp
+    rfl
+  · simp only [↓reduceIte]
+    icases Hdst with ⟨Hd, Hcap⟩
+    wp_auto
+    rw [ite_eq_left (show 0 ≤ sint.Z k' ∧ sint.Z k' ≤ sint.Z (W64 65) ∧ sint.Z (W64 65) ≤ 65 from
+      ⟨Hk'.1, by word, by word⟩),
+      show slice.mk (arrayIndexRef w8 (sint.Z k') a_ptr) (W64 65 - k') (W64 65 - k') =
+        slice.slice (slice.mk a_ptr (W64 65) (W64 65)) w8 k' (slice.mk a_ptr (W64 65) (W64 65)).len
+        from rfl]
+    wp_apply wp_slice_append_undo (V := w8) _ _ _ _ _ $$ [$Hd $Hcap $Hsuf] as %d' ⟨Hd, Hcap, -, Hundo⟩
+    iapply HΦ
+    iframe
+    ipureintro; rfl
 
 end proof
 

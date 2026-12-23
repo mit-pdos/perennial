@@ -187,6 +187,10 @@ complement, so `2^63` for the least `int64`) when `n` is negative, else the digi
 def fmtInt (n : w64) (b : w64) : GoString :=
   if sint.Z n < 0 then W8 45 :: fmtUint (-n) b else fmtUint n b
 
+/-- The digits of `u`, or, if `neg`, `-` and the digits of `-u` (what `formatBits` writes). -/
+def fmtBits (u base : w64) (neg : Bool) : GoString :=
+  if neg then W8 45 :: fmtUint (-u) base else fmtUint u base
+
 /-- `fmtUint` as the digits a list of digits denotes: the characters of digits below the base,
 not empty, without a leading `0` unless the only digit. -/
 theorem fmtUint_eq_of (n b : w64) (hb : 2 ≤ b.toNat) (ds : List Nat) (hlt : ∀ d ∈ ds, d < b.toNat)

@@ -10,6 +10,8 @@ public import Perennial.Proof.io.MultiReader
 public import Perennial.Proof.io.ReadAll
 public import Perennial.Proof.io.ReadAtLeast
 public import Perennial.Proof.io.ReadFull
+public import Perennial.Proof.io.discard__Write
+public import Perennial.Proof.io.discard__WriteString
 public import Perennial.Proof.io.eofReader__Read
 public import Perennial.Proof.io.initialize
 public import Perennial.Proof.io.multiReader__Read
@@ -39,6 +41,12 @@ theorem io.wp_ReadAtLeast : io.ReadAtLeast.spec (GF := GF) (hG := hG) :=
 
 theorem io.wp_ReadFull : io.ReadFull.spec (GF := GF) (hG := hG) :=
   io.ReadFull.wp_proof io.wp_ReadAtLeast
+
+theorem io.discard.wp_Write : io.discard.Write.spec (GF := GF) (hG := hG) :=
+  io.discard.Write.wp_proof
+
+theorem io.discard.wp_WriteString : io.discard.WriteString.spec (GF := GF) (hG := hG) :=
+  io.discard.WriteString.wp_proof
 
 theorem io.eofReader.wp_Read : io.eofReader.Read.spec (GF := GF) (hG := hG) :=
   io.eofReader.Read.wp_proof

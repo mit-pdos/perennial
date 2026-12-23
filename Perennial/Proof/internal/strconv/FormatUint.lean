@@ -58,7 +58,12 @@ theorem internal.strconv.FormatUint.wp_proof
       wp_apply wp_bytes_to_string _ _ _ $$ Hsuf as Hsuf
       iapply HΦ
       itrivial
-  · wp_apply wp_formatBits i base false hb1 hb2 Hif
+  · wp_apply wp_formatBits slice.nil [] i base false false hb1 hb2 Hif $$ [] as %d %str H
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      itrivial
+    icases H with ⟨%Hd, %Hs⟩
+    subst Hd Hs
+    rw [show internal.strconv.fmtBits i base false = internal.strconv.fmtUint i base from rfl]
     iapply HΦ
     itrivial
 
