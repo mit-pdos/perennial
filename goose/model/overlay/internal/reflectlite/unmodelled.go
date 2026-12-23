@@ -23,11 +23,6 @@ func Swapper(slice any) func(i, j int) {
 
 // type.go
 
-func (t rtype) String() string {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) NumMethod() int {
 	gomodel.Stuck()
 	panic("unreachable")
