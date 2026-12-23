@@ -383,3 +383,27 @@ func TestErrorsAs(t *testing.T) {
 		t.Errorf("As with a Type target: not stuck")
 	}
 }
+
+// TestReflectliteString: rtype.String is stuck, by design, on every type of the corpus, where
+// Go returns the type's name; and so is Set to a type the value is not assignable to
+// (Value.assignTo builds its panic's message with it), where Go panics.
+func TestReflectliteString(t *testing.T) {
+	for _, tok := range typeCorpus() {
+		T := reflect.TypeOf(tok).Elem()
+		if o := run(func() any { return liteOf(tok).String() }); !o.stuck {
+			t.Errorf("%s.String: model %s, not stuck", T, desc(o))
+		}
+	}
+	x, y := 1, 1
+	g := run(func() any { reflect.ValueOf(&x).Elem().Set(reflect.ValueOf("a")); return nil })
+	m := run(func() any { rlm.ValueOf(&y).Elem().Set(rlm.ValueOf("a")); return nil })
+	if g.stuck || !strings.Contains(desc(g), "panic") {
+		t.Errorf("Go's Set of an int to a string: %s, not a panic", desc(g))
+	}
+	if !m.stuck {
+		t.Errorf("the model's Set of an int to a string: %s, not stuck", desc(m))
+	}
+	if x != 1 || y != 1 {
+		t.Errorf("Set stored: Go %d, model %d", x, y)
+	}
+}

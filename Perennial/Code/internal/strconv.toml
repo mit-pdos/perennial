@@ -2,7 +2,7 @@
 translate = [
   "ParseUint", "underscoreOK", "Error", "Error.Error", "ErrRange", "ErrSyntax", "ErrBase",
   "ErrBitSize", "intSize", "IntSize", "maxUint64",
-  "ParseBool", "FormatBool",
+  "ParseBool", "FormatBool", "AppendBool",
   # FormatUint, FormatInt, Itoa and what they need
   "FormatUint", "FormatInt", "Itoa", "ParseInt", "Atoi", "formatBits", "formatBase10", "small", "isPowerOfTwo",
   "digits", "nSmalls", "smalls", "host64bit",

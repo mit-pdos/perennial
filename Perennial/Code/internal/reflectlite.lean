@@ -192,7 +192,27 @@ noncomputable def rtype.Size.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.uintptr))) (Var "$res0"))))))
 
-/-- go: type.go:119:6 -/
+/-- MODEL: stuck where Go returns the type's name. Real reads it from the
+    runtime's type descriptor (t.nameOff(t.Str), without its extraneous '*');
+    a token has no name. Value.assignTo and elem call it only to build the
+    message of a panic, so they are stuck where Go panics.
+
+    go: type.go:123:16 -/
+noncomputable def rtype.String.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc rtype.ty))) (Var "t"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"unreachable")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0"))))))
+
+/-- go: type.go:128:6 -/
 noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc rtype.ty))) (App (Val (GoInstruction (GoZeroVal rtype.ty))) (Val #())))
@@ -210,7 +230,7 @@ noncomputable def toRType.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: the element type of an array, channel, map, pointer or slice type
     (abi.Type.Elem), else real's panic.
 
-    go: type.go:125:6 -/
+    go: type.go:134:6 -/
 noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.any))) (App (Val (GoInstruction (GoZeroVal go.any))) (Val #())))
@@ -235,7 +255,7 @@ noncomputable def elem.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.any))) (Var "$res0")))))
 
-/-- go: type.go:133:16 -/
+/-- go: type.go:142:16 -/
 noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -261,7 +281,7 @@ noncomputable def rtype.Elem.impl [GooseExts] [GoGlobalContext] : val :=
     changes (go.layoutModelled, which TypeKind treats as opaque) it is stuck
     where Go returns: struct{ v reflect.Value } is comparable in Go.
 
-    go: type.go:145:16 -/
+    go: type.go:154:16 -/
 noncomputable def rtype.Comparable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam BAnon
@@ -280,7 +300,7 @@ noncomputable def rtype.Comparable.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type (t a token or pointer-any) is comparable, as
     Comparable says.
 
-    go: type.go:151:6 -/
+    go: type.go:160:6 -/
 noncomputable def isComparable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -342,7 +362,7 @@ noncomputable def isComparable.impl [GooseExts] [GoGlobalContext] : val :=
 /-- TypeOf returns the reflection Type that represents the dynamic type of i.
     If i is a nil interface value, TypeOf returns nil.
 
-    go: type.go:169:6 -/
+    go: type.go:178:6 -/
 noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "i"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -368,7 +388,7 @@ noncomputable def TypeOf.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
-/-- go: type.go:179:16 -/
+/-- go: type.go:188:16 -/
 noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -400,7 +420,7 @@ noncomputable def rtype.Implements.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0"))))))
 
-/-- go: type.go:189:16 -/
+/-- go: type.go:198:16 -/
 noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "u"
@@ -444,7 +464,7 @@ noncomputable def rtype.AssignableTo.impl [GooseExts] [GoGlobalContext] : val :=
     set with T's as real's merge walk over the two method tables does. An
     interface V is not modelled.
 
-    go: type.go:204:6 -/
+    go: type.go:213:6 -/
 noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -500,7 +520,7 @@ noncomputable def implements.impl [GooseExts] [GoGlobalContext] : val :=
     tags), and Interface, which are not modelled. Equal underlying types are
     not modelled.
 
-    go: type.go:231:6 -/
+    go: type.go:240:6 -/
 noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "T"
   (Lam "V"
@@ -575,7 +595,7 @@ noncomputable def directlyAssignable.impl [GooseExts] [GoGlobalContext] : val :=
     that TypeIdentByName holds of and that is not the unnamed pointer type to
     its element type.
 
-    go: type.go:262:6 -/
+    go: type.go:271:6 -/
 noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -609,7 +629,7 @@ noncomputable def isDefined.impl [GooseExts] [GoGlobalContext] : val :=
     function takes care of ensuring that multiple *rtype for the same
     type are coalesced into a single Type.
 
-    go: type.go:274:6 -/
+    go: type.go:283:6 -/
 noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
@@ -642,7 +662,7 @@ noncomputable def toType.impl [GooseExts] [GoGlobalContext] : val :=
     fields are zero-size (a zero-size last field pads the struct). No type of
     the model is not-in-heap. (reflect's model has the same function.)
 
-    go: type.go:288:6 -/
+    go: type.go:297:6 -/
 noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -730,7 +750,7 @@ noncomputable def isDirectIface.impl [GooseExts] [GoGlobalContext] : val :=
 /-- MODEL: whether t's type has size zero: an array of length zero or of a
     zero-size element, or a struct of zero-size fields.
 
-    go: type.go:311:6 -/
+    go: type.go:320:6 -/
 noncomputable def isZeroSize.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
@@ -1669,6 +1689,7 @@ class rtype.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   Implements_unfold : MethodUnfold rtype.ty go!"Implements" rtype.Implements.impl
   Kind_unfold : MethodUnfold rtype.ty go!"Kind" rtype.Kind.impl
   Size_unfold : MethodUnfold rtype.ty go!"Size" rtype.Size.impl
+  String_unfold : MethodUnfold rtype.ty go!"String" rtype.String.impl
   tok_unfold : MethodUnfold rtype.ty go!"tok" rtype.tok.impl
   ptr_AssignableTo_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"AssignableTo" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"AssignableTo"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
@@ -1682,6 +1703,8 @@ class rtype.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_Size_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Size" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Size"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
+  ptr_String_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"String" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve rtype.ty go!"String"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_tok_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"tok" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"tok"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
 
@@ -1697,6 +1720,7 @@ attribute [instance] rtype.TypeAssumptions.type_repr
   rtype.TypeAssumptions.Implements_unfold
   rtype.TypeAssumptions.Kind_unfold
   rtype.TypeAssumptions.Size_unfold
+  rtype.TypeAssumptions.String_unfold
   rtype.TypeAssumptions.tok_unfold
   rtype.TypeAssumptions.ptr_AssignableTo_unfold
   rtype.TypeAssumptions.ptr_Comparable_unfold
@@ -1704,6 +1728,7 @@ attribute [instance] rtype.TypeAssumptions.type_repr
   rtype.TypeAssumptions.ptr_Implements_unfold
   rtype.TypeAssumptions.ptr_Kind_unfold
   rtype.TypeAssumptions.ptr_Size_unfold
+  rtype.TypeAssumptions.ptr_String_unfold
   rtype.TypeAssumptions.ptr_tok_unfold
 
 abbrev flag [GooseExts] : Type := w64

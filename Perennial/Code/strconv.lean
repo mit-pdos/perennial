@@ -280,6 +280,27 @@ noncomputable def FormatBool.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.string))) (Var "$res0")))))
 
+/-- AppendBool appends "true" or "false", according to the value of b,
+    to dst and returns the extended buffer.
+
+    go: number.go:34:6 -/
+noncomputable def AppendBool.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "dst"
+  (Lam "b"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.byte)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "b" (App (Val (GoInstruction (GoAlloc go.bool))) (Var "b"))
+  (Let "dst" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "dst"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.bool))) (Var "b"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.strconv.AppendBool []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "$res0"))))))
+
 /-- ParseUint is like [ParseInt] but for unsigned numbers.
 
     A sign prefix is not permitted.
@@ -3017,6 +3038,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   NumError_instance : NumError.TypeAssumptions
   ParseBool_unfold : FuncUnfold ParseBool [] ParseBool.impl
   FormatBool_unfold : FuncUnfold FormatBool [] FormatBool.impl
+  AppendBool_unfold : FuncUnfold AppendBool [] AppendBool.impl
   ParseUint_unfold : FuncUnfold ParseUint [] ParseUint.impl
   ParseInt_unfold : FuncUnfold ParseInt [] ParseInt.impl
   Atoi_unfold : FuncUnfold Atoi [] Atoi.impl
@@ -3052,6 +3074,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
 attribute [instance] Assumptions.NumError_instance
   Assumptions.ParseBool_unfold
   Assumptions.FormatBool_unfold
+  Assumptions.AppendBool_unfold
   Assumptions.ParseUint_unfold
   Assumptions.ParseInt_unfold
   Assumptions.Atoi_unfold

@@ -116,6 +116,15 @@ func (t rtype) Size() uintptr {
 	panic("unreachable")
 }
 
+// MODEL: stuck where Go returns the type's name. Real reads it from the
+// runtime's type descriptor (t.nameOff(t.Str), without its extraneous '*');
+// a token has no name. Value.assignTo and elem call it only to build the
+// message of a panic, so they are stuck where Go panics.
+func (t rtype) String() string {
+	gomodel.Stuck()
+	panic("unreachable")
+}
+
 func toRType(t any) rtype {
 	return rtype{t}
 }

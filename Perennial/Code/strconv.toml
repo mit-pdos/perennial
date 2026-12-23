@@ -4,7 +4,7 @@ translate = [
   "ErrSyntax", "NumError", "NumError.Unwrap",
   # `NumError.Error` (`"strconv." + Func + ": parsing " + Quote(Num) + ": " + Err.Error()`)
   "NumError.Error",
-  "ParseBool", "FormatBool",
+  "ParseBool", "FormatBool", "AppendBool",
   "FormatUint", "FormatInt", "Itoa", "ParseInt",
   # `Atoi`, over `internal/strconv`'s
   "Atoi",

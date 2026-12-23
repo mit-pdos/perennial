@@ -9,9 +9,9 @@
 #     -toml Perennial/Code/internal/reflectlite.toml
 translate = [
   "*",
-  "!Swapper", "!rtype.String", "!rtype.NumMethod", "!rtype.PkgPath", "!rtype.Name",
-  "!rtype.In", "!rtype.Key", "!rtype.Len", "!rtype.NumField", "!rtype.NumIn",
-  "!rtype.NumOut", "!rtype.Out",
+  "!Swapper", "!rtype.NumMethod", "!rtype.PkgPath", "!rtype.Name", "!rtype.In",
+  "!rtype.Key", "!rtype.Len", "!rtype.NumField", "!rtype.NumIn", "!rtype.NumOut",
+  "!rtype.Out",
 ]
 imports = ["internal/abi", "internal/gomodel", "internal/reflectcore"]
 

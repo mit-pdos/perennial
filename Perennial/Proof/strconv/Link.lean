@@ -8,6 +8,7 @@ module
 public import Perennial.Proof.errors.Link
 public import Perennial.Proof.internal.strconv.Link
 public import Perennial.Proof.internal.stringslite.Link
+public import Perennial.Proof.strconv.AppendBool
 public import Perennial.Proof.strconv.AppendQuote
 public import Perennial.Proof.strconv.Atoi
 public import Perennial.Proof.strconv.FormatBool
@@ -43,6 +44,9 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : strconv.Assumptions]
+
+theorem strconv.wp_AppendBool : strconv.AppendBool.spec (GF := GF) (hG := hG) :=
+  strconv.AppendBool.wp_proof internal.strconv.wp_AppendBool
 
 theorem strconv.wp_bsearch : strconv.bsearch.spec (GF := GF) (hG := hG) :=
   strconv.bsearch.wp_proof
