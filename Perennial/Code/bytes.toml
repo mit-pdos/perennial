@@ -20,6 +20,7 @@ translate = [
   "Buffer.Bytes",
   "Buffer.String",
   "Buffer.Len",
+  "Buffer.Cap",
   "Buffer.grow",
   "Buffer.tryGrowByReslice",
   "growSlice",
