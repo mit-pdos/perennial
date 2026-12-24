@@ -44,6 +44,7 @@ public import Perennial.Proof.strings.Reader__ReadByte
 public import Perennial.Proof.strings.Reader__UnreadByte
 public import Perennial.Proof.strings.Split
 public import Perennial.Proof.strings.SplitN
+public import Perennial.Proof.strings.ToUpper
 public import Perennial.Proof.strings.TrimFunc
 public import Perennial.Proof.strings.TrimLeft
 public import Perennial.Proof.strings.TrimLeftFunc
@@ -193,6 +194,9 @@ theorem strings.wp_genSplit : strings.genSplit.spec (GF := GF) (hG := hG) :=
 
 theorem strings.wp_SplitN : strings.SplitN.spec (GF := GF) (hG := hG) :=
   strings.SplitN.wp_proof strings.wp_genSplit
+
+theorem strings.wp_ToUpper : strings.ToUpper.spec (GF := GF) (hG := hG) :=
+  strings.ToUpper.wp_proof strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteByte strings.Builder.wp_WriteString
 
 theorem strings.wp_TrimLeftFunc : strings.TrimLeftFunc.spec (GF := GF) (hG := hG) :=
   strings.TrimLeftFunc.wp_proof strings.wp_indexFunc

@@ -11,6 +11,8 @@
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
 # `IndexFunc` and `indexFunc` (a range loop); `SplitN`, over `genSplit` and `explode`.
+# `ToUpper`, with the path of a string that is not ASCII, `Map` (`Map`'s `Grow(len(s)+utf8.UTFMax)`
+# overflows for `len(s) > 2^63-5`: `ToUpper`'s spec is of ASCII strings).
 # `TrimSpace` (over `asciiSpace`; its non-ASCII paths over unicode's `IsSpace`), `TrimFunc`,
 # `TrimLeftFunc` (over `indexFunc`), `TrimRightFunc` and `lastIndexFunc` (over utf8's
 # `DecodeLastRuneInString`).
@@ -21,6 +23,7 @@ translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Bu
   "EqualFold", "Fields", "FieldsFunc",
   "CutPrefix", "trimLeftUnicode", "ContainsRune",
   "IndexFunc", "indexFunc", "SplitN", "genSplit", "explode",
+  "ToUpper", "Map",
   "TrimSpace", "TrimFunc", "TrimLeftFunc", "TrimRightFunc", "lastIndexFunc"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
 

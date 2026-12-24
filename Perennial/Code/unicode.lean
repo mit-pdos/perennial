@@ -626,6 +626,138 @@ noncomputable def convertCase.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "delta") (Var "$r0")))))))))))
   (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0")))))))
 
+/-- to maps the rune using the specified case mapping.
+    It additionally reports whether caseRange contained a mapping for r.
+
+    go: letter.go:251:6 -/
+noncomputable def to.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "_case"
+  (Lam "r"
+  (Lam "caseRange"
+  (Let "mappedRune" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (Let "$res0" (Var "mappedRune")
+  (Let "foundMapping" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "foundMapping")
+  (Seq (App (Val exceptionDo)
+  (Let "caseRange" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType CaseRange.ty)))) (Var "caseRange"))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (Let "_case" (App (Val (GoInstruction (GoAlloc go.int))) (Var "_case"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType CaseRange.ty)))) (Var "caseRange"))
+  (App (App (App (Val (GoInstruction (FuncResolve lookupCaseRange []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "cr" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType CaseRange.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType CaseRange.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.PointerType CaseRange.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType CaseRange.ty)))) (Var "cr")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.PointerType CaseRange.ty)))) (Val UntypedNil))))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "_case"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType CaseRange.ty)))) (Var "cr"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve convertCase []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$r1" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType CaseRange.ty)))) (Pair (Var "cr") (Var "$r0"))))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "_case")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val MaxCase)) (App (Val (GoInstruction (GoLoad go.int))) (Var "_case"))))))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedRune go.rune))) (Val ReplacementChar))
+  (Let "$r1" (Val #false)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1")))))))))))
+
+/-- To maps the rune to the specified case: [UpperCase], [LowerCase], or [TitleCase].
+
+    go: letter.go:262:6 -/
+noncomputable def To.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "_case"
+  (Lam "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (Let "_case" (App (Val (GoInstruction (GoAlloc go.int))) (Var "_case"))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "_case"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType CaseRange.ty)))) (App (Val (GoInstruction (GlobalVarAddr CaseRanges))) (Val #())))
+  (App (App (App (App (Val (GoInstruction (FuncResolve to []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "r") (Var "$r0")))))))))))))
+  (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0"))))))
+
+/-- ToUpper maps the rune to upper case.
+
+    go: letter.go:268:6 -/
+noncomputable def ToUpper.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val UpperCase))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (App (Val (GoInstruction (FuncResolve To []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (App (Val (GoInstruction (Convert go.untypedRune go.rune))) (Val MaxASCII)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (Val #(W32 97)) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")))) (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (Val #(W32 122)))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoSub go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (Val #(W32 32)))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0")))))
+
 /-- SimpleFold iterates over Unicode code points equivalent under
     the Unicode-defined simple case folding. Among the code points
     equivalent to rune (including rune itself), SimpleFold returns the
@@ -5632,6 +5764,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   isExcludingLatin_unfold : FuncUnfold isExcludingLatin [] isExcludingLatin.impl
   lookupCaseRange_unfold : FuncUnfold lookupCaseRange [] lookupCaseRange.impl
   convertCase_unfold : FuncUnfold convertCase [] convertCase.impl
+  to_unfold : FuncUnfold to [] to.impl
+  To_unfold : FuncUnfold To [] To.impl
+  ToUpper_unfold : FuncUnfold ToUpper [] ToUpper.impl
   SimpleFold_unfold : FuncUnfold SimpleFold [] SimpleFold.impl
 
 attribute [instance] Assumptions.RangeTable_instance
@@ -5647,6 +5782,9 @@ attribute [instance] Assumptions.RangeTable_instance
   Assumptions.isExcludingLatin_unfold
   Assumptions.lookupCaseRange_unfold
   Assumptions.convertCase_unfold
+  Assumptions.to_unfold
+  Assumptions.To_unfold
+  Assumptions.ToUpper_unfold
   Assumptions.SimpleFold_unfold
 
 end unicode

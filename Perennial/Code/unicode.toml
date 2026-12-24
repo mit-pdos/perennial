@@ -2,12 +2,14 @@
 # (= _CaseRanges, tables.go), lookupCaseRange and convertCase (letter.go), and the constants
 # (letter.go, tables.go). IsSpace (graphic.go) with what it reads: isExcludingLatin, is16, is32 and
 # linearMax (letter.go), and the table White_Space (= _White_Space, tables.go), for strings.Fields.
+# ToUpper with To and to (letter.go), over lookupCaseRange and convertCase, for strings.ToUpper.
 # Every other package variable is skipped, below.
 translate = ["SimpleFold", "lookupCaseRange", "convertCase",
   "asciiFold", "caseOrbit", "CaseRanges", "_CaseRanges",
   "MaxRune", "ReplacementChar", "MaxASCII", "MaxLatin1", "UpperCase", "LowerCase", "TitleCase",
   "MaxCase", "UpperLower", "Version",
-  "IsSpace", "isExcludingLatin", "is16", "is32", "linearMax", "White_Space", "_White_Space"]
+  "IsSpace", "isExcludingLatin", "is16", "is32", "linearMax", "White_Space", "_White_Space",
+  "ToUpper", "To", "to"]
 imports = ["!*"]
 
 # translate the definitions of all type declarations goose supports
