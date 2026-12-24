@@ -2533,8 +2533,9 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 				// XXX: create a new AST node and enough typing information for
 				// an assignStmt to translate.
 				t := ctx.info.Types[recvExpr]
-				comm.Rhs[0] = ast.NewIdent("$recvVal")
-				ctx.info.Types[comm.Rhs[0]] = t
+				recvVal := ast.NewIdent("$recvVal")
+				ctx.info.Types[recvVal] = t
+				comm = &ast.AssignStmt{Lhs: comm.Lhs, TokPos: comm.TokPos, Tok: comm.Tok, Rhs: []ast.Expr{recvVal}}
 
 				if comm.Tok == token.DEFINE {
 					body = ctx.defineStmt(comm, body)
