@@ -2475,7 +2475,7 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 	var clauses []glang.CommClause
 	var def glang.Expr // nil initially (None)
 
-	var chs []glang.Expr
+	chs := make([]glang.Expr, len(s.Body.List)) // nil for a default: case
 
 	// build up select statement itself
 	for i, s := range s.Body.List {
@@ -2484,7 +2484,7 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 			// a default: case
 			def = ctx.stmtList(s.Body, nil)
 		} else if c, ok := s.Comm.(*ast.SendStmt); ok {
-			chs = append(chs, ctx.expr(c.Chan))
+			chs[i] = ctx.expr(c.Chan)
 
 			clauses = append(clauses, glang.CommClause{
 				Comm: glang.SendCase{
@@ -2545,7 +2545,7 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 				ctx.unsupported(s.Comm, "unexpected statement in select clause")
 			}
 
-			chs = append(chs, recvChan)
+			chs[i] = recvChan
 
 			clauses = append(clauses, glang.CommClause{
 				Comm: glang.RecvCase{
@@ -2567,6 +2567,9 @@ func (ctx *Ctx) selectStmt(s *ast.SelectStmt, cont glang.Expr) (expr glang.Expr)
 
 	// Go evaluates each case's channel, then its send value, in source order.
 	for i := len(chs) - 1; i >= 0; i-- {
+		if chs[i] == nil {
+			continue
+		}
 		s := s.Body.List[i].(*ast.CommClause)
 		if c, ok := s.Comm.(*ast.SendStmt); ok {
 			expr = glang.LetExpr{

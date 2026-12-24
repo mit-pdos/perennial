@@ -2132,3 +2132,37 @@ uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
 
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
 and sent as a pull request.
+
+## Case 67 — ACCEPTED (plan) — goose: a `select`'s channels and send values stay with their clauses (branch `goose-select-default-index`, #766)
+
+**Symptom.** Translation wrong (unsound). `selectStmt` named each clause's `$ch%d` and `$v%d` by its index in
+the statement, but bound them by the index in a list that leaves out `default`. When `default` was not the
+last clause, the clauses after it used the next clause's channel, or an unbound name, or, in a nested
+`select`, the outer one's channel.
+
+**Witness.**
+
+```go
+var c0, c1 chan int; c2 := make(chan int); close(c2)
+select {
+case <-c0:
+case <-c1:
+default:
+	select {
+	default: // the model
+	case <-c2: // Go
+	}
+}
+```
+
+**Taken.** The list of channels has an entry for every clause, nil for `default`, which the bindings skip.
+Cost: one goose branch, 0 semantics rules, 0 negative tests, 4 semantics tests. The only translations that
+change are the new tests': every other `select` has its `default` last, or none.
+
+**Not taken.** Renumbering the clauses without `default`, with a struct for each clause's channel and value
+(the issue's suggestion): the same meaning, a larger change.
+
+**Siblings.** None: `switchStmt` and `typeSwitchStmt` look up a clause and its body by one index.
+
+**Why.** The user asked for the fix and its pull request after seeing the plan: channels and send values
+matched to their clauses, no change to existing translations.

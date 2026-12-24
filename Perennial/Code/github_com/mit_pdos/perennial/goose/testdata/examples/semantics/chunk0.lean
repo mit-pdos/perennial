@@ -1870,6 +1870,18 @@ noncomputable def defersOnlyRecovering [GooseExts] [GoGlobalContext] : GoString 
 noncomputable def testDefersOnlyRecovering [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testDefersOnlyRecovering"
 
+noncomputable def testSelectDefaultFirst [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectDefaultFirst"
+
+noncomputable def testSelectDefaultMiddle [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectDefaultMiddle"
+
+noncomputable def testSelectDefaultMiddleSends [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectDefaultMiddleSends"
+
+noncomputable def testSelectDefaultNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectDefaultNested"
+
 noncomputable def CheckTrue [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.CheckTrue"
 

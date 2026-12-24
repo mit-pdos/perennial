@@ -41,6 +41,9 @@ for each proved function `F`. By Go source file:
   cell (`twoCells`), one deferred when nothing panics (`recoverNotPanicking`), and a deferred
   literal that defers recovering calls and so reads the outer cell as `$recover`
   (`outerSeenByLiteral`; `defersOnlyRecovering` when it does not recover itself).
+* `select_default.go`: a `select` whose `default` is not its last clause: before a send and a
+  receive, between two receives, between two sends (evaluated in source order), and inside
+  another `select`'s `default`.
 * `anon_structs.go`: unnamed struct types (each modeled by a generated structure): field
   reads, writes and addresses, a pointer to one, one type in two functions, one nested in
   another, and one with a type parameter captured by a closure (as `sync.OnceValue`'s).
