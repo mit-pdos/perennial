@@ -2347,6 +2347,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testOuterSeenByLiteral_unfold : FuncUnfold testOuterSeenByLiteral [] testOuterSeenByLiteral.impl
   defersOnlyRecovering_unfold : FuncUnfold defersOnlyRecovering [] defersOnlyRecovering.impl
   testDefersOnlyRecovering_unfold : FuncUnfold testDefersOnlyRecovering [] testDefersOnlyRecovering.impl
+  testSelectDefaultFirst_unfold : FuncUnfold testSelectDefaultFirst [] testSelectDefaultFirst.impl
+  testSelectDefaultMiddle_unfold : FuncUnfold testSelectDefaultMiddle [] testSelectDefaultMiddle.impl
+  testSelectDefaultMiddleSends_unfold : FuncUnfold testSelectDefaultMiddleSends [] testSelectDefaultMiddleSends.impl
+  testSelectDefaultNested_unfold : FuncUnfold testSelectDefaultNested [] testSelectDefaultNested.impl
   CheckTrue_unfold : FuncUnfold CheckTrue [] CheckTrue.impl
   CheckFalse_unfold : FuncUnfold CheckFalse [] CheckFalse.impl
   testShortcircuitAndTF_unfold : FuncUnfold testShortcircuitAndTF [] testShortcircuitAndTF.impl
@@ -2923,6 +2927,10 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testOuterSeenByLiteral_unfold
   Assumptions.defersOnlyRecovering_unfold
   Assumptions.testDefersOnlyRecovering_unfold
+  Assumptions.testSelectDefaultFirst_unfold
+  Assumptions.testSelectDefaultMiddle_unfold
+  Assumptions.testSelectDefaultMiddleSends_unfold
+  Assumptions.testSelectDefaultNested_unfold
   Assumptions.CheckTrue_unfold
   Assumptions.CheckFalse_unfold
   Assumptions.testShortcircuitAndTF_unfold

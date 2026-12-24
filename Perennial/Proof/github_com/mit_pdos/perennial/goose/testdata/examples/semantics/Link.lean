@@ -163,6 +163,10 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testReturnInLabeledLoop
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRuneToString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultFirst
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddle
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddleSends
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultNested
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftMod
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSliceRef
@@ -711,6 +715,36 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testR
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSameLabelNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_sameLabelNested
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSelectDefaultFirst : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultFirst.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultFirst.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSelectDefaultMiddle : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddle.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddle.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSelectDefaultMiddleSends : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddleSends.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultMiddleSends.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSelectDefaultNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultNested.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSelectDefaultNested.wp_proof
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testShiftAssignSliceIndexOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce.wp_proof

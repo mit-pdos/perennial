@@ -1115,6 +1115,22 @@ func (suite *GoTestSuite) TestDefersOnlyRecovering() {
 	suite.Equal(true, testDefersOnlyRecovering())
 }
 
+func (suite *GoTestSuite) TestSelectDefaultFirst() {
+	suite.Equal(true, testSelectDefaultFirst())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultMiddle() {
+	suite.Equal(true, testSelectDefaultMiddle())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultMiddleSends() {
+	suite.Equal(true, testSelectDefaultMiddleSends())
+}
+
+func (suite *GoTestSuite) TestSelectDefaultNested() {
+	suite.Equal(true, testSelectDefaultNested())
+}
+
 func (suite *GoTestSuite) TestShortcircuitAndTF() {
 	suite.Equal(true, testShortcircuitAndTF())
 }
