@@ -319,6 +319,38 @@ func (suite *GoTestSuite) TestSelectSendOrder() {
 	suite.Equal(true, testSelectSendOrder())
 }
 
+func (suite *GoTestSuite) TestOpAssignArrayIndexOnce() {
+	suite.Equal(true, testOpAssignArrayIndexOnce())
+}
+
+func (suite *GoTestSuite) TestIncArrayIndexOnce() {
+	suite.Equal(true, testIncArrayIndexOnce())
+}
+
+func (suite *GoTestSuite) TestShiftAssignSliceIndexOnce() {
+	suite.Equal(true, testShiftAssignSliceIndexOnce())
+}
+
+func (suite *GoTestSuite) TestDecSliceIndexOnce() {
+	suite.Equal(true, testDecSliceIndexOnce())
+}
+
+func (suite *GoTestSuite) TestOpAssignMapKeyOnce() {
+	suite.Equal(true, testOpAssignMapKeyOnce())
+}
+
+func (suite *GoTestSuite) TestIncMapKeyOnce() {
+	suite.Equal(true, testIncMapKeyOnce())
+}
+
+func (suite *GoTestSuite) TestOpAssignPointerOnce() {
+	suite.Equal(true, testOpAssignPointerOnce())
+}
+
+func (suite *GoTestSuite) TestIncFieldPointerOnce() {
+	suite.Equal(true, testIncFieldPointerOnce())
+}
+
 func (suite *GoTestSuite) TestFirstClassFunction() {
 	suite.Equal(true, testFirstClassFunction())
 }

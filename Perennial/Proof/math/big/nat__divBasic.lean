@@ -316,8 +316,6 @@ theorem math.big.nat.divBasic.wp_proof
         rw [slice_slice _ _ _ _ _ (by word)]
         simp only [sliceIndexRef, slice.slice, go.arrayIndexRef_0]
       rw [hx, ite_eq_left (by word), hptr]
-      wp_auto
-      rw [ite_eq_left (by word), hptr]
       wp_apply wp_load_slice_index tail 0 [x] _ x (by decide) $$ [Hhi] as Hhi
       · iframe; ipureintro; rfl
       wp_auto

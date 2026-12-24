@@ -2132,3 +2132,28 @@ uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
 
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
 and sent as a pull request.
+
+## Case 66 — ACCEPTED (plan) — `x op= y`, `x++` and `x--` evaluate the operands of `x` once (branch `goose-op-assign-once`, #765)
+
+**Symptom.** Translation wrong (unsound). `assignOpStmt` and `incDecStmt` translated `x` twice, once to read
+it and once as the target of the store, so a call in an index, a map key or a pointer ran twice, and the value
+stored was computed from another location.
+
+**Witness.**
+
+```go
+a, c := [2]int{100, 200}, 0
+idx := func() int { r := c; c = c + 1; return r }
+a[idx()] += 10 // Go: c == 1, a[0] == 110; the model: c == 2, a[0] == 210
+```
+
+**Taken.** The target's address (or its map and key) is bound once, as an assignment with several targets
+already did: that code is now `bindLhs`, which both use, and which also gives the read of the bound target. A
+variable has no operands, and its translation is unchanged. Cost: 0 semantics rules, 0 new kinds of target, 0
+negative tests, 8 semantics tests, all proved in Lean; the statements with another target get a `let: "$l0"`.
+
+**Not taken.** Binding only a target that contains a call: a smaller change to the translations, but a branch on
+the syntax of `x`, and two translations of one statement.
+
+**Why.** Each operand is translated once and referred to by name (Case 2). The user asked for the fix and the
+pull request after seeing the plan.

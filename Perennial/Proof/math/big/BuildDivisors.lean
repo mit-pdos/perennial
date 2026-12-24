@@ -272,7 +272,6 @@ theorem wp_divisors (b : w64)
       wp_apply cp $$ [$Hw $Hwc $Hl] as %z' ⟨Hw,Hwc,-,Hl⟩
       rw [ite_eq_left (by word),addr]; wp_auto
       rw [ite_eq_left (by word),addr]; wp_auto
-      rw [ite_eq_left (by word),addr]; wp_auto
       wp_for_post; iframe; iexists z',ys,m+W64 1
       iframe; ipureintro
       apply step.inc lo (by omega)

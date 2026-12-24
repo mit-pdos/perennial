@@ -693,8 +693,10 @@ noncomputable def rngSource.Uint64.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "rng" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType rngSource.ty)))) (Var "rng"))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int64))) (Pair (App (Val (GoInstruction (GoLoad go.int64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 607 go.int64)))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"vec"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))))))) (App (Val (GoInstruction (GoLoad go.int64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 607 go.int64)))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"vec"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))))))))
@@ -713,19 +715,21 @@ noncomputable def rngSource.Uint64.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int64))) (Pair (Var "x") (Var "$r0")))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (Val #(W64 0)))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val rngLen)))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val rngLen))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"feed"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1)))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (Val #(W64 0)))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val rngLen)))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val rngLen))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef rngSource.ty go!"tap"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType rngSource.ty)))) (Var "rng")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
 
 /-- The package variables goose does not translate (the `skip` entries of the package's

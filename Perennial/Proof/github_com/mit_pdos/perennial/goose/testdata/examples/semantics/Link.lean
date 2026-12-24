@@ -62,6 +62,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testComplexZeroValue
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testContinueNestedSwitch
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCountPairs
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDecSliceIndexOnce
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDefersOnlyRecovering
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDefinedStrTypesEqual
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDowncastInterface
@@ -80,6 +81,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParams
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericRenamedParamsDistinct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericToInterface
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncArrayIndexOnce
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncFieldPointerOnce
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncMapKeyOnce
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncompleteStruct
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIndexGenericBytes
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIndexGenericNamedBytes
@@ -139,6 +143,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testNestedStructUpdates
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testNilDefault
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testNilVal
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignArrayIndexOnce
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignMapKeyOnce
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignPointerOnce
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOrCompare
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOuterSeenByLiteral
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testParamsInterface
@@ -156,6 +163,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testReturnInLabeledLoop
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRuneToString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftMod
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSliceRef
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testStoreComposite
@@ -383,6 +391,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testC
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testCountPairs : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCountPairs.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testCountPairs.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_countPairs
 
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testDecSliceIndexOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDecSliceIndexOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDecSliceIndexOnce.wp_proof
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testDefersOnlyRecovering : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDefersOnlyRecovering.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testDefersOnlyRecovering.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_defersOnlyRecovering
 
@@ -436,6 +447,15 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testG
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testGenericToInterface : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericToInterface.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testGenericToInterface.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIncArrayIndexOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncArrayIndexOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncArrayIndexOnce.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIncFieldPointerOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncFieldPointerOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncFieldPointerOnce.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIncMapKeyOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncMapKeyOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncMapKeyOnce.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIncompleteStruct : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncompleteStruct.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIncompleteStruct.wp_proof
@@ -632,6 +652,15 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testN
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testNilVal : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testNilVal.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testNilVal.wp_proof
 
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testOpAssignArrayIndexOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignArrayIndexOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignArrayIndexOnce.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testOpAssignMapKeyOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignMapKeyOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignMapKeyOnce.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testOpAssignPointerOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignPointerOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOpAssignPointerOnce.wp_proof
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testOrCompare : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOrCompare.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testOrCompare.wp_proof
 
@@ -682,6 +711,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testR
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testSameLabelNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testSameLabelNested.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_sameLabelNested
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testShiftAssignSliceIndexOnce : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftAssignSliceIndexOnce.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testShiftMod : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftMod.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testShiftMod.wp_proof

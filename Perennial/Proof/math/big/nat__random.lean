@@ -104,8 +104,6 @@ theorem math.big.nat.random.wp_proof
   ihave %hl := ownSlice_len $$ Hu
   have hi : sint.nat (x.len - W64 1) < rs.length := by rw [hl.1]; word
   simp only [ite_eq_left hk]
-  wp_auto
-  rw [ite_eq_left hk]
   wp_apply wp_load_slice_index u _ rs _ rs[sint.nat (x.len - W64 1)] hk.1 $$ [Hu] as Hu
   · iframe; ipureintro; exact List.getElem?_eq_getElem hi
   wp_apply wp_store_slice_index u _ rs _ $$ [Hu] as Hu

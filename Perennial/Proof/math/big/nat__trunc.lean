@@ -130,8 +130,6 @@ theorem math.big.nat.trunc.wp_proof
     have hi : 0 ≤ sint.Z (z.len - W64 1) ∧ sint.Z (z.len - W64 1) < sint.Z z.len := by word
     have he : (sint.Z (z.len - W64 1)).toNat = k := by word
     rw [ite_eq_left hi]
-    wp_auto
-    rw [ite_eq_left hi]
     wp_apply wp_load_slice_index z (sint.Z (z.len - W64 1)) _ _ xs[k] hi.1 $$ [Hz] as Hz
     · iframe; ipureintro
       rw [he, List.getElem?_take, ite_eq_left (by omega), List.getElem?_eq_getElem lt]

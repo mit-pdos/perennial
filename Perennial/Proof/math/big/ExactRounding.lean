@@ -60,7 +60,6 @@ theorem wp_exactRound
   have lenpos := h.length_pos
   have idx : 0 ≤ sint.Z (W64 0) ∧ sint.Z (W64 0) < sint.Z a.mant'.len := by word
   rw [ite_eq_left idx]; wp_auto
-  rw [ite_eq_left idx]
   let v := ws[0]
   have get : ws[0]? = some v := List.getElem?_eq_getElem lenpos
   wp_apply wp_load_slice_index a.mant' (sint.Z (W64 0)) ws _ v idx.1 $$ [Hm] as Hm

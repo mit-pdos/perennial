@@ -1392,6 +1392,7 @@ noncomputable def nat.setBit.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (App (Val (GoInstruction (MethodResolve nat.ty go!"norm"))) (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))) (Val #()))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1400,7 +1401,7 @@ noncomputable def nat.setBit.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore nat.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoBitClear Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "m"))))))))))
+  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoBitClear Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "$l0")) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "m")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
   (Let "$r0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1419,6 +1420,7 @@ noncomputable def nat.setBit.impl [GooseExts] [GoGlobalContext] : val :=
   (If (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (Var "$sw") (Val #(W64 1))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1427,7 +1429,7 @@ noncomputable def nat.setBit.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore nat.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j")))) (App (Val (GoInstruction (GoOp GoOr Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoLoad go.int))) (Var "j"))))) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "m"))))))))))
+  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoOr Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "$l0")) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "m")))))))))))
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
   (Let "$a1" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "x"))
@@ -1652,10 +1654,10 @@ noncomputable def nat.trunc.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore nat.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoOp GoRemainder go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val _W)))) (Val #(W64 0))))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))))) (App (Val (GoInstruction (GoOp GoAnd Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1))))))) (App (Val (GoInstruction (GoOp GoSub Word.ty))) (Pair (App (Val (GoInstruction (GoOp GoShiftl Word.ty))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoRemainder go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val _W))))))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoAnd Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "$l0")) (App (Val (GoInstruction (GoOp GoSub Word.ty))) (Pair (App (Val (GoInstruction (GoOp GoShiftl Word.ty))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoOp GoRemainder go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.untypedInt go.uint))) (Val _W))))))) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -1931,6 +1933,8 @@ noncomputable def nat.random.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (App (Val doFor) (Lam BAnon
   (Val #true))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "limit"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "limit"))
   (App (App (Val (GoInstruction (MethodResolve nat.ty go!"cmp"))) (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))) (Var "$a0"))) (Val #(W64 0)))))
@@ -1938,9 +1942,7 @@ noncomputable def nat.random.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "limit"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))))) (App (Val (GoInstruction (GoOp GoAnd Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "limit"))
-  (App (App (Val (GoInstruction (FuncResolve go.len [nat.ty]))) (Val #())) (Var "$a0"))) (Val #(W64 1))))))) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "mask"))))))))))
+  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoAnd Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "$l0")) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "mask")))))))))))
   (Let "$sw" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val _W))
   (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Var "$sw") (Val #(W64 32))))
   (Let "$range" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "z"))
@@ -4678,8 +4680,9 @@ noncomputable def divisors.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad nat.ty))) (Var "larger"))
   (App (App (Val (GoInstruction (MethodResolve nat.ty go!"set"))) (App (Val (GoInstruction (GoLoad nat.ty))) (App (Val (GoInstruction (StructFieldRef divisor.ty go!"bbb"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType divisor.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType divisor.ty)))) (Var "table")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))))) (Var "$a0")))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef divisor.ty go!"ndigits"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType divisor.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType divisor.ty)))) (Var "table")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef divisor.ty go!"ndigits"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType divisor.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType divisor.ty)))) (Var "table")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef divisor.ty go!"ndigits"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType divisor.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType divisor.ty)))) (Var "table")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore nat.ty))) (Pair (App (Val (GoInstruction (StructFieldRef divisor.ty go!"bbb"))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType divisor.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType divisor.ty)))) (Var "table")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (Var "$r0"))))))))
   (Lam BAnon
@@ -5359,8 +5362,9 @@ noncomputable def nat.divBasic.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "qhat") (App (Val (GoInstruction (GoOp GoSub Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "qhat")) (Val #(W64 1)))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (App (Val (GoInstruction (GoLoad go.int))) (Var "qhl")))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "u")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "u")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))) (App (Val (GoInstruction (GoOp GoPlus Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (App (Val (GoInstruction (IndexRef nat.ty))) (Pair (App (Val (GoInstruction (GoLoad nat.ty))) (Var "u")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "j")) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))))))) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "c")))))))
+  (App (Val (GoInstruction (GoStore Word.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus Word.ty))) (Pair (App (Val (GoInstruction (GoLoad Word.ty))) (Var "$l0")) (App (Val (GoInstruction (GoLoad Word.ty))) (Var "c"))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
