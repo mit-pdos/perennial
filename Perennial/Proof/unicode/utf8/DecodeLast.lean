@@ -121,6 +121,79 @@ theorem decodeRune_multi_bytes (s : GoString) (k : Nat) (hk : k < s.length)
     · exact ⟨b2, by simp, h2⟩
     · exact ⟨b3, by simp, h3⟩
 
+/-- The UTF-8 encoding of a rune (or of U+FFFD, for an invalid one) has at most as many bytes as its
+value needs, or three. -/
+theorem runeString_length_le (r : w32) (n : Nat) (h1 : 1 ≤ n) (hr : r.toNat < 0x110000)
+    (h2 : 0x80 ≤ r.toNat → 2 ≤ n) (h3 : 0x800 ≤ r.toNat → 3 ≤ n) (h4 : 0x10000 ≤ r.toNat → 4 ≤ n)
+    (hv : ¬ r.toNat.isValidChar → 3 ≤ n) : (runeString (sint.Z r)).length ≤ n := by
+  have hs : sint.Z r = (r.toNat : Int) := unicode.utf8.sint_of_toNat r (by omega)
+  unfold runeString
+  rw [List.length_map, String.length_utf8EncodeChar, hs]
+  by_cases h : r.toNat.isValidChar
+  · rw [ite_eq_left ⟨by omega, by simpa using h⟩, Int.toNat_natCast, Char.ofNat, dite_eq_left h]
+    simp only [Char.utf8Size, UInt32.le_iff_toNat_le]
+    change (if r.toNat ≤ 127 then 1 else if r.toNat ≤ 2047 then 2 else if r.toNat ≤ 65535 then 3
+      else 4) ≤ n
+    repeat' split
+    all_goals omega
+  · rw [ite_eq_right (by simp [h])]
+    exact hv h
+
+/-- A rune decoded from a string that is not U+FFFD is encoded in the bytes it was decoded from: its
+encoding is no longer than what is left of the string. -/
+theorem runeString_decode_le (s : GoString) (k : Nat) (hk : k < s.length)
+    (h : (decodeRune s k).1 ≠ runeError) :
+    k + (runeString (sint.Z (decodeRune s k).1)).length ≤ s.length := by
+  rw [decodeRune_drop] at h ⊢
+  have hd : s.drop k = s[k] :: s.drop (k + 1) := List.drop_eq_getElem_cons hk
+  have hlen : (s.drop (k + 1)).length = s.length - (k + 1) := List.length_drop
+  rw [hd] at h ⊢
+  simp only at h ⊢
+  have hvalid : ∀ n : Nat, n < 0xd800 → n.isValidChar := fun n hn => Or.inl hn
+  rcases decodeRune_shape s[k] (s.drop (k + 1)) with
+    he | ⟨hs, ⟨b1, t', ht, h1, he⟩ | ⟨b1, b2, t', ht, h1, h2, he⟩ | ⟨b1, b2, b3, t', ht, h1, h2, h3, he⟩⟩
+  · rw [he] at h ⊢
+    by_cases h0 : s[k].toNat < 128
+    · simp only [h0, ↓reduceIte] at h ⊢
+      have hr := toNat_w32_of_w8 s[k]
+      have := runeString_length_le (W32 (uint.Z s[k])) 1 (by omega) (by omega) (by omega) (by omega)
+        (by omega) (fun hn => absurd (hvalid _ (by omega)) hn)
+      omega
+    · simp [h0] at h
+  · rw [ht] at hlen h ⊢
+    rw [he] at h ⊢
+    have hr : (rune2 s[k] b1).toNat = _ := val2 s[k] b1
+    simp only [List.length_cons] at hlen
+    have := runeString_length_le (rune2 s[k] b1) 2 (by omega) (by omega) (by omega) (by omega)
+      (by omega) (fun hn => absurd (hvalid _ (by omega)) hn)
+    simp only
+    omega
+  · rw [ht] at hlen h ⊢
+    rw [he] at h ⊢
+    have hr : (rune3 s[k] b1 b2).toNat = _ := val3 s[k] b1 b2
+    simp only [List.length_cons] at hlen
+    have := runeString_length_le (rune3 s[k] b1 b2) 3 (by omega) (by omega) (by omega) (by omega)
+      (by omega) (by omega)
+    simp only
+    omega
+  · rw [ht] at hlen h ⊢
+    rw [he] at h ⊢
+    have hr : (rune4 s[k] b1 b2 b3).toNat = _ := val4 s[k] b1 b2 b3
+    simp only [List.length_cons] at hlen
+    by_cases hb : (rune4 s[k] b1 b2 b3).toNat < 0x110000
+    · have := runeString_length_le (rune4 s[k] b1 b2 b3) 4 (by omega) hb (by omega) (by omega)
+        (by omega) (by omega)
+      simp only
+      omega
+    · have hnv : ¬ (0 ≤ sint.Z (rune4 s[k] b1 b2 b3) ∧
+          (sint.Z (rune4 s[k] b1 b2 b3)).toNat.isValidChar) := by
+        rw [sint_of_toNat _ (by omega)]
+        simp only [Int.toNat_natCast, Nat.isValidChar]
+        omega
+      simp only [runeString, List.length_map, String.length_utf8EncodeChar, hnv, ↓reduceIte]
+      have : Char.utf8Size '\uFFFD' = 3 := by decide
+      omega
+
 /-- A decoding of one byte: the byte if it is ASCII, else `U+FFFD`. -/
 theorem decodeRune_one (s : GoString) (k : Nat) (hk : k < s.length)
     (h : (decodeRune s k).2 = k + 1) :

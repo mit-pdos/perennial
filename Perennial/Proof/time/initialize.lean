@@ -46,8 +46,9 @@ theorem time.initialize'.wp_proof
     | wp_apply wp_GlobalAlloc (V := w64) runtimeClock go.int64 as Hclk
     | wp_apply wp_GlobalAlloc (V := GoArray w64 _) _ (go.ArrayType _ go.int) as _
     | wp_apply wp_GlobalAlloc (V := GoSlice) _ (go.SliceType go.string) as _
+    | wp_apply wp_GlobalAlloc (V := GoInterface) errLeadingInt go.error as HerrLeadingInt
     | wp_apply wp_GlobalAlloc (V := GoInterface) _ go.error as _
-    | wp_apply wp_GlobalAlloc (V := Loc) _ (go.MapType go.string go.uint64) as _
+    | wp_apply wp_GlobalAlloc (V := Loc) unitMap (go.MapType go.string go.uint64) as HunitMap
     | wp_apply wp_GlobalAlloc (V := Loc) Local (go.PointerType Location.ty) as HLocal
     | wp_apply wp_GlobalAlloc (V := Loc) UTC (go.PointerType Location.ty) as HUTC
     | wp_apply wp_GlobalAlloc (V := Loc) _ (go.PointerType Location.ty) as _
@@ -82,6 +83,10 @@ theorem time.initialize'.wp_proof
   ipersist HLocal
   -- UTC = &utcLoc (set just after Local); likewise read only from here on
   ipersist HUTC
+  -- what `ParseDuration` reads (both set before `startNano`); Go writes neither again
+  ipersist HerrLeadingInt
+  ipersist HunitMap
+  ipersist Hm
   repeat (first
     | (wp_apply wp_New as %_ _)
     | (wp_apply wp_slice_literal (V := GoString) _
@@ -106,6 +111,14 @@ theorem time.initialize'.wp_proof
     isplitr
     · iframe #
     iapply monoNatLbOwn_le _ (by unfold clockEnc; omega) $$ Hlb0
+  isplitr
+  rotate_left
+  · isplitr
+    · iexists _
+      iframe HunitMap
+      unfold unitMapVal
+      iexact Hm
+    · iexists _; iexact HerrLeadingInt
   -- startNano + 1 is runtimeNano() of the reading `mono`
   ihave #Hany := machineClockLbAny_intro (L := hG.goose_localGS) mono $$ Hmono
   iexists _, mono
