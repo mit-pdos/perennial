@@ -1478,6 +1478,26 @@ noncomputable def IndexAny.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
+/-- LastIndexByte returns the index of the last instance of c in s, or -1 if c is not present in s.
+
+    go: strings.go:285:6 -/
+noncomputable def LastIndexByte.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "s"
+  (Lam "c"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "c"))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (Var "s"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.byte))) (Var "c"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.bytealg.LastIndexByteString []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
 /-- Generic split: splits after each instance of sep,
     including sepSave bytes of sep in the subarrays.
 
@@ -3657,6 +3677,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   IndexByte_unfold : FuncUnfold IndexByte [] IndexByte.impl
   IndexRune_unfold : FuncUnfold IndexRune [] IndexRune.impl
   IndexAny_unfold : FuncUnfold IndexAny [] IndexAny.impl
+  LastIndexByte_unfold : FuncUnfold LastIndexByte [] LastIndexByte.impl
   genSplit_unfold : FuncUnfold genSplit [] genSplit.impl
   SplitN_unfold : FuncUnfold SplitN [] SplitN.impl
   Split_unfold : FuncUnfold Split [] Split.impl
@@ -3718,6 +3739,7 @@ attribute [instance] Assumptions.Builder_instance
   Assumptions.IndexByte_unfold
   Assumptions.IndexRune_unfold
   Assumptions.IndexAny_unfold
+  Assumptions.LastIndexByte_unfold
   Assumptions.genSplit_unfold
   Assumptions.SplitN_unfold
   Assumptions.Split_unfold

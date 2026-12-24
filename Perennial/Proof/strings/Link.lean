@@ -37,6 +37,7 @@ public import Perennial.Proof.strings.IndexFunc
 public import Perennial.Proof.strings.IndexRune
 public import Perennial.Proof.strings.Join
 public import Perennial.Proof.strings.LastIndex
+public import Perennial.Proof.strings.LastIndexByte
 public import Perennial.Proof.strings.NewReader
 public import Perennial.Proof.strings.NewReplacer
 public import Perennial.Proof.strings.Reader__ReadByte
@@ -165,6 +166,9 @@ theorem strings.wp_Join : strings.Join.spec (GF := GF) (hG := hG) :=
 
 theorem strings.wp_LastIndex : strings.LastIndex.spec (GF := GF) (hG := hG) :=
   strings.LastIndex.wp_proof internal.bytealg.wp_LastIndexByteString internal.bytealg.wp_HashStrRev
+
+theorem strings.wp_LastIndexByte : strings.LastIndexByte.spec (GF := GF) (hG := hG) :=
+  strings.LastIndexByte.wp_proof internal.bytealg.wp_LastIndexByteString
 
 theorem strings.wp_NewReader : strings.NewReader.spec (GF := GF) (hG := hG) :=
   strings.NewReader.wp_proof

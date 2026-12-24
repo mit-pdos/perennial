@@ -2,7 +2,7 @@
 # (over `bytealg.CompareString`, modelled in its package), HasPrefix and TrimPrefix (over
 # internal/stringslite's), and the rest of `translate`. `grow`'s `bytealg.MakeNoZero` is a Go
 # model in its package. `TrimLeft` with its ASCII helpers (`trimLeftByte`, `makeASCIISet`,
-# `asciiSet.contains`, `trimLeftASCII`) and its non-ASCII path, `trimLeftUnicode` (below). `LastIndex`, `IndexByte` and `Cut` (over internal/stringslite and internal/bytealg).
+# `asciiSet.contains`, `trimLeftASCII`) and its non-ASCII path, `trimLeftUnicode` (below). `LastIndex`, `LastIndexByte`, `IndexByte` and `Cut` (over internal/stringslite and internal/bytealg).
 # `Index` (stringslite's), `IndexAny` (over `IndexRune` and the ASCII set), `IndexRune` (a Go model,
 # below) and `Count` (over `Index`, bytealg's `CountString` and utf8's `RuneCountInString`).
 # `EqualFold` (a Go model, below), over utf8's `DecodeRuneInString` and unicode's `SimpleFold`.
@@ -15,7 +15,7 @@
 # `TrimLeftFunc` (over `indexFunc`), `TrimRightFunc` and `lastIndexFunc` (over utf8's
 # `DecodeLastRuneInString`).
 translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
-  "LastIndex", "IndexByte", "Cut",
+  "LastIndex", "LastIndexByte", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Index", "IndexAny", "IndexRune", "Count", "Contains", "ContainsAny", "Split",
   "EqualFold", "Fields", "FieldsFunc",
