@@ -1271,8 +1271,9 @@ noncomputable def takesPtr.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "x"
   (Seq (App (Val exceptionDo)
   (Let "x" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.string)))) (Var "x"))
+  (Let "$l0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.string)))) (Var "x"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.string))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.string)))) (Var "x")) (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.string)))) (Var "x"))) (Val #(go!"bar")))))))))
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "$l0")) (Val #(go!"bar"))))))))))
   (Val #())))
 
 /-- go: array.go:13:6 -/
@@ -2764,8 +2765,9 @@ noncomputable def numWrapper.inc.impl [GooseExts] [GoGlobalContext] : val :=
   (Lam BAnon
   (Seq (App (Val exceptionDo)
   (Let "n" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType numWrapper.ty)))) (Var "n"))
+  (Let "$l0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType numWrapper.ty)))) (Var "n"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore numWrapper.ty))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType numWrapper.ty)))) (Var "n")) (App (Val (GoInstruction (GoOp GoPlus numWrapper.ty))) (Pair (App (Val (GoInstruction (GoLoad numWrapper.ty))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType numWrapper.ty)))) (Var "n"))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore numWrapper.ty))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus numWrapper.ty))) (Pair (App (Val (GoInstruction (GoLoad numWrapper.ty))) (Var "$l0")) (Val #(W64 1))))))))))
   (Val #()))))
 
 /-- go: conversions.go:52:6 -/

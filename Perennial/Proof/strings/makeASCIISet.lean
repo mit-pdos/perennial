@@ -136,8 +136,6 @@ theorem strings.makeASCIISet.wp_proof :
       vs[c.toNat / 32] (by word)
       (by rw [hi, Int.toNat_natCast]; exact List.getElem?_eq_getElem hlt) $$ Has with ⟨Hel, Hclose⟩
     try wp_auto
-    rw [ite_eq_left (by word)]
-    try wp_auto
     ihave Has := Hclose $$ Hel
     rw [hi, Int.toNat_natCast]
     wp_for_post

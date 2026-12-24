@@ -123,8 +123,6 @@ theorem math.big.nat.setBit.wp_proof
     have hvj : i.toNat / 64 < vs.length := by rw [← hj', lz'.1]; word
     let w := vs[i.toNat / 64]
     rw [ite_eq_left hidx]
-    wp_auto
-    rw [ite_eq_left hidx]
     wp_apply wp_load_slice_index z (sint.Z j) vs _ w hidx.1 $$ [Hz] as Hz
     · iframe; ipureintro
       change vs[sint.nat j]? = some w

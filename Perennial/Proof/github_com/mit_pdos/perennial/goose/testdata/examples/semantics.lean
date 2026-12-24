@@ -24,7 +24,8 @@ for each proved function `F`. By Go source file:
 * `labels.go`: labeled `break` and `continue` (`catchLabel` at the labeled statement): out
   of inner loops and `switch`es (`doPrintf`'s shape), of a labeled `switch`, and of labeled
   range loops; `countPairs` for every `n`.
-* `loopvars.go`: each iteration of a loop has its own iteration variables.
+* `loopvars.go`: each iteration of a loop has its own iteration variables, also when only the
+  receive of a `select` clause captures them.
 * `nil.go`: comparisons with `nil`.
 * `panic.go`: `panic`.
 * `precedence.go`: operator precedence.

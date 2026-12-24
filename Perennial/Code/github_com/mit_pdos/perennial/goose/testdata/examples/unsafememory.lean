@@ -1833,6 +1833,7 @@ noncomputable def testMetaChecksum.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$r0" (App (Val (GoInstruction (GoLoad Meta.ty))) (Var "v"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (Convert go.uintptr go.int))) (Val pageHeaderSize)) (Val #(W64 8))))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Meta.ty) go!"validate"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Meta.ty)))) (Var "pm"))) (Val #()))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Meta.ty) go!"validate"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Meta.ty)))) (Var "cp"))) (Val #())) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1841,7 +1842,7 @@ noncomputable def testMetaChecksum.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (Convert go.uintptr go.int))) (Val pageHeaderSize)) (Val #(W64 8)))))) (App (Val (GoInstruction (GoOp GoXor go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "buf")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (Convert go.uintptr go.int))) (Val pageHeaderSize)) (Val #(W64 8))))))) (Val #(W8 1))))))))))
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoXor go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "$l0")) (Val #(W8 1)))))))))))
   (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType Meta.ty) go!"validate"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Meta.ty)))) (Var "cp"))) (Val #())))
   (Let "$r0" (Val #false)
   (App (App (Val exceptionSeq) (Lam BAnon

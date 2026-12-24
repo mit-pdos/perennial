@@ -208,7 +208,6 @@ theorem wp_roundSignificand
     have idx : 0 ≤ sint.Z (W64 (uint.Z (W32 1 - W32 1))) ∧
         sint.Z (W64 (uint.Z (W32 1 - W32 1))) < sint.Z t.len := by word
     rw [ite_eq_left idx]; wp_auto
-    rw [ite_eq_left idx]
     wp_apply wp_load_slice_index t (sint.Z (W64 (uint.Z (W32 1 - W32 1)))) [y] _ y idx.1
       $$ [Ht] as Ht
     · iframe; ipureintro; rfl
@@ -226,7 +225,6 @@ theorem wp_roundSignificand
   obtain ⟨eq,no⟩ := eq
   subst ret; wp_auto
   rw [ite_eq_left index]; wp_auto
-  rw [ite_eq_left index]
   wp_apply wp_load_slice_index t (sint.Z (W64 0)) [value] _ value index.1 $$ [Ht] as Ht
   · iframe; ipureintro; rfl
   wp_auto

@@ -881,7 +881,12 @@ var shiftOps = map[token.Token]struct{}{
 	token.SHR: {},
 }
 
-func (ctx *Ctx) binExpr(e *ast.BinaryExpr) (expr glang.Expr) {
+func (ctx *Ctx) binExpr(e *ast.BinaryExpr) glang.Expr {
+	return ctx.binExprWith(e, func() glang.Expr { return ctx.expr(e.X) })
+}
+
+// binExprWith is binExpr with x the translation of e.X.
+func (ctx *Ctx) binExprWith(e *ast.BinaryExpr, x func() glang.Expr) (expr glang.Expr) {
 	// XXX: according to the Go spec, comparisons can occur between types that
 	// are "assignable" to one another. This may require a conversion, so we
 	// here convert to the appropriate type here.
@@ -913,7 +918,7 @@ func (ctx *Ctx) binExpr(e *ast.BinaryExpr) (expr glang.Expr) {
 		y = ctx.handleImplicitConversion(e.Y, yT, compType, ctx.expr(e.Y))
 	}
 	expr = glang.BinaryExpr{
-		X: ctx.handleImplicitConversion(e.X, xT, compType, ctx.expr(e.X)),
+		X: ctx.handleImplicitConversion(e.X, xT, compType, x()),
 		Op: glang.BinOp{
 			OpId: op,
 			Type: ctx.glangType(e, compType),
@@ -1977,6 +1982,55 @@ func (ctx *Ctx) handleImplicitConversion(n locatable, from, to types.Type, e gla
 	}
 }
 
+// bindLhs evaluates the operands of the assignment target lhs once: lets
+// (innermost first) binds them to $l<i>, or $lm<i> and $lk<i> for a map, and
+// read and store use the target so bound. A variable has no operands.
+func (ctx *Ctx) bindLhs(i int, lhs ast.Expr) (lets []glang.LetExpr, read func() glang.Expr, store func(rhs, cont glang.Expr) glang.Expr) {
+	lhs = ast.Unparen(lhs)
+	if _, ok := lhs.(*ast.Ident); ok {
+		return nil, func() glang.Expr { return ctx.expr(lhs) },
+			func(rhs, cont glang.Expr) glang.Expr { return ctx.assignFromTo(lhs, rhs, cont) }
+	}
+	ty := ctx.glangType(lhs, ctx.typeOf(lhs))
+	if ix, ok := lhs.(*ast.IndexExpr); ok {
+		if mapTy, ok := underlyingType(ctx.typeOf(ix.X)).(*types.Map); ok {
+			m, k := fmt.Sprintf("$lm%d", i), fmt.Sprintf("$lk%d", i)
+			keyTy := ctx.glangType(ix.Index, mapTy.Key())
+			return []glang.LetExpr{
+					{Names: []string{k}, ValExpr: ctx.exprIntoType(ix.Index, mapTy.Key())},
+					{Names: []string{m}, ValExpr: ctx.expr(ix.X)},
+				}, func() glang.Expr {
+					return glang.NewCallExpr(glang.VerbatimExpr("map.lookup1"),
+						keyTy, ty, glang.IdentExpr(m), glang.IdentExpr(k))
+				}, func(rhs, cont glang.Expr) glang.Expr {
+					return glang.NewDoSeq(glang.NewCallExpr(glang.VerbatimExpr("map.insert"),
+						keyTy, glang.IdentExpr(m), glang.IdentExpr(k), rhs), cont)
+				}
+		}
+	}
+	l := fmt.Sprintf("$l%d", i)
+	return []glang.LetExpr{{Names: []string{l}, ValExpr: ctx.exprAddr(lhs)}},
+		func() glang.Expr { return glang.DerefExpr{X: glang.IdentExpr(l), Ty: ty} },
+		func(rhs, cont glang.Expr) glang.Expr {
+			return glang.NewDoSeq(glang.StoreStmt{Dst: glang.IdentExpr(l), X: rhs, Ty: ty}, cont)
+		}
+}
+
+// updateLhs assigns update(x) to lhs, where x is lhs's value.
+func (ctx *Ctx) updateLhs(lhs ast.Expr, update func(x glang.Expr) glang.Expr, cont glang.Expr) glang.Expr {
+	lets, read, store := ctx.bindLhs(0, lhs)
+	return letAll(lets, store(update(read()), cont))
+}
+
+// letAll wraps the bindings lets, innermost first, around e.
+func letAll(lets []glang.LetExpr, e glang.Expr) glang.Expr {
+	for _, l := range lets {
+		l.Cont = e
+		e = l
+	}
+	return e
+}
+
 func (ctx *Ctx) assignStmt(s *ast.AssignStmt, cont glang.Expr) glang.Expr {
 	return ctx.assignStmtWith(s, func(e glang.Expr) glang.Expr { return e }, cont)
 }
@@ -1994,32 +2048,18 @@ func (ctx *Ctx) assignStmtWith(s *ast.AssignStmt, scope func(glang.Expr) glang.E
 
 	// Execute assignments left-to-right. With several left-hand sides, Go
 	// evaluates their index and indirection operands before any assignment
-	// (the targets are bound to $l<i>, or $lm<i> and $lk<i> for a map, below).
+	// (bindLhs).
 	multi := len(s.Lhs) > 1
 	var lhsLets []glang.LetExpr
 	for i := len(s.Lhs); i > 0; i-- {
 		lhs, rhs := s.Lhs[i-1], glang.IdentExpr(fmt.Sprintf("$r%d", i-1))
-		ix, isIx := ast.Unparen(lhs).(*ast.IndexExpr)
-		var mapTy *types.Map
-		if isIx {
-			mapTy, _ = underlyingType(ctx.typeOf(ix.X)).(*types.Map)
-		}
-		if _, ok := lhs.(*ast.Ident); ok || !multi {
+		if !multi {
 			e = ctx.assignFromTo(lhs, rhs, e)
-		} else if mapTy != nil {
-			m, k := fmt.Sprintf("$lm%d", i-1), fmt.Sprintf("$lk%d", i-1)
-			lhsLets = append(lhsLets,
-				glang.LetExpr{Names: []string{k}, ValExpr: ctx.exprIntoType(ix.Index, mapTy.Key())},
-				glang.LetExpr{Names: []string{m}, ValExpr: ctx.expr(ix.X)})
-			e = glang.NewDoSeq(glang.NewCallExpr(glang.VerbatimExpr("map.insert"),
-				ctx.glangType(ix.Index, mapTy.Key()), glang.IdentExpr(m), glang.IdentExpr(k), rhs), e)
-		} else {
-			l := fmt.Sprintf("$l%d", i-1)
-			lhsLets = append(lhsLets, glang.LetExpr{Names: []string{l}, ValExpr: ctx.exprAddr(lhs)})
-			e = glang.NewDoSeq(glang.StoreStmt{
-				Dst: glang.IdentExpr(l), X: rhs, Ty: ctx.glangType(lhs, ctx.typeOf(lhs)),
-			}, e)
+			continue
 		}
+		lets, _, store := ctx.bindLhs(i-1, lhs)
+		lhsLets = append(lhsLets, lets...)
+		e = store(rhs, e)
 	}
 	e = scope(e)
 
@@ -2074,11 +2114,7 @@ func (ctx *Ctx) assignStmtWith(s *ast.AssignStmt, scope func(glang.Expr) glang.E
 	}
 
 	// the left-hand operands are evaluated first, in order ($l0 outermost)
-	for _, l := range lhsLets {
-		l.Cont = e
-		e = l
-	}
-	return e
+	return letAll(lhsLets, e)
 }
 
 func (ctx *Ctx) assignOpStmt(s *ast.AssignStmt, cont glang.Expr) glang.Expr {
@@ -2101,14 +2137,10 @@ func (ctx *Ctx) assignOpStmt(s *ast.AssignStmt, cont glang.Expr) glang.Expr {
 	if !ok {
 		ctx.unsupported(s, "unsupported assign+update operation %v", s.Tok)
 	}
-	// construct s.lhs + s.rhs as a Go AST fragment
-	rhs := ctx.binExpr(&ast.BinaryExpr{
-		X:  s.Lhs[0],
-		Op: op,
-		Y:  s.Rhs[0],
-	})
-	// finish by constructing lhs = rhs
-	return ctx.assignFromTo(s.Lhs[0], rhs, cont)
+	e := &ast.BinaryExpr{X: s.Lhs[0], Op: op, Y: s.Rhs[0]}
+	return ctx.updateLhs(s.Lhs[0], func(x glang.Expr) glang.Expr {
+		return ctx.binExprWith(e, func() glang.Expr { return x })
+	}, cont)
 }
 
 func (ctx *Ctx) incDecStmt(stmt *ast.IncDecStmt, cont glang.Expr) glang.Expr {
@@ -2146,10 +2178,8 @@ func (ctx *Ctx) incDecStmt(stmt *ast.IncDecStmt, cont glang.Expr) glang.Expr {
 	default:
 		ctx.unsupported(stmt.X, "inc or dec statement with unsupported type %v", ctx.typeOf(stmt.X))
 	}
-	return ctx.assignFromTo(stmt.X, glang.BinaryExpr{
-		X:  ctx.expr(stmt.X),
-		Op: op,
-		Y:  y,
+	return ctx.updateLhs(stmt.X, func(x glang.Expr) glang.Expr {
+		return glang.BinaryExpr{X: x, Op: op, Y: y}
 	}, cont)
 }
 

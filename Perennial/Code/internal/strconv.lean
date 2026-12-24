@@ -1283,8 +1283,9 @@ noncomputable def trim.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))
   (App (App (App (Val doFor) (Lam BAnon
   (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1))))))) (Val #(W8 48)))) (Val #false)))) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (Lam BAnon
   (Val #()))))))
   (Val #())))
@@ -1318,8 +1319,9 @@ noncomputable def decimal.Assign.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0)))))) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 24 go.byte)))) (Pair (Var "buf") (App (Val (GoInstruction (GoLoad go.int))) (Var "n")))))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))))) (Var "$r0"))))))))
   (Lam BAnon
@@ -1372,6 +1374,7 @@ noncomputable def rightShift.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "n" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoSub go.uint))) (Pair (App (Val (GoInstruction (GoOp GoShiftl go.uint))) (Pair (Val #(W64 1)) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k"))))) (Val #(W64 1))))
   (Let "mask" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
@@ -1445,7 +1448,7 @@ noncomputable def rightShift.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "mask") (Var "$r0")))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1))))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "r")) (Val #(W64 1)))))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoOp GoShiftr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (App (Val (GoInstruction (Convert go.uint go.uint64))) (App (Val (GoInstruction (GoLoad go.uint))) (Var "k"))))) (Val #(W64 0)))))) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1563,14 +1566,16 @@ noncomputable def leftShift.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "n" (App (Val (GoInstruction (GoAlloc go.uint))) (App (Val (GoInstruction (GoZeroVal go.uint))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))
   (App (App (Val (GoInstruction (FuncResolve trim []))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta"))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta")))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 800)))))
   (Let "$r0" (Val #(W64 800))
   (App (Val doExecute)
@@ -1578,7 +1583,7 @@ noncomputable def leftShift.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta"))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (App (Val (GoInstruction (GoLoad go.int))) (Var "delta")))))))))))
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoGt go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 0)))))) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoDiv go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "n")) (Val #(W64 10))))
@@ -1831,8 +1836,9 @@ noncomputable def decimal.RoundUp.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Val #(W64 1))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimal.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
   (App (Val doExecute)
@@ -1846,6 +1852,7 @@ noncomputable def decimal.RoundUp.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (App (Val (GoInstruction (GoZeroVal go.byte))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "c")) (Val #(W8 57)))))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1854,7 +1861,7 @@ noncomputable def decimal.RoundUp.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.byte))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))) (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 800 go.byte)))) (Pair (App (Val (GoInstruction (StructFieldRef decimal.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimal.ty)))) (Var "a"))) (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))))) (Val #(W8 1))))))))
+  (App (Val (GoInstruction (GoStore go.byte))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (Var "$l0")) (Val #(W8 1)))))))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
@@ -3937,8 +3944,9 @@ noncomputable def uadd128.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "u")) (Var "$r0"))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "sum")) (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "u"))))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "u"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "u")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "u"))) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -4496,8 +4504,9 @@ noncomputable def dboxPow64.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "β") (Var "$r0"))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 55))))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "φ"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "φ")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "φ"))) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -4550,8 +4559,9 @@ noncomputable def dboxPow32.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "exp") (Var "$r0"))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "k")) (Val #(W64 27))))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Hi"))) (Var "m"))) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1))))))))
   (App (Val doExecute)
   (Val #()))))))
   (App (Val doExecute)
@@ -4650,8 +4660,9 @@ noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoEquals go.byte))) (Pair (App (Val (GoInstruction (GoLoad go.byte))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.byte)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"d"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1))))))) (Val #(W8 48)))))) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"nd"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (Lam BAnon
   (Val #())))))
   (App (Val doExecute)
@@ -4670,8 +4681,9 @@ noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "dm")) (App (Val (GoInstruction (GoOp GoShiftr go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "max")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(1 : Int))))))))
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 20 go.uint64)))) (Pair (App (Val (GoInstruction (GlobalVarAddr uint64pow10))) (Val #())) (App (Val (GoInstruction (GoOp GoSub go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 1)))))))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0"))))))
   (App (Val doExecute)
@@ -4689,8 +4701,9 @@ noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "digits")) (Val #(W64 0)))))
   (Let "$r0" (Val #(W64 1))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "digits") (Var "$r0"))))))
   (App (Val doExecute)
@@ -4723,8 +4736,9 @@ noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef decimalSlice.ty go!"dp"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType decimalSlice.ty)))) (Var "d")))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint))) (Pair (Var "dt") (App (Val (GoInstruction (GoOp GoOr go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "dt")) (Let "$a0" (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint))) (Pair (App (Val (GoInstruction (GoLoad go.uint))) (Var "r")) (Val #(W64 0)))))
   (App (App (Val (GoInstruction (FuncResolve bool2uint []))) (Val #())) (Var "$a0")))))))))))
@@ -4769,8 +4783,9 @@ noncomputable def fixedFtoa.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "dm") (Var "$r0")))))))))))))))))
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.int))) (Pair (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(22 : Int)))) (App (Val (GoInstruction (GoLoad go.int))) (Var "p")))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "p")) (Val #(W64 0)))) (Val #false)))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "pow"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "pow")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef uint128.ty go!"Lo"))) (Var "pow"))) (Val #(W64 1)))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1))))))))
   (App (Val doExecute)
   (Val #()))))))
   (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok")))

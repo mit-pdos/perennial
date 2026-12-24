@@ -212,9 +212,12 @@ class evalCounter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext]
   get_buf : ∀ (x : evalCounter), go.IsGoStepPureDetTagged under (StructFieldGet evalCounter.underlying go!"buf") #x (Val #(x.buf'))
   set_buf : ∀ (x : evalCounter) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet evalCounter.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : evalCounter)))
   method_set : go.MethodSetIs evalCounter.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType evalCounter.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ch", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.next", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.val", (some (go.signature.Signature [] false [go.uint64])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType evalCounter.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ch", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.idx", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.next", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptr", (some (go.signature.Signature [] false [(go.GoType.PointerType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.self", (some (go.signature.Signature [] false [(go.GoType.PointerType evalCounter.ty)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.val", (some (go.signature.Signature [] false [go.uint64])))]
   ptr_ch_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"ch" evalCounter.ch.impl
+  ptr_idx_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"idx" evalCounter.idx.impl
   ptr_next_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"next" evalCounter.next.impl
+  ptr_ptr_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"ptr" evalCounter.ptr.impl
+  ptr_self_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"self" evalCounter.self.impl
   ptr_val_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"val" evalCounter.val.impl
 
 attribute [instance] evalCounter.TypeAssumptions.type_repr
@@ -226,7 +229,10 @@ attribute [instance] evalCounter.TypeAssumptions.type_repr
   evalCounter.TypeAssumptions.method_set
   evalCounter.TypeAssumptions.ptr_method_set
   evalCounter.TypeAssumptions.ptr_ch_unfold
+  evalCounter.TypeAssumptions.ptr_idx_unfold
   evalCounter.TypeAssumptions.ptr_next_unfold
+  evalCounter.TypeAssumptions.ptr_ptr_unfold
+  evalCounter.TypeAssumptions.ptr_self_unfold
   evalCounter.TypeAssumptions.ptr_val_unfold
 
 class namedFloat64.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
@@ -2052,6 +2058,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testAssignLhsDerefFirst_unfold : FuncUnfold testAssignLhsDerefFirst [] testAssignLhsDerefFirst.impl
   testAssignLhsMapFirst_unfold : FuncUnfold testAssignLhsMapFirst [] testAssignLhsMapFirst.impl
   testSelectSendOrder_unfold : FuncUnfold testSelectSendOrder [] testSelectSendOrder.impl
+  testOpAssignArrayIndexOnce_unfold : FuncUnfold testOpAssignArrayIndexOnce [] testOpAssignArrayIndexOnce.impl
+  testIncArrayIndexOnce_unfold : FuncUnfold testIncArrayIndexOnce [] testIncArrayIndexOnce.impl
+  testShiftAssignSliceIndexOnce_unfold : FuncUnfold testShiftAssignSliceIndexOnce [] testShiftAssignSliceIndexOnce.impl
+  testDecSliceIndexOnce_unfold : FuncUnfold testDecSliceIndexOnce [] testDecSliceIndexOnce.impl
+  testOpAssignMapKeyOnce_unfold : FuncUnfold testOpAssignMapKeyOnce [] testOpAssignMapKeyOnce.impl
+  testIncMapKeyOnce_unfold : FuncUnfold testIncMapKeyOnce [] testIncMapKeyOnce.impl
+  testOpAssignPointerOnce_unfold : FuncUnfold testOpAssignPointerOnce [] testOpAssignPointerOnce.impl
+  testIncFieldPointerOnce_unfold : FuncUnfold testIncFieldPointerOnce [] testIncFieldPointerOnce.impl
   FirstClassFunction_unfold : FuncUnfold FirstClassFunction [] FirstClassFunction.impl
   ApplyF_unfold : FuncUnfold ApplyF [] ApplyF.impl
   testFirstClassFunction_unfold : FuncUnfold testFirstClassFunction [] testFirstClassFunction.impl
@@ -2628,6 +2642,14 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testAssignLhsDerefFirst_unfold
   Assumptions.testAssignLhsMapFirst_unfold
   Assumptions.testSelectSendOrder_unfold
+  Assumptions.testOpAssignArrayIndexOnce_unfold
+  Assumptions.testIncArrayIndexOnce_unfold
+  Assumptions.testShiftAssignSliceIndexOnce_unfold
+  Assumptions.testDecSliceIndexOnce_unfold
+  Assumptions.testOpAssignMapKeyOnce_unfold
+  Assumptions.testIncMapKeyOnce_unfold
+  Assumptions.testOpAssignPointerOnce_unfold
+  Assumptions.testIncFieldPointerOnce_unfold
   Assumptions.FirstClassFunction_unfold
   Assumptions.ApplyF_unfold
   Assumptions.testFirstClassFunction_unfold
@@ -4023,6 +4045,30 @@ noncomputable def testAssignLhsMapFirst [GooseExts] [GoGlobalContext] : GoString
 
 noncomputable def testSelectSendOrder [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectSendOrder"
+
+noncomputable def testOpAssignArrayIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignArrayIndexOnce"
+
+noncomputable def testIncArrayIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncArrayIndexOnce"
+
+noncomputable def testShiftAssignSliceIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testShiftAssignSliceIndexOnce"
+
+noncomputable def testDecSliceIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testDecSliceIndexOnce"
+
+noncomputable def testOpAssignMapKeyOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignMapKeyOnce"
+
+noncomputable def testIncMapKeyOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncMapKeyOnce"
+
+noncomputable def testOpAssignPointerOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignPointerOnce"
+
+noncomputable def testIncFieldPointerOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncFieldPointerOnce"
 
 noncomputable def FirstClassFunction [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.FirstClassFunction"
@@ -7027,6 +7073,7 @@ noncomputable def testAnonStructPointer.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (CompositeLiteral «struct#3819980a».underlying))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.int (Var "$v0")))]))))
   (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType «struct#3819980a».underlying)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType «struct#3819980a».underlying)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef «struct#3819980a».underlying go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «struct#3819980a».underlying)))) (Var "p")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef «struct#3819980a».underlying go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «struct#3819980a».underlying)))) (Var "p")))) (Val #(W64 2))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -7035,7 +7082,7 @@ noncomputable def testAnonStructPointer.impl [GooseExts] [GoGlobalContext] : val
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef «struct#3819980a».underlying go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «struct#3819980a».underlying)))) (Var "p"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef «struct#3819980a».underlying go!"x"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType «struct#3819980a».underlying)))) (Var "p")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType «struct#3819980a».underlying)))) (Pair (Var "p") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
@@ -7090,6 +7137,7 @@ noncomputable def anonStructBox.impl [GooseExts] [GoGlobalContext] («T#tp» : g
   (Let "$r0" (Lam BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc «T#tp»))) (App (Val (GoInstruction (GoZeroVal «T#tp»))) (Val #())))
   (Seq (App (Val exceptionDo)
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"n"))) (Var "d"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad «T#tp»))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"v"))) (Var "d")))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -7098,7 +7146,7 @@ noncomputable def anonStructBox.impl [GooseExts] [GoGlobalContext] («T#tp» : g
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore «T#tp»))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"n"))) (Var "d")) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (StructFieldRef («struct#b17138a7».underlying «T#tp») go!"n"))) (Var "d"))) (Val #(W64 1)))))))))
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$l0")) (Val #(W64 1))))))))))
   (App (Val (GoInstruction (GoLoad «T#tp»))) (Var "$res0")))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doReturn)
@@ -9630,8 +9678,9 @@ noncomputable def deferSimple.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Let "$f" (Lam BAnon
   (Seq (App (Val exceptionDo)
+  (Let "$l0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "x"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "x")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "x"))) (Val #(W64 1))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))
   (Val #())))
   (App (Val (GoInstruction (GoStore deferType))) (Pair (Var "$defer") (Let "$oldf" (App (Val (GoInstruction (GoLoad deferType))) (Var "$defer"))
   (Lam BAnon
@@ -9715,8 +9764,9 @@ noncomputable def deferVariadicCount.impl [GooseExts] [GoGlobalContext] : val :=
   (Lam "$value"
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "n"))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "n")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "n"))) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x")))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "x"))))))))))
   (App (Val doExecute)
   (Var "$key")))))
   (App (Val doExecute)
@@ -10105,6 +10155,303 @@ noncomputable def testSelectSendOrder.impl [GooseExts] [GoGlobalContext] : val :
   (Val #())))])))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)))) (Pair (Var "ch") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:67:23 -/
+noncomputable def evalCounter.idx.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "c"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (Var "c"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))))
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.uint64))) (App (Val (GoInstruction (GoZeroVal go.uint64))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "r") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0"))))))
+
+/-- go: evalorder.go:73:23 -/
+noncomputable def evalCounter.ptr.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "c"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType go.uint64)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (Var "c"))
+  (Let "$r0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType go.uint64)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "$res0"))))))
+
+/-- go: evalorder.go:77:23 -/
+noncomputable def evalCounter.self.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "c"
+  (Lam BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (Var "c"))
+  (Let "$r0" (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 0))))) (Val #(W64 1))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 0)))) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "$res0"))))))
+
+/-- The operands on the left of `op=`, `++` and `--` are evaluated once.
+
+    go: evalorder.go:83:6 -/
+noncomputable def testOpAssignArrayIndexOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 100))
+  (Let "$v1" (Val #(W64 200))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 2 go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 2 go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 2 go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Val #(W64 0))))) (Val #(W64 110)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Val #(W64 1))))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 10)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:90:6 -/
+noncomputable def testIncArrayIndexOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 100))
+  (Let "$v1" (Val #(W64 200))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 2 go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "a" (App (Val (GoInstruction (GoAlloc (go.GoType.ArrayType 2 go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.ArrayType 2 go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Val #(W64 0))))) (Val #(W64 101)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Val #(W64 1))))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.ArrayType 2 go.uint64)))) (Pair (Var "a") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:97:6 -/
+noncomputable def testShiftAssignSliceIndexOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 5))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (Val #(W64 0))))) (Val #(W64 8)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (Val #(W64 1))))) (Val #(W64 5)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoShiftl go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (App (Val (GoInstruction (Convert go.untypedInt go.uint64))) (Val #(3 : Int))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uint64)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:104:6 -/
+noncomputable def testDecSliceIndexOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 100))
+  (Let "$v1" (Val #(W64 200))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (Val #(W64 0))))) (Val #(W64 99)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "s")) (Val #(W64 1))))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uint64)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:111:6 -/
+noncomputable def testOpAssignMapKeyOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.uint64 go.uint64)]))) (Val #())) (Val #()))
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.uint64 go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.uint64 go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 100))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 200))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$lm0" (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))
+  (Let "$lk0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 0))) (Val #(W64 110)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 1))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (Var "$lm0")) (Var "$lk0")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (Var "$lm0")) (Var "$lk0")) (Val #(W64 10)))))))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 1))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 0))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.uint64 go.uint64)))) (Pair (Var "m") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:120:6 -/
+noncomputable def testIncMapKeyOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [])))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make1 [(go.GoType.MapType go.uint64 go.uint64)]))) (Val #())) (Val #()))
+  (Let "m" (App (Val (GoInstruction (GoAlloc (go.GoType.MapType go.uint64 go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.MapType go.uint64 go.uint64)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 100))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 200))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$lm0" (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))
+  (Let "$lk0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"idx"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 0))) (Val #(W64 101)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 1))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (Var "$lm0")) (Var "$lk0")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (App (Val (map.lookup1 go.uint64 go.uint64)) (Var "$lm0")) (Var "$lk0")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 1))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (App (App (Val (map.insert go.uint64)) (App (Val (GoInstruction (GoLoad (go.GoType.MapType go.uint64 go.uint64)))) (Var "m"))) (Val #(W64 0))) (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.MapType go.uint64 go.uint64)))) (Pair (Var "m") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:129:6 -/
+noncomputable def testOpAssignPointerOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (Let "$v0" (Let "$v0" (Val #(W64 100))
+  (Let "$v1" (Val #(W64 200))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1")))]))))
+  (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"buf")) (ElementExpression (go.GoType.SliceType go.uint64) (Var "$v0")))]))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"ptr"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 0))))) (Val #(W64 90)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1))))) (Val #(W64 200)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoSub go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 10)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+/-- go: evalorder.go:135:6 -/
+noncomputable def testIncFieldPointerOnce.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (Val (GoInstruction (GoAlloc evalCounter.ty))) (Let "$v0" (Let "$v0" (Val #(W64 0))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.uint64)))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0")))])))
+  (App (Val (GoInstruction (CompositeLiteral evalCounter.ty))) (LiteralValue [(KeyedElement (some (KeyField go!"buf")) (ElementExpression (go.GoType.SliceType go.uint64) (Var "$v0")))]))))
+  (Let "c" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType evalCounter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType evalCounter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType evalCounter.ty) go!"self"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c"))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"n"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef evalCounter.ty go!"buf"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType evalCounter.ty)))) (Var "c")))) (Val #(W64 0))))) (Val #(W64 1)))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType evalCounter.ty)))) (Pair (Var "c") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
@@ -10519,6 +10866,7 @@ noncomputable def testGenericBlankParams.impl [GooseExts] [GoGlobalContext] : va
   (App (Val (GoInstruction (CompositeLiteral (blankParamField.ty go.bool)))) (LiteralValue [(KeyedElement (some (KeyField go!"x")) (ElementExpression go.uint64 (Var "$v0")))])))
   (Let "f" (App (Val (GoInstruction (GoAlloc (blankParamField.ty go.bool)))) (App (Val (GoInstruction (GoZeroVal (blankParamField.ty go.bool)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParams.ty go.uint64 go.bool) go!"x"))) (Var "b"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (App (Val (GoInstruction (MethodResolve (blankPair.ty go.uint64 go.bool) go!"first"))) (App (Val (GoInstruction (GoLoad (blankPair.ty go.uint64 go.bool)))) (Var "p"))) (Val #())) (Val #(W64 4)))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 6)))) (Val #false))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -10527,7 +10875,7 @@ noncomputable def testGenericBlankParams.impl [GooseExts] [GoGlobalContext] : va
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef (blankParamField.ty go.bool) go!"x"))) (Var "f"))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (blankParamField.ty go.bool)))) (Pair (Var "f") (Var "$r0")))))))))
   (App (Val doExecute)
@@ -12875,14 +13223,15 @@ noncomputable def seq.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (App (Val doFor) (Lam BAnon
   (App (Val (GoInstruction (GoOp GoLt go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")) (App (Val (GoInstruction (GoLoad go.uint64))) (Var "n")))))) (Lam BAnon
-  (App (App (Val catchLabel) (Val #(go!"L"))) (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val catchLabel) (Val #(go!"L"))) (Let "$l0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "calls"))
+  (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i"))
   (App (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [go.uint64] false [go.bool]))))) (Var "yield")) (Var "$a0"))))
   (App (Val doBreakTo) (Val #(go!"L")))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "calls")) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "calls"))) (Val #(W64 1)))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1))))))))))))
   (Lam BAnon
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "i")) (Val #(W64 1)))))))))))
@@ -13785,9 +14134,13 @@ noncomputable def testStandardForLoop.impl [GooseExts] [GoGlobalContext] : val :
   (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.uint64)]))) (Val #())) (Val #(W64 4)))
   (Let "arr" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.uint64)))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0))))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 1))))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 2))))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 3))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoOp GoEquals go.uint64))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr"))
   (App (App (Val (GoInstruction (FuncResolve standardForLoop []))) (Val #())) (Var "$a0"))) (Val #(W64 16))))
@@ -13797,13 +14150,13 @@ noncomputable def testStandardForLoop.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 3))))) (Val #(W64 7))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 7)))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 2)))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 2))))) (Val #(W64 5))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 5)))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 1)))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 1))))) (Val #(W64 3))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 3)))))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0))))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uint64)))) (Pair (Var "arr") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
@@ -13863,6 +14216,30 @@ noncomputable def testBreakFromLoopWithContinue.impl [GooseExts] [GoGlobalContex
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk2
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: loops.go:71:6 -/
 noncomputable def testBreakFromLoopNoContinue.impl [GooseExts] [GoGlobalContext] : val :=
@@ -14303,30 +14680,6 @@ noncomputable def testLoopVarClosures.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0"))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk2
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: loopvars.go:17:6 -/
 noncomputable def testLoopVarAddress.impl [GooseExts] [GoGlobalContext] : val :=
@@ -19826,12 +20179,13 @@ noncomputable def catcher.catch'deferred.impl [GooseExts] [GoGlobalContext] : va
   (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoZeroVal (go.GoType.InterfaceType [])))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
   (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals (go.GoType.InterfaceType [])))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.InterfaceType [])))) (Var "r")) (App (Val (GoInstruction (Convert go.untypedNil (go.GoType.InterfaceType [])))) (Val UntypedNil))))))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (TypeAssert go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.InterfaceType [])))) (Var "r")))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.PointerType go.uint64)))) (Var "res")) (Var "$r0")))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c"))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c")))) (Val #(W64 1))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))
   (App (Val doExecute)
   (Val #())))))
   (App (Val doExecute)
@@ -19924,12 +20278,13 @@ noncomputable def catcher.catchAndRepanic'deferred.impl [GooseExts] [GoGlobalCon
   (Var "$recover"))
   (Let "r" (App (Val (GoInstruction (GoAlloc (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoZeroVal (go.GoType.InterfaceType [])))) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (Convert go.uint64 (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (TypeAssert go.uint64))) (App (Val (GoInstruction (GoLoad (go.GoType.InterfaceType [])))) (Var "r"))) (Val #(W64 1)))))
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c"))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef catcher.ty go!"seen"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType catcher.ty)))) (Var "c")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.InterfaceType [])))) (Pair (Var "r") (Var "$r0")))))))))
   (Val #())))))
@@ -20513,6 +20868,7 @@ noncomputable def CheckTrue.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType BoolTest.ty)))) (Var "b"))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"tc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"t"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b"))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -20521,7 +20877,7 @@ noncomputable def CheckTrue.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"tc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b"))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"tc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: shortcircuiting.go:16:6 -/
@@ -20530,6 +20886,7 @@ noncomputable def CheckFalse.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
   (Seq (App (Val exceptionDo)
   (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType BoolTest.ty)))) (Var "b"))
+  (Let "$l0" (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"fc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b")))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.bool))) (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"f"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b"))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -20538,7 +20895,7 @@ noncomputable def CheckFalse.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"fc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b"))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef BoolTest.ty go!"fc"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType BoolTest.ty)))) (Var "b")))) (Val #(W64 1))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- tests
@@ -20688,6 +21045,7 @@ noncomputable def ArrayEditor.Advance.impl [GooseExts] [GoGlobalContext] : val :
   (Let "ae" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType ArrayEditor.ty)))) (Var "ae"))
   (Let "next" (App (Val (GoInstruction (GoAlloc go.uint64))) (Var "next"))
   (Let "arr" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.uint64)))) (Var "arr"))
+  (Let "$l0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0))))
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (StructFieldRef ArrayEditor.ty go!"next_val"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType ArrayEditor.ty)))) (Var "ae"))))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -20702,7 +21060,7 @@ noncomputable def ArrayEditor.Advance.impl [GooseExts] [GoGlobalContext] : val :
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (App (Val (GoInstruction (StructFieldRef ArrayEditor.ty go!"s"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType ArrayEditor.ty)))) (Var "ae")))) (Val #(W64 0)))) (Var "$r0"))))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.uint64)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.uint64)))) (Var "arr")) (Val #(W64 0))))) (Val #(W64 1))))))))))))
+  (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "$l0") (App (Val (GoInstruction (GoOp GoPlus go.uint64))) (Pair (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$l0")) (Val #(W64 1)))))))))))))
   (Val #())))))
 
 /-- tests
@@ -21501,6 +21859,30 @@ noncomputable def testSliceNonIntBounds.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk3
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
 /-- go: struct_pointers.go:14:17 -/
 noncomputable def Bar.mutate.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "bar"
@@ -21846,30 +22228,6 @@ noncomputable def testStructConstructions.impl [GooseExts] [GoGlobalContext] : v
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk3
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: structs.go:109:6 -/
 noncomputable def testIncompleteStruct.impl [GooseExts] [GoGlobalContext] : val :=

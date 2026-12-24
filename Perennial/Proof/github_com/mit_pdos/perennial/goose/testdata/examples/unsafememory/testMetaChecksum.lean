@@ -127,8 +127,6 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.unsafememory.testM
   icases bytesPointsto_view_at (V := w8) (buf.ptr +ₗ 16) _ (encode meta1) 8 (buf.ptr +ₗ 24)
     (by rw [loc_add_assoc]; rfl) (by simp) hp16 $$ Ho with ⟨Hx, Ho⟩
   wp_auto
-  simp only [h24, hbufZ, hix, hc, _root_.and_self, ite_true]
-  wp_auto
   ihave Ho := Ho $$ Hx
   have hx : (decode (List.take 1 (List.drop 8 (encode meta1))) : w8) =
       (encode meta1)[8]'(by simp) := by

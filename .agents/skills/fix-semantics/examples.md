@@ -2133,6 +2133,31 @@ uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
 and sent as a pull request.
 
+## Case 66 — ACCEPTED (plan) — `x op= y`, `x++` and `x--` evaluate the operands of `x` once (branch `goose-op-assign-once`, #765)
+
+**Symptom.** Translation wrong (unsound). `assignOpStmt` and `incDecStmt` translated `x` twice, once to read
+it and once as the target of the store, so a call in an index, a map key or a pointer ran twice, and the value
+stored was computed from another location.
+
+**Witness.**
+
+```go
+a, c := [2]int{100, 200}, 0
+idx := func() int { r := c; c = c + 1; return r }
+a[idx()] += 10 // Go: c == 1, a[0] == 110; the model: c == 2, a[0] == 210
+```
+
+**Taken.** The target's address (or its map and key) is bound once, as an assignment with several targets
+already did: that code is now `bindLhs`, which both use, and which also gives the read of the bound target. A
+variable has no operands, and its translation is unchanged. Cost: 0 semantics rules, 0 new kinds of target, 0
+negative tests, 8 semantics tests, all proved in Lean; the statements with another target get a `let: "$l0"`.
+
+**Not taken.** Binding only a target that contains a call: a smaller change to the translations, but a branch on
+the syntax of `x`, and two translations of one statement.
+
+**Why.** Each operand is translated once and referred to by name (Case 2). The user asked for the fix and the
+pull request after seeing the plan.
+
 ## Case 67 — ACCEPTED (plan) — goose: a `select`'s channels and send values stay with their clauses (branch `goose-select-default-index`, #766)
 
 **Symptom.** Translation wrong (unsound). `selectStmt` named each clause's `$ch%d` and `$v%d` by its index in
@@ -2166,3 +2191,34 @@ change are the new tests': every other `select` has its `default` last, or none.
 
 **Why.** The user asked for the fix and its pull request after seeing the plan: channels and send values
 matched to their clauses, no change to existing translations.
+
+## Case 68 — ACCEPTED (plan) — goose: `selectStmt` leaves the Go syntax tree alone (branch `goose-select-recv-copy`, #770)
+
+**Symptom.** Translation wrong (unsound). For a clause `case v := <-e` or `case v = <-e`, `selectStmt` replaced
+`<-e` in the syntax tree by a placeholder. `forStmt` and `rangeStmt` translate the body, then look in the same
+tree for uses that make a loop variable per-iteration (`loopVarEscapes`), so they missed those in `e`.
+
+**Witness.**
+
+```go
+var p *int
+save := func(q *int) chan int { if p == nil { p = q }; return c } // c is closed
+for i := 0; i < 2; i++ {
+	select {
+	case v := <-save(&i):
+		_ = v
+	}
+}
+*p // Go: 0; the model: 2
+```
+
+**Taken.** The placeholder goes in a copy of the assignment. Cost: 0 goose branches, 0 semantics rules, 0
+negative tests, 4 semantics tests, all proved in Lean. No existing translation changes.
+
+**Not taken.** Running `loopVarEscapes` before the body is translated: it fixes these two readers and leaves the
+overwritten tree for the next one.
+
+**Siblings.** None: no other code in `goose/` assigns to the syntax tree.
+
+**Why.** The user asked for the fix and its pull request after seeing the plan: a copy instead of overwriting,
+nothing else.

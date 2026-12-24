@@ -1021,6 +1021,30 @@ noncomputable def testAssignLhsMapFirst [GooseExts] [GoGlobalContext] : GoString
 noncomputable def testSelectSendOrder [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSelectSendOrder"
 
+noncomputable def testOpAssignArrayIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignArrayIndexOnce"
+
+noncomputable def testIncArrayIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncArrayIndexOnce"
+
+noncomputable def testShiftAssignSliceIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testShiftAssignSliceIndexOnce"
+
+noncomputable def testDecSliceIndexOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testDecSliceIndexOnce"
+
+noncomputable def testOpAssignMapKeyOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignMapKeyOnce"
+
+noncomputable def testIncMapKeyOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncMapKeyOnce"
+
+noncomputable def testOpAssignPointerOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testOpAssignPointerOnce"
+
+noncomputable def testIncFieldPointerOnce [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testIncFieldPointerOnce"
+
 noncomputable def FirstClassFunction [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.FirstClassFunction"
 

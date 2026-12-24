@@ -212,9 +212,12 @@ class evalCounter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext]
   get_buf : ∀ (x : evalCounter), go.IsGoStepPureDetTagged under (StructFieldGet evalCounter.underlying go!"buf") #x (Val #(x.buf'))
   set_buf : ∀ (x : evalCounter) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet evalCounter.underlying go!"buf") (PairV #x #y) (Val #(({ x with buf' := y } : evalCounter)))
   method_set : go.MethodSetIs evalCounter.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType evalCounter.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ch", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.next", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.val", (some (go.signature.Signature [] false [go.uint64])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType evalCounter.ty) [(go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ch", (some (go.signature.Signature [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)] false [(go.GoType.ChannelType go.ChanDir.sendrecv go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.idx", (some (go.signature.Signature [] false [go.uint64]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.next", (some (go.signature.Signature [] false [(go.GoType.SliceType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.ptr", (some (go.signature.Signature [] false [(go.GoType.PointerType go.uint64)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.self", (some (go.signature.Signature [] false [(go.GoType.PointerType evalCounter.ty)]))), (go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.val", (some (go.signature.Signature [] false [go.uint64])))]
   ptr_ch_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"ch" evalCounter.ch.impl
+  ptr_idx_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"idx" evalCounter.idx.impl
   ptr_next_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"next" evalCounter.next.impl
+  ptr_ptr_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"ptr" evalCounter.ptr.impl
+  ptr_self_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"self" evalCounter.self.impl
   ptr_val_unfold : MethodUnfold (go.GoType.PointerType evalCounter.ty) go!"val" evalCounter.val.impl
 
 attribute [instance] evalCounter.TypeAssumptions.type_repr
@@ -226,7 +229,10 @@ attribute [instance] evalCounter.TypeAssumptions.type_repr
   evalCounter.TypeAssumptions.method_set
   evalCounter.TypeAssumptions.ptr_method_set
   evalCounter.TypeAssumptions.ptr_ch_unfold
+  evalCounter.TypeAssumptions.ptr_idx_unfold
   evalCounter.TypeAssumptions.ptr_next_unfold
+  evalCounter.TypeAssumptions.ptr_ptr_unfold
+  evalCounter.TypeAssumptions.ptr_self_unfold
   evalCounter.TypeAssumptions.ptr_val_unfold
 
 class namedFloat64.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
@@ -2052,6 +2058,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testAssignLhsDerefFirst_unfold : FuncUnfold testAssignLhsDerefFirst [] testAssignLhsDerefFirst.impl
   testAssignLhsMapFirst_unfold : FuncUnfold testAssignLhsMapFirst [] testAssignLhsMapFirst.impl
   testSelectSendOrder_unfold : FuncUnfold testSelectSendOrder [] testSelectSendOrder.impl
+  testOpAssignArrayIndexOnce_unfold : FuncUnfold testOpAssignArrayIndexOnce [] testOpAssignArrayIndexOnce.impl
+  testIncArrayIndexOnce_unfold : FuncUnfold testIncArrayIndexOnce [] testIncArrayIndexOnce.impl
+  testShiftAssignSliceIndexOnce_unfold : FuncUnfold testShiftAssignSliceIndexOnce [] testShiftAssignSliceIndexOnce.impl
+  testDecSliceIndexOnce_unfold : FuncUnfold testDecSliceIndexOnce [] testDecSliceIndexOnce.impl
+  testOpAssignMapKeyOnce_unfold : FuncUnfold testOpAssignMapKeyOnce [] testOpAssignMapKeyOnce.impl
+  testIncMapKeyOnce_unfold : FuncUnfold testIncMapKeyOnce [] testIncMapKeyOnce.impl
+  testOpAssignPointerOnce_unfold : FuncUnfold testOpAssignPointerOnce [] testOpAssignPointerOnce.impl
+  testIncFieldPointerOnce_unfold : FuncUnfold testIncFieldPointerOnce [] testIncFieldPointerOnce.impl
   FirstClassFunction_unfold : FuncUnfold FirstClassFunction [] FirstClassFunction.impl
   ApplyF_unfold : FuncUnfold ApplyF [] ApplyF.impl
   testFirstClassFunction_unfold : FuncUnfold testFirstClassFunction [] testFirstClassFunction.impl
@@ -2628,6 +2642,14 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testAssignLhsDerefFirst_unfold
   Assumptions.testAssignLhsMapFirst_unfold
   Assumptions.testSelectSendOrder_unfold
+  Assumptions.testOpAssignArrayIndexOnce_unfold
+  Assumptions.testIncArrayIndexOnce_unfold
+  Assumptions.testShiftAssignSliceIndexOnce_unfold
+  Assumptions.testDecSliceIndexOnce_unfold
+  Assumptions.testOpAssignMapKeyOnce_unfold
+  Assumptions.testIncMapKeyOnce_unfold
+  Assumptions.testOpAssignPointerOnce_unfold
+  Assumptions.testIncFieldPointerOnce_unfold
   Assumptions.FirstClassFunction_unfold
   Assumptions.ApplyF_unfold
   Assumptions.testFirstClassFunction_unfold
