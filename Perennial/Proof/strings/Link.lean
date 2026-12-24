@@ -42,6 +42,8 @@ public import Perennial.Proof.strings.NewReader
 public import Perennial.Proof.strings.NewReplacer
 public import Perennial.Proof.strings.Reader__ReadByte
 public import Perennial.Proof.strings.Reader__UnreadByte
+public import Perennial.Proof.strings.Replace
+public import Perennial.Proof.strings.ReplaceAll
 public import Perennial.Proof.strings.Split
 public import Perennial.Proof.strings.SplitN
 public import Perennial.Proof.strings.ToUpper
@@ -182,6 +184,12 @@ theorem strings.Reader.wp_ReadByte : strings.Reader.ReadByte.spec (GF := GF) (hG
 
 theorem strings.Reader.wp_UnreadByte : strings.Reader.UnreadByte.spec (GF := GF) (hG := hG) :=
   strings.Reader.UnreadByte.wp_proof errors.wp_New
+
+theorem strings.wp_Replace : strings.Replace.spec (GF := GF) (hG := hG) :=
+  strings.Replace.wp_proof strings.wp_Count strings.wp_Index strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteString
+
+theorem strings.wp_ReplaceAll : strings.ReplaceAll.spec (GF := GF) (hG := hG) :=
+  strings.ReplaceAll.wp_proof strings.wp_Replace
 
 theorem strings.wp_Split : strings.Split.spec (GF := GF) (hG := hG) :=
   strings.Split.wp_proof strings.wp_HasPrefix
