@@ -1387,6 +1387,18 @@ noncomputable def testRangeVarShared [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def testLoopVarCapture [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLoopVarCapture"
 
+noncomputable def testLoopVarSelectDefine [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLoopVarSelectDefine"
+
+noncomputable def testLoopVarSelectAssign [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLoopVarSelectAssign"
+
+noncomputable def testRangeVarSelectClosure [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testRangeVarSelectClosure"
+
+noncomputable def testLoopVarSelectNested [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLoopVarSelectNested"
+
 noncomputable def IterateMapKeys [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.IterateMapKeys"
 

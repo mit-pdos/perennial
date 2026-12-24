@@ -2174,6 +2174,10 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testRangeVarMethod_unfold : FuncUnfold testRangeVarMethod [] testRangeVarMethod.impl
   testRangeVarShared_unfold : FuncUnfold testRangeVarShared [] testRangeVarShared.impl
   testLoopVarCapture_unfold : FuncUnfold testLoopVarCapture [] testLoopVarCapture.impl
+  testLoopVarSelectDefine_unfold : FuncUnfold testLoopVarSelectDefine [] testLoopVarSelectDefine.impl
+  testLoopVarSelectAssign_unfold : FuncUnfold testLoopVarSelectAssign [] testLoopVarSelectAssign.impl
+  testRangeVarSelectClosure_unfold : FuncUnfold testRangeVarSelectClosure [] testRangeVarSelectClosure.impl
+  testLoopVarSelectNested_unfold : FuncUnfold testLoopVarSelectNested [] testLoopVarSelectNested.impl
   IterateMapKeys_unfold : FuncUnfold IterateMapKeys [] IterateMapKeys.impl
   IterateMapValues_unfold : FuncUnfold IterateMapValues [] IterateMapValues.impl
   testIterateMap_unfold : FuncUnfold testIterateMap [] testIterateMap.impl
@@ -2746,6 +2750,10 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testRangeVarMethod_unfold
   Assumptions.testRangeVarShared_unfold
   Assumptions.testLoopVarCapture_unfold
+  Assumptions.testLoopVarSelectDefine_unfold
+  Assumptions.testLoopVarSelectAssign_unfold
+  Assumptions.testRangeVarSelectClosure_unfold
+  Assumptions.testLoopVarSelectNested_unfold
   Assumptions.IterateMapKeys_unfold
   Assumptions.IterateMapValues_unfold
   Assumptions.testIterateMap_unfold

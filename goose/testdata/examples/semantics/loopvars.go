@@ -99,3 +99,84 @@ func testLoopVarCapture() bool {
 	}
 	return f() == 1
 }
+
+// the receive of a select clause also captures the current iteration's variable
+
+func testLoopVarSelectDefine() bool {
+	c := make(chan uint64)
+	close(c)
+	var p *uint64
+	save := func(q *uint64) chan uint64 {
+		if p == nil {
+			p = q
+		}
+		return c
+	}
+	for i := uint64(0); i < 2; i++ {
+		select {
+		case v := <-save(&i):
+			_ = v
+		}
+	}
+	return *p == 0
+}
+
+func testLoopVarSelectAssign() bool {
+	c := make(chan uint64)
+	close(c)
+	var p *uint64
+	save := func(q *uint64) chan uint64 {
+		if p == nil {
+			p = q
+		}
+		return c
+	}
+	v := uint64(1)
+	for i := uint64(0); i < 2; i++ {
+		select {
+		case v = <-save(&i):
+		}
+	}
+	return *p == 0 && v == 0
+}
+
+func testRangeVarSelectClosure() bool {
+	c := make(chan uint64)
+	close(c)
+	var f func() uint64
+	save := func(g func() uint64) chan uint64 {
+		if f == nil {
+			f = g
+		}
+		return c
+	}
+	for _, x := range []uint64{1, 2} {
+		select {
+		case v, ok := <-save(func() uint64 { return x }):
+			_, _ = v, ok
+		}
+	}
+	return f() == 1
+}
+
+// the outer loop's variable, in a select of the inner loop
+func testLoopVarSelectNested() bool {
+	c := make(chan uint64)
+	close(c)
+	var p *uint64
+	save := func(q *uint64) chan uint64 {
+		if p == nil {
+			p = q
+		}
+		return c
+	}
+	for i := uint64(0); i < 2; i++ {
+		for j := uint64(0); j < 1; j++ {
+			select {
+			case v := <-save(&i):
+				_ = v
+			}
+		}
+	}
+	return *p == 0
+}

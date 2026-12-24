@@ -98,6 +98,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLabeledTypeSwitch
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testListTypesEqual
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarCapture
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectAssign
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectDefine
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectNested
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralStructKey
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMaxUint64
@@ -150,6 +153,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeMapLabeled
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeSliceLabeled
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeStringCount
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeVarSelectClosure
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRecoverNamed
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRecoverNotPanicking
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRepanic
@@ -495,6 +499,33 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testL
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testLoopVarCapture : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarCapture.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarCapture.wp_proof
 
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testLoopVarSelectAssign : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectAssign.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectAssign.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testLoopVarSelectDefine : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectDefine.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectDefine.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testLoopVarSelectNested : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectNested.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectNested.wp_proof
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapLiteralEvalOrder : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_mapLitOrderStep
 
@@ -668,6 +699,27 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testR
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testRangeStringCount : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeStringCount.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeStringCount.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_countRune
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testRangeVarSelectClosure : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeVarSelectClosure.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRangeVarSelectClosure.wp_proof
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testRecoverNamed : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRecoverNamed.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testRecoverNamed.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_recoverNamed

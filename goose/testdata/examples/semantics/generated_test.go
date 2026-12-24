@@ -647,6 +647,22 @@ func (suite *GoTestSuite) TestLoopVarCapture() {
 	suite.Equal(true, testLoopVarCapture())
 }
 
+func (suite *GoTestSuite) TestLoopVarSelectDefine() {
+	suite.Equal(true, testLoopVarSelectDefine())
+}
+
+func (suite *GoTestSuite) TestLoopVarSelectAssign() {
+	suite.Equal(true, testLoopVarSelectAssign())
+}
+
+func (suite *GoTestSuite) TestRangeVarSelectClosure() {
+	suite.Equal(true, testRangeVarSelectClosure())
+}
+
+func (suite *GoTestSuite) TestLoopVarSelectNested() {
+	suite.Equal(true, testLoopVarSelectNested())
+}
+
 func (suite *GoTestSuite) TestIterateMap() {
 	suite.Equal(true, testIterateMap())
 }
