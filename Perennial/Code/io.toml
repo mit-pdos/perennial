@@ -18,6 +18,8 @@ translate = [
   "eofReader",
   "eofReader.Read",
   "multiWriter",
+  "multiWriter.Write",
+  "MultiWriter",
   "_",
   "blackHolePool",
   "ReadAll",
