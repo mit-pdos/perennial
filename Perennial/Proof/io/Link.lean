@@ -7,6 +7,7 @@ module
 
 public import Perennial.Proof.errors.Link
 public import Perennial.Proof.io.MultiReader
+public import Perennial.Proof.io.MultiWriter
 public import Perennial.Proof.io.ReadAll
 public import Perennial.Proof.io.ReadAtLeast
 public import Perennial.Proof.io.ReadFull
@@ -15,6 +16,7 @@ public import Perennial.Proof.io.discard__WriteString
 public import Perennial.Proof.io.eofReader__Read
 public import Perennial.Proof.io.initialize
 public import Perennial.Proof.io.multiReader__Read
+public import Perennial.Proof.io.multiWriter__Write
 public import Perennial.Proof.sync.Link
 
 @[expose] public section
@@ -32,6 +34,9 @@ variable [package_sem : io.Assumptions]
 
 theorem io.wp_MultiReader : io.MultiReader.spec (GF := GF) (hG := hG) :=
   io.MultiReader.wp_proof
+
+theorem io.wp_MultiWriter : io.MultiWriter.spec (GF := GF) (hG := hG) :=
+  io.MultiWriter.wp_proof
 
 theorem io.wp_ReadAll : io.ReadAll.spec (GF := GF) (hG := hG) :=
   io.ReadAll.wp_proof
@@ -56,6 +61,9 @@ theorem io.wp_initialize' [HasExt reflectExt] : io.initialize'.spec (GF := GF) (
 
 theorem io.multiReader.wp_Read : io.multiReader.Read.spec (GF := GF) (hG := hG) :=
   io.multiReader.Read.wp_proof
+
+theorem io.multiWriter.wp_Write : io.multiWriter.Write.spec (GF := GF) (hG := hG) :=
+  io.multiWriter.Write.wp_proof
 
 end link
 

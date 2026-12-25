@@ -69,6 +69,9 @@ translate = [
   "Local", "localLoc", "errLocation", "errBadData", "platformZoneSources",
   "stdZeroMonth", "stdZeroDay", "stdZeroHour12", "stdZeroMinute", "stdZeroSecond",
   "stdYear",
+  # `ParseDuration` and what it calls (format.go)
+  "ParseDuration", "leadingInt", "leadingFraction", "parseDurationError", "parseDurationError.Error",
+  "quote", "lowerhex", "runeSelf", "runeError",
   # the declarations the model replaces (its Go, translated)
   "After", "NewTicker", "NewTimer", "Ticker.Reset", "Ticker.Stop", "newTimer", "resetTimer", "runtimeIsBubbled", "runtimeNano", "runtimeNow", "stopTimer",
   # the model's own helpers

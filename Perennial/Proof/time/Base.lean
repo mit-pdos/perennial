@@ -39,7 +39,7 @@ Notes on the package's specs:
   of two `Time`s with monotonic readings is their saturated difference (`subMonoOf`); `Since(t)`
   and `Until(t)` of a `t` with a monotonic reading are that of `t`'s and the current reading,
   `nanoOf mono - startNano`. `startNano + 1` is itself `nanoOf mono` of a reading `mono` of the
-  boot (`isInit`'s last conjunct, `isPkgInit_startNano`; `nanoOf_pred_nonneg`: so `startNano ≥ 0`).
+  boot (`isInit`, `isPkgInit_startNano`; `nanoOf_pred_nonneg`: so `startNano ≥ 0`).
   `Now`'s `Time` carries a monotonic reading whenever the reading is
   not zero and the wall clock's seconds are in Go's window (`wallMonoWindow`, 1885 to 2157); the
   semantics does not constrain the wall clock, so a client that needs it assumes the window. A
@@ -59,6 +59,7 @@ public import Perennial.GeneratedProof.time
 public import Perennial.Golang.Theory.Chan
 public import Perennial.Golang.Theory.Chan.Idioms.Bag
 public import Perennial.GooseLang.Ext.Clock.Specs
+public import Perennial.Proof.time.ParseDurationBasics
 
 @[expose] public section
 
@@ -874,6 +875,48 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
+/-- The contents of the map `unitMap`: `ParseDuration`'s units, in nanoseconds. -/
+def unitMapVal : GMap GoString w64 :=
+  <[go!"h" := W64 3600000000000]> (<[go!"m" := W64 60000000000]> (<[go!"s" := W64 1000000000]>
+    (<[go!"ms" := W64 1000000]> (<[go!"μs" := W64 1000]> (<[go!"µs" := W64 1000]>
+      (<[go!"us" := W64 1000]> (<[go!"ns" := W64 1]> ∅)))))))
+
+theorem unitMapVal_lookup (u : GoString) :
+    unitMapVal !! u = (unitNanos u).map (fun n : Nat => W64 (n : Int)) := by
+  unfold unitMapVal unitNanos
+  by_cases h1 : u = go!"h"
+  · subst h1; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h1), ite_eq_right h1]
+  by_cases h2 : u = go!"m"
+  · subst h2; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h2), ite_eq_right h2]
+  by_cases h3 : u = go!"s"
+  · subst h3; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h3), ite_eq_right h3]
+  by_cases h4 : u = go!"ms"
+  · subst h4; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h4), ite_eq_right h4]
+  by_cases h5 : u = go!"μs"
+  · subst h5; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h5), ite_eq_right h5]
+  by_cases h6 : u = go!"µs"
+  · subst h6; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h6), ite_eq_right h6]
+  by_cases h7 : u = go!"us"
+  · subst h7; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h7), ite_eq_right h7]
+  by_cases h8 : u = go!"ns"
+  · subst h8; rw [GMap.lookup_insert, ite_eq_left rfl]; rfl
+  rw [GMap.lookup_insert_ne _ _ (Ne.symm h8), ite_eq_right h8]
+  rfl
+
+/-- `err` is a `*parseDurationError` about the text `s` (which `ParseDuration` has just allocated):
+`parseDurationError.Error` is its `Error()`. -/
+def parseErrorOf (err : GoInterface) (s : GoString) : IProp GF :=
+  iprop(∃ (l : Loc) (msg : GoString),
+    ⌜err = interface.mkOk (go.GoType.PointerType parseDurationError.ty) #l⌝ ∗
+    l ↦ parseDurationError.mk msg s)
+
 /-- The package invariant: the global `startNano` (`runtimeNano() - 1`, set by the package's
 initialization; Go never writes it afterwards) holds a fixed value, which `Now`, `Since` and
 `Until` read; and so does the global `Local` (`&localLoc`, set by the initialization), which `Now`
@@ -886,14 +929,18 @@ bound `clockLb (-2^63)` (every `int64` is at least that), which carries it. Last
 is: `v + 1` is `runtimeNano()` of a reading `mono` of this machine's monotonic clock in this boot
 (`nanoOf mono`), so the clock has read at least `mono` (`machineClockLbAny`, the clock's bound
 stated without its instances; `isPkgInit_startNano` gives it with them). The first conjunct is the
-same points-to (persistent points-tos agree), kept for the readers that need only the value. -/
+same points-to (persistent points-tos agree), kept for the readers that need only the value. After
+these, what `ParseDuration` reads: the map `unitMap` of its units, and the error `errLeadingInt`; Go
+writes neither after the initialization. -/
 abbrev isInit : IProp GF :=
   iprop((∃ v : w64, globalAddr time.startNano ↦□ v) ∗
     (∃ l : Loc, globalAddr time.Local ↦□ l) ∗
     (∃ l : Loc, globalAddr time.UTC ↦□ l) ∗
     clockLb (-2 ^ 63) ∗
     (∃ v mono : w64, globalAddr time.startNano ↦□ v ∗
-      machineClockLbAny (L := hG.goose_localGS) mono ∗ ⌜v + 1 = nanoOf mono⌝))
+      machineClockLbAny (L := hG.goose_localGS) mono ∗ ⌜v + 1 = nanoOf mono⌝) ∗
+    (∃ mref : Loc, globalAddr time.unitMap ↦□ mref ∗ mref ↦$□ unitMapVal) ∗
+    (∃ err : GoInterfaceOk, globalAddr time.errLeadingInt ↦□ interface.ok err))
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.time :=
   define_is_pkg_init isInit
@@ -911,6 +958,22 @@ theorem isPkgInit_clockLb :
   ihave ⟨-, -, -, #Hlb, -⟩ := isInit_access $$ H
   iexact Hlb
 
+/-- The variable `unitMap`, read-only. -/
+theorem isPkgInit_unitMap :
+    isPkgInit (PROP := IProp GF) pkg_id.time ⊢
+      ∃ mref : Loc, globalAddr time.unitMap ↦□ mref ∗ mref ↦$□ unitMapVal := by
+  iintro #H
+  ihave ⟨-, -, -, -, -, #Hm, -⟩ := isInit_access $$ H
+  iexact Hm
+
+/-- The variable `errLeadingInt`, read-only, is an error. -/
+theorem isPkgInit_errLeadingInt :
+    isPkgInit (PROP := IProp GF) pkg_id.time ⊢
+      ∃ err : GoInterfaceOk, globalAddr time.errLeadingInt ↦□ interface.ok err := by
+  iintro #H
+  ihave ⟨-, -, -, -, -, -, #He⟩ := isInit_access $$ H
+  iexact He
+
 /-- `startNano` is `runtimeNano() - 1` of a reading `mono` of this machine's monotonic clock in this
 boot: the clock has read at least `mono` (`machineClockLb`). -/
 theorem isPkgInit_startNano [ExtSemantics clockExt] [HasExt clockExt] :
@@ -918,7 +981,7 @@ theorem isPkgInit_startNano [ExtSemantics clockExt] [HasExt clockExt] :
       ∃ v mono : w64, globalAddr time.startNano ↦□ v ∗
         machineClockLb (L := hG.goose_localGS) mono ∗ ⌜v + 1 = nanoOf mono⌝ := by
   iintro #H
-  ihave ⟨-, -, -, -, %v, %mono, #Hv, #Hmono, %Heq⟩ := isInit_access $$ H
+  ihave ⟨-, -, -, -, ⟨%v, %mono, #Hv, #Hmono, %Heq⟩, -⟩ := isInit_access $$ H
   ihave #Hlb := machineClockLbAny_elim (L := hG.goose_localGS) mono $$ Hmono
   iexists v, mono
   iframe Hv Hlb

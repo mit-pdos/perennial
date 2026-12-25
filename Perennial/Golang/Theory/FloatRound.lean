@@ -12,7 +12,9 @@ Rounding to `float64` between representable bounds, and the exact conversion of 
   `roundRat_between_int`;
 * the integers of magnitude at most `2 ^ 53` are representable (`rep_natCast_le`), and the
   conversion of such an integer to `float64` (`ratToFloat64`, `int64ToFloat64`: Go's `float64(n)`)
-  decodes to it exactly (`decode_ratToFloat64_int`, `decode_int64ToFloat64`);
+  decodes to it exactly (`decode_ratToFloat64_int`, `decode_int64ToFloat64`,
+  `decode_uint64ToFloat64`); products and exact quotients of naturals up to `2 ^ 53` are exact
+  (`float64Mul_natCast`, `float64Div_natCast`);
 * **float-to-integer conversions**: `T(x)` of a float whose truncation fits `T` is `T(n)` of the
   untyped integer `n` (`wp_float64_to_integer_inrange`, `float64_to_integer_expr_of_fits`, and
   their `float32` versions), the specs of `int64(x)`, `int(x)` and `uint64(x)` (`wp_float64_to_int64`, `wp_float64_to_int`,
@@ -352,6 +354,45 @@ theorem decode_ratToFloat64_int {n : Int} (h : n.natAbs ≤ 2 ^ 53) :
 theorem decode_int64ToFloat64 {v : w64} (h : v.toInt.natAbs ≤ 2 ^ 53) :
     binary64.decode (int64ToFloat64 v) = .finite (decide (v.toInt < 0)) (v.toInt.natAbs : Rat) :=
   decode_ratToFloat64_int h
+
+/-- `float64(v)` of a `uint64` `v ≤ 2 ^ 53` is exactly `v`. -/
+theorem decode_uint64ToFloat64 {v : w64} (h : v.toNat ≤ 2 ^ 53) :
+    binary64.decode (uint64ToFloat64 v) = .finite false (v.toNat : Rat) := by
+  have := decode_ratToFloat64_int (n := (v.toNat : Int)) (by simpa using h)
+  rw [intCast_natCast, decide_eq_false (by omega), Int.natAbs_natCast] at this
+  exact this
+
+/-- **A product of naturals is exact** when it is at most `2 ^ 53`. -/
+theorem float64Mul_natCast {x y z : w64} {a b : Nat}
+    (hx : binary64.decode x = .finite false (a : Rat)) (hy : binary64.decode y = .finite false (b : Rat))
+    (hz : float64Encodes (float64Mul x y) z) (h : a * b ≤ 2 ^ 53) :
+    binary64.decode z = .finite false ((a * b : Nat) : Rat) := by
+  unfold float64Mul at hz
+  rw [Format.mul_unseal] at hz
+  unfold Format.mulDef at hz
+  rw [hx, hy] at hz
+  simp only at hz
+  have hr := rep_natCast_le h
+  rw [← Rat.natCast_mul, round_rep _ hr] at hz
+  exact decode_of_encodes_rep hr hz
+
+/-- **A quotient of naturals is exact** when the divisor divides and the quotient is at most
+`2 ^ 53`. -/
+theorem float64Div_natCast {x y z : w64} {b q : Nat} (hb : b ≠ 0)
+    (hx : binary64.decode x = .finite false ((q * b : Nat) : Rat))
+    (hy : binary64.decode y = .finite false (b : Rat))
+    (hz : float64Encodes (float64Div x y) z) (h : q ≤ 2 ^ 53) :
+    binary64.decode z = .finite false (q : Rat) := by
+  have hb' : (b : Rat) ≠ 0 := by exact_mod_cast hb
+  unfold float64Div at hz
+  rw [Format.div_unseal] at hz
+  unfold Format.divDef at hz
+  rw [hx, hy] at hz
+  simp only [hb', ↓reduceIte] at hz
+  have hr := rep_natCast_le h
+  rw [Rat.natCast_mul, Rat.div_def, Rat.mul_assoc, Rat.mul_inv_cancel _ hb', Rat.mul_one,
+    round_rep _ hr] at hz
+  exact decode_of_encodes_rep hr hz
 
 /-- **Rounding between integers.** A rational between two integers `lo ≤ hi` of the same sign
 (`0 ≤ lo` or `hi ≤ 0`), each of magnitude at most `2 ^ 53`, rounds to a finite, representable

@@ -10,6 +10,7 @@ public import Perennial.Proof.internal.bytealg.CountString
 public import Perennial.Proof.internal.bytealg.Cutover
 public import Perennial.Proof.internal.bytealg.HashStr
 public import Perennial.Proof.internal.bytealg.HashStrRev
+public import Perennial.Proof.internal.bytealg.IndexByte
 public import Perennial.Proof.internal.bytealg.IndexByteString
 public import Perennial.Proof.internal.bytealg.IndexRabinKarp
 public import Perennial.Proof.internal.bytealg.IndexString
@@ -45,6 +46,9 @@ theorem internal.bytealg.wp_HashStr : internal.bytealg.HashStr.spec (GF := GF) (
 
 theorem internal.bytealg.wp_HashStrRev : internal.bytealg.HashStrRev.spec (GF := GF) (hG := hG) :=
   internal.bytealg.HashStrRev.wp_proof
+
+theorem internal.bytealg.wp_IndexByte : internal.bytealg.IndexByte.spec (GF := GF) (hG := hG) :=
+  internal.bytealg.IndexByte.wp_proof
 
 theorem internal.bytealg.wp_IndexByteString : internal.bytealg.IndexByteString.spec (GF := GF) (hG := hG) :=
   internal.bytealg.IndexByteString.wp_proof

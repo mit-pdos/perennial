@@ -20,6 +20,7 @@ public import Perennial.Proof.time.Duration__format
 public import Perennial.Proof.time.NewTicker
 public import Perennial.Proof.time.NewTimer
 public import Perennial.Proof.time.Now
+public import Perennial.Proof.time.ParseDuration
 public import Perennial.Proof.time.Since
 public import Perennial.Proof.time.Sleep
 public import Perennial.Proof.time.Ticker__Reset
@@ -48,12 +49,16 @@ public import Perennial.Proof.time.checkWhen
 public import Perennial.Proof.time.fmtFrac
 public import Perennial.Proof.time.fmtInt
 public import Perennial.Proof.time.initialize
+public import Perennial.Proof.time.leadingFraction
+public import Perennial.Proof.time.leadingInt
 public import Perennial.Proof.time.makeTimerChan
 public import Perennial.Proof.time.newRuntimeTicker
 public import Perennial.Proof.time.newRuntimeTimer
 public import Perennial.Proof.time.newTimer_
 public import Perennial.Proof.time.nextWhen
 public import Perennial.Proof.time.now_
+public import Perennial.Proof.time.parseDurationError__Error
+public import Perennial.Proof.time.quote
 public import Perennial.Proof.time.resetTimer
 public import Perennial.Proof.time.resetTimerAt
 public import Perennial.Proof.time.runtimeClockNow
@@ -315,6 +320,18 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
+theorem time.wp_quote : time.quote.spec (GF := GF) (hG := hG) :=
+  time.quote.wp_proof
+
+theorem time.wp_leadingFraction : time.leadingFraction.spec (GF := GF) (hG := hG) :=
+  time.leadingFraction.wp_proof
+
+theorem time.wp_leadingInt : time.leadingInt.spec (GF := GF) (hG := hG) :=
+  time.leadingInt.wp_proof
+
+theorem time.wp_ParseDuration : time.ParseDuration.spec (GF := GF) (hG := hG) :=
+  time.ParseDuration.wp_proof time.wp_quote time.wp_leadingFraction time.wp_leadingInt
+
 theorem time.wp_runtimeIsBubbled : time.runtimeIsBubbled.spec (GF := GF) (hG := hG) :=
   time.runtimeIsBubbled.wp_proof
 
@@ -449,6 +466,18 @@ theorem time.wp_Until [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : t
 
 theorem time.wp_initialize' [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] [HasExt reflectExt] : time.initialize'.spec (GF := GF) (hG := hG) :=
   time.initialize'.wp_proof errors.wp_initialize' internal.gomodel.wp_initialize' sync.atomic.wp_initialize' errors.wp_New time.wp_runtimeNano
+
+end link
+
+section link
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : time.Assumptions]
+
+theorem time.parseDurationError.wp_Error : time.parseDurationError.Error.spec (GF := GF) (hG := hG) :=
+  time.parseDurationError.Error.wp_proof time.wp_quote
 
 end link
 

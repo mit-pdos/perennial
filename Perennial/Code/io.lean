@@ -1285,6 +1285,135 @@ noncomputable def MultiReader.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType Reader.ty)))) (Pair (Var "r") (Var "$r0")))))))))
   (App (Val (GoInstruction (GoLoad Reader.ty))) (Var "$res0")))))
 
+/-- go: multi.go:83:23 -/
+noncomputable def multiWriter.Write.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam "p"
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "$res0" (Var "n")
+  (Let "err" (App (Val (GoInstruction (GoAlloc go.error))) (App (Val (GoInstruction (GoZeroVal go.error))) (Val #())))
+  (Let "$res1" (Var "err")
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType multiWriter.ty)))) (Var "t"))
+  (Let "p" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))
+  (Let "$r1" (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (App (Val (GoInstruction (StructFieldRef multiWriter.ty go!"writers"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType multiWriter.ty)))) (Var "t"))))
+  (Let "w" (App (Val (GoInstruction (GoAlloc Writer.ty))) (App (Val (GoInstruction (GoZeroVal Writer.ty))) (Val #())))
+  (App (App (Val (slice.forRange Writer.ty)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val (GoInstruction (MethodResolve Writer.ty go!"Write"))) (App (Val (GoInstruction (GoLoad Writer.ty))) (Var "w"))) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "p"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.byte)]))) (Val #())) (Var "$a0")))))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.error))) (App (Val (GoInstruction (GlobalVarAddr ErrShortWrite))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "err") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.error))) (Pair (App (Val (GoInstruction (GoLoad go.error))) (Var "err")) (App (Val (GoInstruction (Convert go.untypedNil go.error))) (Val UntypedNil))))))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.error))) (Pair (Var "err") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0"))))))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Writer.ty))) (Pair (Var "w") (Var "$value"))))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))))
+
+/-- MultiWriter creates a writer that duplicates its writes to all the
+    provided writers, similar to the Unix tee(1) command.
+
+    Each write is written to each listed writer, one at a time.
+    If a listed writer returns an error, that overall write operation
+    stops and returns the error; it does not continue down the list.
+
+    go: multi.go:127:6 -/
+noncomputable def MultiWriter.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "writers"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Writer.ty))) (App (Val (GoInstruction (GoZeroVal Writer.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "writers" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Writer.ty)))) (Var "writers"))
+  (Let "$r0" (App (App (App (Val (GoInstruction (FuncResolve go.make3 [(go.GoType.SliceType Writer.ty)]))) (Val #())) (Val #(W64 0))) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (Var "writers"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType Writer.ty)]))) (Val #())) (Var "$a0"))))
+  (Let "allWriters" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType Writer.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType Writer.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (Convert (go.GoType.PointerType multiWriter.ty) Writer.ty))) (App (Val (GoInstruction (GoAlloc multiWriter.ty))) (Let "$v0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (Var "allWriters"))
+  (App (Val (GoInstruction (CompositeLiteral multiWriter.ty))) (LiteralValue [(KeyedElement none (ElementExpression (go.GoType.SliceType Writer.ty) (Var "$v0")))])))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Writer.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (Var "writers"))
+  (Let "w" (App (Val (GoInstruction (GoAlloc Writer.ty))) (App (Val (GoInstruction (GoZeroVal Writer.ty))) (Val #())))
+  (App (App (Val (slice.forRange Writer.ty)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "__p" (App (Val (GoInstruction (TypeAssert2 (go.GoType.PointerType multiWriter.ty)))) (App (Val (GoInstruction (GoLoad Writer.ty))) (Var "w")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "mw" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType multiWriter.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.PointerType multiWriter.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (Var "allWriters"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (App (Val (GoInstruction (StructFieldRef multiWriter.ty go!"writers"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType multiWriter.ty)))) (Var "mw"))))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType Writer.ty)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Writer.ty)))) (Pair (Var "allWriters") (Var "$r0")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType Writer.ty)))) (Var "allWriters"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (GoLoad Writer.ty))) (Var "w"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType Writer.ty)))) (LiteralValue [(KeyedElement none (ElementExpression Writer.ty (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType Writer.ty)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Writer.ty)))) (Pair (Var "allWriters") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.PointerType multiWriter.ty)))) (Pair (Var "mw") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (Var "$key")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Writer.ty))) (Pair (Var "w") (Var "$value")))))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType Writer.ty)))) (Pair (Var "allWriters") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad Writer.ty))) (Var "$res0")))))
+
 /-- go: pipe.go:21:21 -/
 noncomputable def onceError.Store.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "a"
@@ -2664,6 +2793,7 @@ class multiWriter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext]
   set_writers : ∀ (x : multiWriter) (y : GoSlice), go.IsGoStepPureDetTagged under (StructFieldSet multiWriter.underlying go!"writers") (PairV #x #y) (Val #(({ x with writers' := y } : multiWriter)))
   method_set : go.MethodSetIs multiWriter.ty []
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType multiWriter.ty) [(go!"Write", (some (go.signature.Signature [(go.GoType.SliceType go.byte)] false [go.int, go.error]))), (go!"WriteString", (some (go.signature.Signature [go.string] false [go.int, go.error])))]
+  ptr_Write_unfold : MethodUnfold (go.GoType.PointerType multiWriter.ty) go!"Write" multiWriter.Write.impl
 
 attribute [instance] multiWriter.TypeAssumptions.type_repr
   multiWriter.TypeAssumptions.underlying
@@ -2671,6 +2801,7 @@ attribute [instance] multiWriter.TypeAssumptions.type_repr
   multiWriter.TypeAssumptions.set_writers
   multiWriter.TypeAssumptions.method_set
   multiWriter.TypeAssumptions.ptr_method_set
+  multiWriter.TypeAssumptions.ptr_Write_unfold
 
 structure onceError [GooseExts] where
   mk ::
@@ -2955,6 +3086,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   NewSectionReader_unfold : FuncUnfold NewSectionReader [] NewSectionReader.impl
   ReadAll_unfold : FuncUnfold ReadAll [] ReadAll.impl
   MultiReader_unfold : FuncUnfold MultiReader [] MultiReader.impl
+  MultiWriter_unfold : FuncUnfold MultiWriter [] MultiWriter.impl
   Pipe_unfold : FuncUnfold Pipe [] Pipe.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
   import_sync_Assumption : _root_.Perennial.sync.Assumptions
@@ -3004,6 +3136,7 @@ attribute [instance] Assumptions.Reader_instance
   Assumptions.NewSectionReader_unfold
   Assumptions.ReadAll_unfold
   Assumptions.MultiReader_unfold
+  Assumptions.MultiWriter_unfold
   Assumptions.Pipe_unfold
   Assumptions.import_errors_Assumption
   Assumptions.import_sync_Assumption
