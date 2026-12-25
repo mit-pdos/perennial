@@ -19,6 +19,7 @@ public import Perennial.Proof.bytes.Clone
 public import Perennial.Proof.bytes.Compare
 public import Perennial.Proof.bytes.Equal
 public import Perennial.Proof.bytes.HasPrefix
+public import Perennial.Proof.bytes.IndexByte
 public import Perennial.Proof.bytes.NewBuffer
 public import Perennial.Proof.bytes.NewReader
 public import Perennial.Proof.bytes.Reader__ReadByte
@@ -26,6 +27,7 @@ public import Perennial.Proof.bytes.Reader__UnreadByte
 public import Perennial.Proof.bytes.growSlice
 public import Perennial.Proof.bytes.initialize
 public import Perennial.Proof.errors.Link
+public import Perennial.Proof.internal.bytealg.Link
 public import Perennial.Proof.io.Link
 
 @[expose] public section
@@ -86,6 +88,9 @@ theorem bytes.wp_Equal : bytes.Equal.spec (GF := GF) (hG := hG) :=
 theorem bytes.wp_HasPrefix : bytes.HasPrefix.spec (GF := GF) (hG := hG) :=
   bytes.HasPrefix.wp_proof bytes.wp_Equal
 
+theorem bytes.wp_IndexByte : bytes.IndexByte.spec (GF := GF) (hG := hG) :=
+  bytes.IndexByte.wp_proof internal.bytealg.wp_IndexByte
+
 theorem bytes.wp_NewBuffer : bytes.NewBuffer.spec (GF := GF) (hG := hG) :=
   bytes.NewBuffer.wp_proof
 
@@ -99,7 +104,7 @@ theorem bytes.Reader.wp_UnreadByte : bytes.Reader.UnreadByte.spec (GF := GF) (hG
   bytes.Reader.UnreadByte.wp_proof errors.wp_New
 
 theorem bytes.wp_initialize' [HasExt reflectExt] : bytes.initialize'.spec (GF := GF) (hG := hG) :=
-  bytes.initialize'.wp_proof errors.wp_initialize' io.wp_initialize' errors.wp_New
+  bytes.initialize'.wp_proof errors.wp_initialize' io.wp_initialize' internal.bytealg.wp_initialize' errors.wp_New
 
 end link
 

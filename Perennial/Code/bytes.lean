@@ -3,6 +3,7 @@ module
 
 public import Perennial.Code.errors
 public import Perennial.Code.io
+public import Perennial.Code.internal.bytealg
 public import Perennial.Golang.Defn
 
 @[expose] public section
@@ -948,6 +949,26 @@ noncomputable def Compare.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "sa") (Var "$r0"))))))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
+/-- IndexByte returns the index of the first instance of c in b, or -1 if c is not present in b.
+
+    go: bytes.go:97:6 -/
+noncomputable def IndexByte.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "b"
+  (Lam "c"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "c" (App (Val (GoInstruction (GoAlloc go.byte))) (Var "c"))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.byte)))) (Var "b"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.byte)))) (Var "b"))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.byte))) (Var "c"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.bytealg.IndexByte []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
+
 /-- HasPrefix reports whether the byte slice s begins with prefix.
 
     go: bytes.go:594:6 -/
@@ -1108,7 +1129,7 @@ noncomputable def NewReader.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Reader.ty)))) (Var "$res0")))))
 
 noncomputable instance info' : PkgInfo pkg_id.bytes where
-  pkgImportedPkgs := [pkg_id.errors, pkg_id.io]
+  pkgImportedPkgs := [pkg_id.errors, pkg_id.io, pkg_id.internal.bytealg]
 
 opaque «_».init [GooseExts] [GoGlobalContext] : val
 
@@ -1116,6 +1137,7 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (App (Val (package.init pkg_id.bytes)) (Lam BAnon
   (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1150,6 +1172,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val _root_.Perennial.errors.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.io.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val _root_.Perennial.internal.bytealg.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc ErrTooLarge go.error)) (Val #()))))))
   (App (Val doExecute)
@@ -1316,11 +1340,13 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   NewBuffer_unfold : FuncUnfold NewBuffer [] NewBuffer.impl
   Equal_unfold : FuncUnfold Equal [] Equal.impl
   Compare_unfold : FuncUnfold Compare [] Compare.impl
+  IndexByte_unfold : FuncUnfold IndexByte [] IndexByte.impl
   HasPrefix_unfold : FuncUnfold HasPrefix [] HasPrefix.impl
   Clone_unfold : FuncUnfold Clone [] Clone.impl
   NewReader_unfold : FuncUnfold NewReader [] NewReader.impl
   import_errors_Assumption : _root_.Perennial.errors.Assumptions
   import_io_Assumption : _root_.Perennial.io.Assumptions
+  import_bytealg_Assumption : _root_.Perennial.internal.bytealg.Assumptions
 
 attribute [instance] Assumptions.Buffer_instance
   Assumptions.readOp_instance
@@ -1330,11 +1356,13 @@ attribute [instance] Assumptions.Buffer_instance
   Assumptions.NewBuffer_unfold
   Assumptions.Equal_unfold
   Assumptions.Compare_unfold
+  Assumptions.IndexByte_unfold
   Assumptions.HasPrefix_unfold
   Assumptions.Clone_unfold
   Assumptions.NewReader_unfold
   Assumptions.import_errors_Assumption
   Assumptions.import_io_Assumption
+  Assumptions.import_bytealg_Assumption
 
 end bytes
 

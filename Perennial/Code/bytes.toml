@@ -7,6 +7,8 @@ translate = [
   "Compare",
   "Equal",
   "HasPrefix",
+  # over internal/bytealg's, translated from its Go model
+  "IndexByte",
   "ErrTooLarge",
   "errNegativeRead",
   "errUnreadByte",
@@ -29,7 +31,7 @@ translate = [
   "opInvalid",
   "opRead",
 ]
-imports = ["!*", "errors", "io"]
+imports = ["!*", "errors", "internal/bytealg", "io"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
