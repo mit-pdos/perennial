@@ -22,12 +22,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : log.Assumptions]
 
-/-- `l.SetFlags(flag)` sets the logger's flags. -/
+/-- `l.SetFlags(flag)` sets the logger's flags. Whether it discards, `d`, is kept. -/
 abbrev log.Logger.SetFlags.spec : Prop :=
-  ∀ (l : Loc) (flag : w64),
-    {{ isPkgInit (PROP := IProp GF) pkg_id.log ∗ log.ownLogger l }}
+  ∀ (l : Loc) (d : Bool) (flag : w64),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.log ∗ log.ownLoggerDiscard l d }}
       (App (Val (l @!! go.GoType.PointerType log.Logger.ty @!! go!"SetFlags")) (Val #flag))
-    {{ RET #(); log.ownLogger l }}
+    {{ RET #(); log.ownLoggerDiscard l d }}
 
 end spec
 

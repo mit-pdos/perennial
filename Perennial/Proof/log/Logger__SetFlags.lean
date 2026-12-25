@@ -26,9 +26,9 @@ variable [package_sem : log.Assumptions]
 theorem log.Logger.SetFlags.wp_proof
     (wp_Store : sync.atomic.Int32.Store.spec (GF := GF) (hG := hG)) :
     log.Logger.SetFlags.spec (GF := GF) (hG := hG) := by
-  intro l flag
+  intro l d flag
   wp_start as Hl
-  unfold log.ownLogger
+  unfold log.ownLoggerDiscard
   icases Hl with ⟨#Hmu, Hp, ⟨%f, Hf⟩, Hd⟩
   wp_auto
   wp_apply_core (wp_Store _ _) $$ [] [-]

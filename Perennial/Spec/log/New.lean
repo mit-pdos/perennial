@@ -23,13 +23,15 @@ variable [sem : go.Semantics]
 variable [package_sem : log.Assumptions]
 
 /-- `log.New(out, prefix, flag)` returns a new `*Logger`, not `nil`, owned by the caller
-(`ownLogger`). It does not fail, whatever `out` is (`SetOutput` compares it with `io.Discard`,
-which never panics: `Discard`'s dynamic type, `io.discard`, is comparable). -/
+(`ownLoggerDiscard`), which discards what it is given to log if `out` is `io.Discard`
+(`log.isDiscardWriter`). It does not fail, whatever `out` is (`SetOutput` compares it with
+`io.Discard`, which never panics: `Discard`'s dynamic type, `io.discard`, is comparable). -/
 abbrev log.New.spec : Prop :=
   ∀ (out : GoInterface) (pfx : GoString) (flag : w64),
     {{ isPkgInit (PROP := IProp GF) pkg_id.log }}
       (App (App (App (Val (@! log.New)) (Val #out)) (Val #pfx)) (Val #flag))
-    {{ (l : Loc), RET #l; ⌜l ≠ null⌝ ∗ log.ownLogger l }}
+    {{ (l : Loc), RET #l; ⌜l ≠ null⌝ ∗
+        log.ownLoggerDiscard l (log.isDiscardWriter out) }}
 
 end spec
 

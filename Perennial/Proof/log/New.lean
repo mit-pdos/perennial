@@ -42,8 +42,8 @@ theorem log.New.wp_proof
   · inext
     iexists _
     iexact out
-  ihave Hown : log.ownLogger lg $$ [prefix' flag isDiscard]
-  · unfold log.ownLogger
+  ihave Hown : log.ownLoggerDiscard lg false $$ [prefix' flag isDiscard]
+  · unfold log.ownLoggerDiscard
     iframe Hmu
     isplitl [prefix']
     · iexists null
@@ -55,11 +55,11 @@ theorem log.New.wp_proof
       rw [show ({ «_#0'» := zero_val _, v' := W32 0 } : sync.atomic.Int32) =
         (zero_val Logger).flag' from rfl]
       iexact flag
-    · iexists false
-      rw [sync.atomic.ownBool_unseal]; unfold sync.atomic.ownBoolDef
+    · rw [sync.atomic.ownBool_unseal]; unfold sync.atomic.ownBoolDef
       rw [show ({ «_#0'» := zero_val _, v' := sync.atomic.b32w false } : sync.atomic.Bool') =
         (zero_val Logger).isDiscard' from rfl]
       iexact isDiscard
+  ihave Hown := log.ownLoggerDiscard_ownLogger lg false $$ Hown
   wp_apply wp_SetOutput $$ [$Hown] as Hown
   wp_apply wp_SetPrefix $$ [$Hown] as Hown
   wp_apply wp_SetFlags $$ [$Hown] as Hown

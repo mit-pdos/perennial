@@ -37,8 +37,8 @@ theorem log.Logger.SetOutput.wp_proof
   · iPkgInit
   ihave Hi := io.isInit_access $$ Hio
   icases Hi with ⟨-, -, -, -, -, -, -, -, -, -, #HD, -⟩
-  unfold log.ownLogger
-  icases Hl with ⟨#Hmu, Hp, Hf, ⟨%b, Hd⟩⟩
+  unfold log.ownLogger log.ownLoggerDiscard
+  icases Hl with ⟨%b, #Hmu, Hp, Hf, Hd⟩
   wp_apply wp_with_defer as %defer Hdefer
   icases Hmu with ⟨%γm, #Hmu⟩
   wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, ⟨%w0, Hout⟩⟩
@@ -65,8 +65,10 @@ theorem log.Logger.SetOutput.wp_proof
     · iexists _; iexact Hout
     iapply HΦ
     iframe Hmu Hp Hf
-    iexists _
-    iexact Hd
+    first
+    | (rw [show log.isDiscardWriter (interface.ok ii) = true from decide_eq_true h]; iexact Hd)
+    | (rw [show log.isDiscardWriter (interface.ok ii) = false from decide_eq_false h]; iexact Hd)
+    | (rw [show log.isDiscardWriter interface.nil = false from rfl]; iexact Hd)
 
 end proof
 
