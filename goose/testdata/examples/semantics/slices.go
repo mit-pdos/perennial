@@ -207,3 +207,20 @@ func testSliceNonIntBounds() bool {
 	return len(x) == 6 && cap(x) == 8 && len(y) == 3 && cap(y) == 7 &&
 		cap(z) == 6 && s == "ell" && len(w) == 4 && w[0] == 2
 }
+
+type wideElem struct{ a, b, c, d uint64 }
+
+func moveThroughReslice[S ~[]E, E any](s S) {
+	s2 := s[1:]
+	s[0] = s2[1]
+	s2[0], s[2] = s[0], s2[0]
+}
+
+func testCopyThroughReslice() bool {
+	x := wideElem{1, 2, 3, 4}
+	y := wideElem{5, 6, 7, 8}
+	z := wideElem{9, 10, 11, 12}
+	s := []wideElem{x, y, z}
+	moveThroughReslice(s)
+	return s[0] == z && s[1] == z && s[2] == y
+}

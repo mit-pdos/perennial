@@ -14,7 +14,8 @@
 // differs. The check is syntactic and conservative: it reports every such
 // statement except those whose sides cannot partially overlap for one of three
 // syntactic reasons (one side is a whole variable, both sides have the same
-// base, or one side's base is a fresh object).
+// base or are elements of one array through reslices, or one side's base is a
+// fresh object).
 //
 // goose calls Assign and Range on each statement it translates, and
 // PackageVar on each package-variable initializer, and reports a finding as an
@@ -32,16 +33,18 @@ import (
 const Prefix = "modelcheck: "
 
 type checker struct {
-	info *types.Info
+	info   *types.Info
+	locals *Locals // nil outside Assign
 }
 
-// Assign checks an assignment statement. It returns the first finding, as the
-// node to report it at and a message, or ok = false if there is none.
-func Assign(info *types.Info, s *ast.AssignStmt) (n ast.Node, msg string, ok bool) {
+// Assign checks an assignment statement; locals is NewLocals of its package.
+// It returns the first finding, as the node to report it at and a message, or
+// ok = false if there is none.
+func Assign(info *types.Info, locals *Locals, s *ast.AssignStmt) (n ast.Node, msg string, ok bool) {
 	if s.Tok != token.ASSIGN || len(s.Lhs) != len(s.Rhs) {
 		return nil, "", false
 	}
-	c := checker{info}
+	c := checker{info, locals}
 	// A multiple assignment is checked pair by pair: gc may copy an operand
 	// that no earlier assignment of the statement affects directly, without
 	// a temporary.
@@ -66,7 +69,7 @@ func Range(info *types.Info, s *ast.RangeStmt) (n ast.Node, msg string, ok bool)
 	if s.Tok != token.ASSIGN || s.Value == nil {
 		return nil, "", false
 	}
-	c := checker{info}
+	c := checker{info: info}
 	t := info.TypeOf(s.Value)
 	if t == nil || !mayBeMoved(t) || !c.isPlace(s.Value) || c.freshBase(s.Value) || !rangesOverMemory(info.TypeOf(s.X)) {
 		return nil, "", false
@@ -85,7 +88,7 @@ func PackageVar(info *types.Info, init *types.Initializer) (n ast.Node, msg stri
 	if len(init.Lhs) != 1 {
 		return nil, "", false
 	}
-	c := checker{info}
+	c := checker{info: info}
 	var found ast.Expr
 	var walk func(e ast.Expr)
 	walk = func(e ast.Expr) {
@@ -349,7 +352,7 @@ func (c checker) addressable(e ast.Expr) bool {
 func (c checker) sameBase(lhs, rhs ast.Expr) bool {
 	l, okL := c.base(lhs)
 	r, okR := c.base(rhs)
-	return okL && okR && types.ExprString(l) == types.ExprString(r)
+	return okL && okR && (types.ExprString(l) == types.ExprString(r) || c.sameArray(l, r))
 }
 
 // freshBase reports whether e's base (see sameBase) is an object that e
@@ -411,6 +414,9 @@ func (c checker) base(e ast.Expr) (ast.Expr, bool) {
 				e = x.X
 				continue
 			case *types.Slice, *types.Pointer:
+				return x.X, c.callFree(x.X)
+			}
+			if isSlice(c.info.TypeOf(x.X)) {
 				return x.X, c.callFree(x.X)
 			}
 			// A type parameter may be a map, whose elements are not a tree.

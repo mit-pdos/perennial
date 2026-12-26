@@ -317,6 +317,28 @@ statement `lhs = rhs` where:
     exempt: its base is the embedded pointer, which the expression does
     not name, so `e.A = e.B` with `A` and `B` promoted through two
     different embedded pointers of `e` is reported.
+  - **Reslices of one slice.** The two bases may also be different
+    variables of slice type, or of a type parameter that only slice types
+    satisfy, when both lead to one slice variable: a variable declared by
+    `y := x[a:b]`, `y := x[a:b:c]` or `var y = x[a:b]`, with `x` a slice
+    variable, leads to `x`, and so on through any number of reslices. Every
+    variable on the way, the last one included, must hold one value from its
+    declaration on:
+    - it is a parameter, a receiver, or declared by `:=` or `var` in a
+      function. A package variable (any function can assign it), a named
+      result (`return` assigns it), a range variable and the variable of a
+      type switch are not accepted;
+    - nothing else in its function assigns it: no assignment (nested function
+      literals included), no `for _, y = range`;
+    - its address is not taken, by `&y` or by a call of a method with a
+      pointer receiver. `&y[0]` is the address of an element, and is allowed.
+
+    Then both slices are views of the one array at the value of the last
+    variable, at the same element type and so the same element size, and they
+    start a whole number of elements apart. Two elements are the same
+    element or disjoint, and the argument for one base applies. This covers
+    `s[k] = s2[k2]` with `s2 := s[k:]`, in `slices.Compact`. `goose/modelcheck/testdata/cases`
+    has accepted and rejected statements for the conditions.
 
 It checks each pair of a multiple assignment. That is conservative: gc may
 copy a pair directly when it finds that no earlier assignment of the

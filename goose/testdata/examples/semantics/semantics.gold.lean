@@ -1533,6 +1533,33 @@ attribute [instance] indexNamedBytes.TypeAssumptions.underlying
   indexNamedBytes.TypeAssumptions.method_set
   indexNamedBytes.TypeAssumptions.ptr_method_set
 
+class wideElem.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying wideElem.underlying wideElem
+  underlying : go.UnderlyingDirectedEq wideElem.ty wideElem.underlying
+  get_a : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : wideElem)))
+  get_b : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : wideElem)))
+  get_c : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"c") #x (Val #(x.c'))
+  set_c : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"c") (PairV #x #y) (Val #(({ x with c' := y } : wideElem)))
+  get_d : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"d") #x (Val #(x.d'))
+  set_d : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"d") (PairV #x #y) (Val #(({ x with d' := y } : wideElem)))
+  method_set : go.MethodSetIs wideElem.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType wideElem.ty) []
+
+attribute [instance] wideElem.TypeAssumptions.type_repr
+  wideElem.TypeAssumptions.underlying
+  wideElem.TypeAssumptions.get_a
+  wideElem.TypeAssumptions.set_a
+  wideElem.TypeAssumptions.get_b
+  wideElem.TypeAssumptions.set_b
+  wideElem.TypeAssumptions.get_c
+  wideElem.TypeAssumptions.set_c
+  wideElem.TypeAssumptions.get_d
+  wideElem.TypeAssumptions.set_d
+  wideElem.TypeAssumptions.method_set
+  wideElem.TypeAssumptions.ptr_method_set
+
 class Bar.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying Bar.underlying Bar
   underlying : go.UnderlyingDirectedEq Bar.ty Bar.underlying
@@ -1934,6 +1961,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ArrayEditor_instance : ArrayEditor.TypeAssumptions
   appendNamedSlice_instance : appendNamedSlice.TypeAssumptions
   indexNamedBytes_instance : indexNamedBytes.TypeAssumptions
+  wideElem_instance : wideElem.TypeAssumptions
   Bar_instance : Bar.TypeAssumptions
   Foo_instance : Foo.TypeAssumptions
   TwoInts_instance : TwoInts.TypeAssumptions
@@ -2384,6 +2412,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testIndexGenericNamedBytes_unfold : FuncUnfold testIndexGenericNamedBytes [] testIndexGenericNamedBytes.impl
   testIndexGenericString_unfold : FuncUnfold testIndexGenericString [] testIndexGenericString.impl
   testSliceNonIntBounds_unfold : FuncUnfold testSliceNonIntBounds [] testSliceNonIntBounds.impl
+  moveThroughReslice_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold moveThroughReslice [«S#tp», «E#tp»] (moveThroughReslice.impl «S#tp» «E#tp»)
+  testCopyThroughReslice_unfold : FuncUnfold testCopyThroughReslice [] testCopyThroughReslice.impl
   testFooBarMutation_unfold : FuncUnfold testFooBarMutation [] testFooBarMutation.impl
   NewS_unfold : FuncUnfold NewS [] NewS.impl
   testStructUpdates_unfold : FuncUnfold testStructUpdates [] testStructUpdates.impl
@@ -2518,6 +2548,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.ArrayEditor_instance
   Assumptions.appendNamedSlice_instance
   Assumptions.indexNamedBytes_instance
+  Assumptions.wideElem_instance
   Assumptions.Bar_instance
   Assumptions.Foo_instance
   Assumptions.TwoInts_instance
@@ -2968,6 +2999,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testIndexGenericNamedBytes_unfold
   Assumptions.testIndexGenericString_unfold
   Assumptions.testSliceNonIntBounds_unfold
+  Assumptions.moveThroughReslice_unfold
+  Assumptions.testCopyThroughReslice_unfold
   Assumptions.testFooBarMutation_unfold
   Assumptions.NewS_unfold
   Assumptions.testStructUpdates_unfold
@@ -3473,6 +3506,11 @@ noncomputable def indexNamedBytes.ty [GooseExts] [GoGlobalContext] : go.GoType :
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.indexNamedBytes" [])
 
 attribute [irreducible] indexNamedBytes.ty
+
+noncomputable def wideElem.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.wideElem" [])
+
+attribute [irreducible] wideElem.ty
 
 noncomputable def Bar.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.Bar" [])
@@ -5030,6 +5068,12 @@ noncomputable def testIndexGenericString [GooseExts] [GoGlobalContext] : GoStrin
 noncomputable def testSliceNonIntBounds [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSliceNonIntBounds"
 
+noncomputable def moveThroughReslice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.moveThroughReslice"
+
+noncomputable def testCopyThroughReslice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testCopyThroughReslice"
+
 noncomputable def testFooBarMutation [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testFooBarMutation"
 
@@ -6510,6 +6554,32 @@ abbrev indexNamedBytes [GooseExts] : Type := GoSlice
 
 @[reducible] noncomputable def indexNamedBytes.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.SliceType go.byte)
+
+structure wideElem [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+  c' : w64
+  d' : w64
+
+noncomputable instance wideElem.zero_val [GooseExts] : ZeroVal wideElem :=
+  ⟨wideElem.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def wideElem.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64),
+(go.field_decl.FieldDecl go!"c" go.uint64),
+(go.field_decl.FieldDecl go!"d" go.uint64)]
+
+@[irreducible] noncomputable def wideElem.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  wideElem.fieldsUnsealed
+
+noncomputable instance equals_unfold_wideElem [GooseExts] [GoGlobalContext] :
+    EqualsUnfold wideElem.fields wideElem.fieldsUnsealed :=
+  ⟨by unfold wideElem.fields; rfl⟩
+
+@[reducible] noncomputable def wideElem.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType wideElem.fields)
 
 structure Bar [GooseExts] where
   mk ::
@@ -21882,6 +21952,84 @@ namespace Perennial
 noncomputable section
 
 namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+/-- go: slices.go:213:6 -/
+noncomputable def moveThroughReslice.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
+  (LamV "s"
+  (Seq (App (Val exceptionDo)
+  (Let "s" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "s"))
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s"))
+  (App (Val (GoInstruction (Slice «S#tp»))) (Pair (Pair (Var "$s") (Val #(W64 1))) (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$s")))))
+  (Let "s2" (App (Val (GoInstruction (GoAlloc «S#tp»))) (App (Val (GoInstruction (GoZeroVal «S#tp»))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s2")) (Val #(W64 1)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$l0" (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s2")) (Val #(W64 0))))
+  (Let "$l1" (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (Val #(W64 2))))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (Val #(W64 0)))))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad «E#tp»))) (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s2")) (Val #(W64 0)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l1") (Var "$r1"))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (Var "$l0") (Var "$r0")))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «E#tp»))) (Pair (App (Val (GoInstruction (IndexRef «S#tp»))) (Pair (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "s")) (Val #(W64 0)))) (Var "$r0"))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore «S#tp»))) (Pair (Var "s2") (Var "$r0")))))))))
+  (Val #())))
+
+/-- go: slices.go:219:6 -/
+noncomputable def testCopyThroughReslice.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (Let "$v0" (Val #(W64 1))
+  (Let "$v1" (Val #(W64 2))
+  (Let "$v2" (Val #(W64 3))
+  (Let "$v3" (Val #(W64 4))
+  (App (Val (GoInstruction (CompositeLiteral wideElem.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v3")))]))))))
+  (Let "x" (App (Val (GoInstruction (GoAlloc wideElem.ty))) (App (Val (GoInstruction (GoZeroVal wideElem.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 5))
+  (Let "$v1" (Val #(W64 6))
+  (Let "$v2" (Val #(W64 7))
+  (Let "$v3" (Val #(W64 8))
+  (App (Val (GoInstruction (CompositeLiteral wideElem.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v3")))]))))))
+  (Let "y" (App (Val (GoInstruction (GoAlloc wideElem.ty))) (App (Val (GoInstruction (GoZeroVal wideElem.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (Val #(W64 9))
+  (Let "$v1" (Val #(W64 10))
+  (Let "$v2" (Val #(W64 11))
+  (Let "$v3" (Val #(W64 12))
+  (App (Val (GoInstruction (CompositeLiteral wideElem.ty))) (LiteralValue [(KeyedElement none (ElementExpression go.uint64 (Var "$v0"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v1"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v2"))), (KeyedElement none (ElementExpression go.uint64 (Var "$v3")))]))))))
+  (Let "z" (App (Val (GoInstruction (GoAlloc wideElem.ty))) (App (Val (GoInstruction (GoZeroVal wideElem.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "x"))
+  (Let "$v1" (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "y"))
+  (Let "$v2" (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "z"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType wideElem.ty)))) (LiteralValue [(KeyedElement none (ElementExpression wideElem.ty (Var "$v0"))), (KeyedElement none (ElementExpression wideElem.ty (Var "$v1"))), (KeyedElement none (ElementExpression wideElem.ty (Var "$v2")))])))))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType wideElem.ty)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType wideElem.ty)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (If (If (App (Val (GoInstruction (GoOp GoEquals wideElem.ty))) (Pair (App (Val (GoInstruction (GoLoad wideElem.ty))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType wideElem.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType wideElem.ty)))) (Var "s")) (Val #(W64 0))))) (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "z")))) (App (Val (GoInstruction (GoOp GoEquals wideElem.ty))) (Pair (App (Val (GoInstruction (GoLoad wideElem.ty))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType wideElem.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType wideElem.ty)))) (Var "s")) (Val #(W64 1))))) (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "z")))) (Val #false)) (App (Val (GoInstruction (GoOp GoEquals wideElem.ty))) (Pair (App (Val (GoInstruction (GoLoad wideElem.ty))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType wideElem.ty)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType wideElem.ty)))) (Var "s")) (Val #(W64 2))))) (App (Val (GoInstruction (GoLoad wideElem.ty))) (Var "y")))) (Val #false))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType wideElem.ty)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve moveThroughReslice [(go.GoType.SliceType wideElem.ty), wideElem.ty]))) (Val #())) (Var "$a0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType wideElem.ty)))) (Pair (Var "s") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore wideElem.ty))) (Pair (Var "z") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore wideElem.ty))) (Pair (Var "y") (Var "$r0")))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore wideElem.ty))) (Pair (Var "x") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: struct_pointers.go:14:17 -/
 noncomputable def Bar.mutate.impl [GooseExts] [GoGlobalContext] : val :=

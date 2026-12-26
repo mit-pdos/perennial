@@ -449,6 +449,11 @@ noncomputable def indexNamedBytes.ty [GooseExts] [GoGlobalContext] : go.GoType :
 
 attribute [irreducible] indexNamedBytes.ty
 
+noncomputable def wideElem.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.wideElem" [])
+
+attribute [irreducible] wideElem.ty
+
 noncomputable def Bar.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.Bar" [])
 
@@ -2005,6 +2010,12 @@ noncomputable def testIndexGenericString [GooseExts] [GoGlobalContext] : GoStrin
 noncomputable def testSliceNonIntBounds [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testSliceNonIntBounds"
 
+noncomputable def moveThroughReslice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.moveThroughReslice"
+
+noncomputable def testCopyThroughReslice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testCopyThroughReslice"
+
 noncomputable def testFooBarMutation [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testFooBarMutation"
 
@@ -3485,6 +3496,32 @@ abbrev indexNamedBytes [GooseExts] : Type := GoSlice
 
 @[reducible] noncomputable def indexNamedBytes.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.SliceType go.byte)
+
+structure wideElem [GooseExts] where
+  mk ::
+  a' : w64
+  b' : w64
+  c' : w64
+  d' : w64
+
+noncomputable instance wideElem.zero_val [GooseExts] : ZeroVal wideElem :=
+  ⟨wideElem.mk zeroValDef zeroValDef zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def wideElem.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"a" go.uint64),
+(go.field_decl.FieldDecl go!"b" go.uint64),
+(go.field_decl.FieldDecl go!"c" go.uint64),
+(go.field_decl.FieldDecl go!"d" go.uint64)]
+
+@[irreducible] noncomputable def wideElem.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  wideElem.fieldsUnsealed
+
+noncomputable instance equals_unfold_wideElem [GooseExts] [GoGlobalContext] :
+    EqualsUnfold wideElem.fields wideElem.fieldsUnsealed :=
+  ⟨by unfold wideElem.fields; rfl⟩
+
+@[reducible] noncomputable def wideElem.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType wideElem.fields)
 
 structure Bar [GooseExts] where
   mk ::

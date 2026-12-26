@@ -49,6 +49,7 @@ func TestCases(t *testing.T) {
 			}
 		}
 	}
+	locals := NewLocals(pkg.TypesInfo, pkg.Syntax)
 	for _, file := range pkg.Syntax {
 		ast.Inspect(file, func(n ast.Node) bool {
 			var at ast.Node
@@ -56,7 +57,7 @@ func TestCases(t *testing.T) {
 			var bad bool
 			switch s := n.(type) {
 			case *ast.AssignStmt:
-				at, msg, bad = Assign(pkg.TypesInfo, s)
+				at, msg, bad = Assign(pkg.TypesInfo, locals, s)
 			case *ast.RangeStmt:
 				at, msg, bad = Range(pkg.TypesInfo, s)
 			}
