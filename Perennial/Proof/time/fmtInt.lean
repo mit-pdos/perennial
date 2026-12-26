@@ -1,5 +1,6 @@
 /-
-The proof of `time.fmtInt`.
+The proof of `time.fmtInt`. The loop writes the digits from the last: what is left to write (`time.digitsOf`) and the
+bytes written are together the decimal form.
 -/
 module
 
@@ -20,24 +21,17 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : time.Assumptions]
 
-theorem time.lt_pow10_pos {x : Int} {k : Nat} (h : x < 10 ^ k) (h1 : 1 ≤ x) : 1 ≤ k := by
-  rcases k with _ | k
-  · simp at h; omega
-  · omega
-
-theorem time.div10_lt_pow10 {x : Int} {k : Nat} (h : x < 10 ^ (k + 1)) :
-    x / 10 < 10 ^ k := by
-  rw [Int.pow_succ] at h
-  exact Int.ediv_lt_of_lt_mul (by decide) h
-
 theorem time.fmtInt.wp_proof : time.fmtInt.spec (GF := GF) (hG := hG) := by
-  intro a xs v k hk1 hkl hv
+  intro a xs v hroom
   wp_start as Ha
   ihave %Hal := ownSlice_len _ _ _ $$ Ha
   obtain ⟨Hal, Hal0⟩ := Hal
   wp_auto
   wp_if_destruct
   · -- `v = 0`: one `0`
+    have ht : time.natText (uint.nat (W64 0)) = [W8 48] := time.natText_lt10 (n := 0) (by decide)
+    rw [ht] at hroom ⊢
+    simp only [List.length_singleton] at hroom ⊢
     have hl1 : 0 ≤ sint.Z (a.len - W64 1) ∧ sint.Z (a.len - W64 1) < sint.Z a.len := by
       constructor <;> word
     rw [ite_eq_left hl1]
@@ -47,33 +41,33 @@ theorem time.fmtInt.wp_proof : time.fmtInt.spec (GF := GF) (hG := hG) := by
     wp_auto
     ihave Ha := Ha $$ H0
     iapply HΦ
-    isplitr
-    · ipureintro; constructor <;> word
-    iexists _
     iframe Ha
-    ipureintro; simp
+    ipureintro
+    refine ⟨by simp, by word, ?_⟩
+    rw [time.drop_set_pred _ (by word), List.drop_eq_nil_of_le (by word)]
   · -- the digits, from the last
+    have hv0 : uint.nat v ≠ 0 := by
+      intro h; exact Hif (by word)
     ihave IH : iprop(∃ (w vc : w64) (ys : List w8), "w" ∷ w_ptr ↦ w ∗ "v" ∷ v_ptr ↦ vc ∗
         "Ha" ∷ a ↦* ys ∗
-        "%Hi" ∷ ⌜ys.length = xs.length ∧ xs.length - k ≤ sint.Z w ∧ sint.Z w ≤ xs.length ∧
-          uint.Z vc < 10 ^ (k + sint.nat w - xs.length)⌝) $$ [w v Ha]
+        "%Hi" ∷ ⌜ys.length = xs.length ∧ 0 ≤ sint.Z w ∧ sint.Z w ≤ xs.length ∧
+          time.digitsOf (uint.nat vc) ++ ys.drop (sint.nat w) = time.natText (uint.nat v)⌝) $$ [w v Ha]
     · iexists a.len, v, xs
       iframe
       ipureintro
       refine ⟨rfl, by word, by word, ?_⟩
-      rw [show k + sint.nat a.len - xs.length = k by omega]; exact hv
+      rw [List.drop_eq_nil_of_le (by word), List.append_nil]
+      unfold time.digitsOf; rw [ite_eq_right hv0]
     wp_for IH
     wp_if_destruct
     · -- `vc > 0`: a digit at `w - 1`
-      obtain ⟨hys, hw0, hwl, hvc⟩ := Hi
-      have hvpos : 1 ≤ uint.Z vc := by
-        have h0 : uint.Z (W64 0) = 0 := rfl
-        omega
-      have hk := time.lt_pow10_pos hvc hvpos
-      have hw1 : xs.length - k + 1 ≤ sint.Z w := by
-        have : 1 ≤ k + sint.nat w - xs.length := hk
-        have : (sint.nat w : Int) = sint.Z w := by word
-        omega
+      obtain ⟨hys, hw0, hwl, hd⟩ := Hi
+      have hlen := congrArg List.length hd
+      rw [List.length_append, List.length_drop] at hlen
+      have hvpos : 0 < uint.nat vc := by word
+      have hs := time.digitsOf_step hvpos (by word)
+      have hs' := congrArg List.length hs
+      rw [List.length_append, List.length_singleton] at hs'
       have hl1 : 0 ≤ sint.Z (w - W64 1) ∧ sint.Z (w - W64 1) < sint.Z a.len := by
         constructor <;> word
       rw [ite_eq_left hl1]
@@ -88,22 +82,21 @@ theorem time.fmtInt.wp_proof : time.fmtInt.spec (GF := GF) (hG := hG) := by
       iframe
       ipureintro
       refine ⟨by simp [hys], by word, by word, ?_⟩
-      have e : k + sint.nat w - xs.length = (k + sint.nat (w - W64 1) - xs.length) + 1 := by
-        have : (sint.nat w : Int) = sint.Z w := by word
-        have : sint.nat (w - W64 1) + 1 = sint.nat w := by word
-        omega
-      rw [e] at hvc
-      have := time.div10_lt_pow10 hvc
-      rw [show uint.Z (vc / W64 10) = uint.Z vc / 10 by word]
-      exact this
+      rw [time.drop_set_pred _ (by word), show (sint.Z (w - W64 1)).toNat + 1 = sint.nat w by word, ← hd, hs,
+        show uint.nat (vc / W64 10) = uint.nat vc / 10 by word, List.append_assoc, List.singleton_append]
+      congr 2
+      word
     · -- done
-      obtain ⟨hys, hw0, hwl, hvc⟩ := Hi
+      obtain ⟨hys, hw0, hwl, hd⟩ := Hi
+      have hlen := congrArg List.length hd
+      rw [List.length_append, List.length_drop] at hlen
+      have h0 : uint.nat vc = 0 := by word
+      rw [h0] at hd hlen
+      change ys.drop (sint.nat w) = _ at hd
+      change 0 + _ = _ at hlen
       iapply HΦ
-      isplitr
-      · ipureintro; exact ⟨hw0, hwl⟩
-      iexists ys
       iframe Ha
-      ipureintro; exact hys
+      ipureintro; exact ⟨hys, by word, hd⟩
 
 end proof
 
