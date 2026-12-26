@@ -2534,6 +2534,11 @@ the name of `b` (`none` for `BAnon`) and the binder `b` itself. -/
 inductive EnvLayer where
   | ins (x : Option String) (b v : Lean.Expr)
   | del (x : Option String) (b : Lean.Expr)
+  /-- A whole run `envRun P σ₀` of distinct names (`hd : runNamesDesc P = true`), with
+  the position and value of each name in `P` (`idx`) and the run as `ins` layers
+  (`layers`, newest first, ending above `σ₀`), for the names it does not bind. -/
+  | run (idx : Std.HashMap String (Nat × Lean.Expr)) (P hd : Lean.Expr)
+      (layers : List (EnvLayer × Lean.Expr))
 
 /-- An environment: its layers (newest first, each with the environment below
 it) and the environment expression. -/
@@ -2546,6 +2551,7 @@ meta def MEnv.push (ext : Lean.Expr) (env : MEnv) (l : EnvLayer) : MEnv :=
   let σ' := match l with
     | .ins _ b v => mkApp4 (mkConst ``envInsB) ext b v env.σ
     | .del _ b => mkApp3 (mkConst ``envDel) ext b env.σ
+    | .run _ P _ _ => mkApp3 (mkConst ``envRun) ext P env.σ
   { layers := (l, env.σ) :: env.layers, σ := σ' }
 
 /-- The string literal of a binder `BNamed x`. -/
@@ -2584,6 +2590,17 @@ meta partial def envLookupPf (ext : Lean.Expr) (cache : IO.Ref (Std.HashMap (Lea
       | .del none _ =>
         let (r, p) ← envLookupPf ext cache y ye rest σ'
         pure (r, mkAppN (mkConst ``env_del_anon) #[ext, ye, σ', optE r, p])
+      | .run idx P hd runLayers =>
+        match idx[y]? with
+        | some (i, v) =>
+          -- `P[i]? = some (BNamed y, v)`, checked by the kernel (`i` steps down `P`)
+          let pairTy := mkApp2 (mkConst ``Prod [0, 0]) (mkConst ``Binder) valTy
+          let pair := mkApp4 (mkConst ``Prod.mk [0, 0]) (mkConst ``Binder) valTy
+            (mkApp (mkConst ``Binder.BNamed) ye) v
+          let hget := mkApp2 (mkConst ``Eq.refl [1]) (mkApp (mkConst ``Option [0]) pairTy)
+            (mkApp2 (mkConst ``Option.some [0]) pairTy pair)
+          pure (some v, mkAppN (mkConst ``envRun_lookup) #[ext, σ', P, ye, v, mkRawNatLit i, hd, hget])
+        | none => envLookupPf ext cache y ye (runLayers ++ rest) σ
   cache.modify (·.insert (σ, y) r)
   return r
 
@@ -3112,6 +3129,27 @@ meta register_option goose.wp.letRun : Nat := {
     (`tac_wp_let_env`); 0 disables this"
 }
 
+meta register_option goose.wp.letRunIndexed : Nat := {
+  defValue := 64
+  descr := "the minimal length of a run of `let:`s of values whose variables `wp_pures`/`wp_auto` \
+    look up by their position in the run (`envRun_lookup`) instead of binding by binding, when \
+    its names are named and increasing (`runNamesDesc`); 0 disables this"
+}
+
+/-- The names of the run are named and increasing (`runNameLt`), as `runNamesDesc` of the
+run newest first checks. -/
+meta def runNamesDescMeta (run : Array (Lean.Expr × Option String × Lean.Expr × Lean.Expr)) : Bool :=
+  let lt (a b : String) : Bool :=
+    (a.utf8ByteSize < b.utf8ByteSize) || (a.utf8ByteSize == b.utf8ByteSize && decide (a.toList < b.toList))
+  Id.run do
+    let mut prev : Option String := none
+    for (_, bl, _, _) in run do
+      let some x := bl | return false
+      if let some p := prev then
+        unless lt p x do return false
+      prev := some x
+    return true
+
 /-- A `let:` (or `;;`) of a value: `App (Rec BAnon b body) (Val v)`, possibly under a
 closedness annotation; returns `(b, name of b, v, body)`. -/
 meta def valueLet? (e : Lean.Expr) : MetaM (Option (Lean.Expr × Option String × Lean.Expr × Lean.Expr)) := do
@@ -3162,11 +3200,37 @@ meta def iWpLetRun? {u} {prop : Q(Type u)} {bi : Q(BI $prop)} {ehyps : Q($prop)}
   if run.size < minRun then return none
   let ext := wp.ext
   -- the environments `σ₀ = envNil, ..., σₖ`
-  let mut env : MEnv := { layers := [], σ := mkApp (mkConst ``envNil) ext }
+  let σnil := mkApp (mkConst ``envNil) ext
+  let mut env : MEnv := { layers := [], σ := σnil }
   let mut sigmas := #[env.σ]
-  for (b, bl, v, _) in run do
-    env := env.push ext (.ins bl b v)
-    sigmas := sigmas.push env.σ
+  let indexed := run.size ≥ goose.wp.letRunIndexed.get (← getOptions) &&
+    goose.wp.letRunIndexed.get (← getOptions) != 0 && runNamesDescMeta run
+  if indexed then
+    -- `σᵢ = envRun Pᵢ envNil` with `Pᵢ` the first `i` bindings, newest first
+    -- (definitionally `envInsB bᵢ₋₁ vᵢ₋₁ σᵢ₋₁`), looked up by position (`EnvLayer.run`)
+    let pairTy := mkApp2 (mkConst ``Prod [0, 0]) (mkConst ``Binder) (mkApp (mkConst ``Perennial.val) ext)
+    let mut P := mkApp (mkConst ``List.nil [0]) pairTy
+    let mut idx : Std.HashMap String (Nat × Lean.Expr) := {}
+    let mut layers : List (EnvLayer × Lean.Expr) := []
+    let n := run.size
+    for j in [0:n] do
+      let (b, bl, v, _) := run[j]!
+      let σj := sigmas[j]!
+      layers := (.ins bl b v, σj) :: layers
+      P := mkApp3 (mkConst ``List.cons [0]) pairTy
+        (mkApp4 (mkConst ``Prod.mk [0, 0]) (mkConst ``Binder) (mkApp (mkConst ``Perennial.val) ext) b v) P
+      -- position in the final `P` (newest first)
+      if let some x := bl then idx := idx.insert x (n - 1 - j, v)
+      sigmas := sigmas.push (mkApp3 (mkConst ``envRun) ext P σnil)
+    let hd := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+    -- (`hd : runNamesDesc P = true` by `rfl`, checked by the kernel)
+    let hd ← mkExpectedTypeHint hd
+      (← mkEq (mkApp2 (mkConst ``runNamesDesc) ext P) (mkConst ``Bool.true))
+    env := { layers := [(.run idx P hd layers, σnil)], σ := sigmas[n]! }
+  else
+    for (b, bl, v, _) in run do
+      env := env.push ext (.ins bl b v)
+      sigmas := sigmas.push env.σ
   let body := run.back!.2.2.2
   let lcache ← IO.mkRef {}
   let some (body', pbody) ← substEnvPf ext lcache env body | return none

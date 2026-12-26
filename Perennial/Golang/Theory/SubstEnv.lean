@@ -380,6 +380,95 @@ theorem substEnv_pf_el_lv {l l' : List keyed_element} (h : substEnvKes σ l = l'
 
 end pf
 
+/-! ### The environment of a long run of `let:`s
+
+Looking a variable up in `envInsB bₙ vₙ (... (envInsB b₀ v₀ σ))` binding by binding
+proves a disequality of names for every newer binding: a run of `n` `let:`s whose body
+uses all its variables takes `n²/2` of them (1392 `let:`s in `internal/strconv`'s
+`pow10Tab`: a million disequalities, a 600 MB proof). Written as `envRun P σ` (the same
+function, newest binding first), a variable bound by the run is looked up by its
+position (`envRun_lookup`), from one proof that the run's names are distinct
+(`runNamesDesc`, checked by the kernel in one pass over the run: goose's names `$v0`,
+`$v1`, ... are increasing, shorter first). -/
+
+/-- `envInsB b₀ v₀ (envInsB b₁ v₁ (... σ))`. -/
+def envRun : List (Binder × val) → (String → Option val) → String → Option val
+  | [], σ => σ
+  | (b, v) :: P, σ => envInsB b v (envRun P σ)
+
+/-- `a` before `b`: fewer bytes, or as many and its characters before `b`'s. (The kernel
+reduces `String.utf8ByteSize` and `String.toList` of a literal, not `String`'s own `<`.) -/
+def runNameLt (a b : String) : Bool :=
+  Bool.or (decide (a.utf8ByteSize < b.utf8ByteSize))
+    (decide (a.utf8ByteSize = b.utf8ByteSize) && decide (a.toList < b.toList))
+
+/-- The binders of a run are named and decreasing (`runNameLt`), newest first. -/
+def runNamesDesc : List (Binder × val) → Bool
+  | [] => true
+  | [(BNamed _, _)] => true
+  | (BNamed a, _) :: (BNamed b, w) :: P => runNameLt b a && runNamesDesc ((BNamed b, w) :: P)
+  | _ => false
+
+omit [GooseExts] in
+theorem runNameLt_irrefl (a : String) : runNameLt a a = false := by
+  simp [runNameLt, List.lt_irrefl]
+
+omit [GooseExts] in
+theorem runNameLt_trans {a b c : String} (h₁ : runNameLt a b = true) (h₂ : runNameLt b c = true) :
+    runNameLt a c = true := by
+  simp only [runNameLt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at *
+  rcases h₁ with h₁ | ⟨h₁, h₁'⟩ <;> rcases h₂ with h₂ | ⟨h₂, h₂'⟩
+  · exact .inl (by omega)
+  · exact .inl (by omega)
+  · exact .inl (by omega)
+  · exact .inr ⟨h₁.trans h₂, List.lt_trans h₁' h₂'⟩
+
+/-- In a decreasing run, a later binding's name is before the first one's. -/
+theorem runNamesDesc_lt {a : String} {v : val} :
+    ∀ {P : List (Binder × val)}, runNamesDesc ((BNamed a, v) :: P) = true →
+      ∀ p ∈ P, ∃ b, p.1 = BNamed b ∧ runNameLt b a = true
+  | [], _ => by simp
+  | (BAnon, _) :: _, h => by simp [runNamesDesc] at h
+  | (BNamed b, w) :: P, h => by
+    simp only [runNamesDesc, Bool.and_eq_true] at h
+    intro p hp
+    rcases List.mem_cons.1 hp with rfl | hp
+    · exact ⟨b, rfl, h.1⟩
+    · obtain ⟨c, hc, hlt⟩ := runNamesDesc_lt h.2 p hp
+      exact ⟨c, hc, runNameLt_trans hlt h.1⟩
+
+theorem runNamesDesc_tail {p : Binder × val} {P : List (Binder × val)}
+    (h : runNamesDesc (p :: P) = true) : runNamesDesc P = true := by
+  match p, P, h with
+  | _, [], _ => rfl
+  | (BNamed _, _), (BNamed _, _) :: _, h =>
+    simp only [runNamesDesc, Bool.and_eq_true] at h; exact h.2
+  | (BAnon, _), _ :: _, h => simp [runNamesDesc] at h
+  | (BNamed _, _), (BAnon, _) :: _, h => simp [runNamesDesc] at h
+
+/-- **A variable bound by a run of distinct names** is bound to its value, found by its
+position in the run. -/
+theorem envRun_lookup (σ : String → Option val) :
+    ∀ (P : List (Binder × val)) (y : String) (v : val) (i : Nat),
+      runNamesDesc P = true → P[i]? = some (BNamed y, v) → envRun P σ y = some v
+  | [], _, _, _, _, h => by simp at h
+  | (b, w) :: P, y, v, 0, _, h => by
+    simp only [List.getElem?_cons_zero, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    simp [envRun, envInsB, envIns]
+  | (b, w) :: P, y, v, i + 1, hd, h => by
+    simp only [List.getElem?_cons_succ] at h
+    have ih := envRun_lookup σ P y v i (runNamesDesc_tail hd) h
+    have hmem : (BNamed y, v) ∈ P := List.mem_of_getElem? h
+    match b, hd with
+    | BAnon, hd => cases P <;> simp [runNamesDesc] at hd
+    | BNamed a, hd =>
+      obtain ⟨c, hc, hlt⟩ := runNamesDesc_lt hd _ hmem
+      simp only [Binder.BNamed.injEq] at hc
+      subst hc
+      have hne : a ≠ y := fun h => by subst h; simp [runNameLt_irrefl] at hlt
+      simp [envRun, envInsB, envIns, hne, ih]
+
 end substEnv
 
 end Perennial
