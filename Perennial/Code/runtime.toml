@@ -1,9 +1,9 @@
 # `Caller` is translated with its body: `callers` and `CallersFrames(...).Next()`, below.
 translate = ["!*", "Version", "Caller", "Callers", "CallersFrames",
   # the declarations the model replaces (its Go, translated)
-  "Frames.Next",
+  "Frames.Next", "GOMAXPROCS", "NumCPU",
   # the model's own helpers
-  "callersModel"]
+  "callersModel", "processors"]
 
 imports = ["!*", "internal/runtime/atomic", "internal/runtime/sys", "internal/gomodel"]
 
@@ -220,8 +220,10 @@ no effect beyond its variable. Read only by the untranslated `selectgo` (race de
 
 # The Go model (goose/model/overlay/runtime): each declaration's MODEL: comment says why it has at
 # least Go's behaviours. `Frames.Next`, the
-# symbolization of program counters (the binary's tables; arbitrary frames); and the addition
+# symbolization of program counters (the binary's tables; arbitrary frames); `GOMAXPROCS`
+# and `NumCPU` (the scheduler's `gomaxprocs` and `numCPUStartup`, set by its start-up and changed with
+# the world stopped: `getg`, `systemstack`; any int) and their addition `processors`; and the addition
 # `callersModel` (above).
 [model]
 dir = "goose/model/overlay/runtime"
-replaces = ["Frames.Next"]
+replaces = ["Frames.Next", "GOMAXPROCS", "NumCPU"]

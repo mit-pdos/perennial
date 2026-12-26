@@ -10064,8 +10064,58 @@ noncomputable def vgetrandom [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def writeErr [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.writeErr"
 
+noncomputable def processors [GooseExts] [GoGlobalContext] : GoString :=
+  go!"runtime.processors"
+
 noncomputable def callersModel [GooseExts] [GoGlobalContext] : GoString :=
   go!"runtime.callersModel"
+
+/-- MODEL: GOMAXPROCS(n) returns the scheduler's processor count and, for n > 0,
+    sets it to int32(n) with the world stopped (stopTheWorldGC). Go ends the
+    process if int32(n) is then negative ("procresize: invalid arg") or above
+    math.MaxInt32-31 (pMask.resize's (nprocs+31)/32 overflows in int32: "slice
+    bounds out of range"); the model is stuck there. The result is any int, a new
+    one at each call: the program, the environment and the runtime change the
+    count, and the model relates it to none of them, not to the last n set and
+    not to being positive. In gc builds it is 1: testing refuses to run with a
+    count below 1.
+    Evidence: goose/model/runtime/procs_test.go.
+
+    go: debug.go:19:6 -/
+noncomputable def GOMAXPROCS.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "n"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "n" (App (Val (GoInstruction (GoAlloc go.int))) (Var "n"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve processors []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "n")) (Val #(W64 0)))) (If (App (Val (GoInstruction (GoOp GoLt go.int32))) (Pair (App (Val (GoInstruction (Convert go.int go.int32))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (Val #(W32 0)))) (Val #true) (App (Val (GoInstruction (GoOp GoGt go.int32))) (Pair (App (Val (GoInstruction (Convert go.int go.int32))) (App (Val (GoInstruction (GoLoad go.int))) (Var "n"))) (Val #(W32 2147483616))))) (Val #false)))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- MODEL: NumCPU() returns the number of CPUs the process could use when it
+    started. The result is any int, as GOMAXPROCS's.
+
+    go: debug.go:28:6 -/
+noncomputable def NumCPU.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve processors []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
 
 /-- Caller reports file and line number information about function invocations on
     the calling goroutine's stack. The argument skip is the number of stack frames
@@ -10305,6 +10355,31 @@ noncomputable def Frames.Next.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.uintptr)))) (Pair (App (Val (GoInstruction (StructFieldRef Frames.ty go!"callers"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType Frames.ty)))) (Var "ci"))) (Var "$r0"))))))))
   (Pair (App (Val (GoInstruction (GoLoad Frame.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
+
+/-- processors is any int; in gc builds it is 1.
+
+    go: debug.go:33:6 -/
+noncomputable def processors.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #(W64 1))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Choose []))) (Val #())) (Val #()))
+  (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.int))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
 
 /-- MODEL: callersModel(skip, pcbuf) is the model of callers(skip, pcbuf), which
     Callers calls: Go walks the calling

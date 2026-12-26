@@ -10,9 +10,12 @@ public import Perennial.Proof.runtime.Caller
 public import Perennial.Proof.runtime.Callers
 public import Perennial.Proof.runtime.CallersFrames
 public import Perennial.Proof.runtime.Frames__Next
+public import Perennial.Proof.runtime.GOMAXPROCS
 public import Perennial.Proof.runtime.Gosched
+public import Perennial.Proof.runtime.NumCPU
 public import Perennial.Proof.runtime.Version
 public import Perennial.Proof.runtime.callers_
+public import Perennial.Proof.runtime.processors
 
 @[expose] public section
 
@@ -42,8 +45,17 @@ theorem runtime.wp_Caller : runtime.Caller.spec (GF := GF) (hG := hG) :=
 theorem runtime.wp_Callers : runtime.Callers.spec (GF := GF) (hG := hG) :=
   runtime.Callers.wp_proof runtime.wp_callers
 
+theorem runtime.wp_processors : runtime.processors.spec (GF := GF) (hG := hG) :=
+  runtime.processors.wp_proof internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
+
+theorem runtime.wp_GOMAXPROCS : runtime.GOMAXPROCS.spec (GF := GF) (hG := hG) :=
+  runtime.GOMAXPROCS.wp_proof runtime.wp_processors
+
 theorem runtime.wp_Gosched : runtime.Gosched.spec (GF := GF) (hG := hG) :=
   runtime.Gosched.wp_proof
+
+theorem runtime.wp_NumCPU : runtime.NumCPU.spec (GF := GF) (hG := hG) :=
+  runtime.NumCPU.wp_proof runtime.wp_processors
 
 theorem runtime.wp_Version : runtime.Version.spec (GF := GF) (hG := hG) :=
   runtime.Version.wp_proof

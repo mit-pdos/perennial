@@ -71,6 +71,32 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
   (the model spins in `runtime_notifyListWait` forever).
 
+## Threads
+
+- **No limit on operating-system threads (unsound).** gc ends a program that needs more than
+  10000 threads (`runtime/debug.SetMaxThreads`) with `fatal error: thread exhaustion`, which
+  `recover` does not stop. The model has goroutines but no operating-system threads, so a
+  proof covers only the executions that stay below the limit. Ways to reach it are 10000
+  goroutines blocked in system calls, and a garbage collection after `runtime.GOMAXPROCS(n)`
+  with `n` large (38000 survives a collection, 40000 does not): a collection runs worker threads
+  on a quarter of the processors. The count can also come from the environment, with no call:
+  `GOMAXPROCS=65536 ./prog` dies the same way. The operating system can refuse a thread well
+  below 10000: under a limit of 200 tasks, 500 goroutines in system calls end the program with
+  `failed to create new OS thread (have 201 already; errno=11)` and `fatal error: newosproc`.
+  Witness (go1.26.11 and go1.27.3, linux/amd64):
+
+  ```go
+  var sink []byte
+
+  func main() {
+  	runtime.GOMAXPROCS(1 << 16)
+  	for i := 0; i < 1000; i++ {
+  		sink = make([]byte, 1<<20)
+  	}
+  	println("done") // gc: fatal error: thread exhaustion, before this
+  }
+  ```
+
 ## Maps
 
 - **A key that `==` cannot test fully is accepted (unsound).** Go hashes every component

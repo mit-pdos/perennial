@@ -126,6 +126,11 @@
 # client. The latter stops at the model's missing map operations. All three
 # models have differential tests in goose/model/reflect/harness.
 #
+# runtime's models of GOMAXPROCS and NumCPU return 1 in gc builds. Many tests start that many
+# goroutines, so with the models they would run one writer and miss lost updates: the script runs
+# every test with the real functions (without runtime/debug.go's overlay). The models are still
+# compiled, by the go build of runtime below.
+#
 # usage: etc/model-tests.sh
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -133,9 +138,10 @@ OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 cd "$ROOT/goose"
 go build -o "$OUT/goose" ./cmd/goose
-drop_reflect() {
+keep_real() {
   python3 - "$1" "$(go env GOROOT)/src/internal/reflectlite/" "$(go env GOROOT)/src/reflect/" \
-    "$(go env GOROOT)/src/internal/fmtsort/" <<'PY'
+    "$(go env GOROOT)/src/internal/fmtsort/" \
+    "$(go env GOROOT)/src/runtime/debug.go" "$(go env GOROOT)/src/runtime/zz_gomodel_debug.go" <<'PY'
 import json, sys
 path, drops = sys.argv[1], tuple(sys.argv[2:])
 with open(path) as f:
@@ -147,11 +153,12 @@ PY
 }
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ov" \
   strings bytes errors internal/stringslite internal/bytealg internal/sync sync time math
-drop_reflect "$OUT/ov/overlay.json"
+keep_real "$OUT/ov/overlay.json"
 # the choice models, in an overlay of their own
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovc" \
   runtime syscall log
-drop_reflect "$OUT/ovc/overlay.json"
+cp "$OUT/ovc/overlay.json" "$OUT/ovc/all.json"
+keep_real "$OUT/ovc/overlay.json"
 # go vet does not find the overlay-added internal/gomodel (it changes into the package's directory)
 run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags purego,goose "$@"; }
 run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
@@ -216,10 +223,11 @@ runc ./model/runtime/ -run '^TestEnv'
 runc sort -skip '^Example.*$'
 runcdebug() { runc runtime/debug -skip '^TestSetCrashOutput$'; }
 runcdebug
-go build -overlay "$OUT/ovc/overlay.json" -tags purego,goose runtime internal/synctest
+# every model of runtime compiles, those left out above too
+go build -overlay "$OUT/ovc/all.json" -tags purego,goose runtime internal/synctest
 # fmt: TestModelAlias, on the real fmt, then on its models with the driven gomodel
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovfmt" fmt
-drop_reflect "$OUT/ovfmt/overlay.json"
+keep_real "$OUT/ovfmt/overlay.json"
 ALIAS="$ROOT/goose/model/fmt/testdata/alias"
 python3 - "$(go env GOROOT)/src" "$ALIAS" "$OUT/ovfmt/overlay.json" "$OUT" <<'PY'
 import json, sys
@@ -245,7 +253,7 @@ run_alias
 # of crypto/rand, with the sysrand.Read model's exit branch taken, the program ends with status 2
 # after "before", running no deferred function, no recover and nothing after Read
 "$OUT/goose" model-overlay -configdir "$ROOT/Perennial/Code" -dir . -tags purego -o "$OUT/ovrand" crypto/rand
-drop_reflect "$OUT/ovrand/overlay.json"
+keep_real "$OUT/ovrand/overlay.json"
 mkdir -p "$OUT/exitprog"
 cat > "$OUT/exitprog/main.go" <<'GO'
 package main

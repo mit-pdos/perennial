@@ -408,6 +408,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «struct#1768b3d4_instance» : «struct#1768b3d4».TypeAssumptions
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
   «init.1_unfold» : FuncUnfold init.«1» [] init.«1».impl
+  GOMAXPROCS_unfold : FuncUnfold GOMAXPROCS [] GOMAXPROCS.impl
+  NumCPU_unfold : FuncUnfold NumCPU [] NumCPU.impl
   Caller_unfold : FuncUnfold Caller [] Caller.impl
   Callers_unfold : FuncUnfold Callers [] Callers.impl
   Version_unfold : FuncUnfold Version [] Version.impl
@@ -422,6 +424,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   «init.8_unfold» : FuncUnfold init.«8» [] init.«8».impl
   CallersFrames_unfold : FuncUnfold CallersFrames [] CallersFrames.impl
   callers_unfold : FuncUnfold callers [] callers.impl
+  processors_unfold : FuncUnfold processors [] processors.impl
   callersModel_unfold : FuncUnfold callersModel [] callersModel.impl
   import_sys_Assumption : _root_.Perennial.internal.runtime.sys.Assumptions
   import_atomic_Assumption : _root_.Perennial.internal.runtime.atomic.Assumptions
@@ -809,6 +812,8 @@ attribute [instance] Assumptions.userArena_instance
   Assumptions.«struct#1768b3d4_instance»
   Assumptions.«init.0_unfold»
   Assumptions.«init.1_unfold»
+  Assumptions.GOMAXPROCS_unfold
+  Assumptions.NumCPU_unfold
   Assumptions.Caller_unfold
   Assumptions.Callers_unfold
   Assumptions.Version_unfold
@@ -823,6 +828,7 @@ attribute [instance] Assumptions.userArena_instance
   Assumptions.«init.8_unfold»
   Assumptions.CallersFrames_unfold
   Assumptions.callers_unfold
+  Assumptions.processors_unfold
   Assumptions.callersModel_unfold
   Assumptions.import_sys_Assumption
   Assumptions.import_atomic_Assumption
