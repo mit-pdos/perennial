@@ -1533,6 +1533,33 @@ attribute [instance] indexNamedBytes.TypeAssumptions.underlying
   indexNamedBytes.TypeAssumptions.method_set
   indexNamedBytes.TypeAssumptions.ptr_method_set
 
+class wideElem.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying wideElem.underlying wideElem
+  underlying : go.UnderlyingDirectedEq wideElem.ty wideElem.underlying
+  get_a : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"a") #x (Val #(x.a'))
+  set_a : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"a") (PairV #x #y) (Val #(({ x with a' := y } : wideElem)))
+  get_b : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"b") #x (Val #(x.b'))
+  set_b : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"b") (PairV #x #y) (Val #(({ x with b' := y } : wideElem)))
+  get_c : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"c") #x (Val #(x.c'))
+  set_c : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"c") (PairV #x #y) (Val #(({ x with c' := y } : wideElem)))
+  get_d : ∀ (x : wideElem), go.IsGoStepPureDetTagged under (StructFieldGet wideElem.underlying go!"d") #x (Val #(x.d'))
+  set_d : ∀ (x : wideElem) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet wideElem.underlying go!"d") (PairV #x #y) (Val #(({ x with d' := y } : wideElem)))
+  method_set : go.MethodSetIs wideElem.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType wideElem.ty) []
+
+attribute [instance] wideElem.TypeAssumptions.type_repr
+  wideElem.TypeAssumptions.underlying
+  wideElem.TypeAssumptions.get_a
+  wideElem.TypeAssumptions.set_a
+  wideElem.TypeAssumptions.get_b
+  wideElem.TypeAssumptions.set_b
+  wideElem.TypeAssumptions.get_c
+  wideElem.TypeAssumptions.set_c
+  wideElem.TypeAssumptions.get_d
+  wideElem.TypeAssumptions.set_d
+  wideElem.TypeAssumptions.method_set
+  wideElem.TypeAssumptions.ptr_method_set
+
 class Bar.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying Bar.underlying Bar
   underlying : go.UnderlyingDirectedEq Bar.ty Bar.underlying
@@ -1934,6 +1961,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   ArrayEditor_instance : ArrayEditor.TypeAssumptions
   appendNamedSlice_instance : appendNamedSlice.TypeAssumptions
   indexNamedBytes_instance : indexNamedBytes.TypeAssumptions
+  wideElem_instance : wideElem.TypeAssumptions
   Bar_instance : Bar.TypeAssumptions
   Foo_instance : Foo.TypeAssumptions
   TwoInts_instance : TwoInts.TypeAssumptions
@@ -2384,6 +2412,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testIndexGenericNamedBytes_unfold : FuncUnfold testIndexGenericNamedBytes [] testIndexGenericNamedBytes.impl
   testIndexGenericString_unfold : FuncUnfold testIndexGenericString [] testIndexGenericString.impl
   testSliceNonIntBounds_unfold : FuncUnfold testSliceNonIntBounds [] testSliceNonIntBounds.impl
+  moveThroughReslice_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold moveThroughReslice [«S#tp», «E#tp»] (moveThroughReslice.impl «S#tp» «E#tp»)
+  testCopyThroughReslice_unfold : FuncUnfold testCopyThroughReslice [] testCopyThroughReslice.impl
   testFooBarMutation_unfold : FuncUnfold testFooBarMutation [] testFooBarMutation.impl
   NewS_unfold : FuncUnfold NewS [] NewS.impl
   testStructUpdates_unfold : FuncUnfold testStructUpdates [] testStructUpdates.impl
@@ -2518,6 +2548,7 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.ArrayEditor_instance
   Assumptions.appendNamedSlice_instance
   Assumptions.indexNamedBytes_instance
+  Assumptions.wideElem_instance
   Assumptions.Bar_instance
   Assumptions.Foo_instance
   Assumptions.TwoInts_instance
@@ -2968,6 +2999,8 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testIndexGenericNamedBytes_unfold
   Assumptions.testIndexGenericString_unfold
   Assumptions.testSliceNonIntBounds_unfold
+  Assumptions.moveThroughReslice_unfold
+  Assumptions.testCopyThroughReslice_unfold
   Assumptions.testFooBarMutation_unfold
   Assumptions.NewS_unfold
   Assumptions.testStructUpdates_unfold

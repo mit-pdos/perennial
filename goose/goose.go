@@ -66,6 +66,7 @@ func (o *outputDecls) preHeaderDecls() []glang.Decl {
 // Ctx is a context for resolving Go code's types and source code
 type Ctx struct {
 	info    *types.Info
+	locals  *modelcheck.Locals
 	pkgPath string
 
 	// The name of the GoString holding the package's full path (see
@@ -158,6 +159,7 @@ type Ctx struct {
 func NewPkgCtx(pkg *packages.Package, filter declfilter.DeclFilter) Ctx {
 	return Ctx{
 		info:              pkg.TypesInfo,
+		locals:            modelcheck.NewLocals(pkg.TypesInfo, pkg.Syntax),
 		pkgPath:           pkg.PkgPath,
 		pkgIdent:          glang.LeanPkgId(pkg.PkgPath),
 		errorReporter:     newErrorReporter(pkg.Fset),
@@ -2038,7 +2040,7 @@ func (ctx *Ctx) assignStmt(s *ast.AssignStmt, cont glang.Expr) glang.Expr {
 // assignStmtWith is assignStmt with scope wrapped around the assignments, after
 // the right-hand sides are evaluated; see defineStmt.
 func (ctx *Ctx) assignStmtWith(s *ast.AssignStmt, scope func(glang.Expr) glang.Expr, cont glang.Expr) glang.Expr {
-	if n, msg, bad := modelcheck.Assign(ctx.info, s); bad {
+	if n, msg, bad := modelcheck.Assign(ctx.info, ctx.locals, s); bad {
 		ctx.unsupported(n, "%s", msg)
 	}
 	e := cont

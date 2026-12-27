@@ -11,6 +11,8 @@ public import Perennial.Proof.math.bits.Link
 public import Perennial.Proof.slices.AppendSeq
 public import Perennial.Proof.slices.Clone
 public import Perennial.Proof.slices.Collect
+public import Perennial.Proof.slices.Compact
+public import Perennial.Proof.slices.CompactFunc
 public import Perennial.Proof.slices.Concat
 public import Perennial.Proof.slices.ContainsFunc
 public import Perennial.Proof.slices.Grow
@@ -71,6 +73,12 @@ theorem slices.wp_Clone : slices.Clone.spec (GF := GF) (hG := hG) :=
 
 theorem slices.wp_Collect : slices.Collect.spec (GF := GF) (hG := hG) :=
   slices.Collect.wp_proof slices.wp_AppendSeq
+
+theorem slices.wp_Compact : slices.Compact.spec (GF := GF) (hG := hG) :=
+  slices.Compact.wp_proof
+
+theorem slices.wp_CompactFunc : slices.CompactFunc.spec (GF := GF) (hG := hG) :=
+  slices.CompactFunc.wp_proof
 
 theorem slices.wp_Grow : slices.Grow.spec (GF := GF) (hG := hG) :=
   slices.Grow.wp_proof

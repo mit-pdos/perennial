@@ -91,6 +91,7 @@ func checkAll(modDir string, configDir string, opts util.LoadOptions, patterns [
 				status = max(status, 1)
 			}
 		}
+		locals := modelcheck.NewLocals(pkg.TypesInfo, pkg.Syntax)
 		for _, f := range pkg.Syntax {
 			ast.Inspect(f, func(n ast.Node) bool {
 				var at ast.Node
@@ -98,7 +99,7 @@ func checkAll(modDir string, configDir string, opts util.LoadOptions, patterns [
 				var bad bool
 				switch s := n.(type) {
 				case *ast.AssignStmt:
-					at, msg, bad = modelcheck.Assign(pkg.TypesInfo, s)
+					at, msg, bad = modelcheck.Assign(pkg.TypesInfo, locals, s)
 				case *ast.RangeStmt:
 					at, msg, bad = modelcheck.Range(pkg.TypesInfo, s)
 				}

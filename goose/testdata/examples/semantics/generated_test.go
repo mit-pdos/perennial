@@ -1243,6 +1243,10 @@ func (suite *GoTestSuite) TestSliceNonIntBounds() {
 	suite.Equal(true, testSliceNonIntBounds())
 }
 
+func (suite *GoTestSuite) TestCopyThroughReslice() {
+	suite.Equal(true, testCopyThroughReslice())
+}
+
 func (suite *GoTestSuite) TestFooBarMutation() {
 	suite.Equal(true, testFooBarMutation())
 }

@@ -3,8 +3,8 @@ Results of `slices` derived from the linked ones: `wp_siftDownCmpFunc_Trivial` a
 `wp_siftDownOrdered_Trivial` (the second conjuncts of the specs of `siftDownCmpFunc` and
 `siftDownOrdered`, under their old names), `lessImplements_uint64` (from `cmp.wp_Less_uint64`)
 `wp_Sort_uint64` (`Sort` on `[]uint64`), `lessImplements_uint8` and `wp_Sort_uint8` (the same at
-`uint8`) and `wp_ContainsFunc_pure` (`ContainsFunc` of a function
-computing a pure predicate).
+`uint8`), `wp_ContainsFunc_pure` (`ContainsFunc` of a function
+computing a pure predicate) and `wp_Compact_eq` (`Compact` where `==` is equality of values).
 -/
 module
 
@@ -190,6 +190,43 @@ theorem wp_ContainsFunc_pure {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
   iexact Hs
 
 end containsFunc
+
+section compact
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : slices.Assumptions]
+
+/-- `slices.Compact(s)` at an element type whose `==` is equality of values (strings, integers,
+pointers, ...). -/
+theorem wp_Compact_eq {V : Type} [DecidableEq V] [ZeroVal V] [TypedPointsto (GF := GF) V]
+    {Et : go.GoType} [IntoValTyped (GF := GF) V Et]
+    [heq : ∀ x y : V, ⟦GoOp GoEquals Et, (#x, #y)⟧ ⤳ #(decide (x = y))]
+    {S : go.GoType} [S ↓u go.SliceType Et] (s : GoSlice) (xs : List V) :
+    {{ (s ↦* xs : IProp GF) }}
+      (App (Val #(functions Compact [S, Et])) (Val #s))
+    {{ RET #(slice.mk s.ptr (W64 (compactBy (fun x y => decide (x = y)) xs).length) s.cap);
+        s ↦* (compactBy (fun x y => decide (x = y)) xs ++
+          List.replicate (xs.length - (compactBy (fun x y => decide (x = y)) xs).length)
+            (zero_val V)) }} := by
+  wp_start_folded as Hs
+  wp_apply wp_Compact s xs (fun x y => decide (x = y)) $$ [Hs] with Hs
+  · iframe Hs
+    iunfold equalsAnswers
+    iintro !> %x %y _ !> %Ψ _ HΨ
+    wp_pures
+    iapply HΨ
+    ipureintro
+    rfl
+  iapply HΦ
+  iexact Hs
+
+/-- The instance at `[]string`. -/
+example (s : GoSlice) (xs : List GoString) :=
+  wp_Compact_eq (GF := GF) (hG := hG) (Et := go.string) (S := go.SliceType go.string) s xs
+
+end compact
 
 end slices
 
