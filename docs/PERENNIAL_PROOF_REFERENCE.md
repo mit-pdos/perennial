@@ -243,7 +243,10 @@ local variables (`x_ptr`), not of other locations.
 Go instructions, `exceptionSeq`, ...) and simplifies substitutions; never
 fails. An array literal `[n]T{v₀, v₁, ...}` whose elements are all values of the
 element type `T` becomes `#(array.mk n [v₀, v₁, ...])` (padded with zero values
-up to `n`) in one step (`pure_wp_array_lit`, `Golang/Theory/ArrayLit.lean`). `wp_pure` takes one step, leaving unsolved side conditions as goals;
+up to `n`) in one step (`pure_wp_array_lit`, `Golang/Theory/ArrayLit.lean`). So does
+one that gives all `n` elements as composite literals (`[n]T{{a, b}, {c, d}, ...}`), each
+evaluating purely to a value: each shape of element is evaluated once
+(`pure_wp_array_lit_lits`); any other literal is stepped through its `ArraySet` chain. `wp_pure` takes one step, leaving unsolved side conditions as goals;
 `wp_pure (if: _ then _ else _)` steps a redex matching a GooseLang pattern.
 `wp_pure_lc H` keeps the later credit as `H : £ 1`. `wp_expr_simp` only
 simplifies the expression.
