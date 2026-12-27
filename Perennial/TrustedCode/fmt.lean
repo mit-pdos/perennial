@@ -111,8 +111,8 @@ noncomputable def Printf.impl : val :=
   (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.error))) (Var "$res1"))))))))
 
 /-- `(*pp).fmtComplex(v complex128, size int, verb rune)` (go1.26.11 `fmt/print.go:471`) formats
-a complex number as two `fmtFloat` calls on `real(v)` and `imag(v)`, built-ins goose does not
-translate. `printArg` calls it for a `complex64` or `complex128` operand (`print.go:716`, `:718`),
+a complex number as two `fmtFloat` calls on `real(v)` and `imag(v)`, built-ins that have no
+semantics. `printArg` calls it for a `complex64` or `complex128` operand (`print.go:716`, `:718`),
 `printValue` for a value of complex kind. **Stuck** (`Panic`, the stuck primitive): no behaviour,
 so a verified program never reaches it. Less defined than Go, never more (trusted rather than a Go
 model so that gc keeps the real body in `etc/model-tests.sh`). -/

@@ -1109,7 +1109,7 @@ func (ctx *Ctx) builtinIdent(e *ast.Ident) glang.Expr {
 		return glang.GooseBoolLiteral(true)
 	case "false":
 		return glang.GooseBoolLiteral(false)
-	case "append", "len", "cap", "copy", "delete", "close", "clear":
+	case "append", "len", "cap", "copy", "delete", "close", "clear", "real", "imag":
 		sig := ctx.typeOf(e).(*types.Signature)
 		ty := ctx.glangType(e, sig.Params().At(0).Type())
 		return glang.NewCallExpr(glang.VerbatimExpr("FuncResolve"),
