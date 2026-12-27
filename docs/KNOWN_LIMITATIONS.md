@@ -348,9 +348,10 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   // package p: type T struct{ x int }; func Mk() any { return struct{ x int }{} }
   // package q: type U struct{ x int }
   _ = q.U(p.T{})           // compile error in Go (p.T's and q.U's fields are different names)
-  reflect.ValueOf(p.Mk()).Convert(reflect.TypeOf(q.U{})) // Go: panics; the model converts
   ```
-  No proof reaches it (static conversions type-check, so goose never emits one between such
+  `reflect.ValueOf(p.Mk()).Convert(reflect.TypeOf(q.U{}))`, where Go panics, is stuck: `Value.Convert` is
+  names-only.
+  No proof reaches the gap (static conversions type-check, so goose never emits one between such
   types; the reflection proofs do not convert such values). Goose would qualify unexported field
   names (with their package) when a proof needs it. The same root cause as the type-assertion
   gap reported on etcd-grove#40 (such anonymous struct types are one type in Lean); found with
@@ -373,7 +374,7 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   type E = interface{ Error() string }
   _ = []E([]error{})       // compile error in Go; also **error, map[int]error, func() error
   _ = (<-chan E)(make(chan error))                          // compile error in Go
-  reflect.ValueOf([]error{}).Convert(reflect.TypeOf([]E{})) // Go: panics
+  // reflect.ValueOf([]error{}).Convert(reflect.TypeOf([]E{})): Go panics; stuck here (`Value.Convert` is names-only)
   ```
   The type-assertion part predates `reflect`'s model. The conversion part is reached only through
   `ConvertAt`, which builds conversions from run-time types: goose emits only conversions that
@@ -528,14 +529,13 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   - `Value.Field` is also stuck on a blank field, on a field whose name's first byte is not ASCII, and
     on a field of a struct that an interface holds directly (one pointer-shaped field and otherwise
     zero-size ones: `struct{ M map[K]V }`) and that is not in memory. `Value.Len` is stuck on channels
-    and strings.
+    and strings, `Value.Index` on arrays and strings.
   - `MapIter`, `Value.MapRange`, `Value.MapKeys` and `Value.MapIndex` are names-only.
     `internal/fmtsort.Sort` (`fmt`, `text/template`) reads the entries with one `range` loop
     (`reflect.MapEntries`, an addition of the model). Its comparison of two keys is stuck on pointers,
-    on two non-nil channels, on complex numbers, on arrays, on
-    two non-nil interface values, and on structs in which it reaches such a field, an
-    unexported or a blank one, or any field if the struct is held directly (`struct{ P *int }`). So
-    `Sort` is stuck on most maps of two or more such keys.
+    on two non-nil channels, on complex numbers, on arrays, on two
+    non-nil interface values, and on structs in which it reaches such a field, an unexported or a
+    blank one, or any field if the struct is held directly (`struct{ P *int }`). So `Sort` is stuck on most maps of two or more such keys.
   - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
     Elem of invalid type " + t.String())`) does not reach its panic.
   - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`
