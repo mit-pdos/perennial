@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// Struct access in reflect/value.go, go1.26.11 lines 1262-1304 and 1953-1959.
+// Struct access in reflect/value.go, go1.26.11 lines 1262-1311 and 1953-1959.
 
 package reflect
 
@@ -11,9 +11,13 @@ import (
 	"internal/reflectcore"
 )
 
-// MODEL: Field checks the kind and bounds as in Go. For an in-range field,
-// reflectcore lacks the export and embedding bits needed for flagRO
-// and a way to address the field within the original struct.
+// Field returns the i'th field of the struct v.
+// It panics if v's Kind is not [Struct] or i is out of range.
+//
+// MODEL: add(v.ptr, field.Offset) is FieldRefAt, the field's address typed *F
+// in any (stuck for a blank field, and for an unexported one unless v's type is
+// one go.privateFieldsSeen lists: sync/atomic.Value). A field of a direct struct (flagIndir
+// unset: v.ptr is the struct itself, not an address) is not modelled.
 func (v Value) Field(i int) Value {
 	if v.kind() != Struct {
 		panic(&ValueError{"reflect.Value.Field", v.kind()})
@@ -21,8 +25,36 @@ func (v Value) Field(i int) Value {
 	if uint(i) >= uint(reflectcore.TypeNumField(v.typ())) {
 		panic("reflect: Field index out of range")
 	}
-	gomodel.Stuck()
-	panic("unreachable")
+	typ := reflectcore.TypeFieldType(v.typ(), i)
+
+	// Inherit permission bits from v, but clear flagEmbedRO.
+	fl := v.flag&(flagStickyRO|flagIndir|flagAddr) | flag(reflectcore.TypeKind(typ))
+	// Using an unexported field forces flagRO.
+	if !isExportedField(reflectcore.TypeFieldName(v.typ(), i)) {
+		if reflectcore.TypeFieldEmbedded(v.typ(), i) {
+			fl |= flagEmbedRO
+		} else {
+			fl |= flagStickyRO
+		}
+	}
+	if fl&flagIndir == 0 {
+		gomodel.Stuck()
+	}
+	return Value{typ, reflectcore.FieldRefAt(v.ptr, i), fl}
+}
+
+// isExportedField is whether a field of this name is exported: whether the
+// name starts with an upper-case letter.
+//
+// MODEL: an addition: the bit the compiler sets in the field's name
+// (abi.Name.IsExported). A name whose first letter is not ASCII is not
+// modelled.
+func isExportedField(name string) bool {
+	c := name[0]
+	if c >= 0x80 {
+		gomodel.Stuck()
+	}
+	return 'A' <= c && c <= 'Z'
 }
 
 // MODEL: NumField uses the same kind check and TypeNumField for len(tt.Fields).

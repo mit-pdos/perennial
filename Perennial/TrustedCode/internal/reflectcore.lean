@@ -5,7 +5,7 @@ package): the reflection primitives of the Go models of `reflect`
 (`Perennial/Code/internal/reflectcore.toml`: a whole-package model of a path the standard library
 does not have). Each exported function is a primitive stub, one operation of the reflection
 extension (`ExternalOp reflectExtName o`, `Perennial/GooseLang/Ext/Reflect/Impl.lean`:
-`FuncResolveAt`, `ConvertAt`, `EqNilAt`, `TypeQuery.<q>`); its Go
+`FuncResolveAt`, `FieldRefAt`, `ConvertAt`, `EqNilAt`, `TypeQuery.<q>`); its Go
 body is a placeholder. A `FuncResolveAt` stub instantiates one of the generic helpers of
 `helpers.go`, which goose translates, at its argument's dynamic type.
 -/
@@ -76,6 +76,19 @@ def SliceSetLen.impl : val :=
 def SliceGrow.impl : val :=
   λ: "t" "p" "n", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.sliceGrow" [.deref .self]), "t")) "p" "n"
 
+/-- `MapLen(k, e, m)`: `mapLen[K, E](m)` for the dynamic types `*K` of `k` and `*E` of `e`. -/
+def MapLen.impl : val :=
+  λ: "k" "e" "m", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.mapLen" [.deref .self, .deref .self]), ("k", "e"))) "m"
+
+/-- `MapEntries(k, e, m)`: `mapEntries[K, E](m)` for the dynamic types `*K` of `k` and `*E` of
+`e`. -/
+def MapEntries.impl : val :=
+  λ: "k" "e" "m", (ExternalOp reflectExtName "FuncResolveAt" (Val (go.funcAtArg go!"internal/reflectcore.mapEntries" [.deref .self, .deref .self]), ("k", "e"))) "m"
+
+/-- `FieldRefAt(p, i)`: the operation `FieldRefAt`. -/
+def FieldRefAt.impl : val :=
+  λ: "p" "i", ExternalOp reflectExtName "FieldRefAt" ("p", "i")
+
 /-- `ConvertAt(x, t)`: the operation `ConvertAt`. -/
 def ConvertAt.impl : val :=
   λ: "x" "t", ExternalOp reflectExtName "ConvertAt" ("x", "t")
@@ -92,6 +105,10 @@ def TypeKind.impl : val :=
 def TypeElem.impl : val :=
   λ: "t", ExternalOp reflectExtName "TypeQuery.elem" ("t", #(W64 0))
 
+/-- `TypeKey(t)`: the operation `TypeQuery.key`. -/
+def TypeKey.impl : val :=
+  λ: "t", ExternalOp reflectExtName "TypeQuery.key" ("t", #(W64 0))
+
 /-- `TypeLen(t)`: the operation `TypeQuery.len`. -/
 def TypeLen.impl : val :=
   λ: "t", ExternalOp reflectExtName "TypeQuery.len" ("t", #(W64 0))
@@ -99,6 +116,14 @@ def TypeLen.impl : val :=
 /-- `TypeNumField(t)`: the operation `TypeQuery.numField`. -/
 def TypeNumField.impl : val :=
   λ: "t", ExternalOp reflectExtName "TypeQuery.numField" ("t", #(W64 0))
+
+/-- `TypeFieldName(t, i)`: the operation `TypeQuery.fieldName`. -/
+def TypeFieldName.impl : val :=
+  λ: "t" "i", ExternalOp reflectExtName "TypeQuery.fieldName" ("t", "i")
+
+/-- `TypeFieldEmbedded(t, i)`: the operation `TypeQuery.fieldEmbedded`. -/
+def TypeFieldEmbedded.impl : val :=
+  λ: "t" "i", ExternalOp reflectExtName "TypeQuery.fieldEmbedded" ("t", "i")
 
 /-- `TypeFieldType(t, i)`: the operation `TypeQuery.fieldType`. -/
 def TypeFieldType.impl : val :=

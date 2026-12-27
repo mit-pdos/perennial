@@ -75,9 +75,12 @@ noncomputable def typeQuery (q : TypeQ) (t : go.GoType) (i : Int) : Option val :
   | .kind, u => (kindOf u).map fun k => #(W64 k)
   | .elem, go.PointerType e | .elem, go.SliceType e | .elem, go.ArrayType _ e
   | .elem, go.ChannelType _ e | .elem, go.MapType _ e => some #(tok e)
+  | .key, go.MapType k _ => some #(tok k)
   | .len, go.ArrayType n _ => some #(W64 n)
   | .numField, go.StructType fs => some #(W64 fs.length)
+  | .fieldName, go.StructType fs => (listAt fs i).map fun fd => #(fieldNameOf fd)
   | .fieldType, go.StructType fs => (listAt fs i).map fun fd => #(tok (fieldDeclType fd))
+  | .fieldEmbedded, go.StructType fs => (listAt fs i).map fun fd => #(isEmbeddedField fd)
   | .underlying, u => some #(tok u)
   | .identByName, _ => some #(identByName t)
   | _, _ => none
@@ -217,6 +220,7 @@ end enc
 
 theorem go.TypeQ.ofOp_FuncResolveAt : go.TypeQ.ofOp "FuncResolveAt" = none := rfl
 theorem go.TypeQ.ofOp_ConvertAt : go.TypeQ.ofOp "ConvertAt" = none := rfl
+theorem go.TypeQ.ofOp_FieldRefAt : go.TypeQ.ofOp "FieldRefAt" = none := rfl
 theorem go.TypeQ.ofOp_EqNilAt : go.TypeQ.ofOp "EqNilAt" = none := rfl
 
 /-! ## Specs -/
@@ -307,6 +311,33 @@ theorem wp_reflect_ConvertAt (t u : go.GoType) (w : val) (l : Loc)
   obtain ⟨rfl, rfl⟩ := go.mkOk_val_inj hv1
   obtain ⟨hu', -⟩ := go.mkOk_val_inj hv2
   cases hu'
+  rfl
+
+/-- `FieldRefAt`: `&(*p).f` boxed in `any`, for the `i`th field `f` of the struct type `st`, one of
+`go.fieldSeen`. -/
+theorem wp_reflect_FieldRefAt (st : go.GoType) (fs : List go.field_decl) (l : Loc) (i : w64)
+    (fd : go.field_decl) (hst : underlying st = go.StructType fs)
+    (hm : go.layoutModelled st = false) (hl : l ≠ null) (hi : 0 ≤ sint.Z i)
+    (hfd : fs[sint.nat i]? = some fd) (hblank : go.isBlankField (go.fieldDeclName fd) = false)
+    (hseen : go.fieldSeen st fd = true)
+    (Φ : val → IProp GF) :
+    ▷ WP gl(Convert (go.PointerType (go.fieldDeclType fd)) go.any
+        (StructFieldRef st (go.fieldDeclName fd) (Val #l))) @ s; E {{ Φ }} ⊢
+      WP (ExternalOp reflectExtName "FieldRefAt"
+        (Val (PairV #(interface.mkOk (go.PointerType st) #l) #i))) @ s; E {{ Φ }} := by
+  apply wp_reflectStep _ _ _ rfl (by simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt]; exact ⟨st, fs, l, i, fd, rfl, hst, hm, hl, hi, hfd, hblank, hseen, rfl⟩)
+  intro e' Hst
+  simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt] at Hst
+  obtain ⟨st', fs', l', i', fd', hv, hst', -, -, -, hfd', -, -, rfl⟩ := Hst
+  injection hv with hv1 hv2
+  obtain ⟨hs, hl'⟩ := go.mkOk_val_inj hv1
+  cases hs
+  obtain rfl := go.intoVal_inj hl'
+  obtain rfl := go.intoVal_inj hv2
+  have : go.StructType fs = go.StructType fs' := hst.symm.trans hst'
+  cases this
+  rw [hfd] at hfd'
+  cases hfd'
   rfl
 
 /-- `EqNilAt`: `x == nil` at `x`'s dynamic type `t`, whose underlying type is nilable. -/

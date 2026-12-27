@@ -72,3 +72,20 @@ func sliceGrow[T any](p any, n int) {
 	s := *q
 	*q = append(s[:cap(s)], make([]T, n-(cap(s)-len(s)))...)[:len(s)]
 }
+
+// mapLen is len(m) for m a map[K]E in any (MapLen).
+func mapLen[K comparable, E any](m any) int {
+	return len(m.(map[K]E))
+}
+
+// mapEntries is the entries of m, a map[K]E in any, in the order one range
+// over m produces them: keys[i], of type *K in any, and elems[i], of type *E
+// in any, point to new variables holding the i'th entry's key and element
+// (MapEntries).
+func mapEntries[K comparable, E any](m any) (keys, elems []any) {
+	for k, e := range m.(map[K]E) {
+		keys = append(keys, &k)
+		elems = append(elems, &e)
+	}
+	return keys, elems
+}

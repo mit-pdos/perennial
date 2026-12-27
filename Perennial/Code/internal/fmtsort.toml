@@ -1,7 +1,7 @@
-# fmt.pp.printValue calls Sort. Reflection cannot yet read a map's length
-# or iterate its entries, so the model stops before those operations.
-translate = ["Sort"]
-imports = ["!*", "reflect", "internal/gomodel"]
+# fmt.pp.printValue calls Sort. The model gets the map's entries from
+# reflect.MapEntries (reflect's model has no MapIter); the rest is Go's text.
+translate = ["Sort", "compare", "nilCompare"]
+imports = ["!*", "cmp", "reflect", "slices"]
 translate_types = true
 
 [model]

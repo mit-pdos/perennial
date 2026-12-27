@@ -515,13 +515,17 @@ func (v Value) Len() int {
 
 // lenNonSlice is Len for a v whose Kind is not [Slice].
 //
-// MODEL: the length of a channel, a map or a string is not modelled.
+// MODEL: a map's length is MapLen of mapData, where real calls maplen on
+// v.pointer(). The length of a channel or a string is not modelled.
 func (v Value) lenNonSlice() int {
 	switch k := v.kind(); k {
 	case Array:
 		return reflectcore.TypeLen(v.typ())
-	case Chan, Map, String:
+	case Chan, String:
 		gomodel.Stuck()
+	case Map:
+		t := v.typ()
+		return reflectcore.MapLen(reflectcore.TypeKey(t), reflectcore.TypeElem(t), v.mapData())
 	case Ptr:
 		if Kind(reflectcore.TypeKind(reflectcore.TypeElem(v.typ()))) == Array {
 			return reflectcore.TypeLen(reflectcore.TypeElem(v.typ()))

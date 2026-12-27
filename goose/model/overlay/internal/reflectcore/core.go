@@ -96,6 +96,25 @@ func SliceGrow(t, p any, n int) {
 	panic("reflectcore: primitive stub")
 }
 
+// MapLen is len(m) for m a map[K]E in any, k and e tokens (or pointer-anys)
+// of K and E: mapLen at K, E.
+func MapLen(k, e, m any) int {
+	panic("reflectcore: primitive stub")
+}
+
+// MapEntries is the entries of m, a map[K]E in any, k and e tokens (or
+// pointer-anys) of K and E: mapEntries at K, E.
+func MapEntries(k, e, m any) (keys, elems []any) {
+	panic("reflectcore: primitive stub")
+}
+
+// FieldRefAt is &(*p).f, a pointer-any to field i of the struct a
+// pointer-any p points to: an exported field, or an unexported one, not blank,
+// of one of the types go.privateFieldsSeen lists.
+func FieldRefAt(p any, i int) any {
+	panic("reflectcore: primitive stub")
+}
+
 // ConvertAt is the conversion U(x) of x's dynamic value to t's type U (t a
 // token or pointer-any of U), boxed in any.
 func ConvertAt(x, t any) any {
@@ -119,6 +138,11 @@ func TypeElem(t any) any {
 	panic("reflectcore: primitive stub")
 }
 
+// TypeKey is the token of the key type of t's type, a map type.
+func TypeKey(t any) any {
+	panic("reflectcore: primitive stub")
+}
+
 // TypeLen is the length of t's type, an array type.
 func TypeLen(t any) int {
 	panic("reflectcore: primitive stub")
@@ -126,6 +150,17 @@ func TypeLen(t any) int {
 
 // TypeNumField is the number of fields of t's type, a struct type.
 func TypeNumField(t any) int {
+	panic("reflectcore: primitive stub")
+}
+
+// TypeFieldName is the name of field i of t's type, a struct type.
+func TypeFieldName(t any, i int) string {
+	panic("reflectcore: primitive stub")
+}
+
+// TypeFieldEmbedded is whether field i of t's type, a struct type, is
+// embedded.
+func TypeFieldEmbedded(t any, i int) bool {
 	panic("reflectcore: primitive stub")
 }
 
