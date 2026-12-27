@@ -534,8 +534,8 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
     (`reflect.MapEntries`, an addition of the model). Its comparison of two keys is stuck on pointers,
     on two non-nil channels, on complex numbers (`real` and `imag` have no semantics), on arrays, on
     two non-nil interface values, and on structs in which it reaches such a field, an
-    unexported or a blank one, or any field if the struct is held directly (`struct{ P *int }`). So `Sort` is stuck on most maps of
-    two or more such keys.
+    unexported or a blank one, or any field if the struct is held directly (`struct{ P *int }`). So
+    `Sort` is stuck on most maps of two or more such keys.
   - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
     Elem of invalid type " + t.String())`) does not reach its panic.
   - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`
@@ -572,10 +572,10 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   go a.Store(map[string]bool{})
   _ = fmt.Sprintf("%v", &a) // the model: &{<nil>} or &{map[]}; Go can also print, say, &{true}
   ```
-  `Value.Field`, which `%v` calls, is what makes the marker visible. Without it a program can only
-  copy the `Value` and call `Load` on the copy, which returns nil for the marker; a copy can then
-  still pair the new type word with a stale data word. A proof must show that no first store runs
-  beside the print or the copy. Later stores change only the data word, to a value of the same type.
+  `Value.Field`, which `%v` calls, makes the marker visible. Without reflection a program can still
+  copy the `Value` during that store: `Load` on the copy returns nil for the marker, but `==` of two
+  such copies can crash, and a copy can pair the new type word with a stale data word. A proof must
+  show that no first store runs beside the print or the copy. Later stores change only the data word, to a value of the same type.
 - **`==` on `Value`s that hold indirect values is false where gc may say true (sound).** gc's
   `Value ==` compares the implementation's fields, and for a value stored indirectly (a type that
   is not one pointer word: not a pointer, map, channel, func or unsafe.Pointer, a one-element
