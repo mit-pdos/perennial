@@ -380,6 +380,10 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   type-check, so no static conversion is between such types. The fix, `error` as a named
   predeclared type, is its own semantics change, to make if a reflect-using proof needs
   conversions through `error`-typed composites.
+- **Reflection on fields reaches both gaps above (unsound).** `Value.Field(i).Type()` compares, and
+  `Value.Field(i).Interface().(T)` asserts, a field's type as the model identifies it: a field of type
+  `struct{ x int }` of one package has the type of that name of another, and one of type `error` that
+  of `interface{ Error() string }`.
 - **Conversions that involve struct tags are stuck (incomplete, sound).** Every field
   declaration carries its tag (`go.field_decl.Field name type tag`, empty when absent;
   `go.FieldDecl name type` is the untagged shorthand), and goose writes the tags of an unnamed
@@ -510,12 +514,28 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 the reflection primitives of `internal/reflectcore` (`TrustedCode/internal/reflectcore.lean`,
 the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
 
-- **Most of `reflect` has no behaviour yet (incomplete, sound).** Only `TypeOf`, `ValueOf`,
-  `Indirect`, `Kind.String`, `ChanDir.String`, `Type.Kind`, `Type.Elem` and
-  `Value.{Kind, Type, IsValid, IsNil, Elem, Interface, CanInterface, CanAddr, CanSet}` are
-  translated. Every other function and method, and every exported type other than `Kind`,
-  `ChanDir`, `Type`, `Value` and `ValueError`, is names-only (`unmodelled.go`, excluded by `translate`
-  in `Perennial/Code/reflect.toml`): a call has no semantics, so no proof gets past it.
+- **Much of `reflect` has no behaviour (incomplete, sound).** What is translated is `translate` in
+  `Perennial/Code/reflect.toml` less its `!` entries, over the primitives above. The rest is
+  names-only (`unmodelled.go`): a call has no semantics, so no proof gets past it.
+  - `Value.Field` gives an exported field, and an unexported one only of the types
+    `go.privateFieldsSeen` lists (`GooseLang/Ext/Reflect/Impl.lean`): `sync/atomic.Value`. A Go model
+    may fill the unexported fields of a struct with other values than Go's (`strings.Builder.addr`
+    after `Reset`, the `abs` of a zero `crypto/rand.Int`), which only reflection shows. So `%v` of
+    any other struct with an unexported field is stuck, unless a method of the operand prints it, and
+    so is `%v` of a struct that embeds an unexported type. To add a type, compare what every function
+    that writes its fields leaves in them, in Go and in the models, and test it as
+    `TestAtomicValueField` (`goose/model/reflect/harness/diff/private_test.go`) does.
+  - `Value.Field` is also stuck on a blank field, on a field whose name's first byte is not ASCII, and
+    on a field of a struct that an interface holds directly (one pointer-shaped field and otherwise
+    zero-size ones: `struct{ M map[K]V }`) and that is not in memory. `Value.Len` is stuck on channels
+    and strings.
+  - `MapIter`, `Value.MapRange`, `Value.MapKeys` and `Value.MapIndex` are names-only.
+    `internal/fmtsort.Sort` (`fmt`, `text/template`) reads the entries with one `range` loop
+    (`reflect.MapEntries`, an addition of the model). Its comparison of two keys is stuck on pointers,
+    on two non-nil channels, on complex numbers (`real` and `imag` have no semantics), on arrays, on
+    two non-nil interface values, and on structs in which it reaches such a field, an
+    unexported or a blank one, or any field if the struct is held directly (`struct{ P *int }`). So `Sort` is stuck on most maps of
+    two or more such keys.
   - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
     Elem of invalid type " + t.String())`) does not reach its panic.
   - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`
@@ -529,6 +549,33 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
     model's are `rtype` structs, so `TypeOf` and `ValueOf` of one (`TypeOf(TypeOf(0))`, or
     `Elem` of an interface holding one) call `gomodel.Stuck` rather than report the model's
     kind.
+- **A struct that a Go model declares differently has the model's fields (unsound outside
+  Perennial).** `Type.Kind`, `Value.NumField` and the rest of what reflection says of a type (the
+  names and types of its fields) come from the model's declaration, whether or not a field is read:
+  `%v` prints a struct that a model empties as `{}`.
+  `go.layoutModelled` guards the types Perennial's own models redeclare; it is one list, generated here,
+  so it does not name the types that the models of another repository redeclare. For a model that
+  leaves one blank field of `log/slog.Record`:
+  ```go
+  reflect.ValueOf(slog.Record{}).NumField() // 7 in Go, 1 in the model
+  ```
+- **A model must fill exported fields as Go does (assumed).** `Value.Field` gives them whatever the
+  type, also of an unexported type that a program holds only in an interface.
+- **A reflective read of an `atomic.Value` that races with its first `Store` (unsound).** Go's first
+  `Store` (or `Swap`, `CompareAndSwap`) writes the interface in the field `v` in three steps: a marker
+  as the type word (`firstStoreInProgress`), the data word, the type word. The model's changes `v` in
+  one step, and a plain load of `v` beside it is not stuck. So a racing print, a data race in Go, gives
+  nil or the new value in the model, where Go takes the marker, the address of a byte, for a type:
+  it can print another value, or crash.
+  ```go
+  var a atomic.Value
+  go a.Store(map[string]bool{})
+  _ = fmt.Sprintf("%v", &a) // the model: &{<nil>} or &{map[]}; Go can also print, say, &{true}
+  ```
+  `Value.Field`, which `%v` calls, is what makes the marker visible. Without it a program can only
+  copy the `Value` and call `Load` on the copy, which returns nil for the marker; a copy can then
+  still pair the new type word with a stale data word. A proof must show that no first store runs
+  beside the print or the copy. Later stores change only the data word, to a value of the same type.
 - **`==` on `Value`s that hold indirect values is false where gc may say true (sound).** gc's
   `Value ==` compares the implementation's fields, and for a value stored indirectly (a type that
   is not one pointer word: not a pointer, map, channel, func or unsafe.Pointer, a one-element

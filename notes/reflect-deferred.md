@@ -22,10 +22,18 @@ Re-adding an item is: restore its text from there (below, verbatim), its stub (T
 and `core.go`, and the toml's `trusted` list), its WP lemma, its harness case and tests, and a
 model function that calls it; then the trusted review (`.agents/skills/review-trusted`).
 
+**Restored 2026-12-27** (branch `fmt-struct-map/2026-12-27`), for printing structs and maps with
+`fmt`'s `%v`: the rows `key`, `fieldName`, `fieldEmbedded` and the operation `FieldRefAt`, with the
+text and the guards below. Users: `reflect.Value.Field` (`FieldRefAt`, `fieldName`,
+`fieldEmbedded`), `reflect.Value.Len` of a map and `reflect.MapEntries` (`key`). Their text is
+removed from the listings below, except in the full `TypeQ`, `typeQuery` listings. `FieldRefAt`
+gives an unexported field only of the types of `go.privateFieldsSeen` (`Impl.lean`).
+
 ## What stays
 
-`TypeQuery` rows `kind, elem, len, numField, fieldType, underlying, identByName`; shapes `self`
-and `deref`; operations `FuncResolveAt`, `ConvertAt`, `EqNilAt`. These are what the stubs of
+`TypeQuery` rows `kind, elem, key, len, numField, fieldName, fieldType, fieldEmbedded, underlying,
+identByName`; shapes `self` and `deref`; operations `FuncResolveAt`, `FieldRefAt`, `ConvertAt`,
+`EqNilAt`. These are what the stubs of
 `TrustedCode/internal/reflectcore.lean` emit, i.e. what the reflect/reflectlite models reach.
 
 **Slices without the `slice` shape (2026-12-04, branch `reflect-new-set`).** `reflect`'s `MakeSlice`,
@@ -35,21 +43,24 @@ on the element type's token with the existing `[deref self]` shape, and the mode
 variable as `*[]E` (`Value.slicePtr`: `ConvertAt` of `*S` to `*underlying(S)`, which the existing
 pointer conversion covers). So the `slice` shape stays deferred: nothing needs it.
 
+**Maps without the `map` shape (2026-12-27).** The stubs `MapLen` and `MapEntries` dispatch on the
+tokens of the key and the element type with the shapes `[deref self, deref self]`, on the map
+converted to its underlying type `map[K]E` (`ConvertAt`). So the `map` shape stays deferred too.
+`MapEntries` is one `range` loop that copies the entries out. `MapIter`/`MapRange`/`MapKeys` stay
+unmodelled: Go's iterator is incremental, and a snapshot of the entries differs from it when the
+map is written between two `Next`s (an entry deleted before it is reached is not produced).
+
 ## What each removed item is for
 
 | Item | `reflect` API it models | Stage | Real users (go1.27.3) |
 |---|---|---|---|
 | row `numTypeArgs` | `Type.Name`/`String` of a generic instance (the plan keeps those stuck) | S1 | none needed |
-| row `key` | `Type.Key` | S1 | `encoding/gob` (`type.go:511`, `encode.go:530`, `decode.go:605-609,871,1073`) |
 | row `chanDir` | `Type.ChanDir`, `String` of channel types | S1 | none in gob/rpc |
-| row `fieldName` | `Type.Field(i).Name`, `Value.Field`'s read-only flag | S2 | gob (`type.go:541`, `encoder.go:121`, `encode.go:606`), `FieldByName` (`decode.go:1172`) |
-| row `fieldEmbedded` | `StructField.Anonymous`, the `FieldByName` walk | S2 | gob `decode.go:1172` |
 | rows `numIn`, `inType`, `numOut`, `outType` | `Type.NumIn/In/NumOut/Out` | S1 | `net/rpc` `suitableMethods` (`server.go:296-333`), on `Method.Type`, reachable only through a method row (`methodType`, never implemented) |
 | row `variadic` | `Type.IsVariadic`, `String` of func types | S1 | none in gob/rpc |
 | shape `slice`, `map` | the S3 helpers instantiated at a slice's/map's element types (`sliceLen`, `sliceIndex`, `makeSlice`, `mapIndex`, `mapAssign`, `makeMap`, ... as `[deref slice]`, `[deref map]`) | S3 | `net/rpc` (`server.go:577-582`), gob throughout |
 | shape `ptr` | none planned (no `[ptr]` row in the plan's helper table) | — | none |
 | shape `chan` | channel helpers, "if needed" | S7 | none in gob/rpc |
-| op `FieldRefAt` | `Value.Field`/`FieldByIndex`/`FieldByName` | S2 | gob `encode.go:320`, `decode.go:489` |
 | op `ArraySliceAt` | `Value.Index`/`Slice` on arrays | S2 | gob's array encode/decode |
 
 ## Design decisions and review findings
@@ -171,14 +182,6 @@ def chanDirOf : go.ChanDir → Nat
   | .recvonly => 1
   | .sendonly => 2
   | .sendrecv => 3
-
-/-- `reflect.StructField.Name`: goose names the blank fields `_#k`. -/
-def fieldNameOf (fd : go.field_decl) : GoString :=
-  if isBlankField (fieldDeclName fd) then go!"_" else fieldDeclName fd
-
-def isEmbeddedField : go.field_decl → Bool
-  | go.field_decl.Field _ _ _ => false
-  | go.field_decl.Embedded _ _ _ => true
 ```
 
 `Shape.toVal`, with the removed shapes' literals:
@@ -263,20 +266,9 @@ noncomputable def typeQuery (q : go.TypeQ) (t : go.GoType) (i : Int) : Option va
 
 ```
 
-`ReflectOpStep`'s `FieldRefAt` and `ArraySliceAt` cases:
+`ReflectOpStep`'s `ArraySliceAt` case:
 
 ```lean
-  /- Go template: `any(&(*p).f)` for `p : *S`, at `S = s`, `f` the `i`th field of the struct
-  type `s`. Not yet used by the reflect Go model (`goose/model/overlay`); planned for S2:
-  `Value.Field`/`FieldByName`. -/
-  | "FieldRefAt" => ∃ (s : go.GoType) (fs : List go.field_decl) (l : Loc) (i : w64)
-      (fd : go.field_decl),
-      v = PairV #(interface.mkOk (go.PointerType s) #l) #i ∧
-      tf.underlying s = go.StructType fs ∧ go.layoutModelled s = false ∧
-      l ≠ null ∧ 0 ≤ sint.Z i ∧ fs[sint.nat i]? = some fd ∧
-      go.isBlankField (go.fieldDeclName fd) = false ∧
-      e' = gl(Convert (go.PointerType (go.fieldDeclType fd)) go.any
-        (StructFieldRef s (go.fieldDeclName fd) (Val #l)))
   /- Go template: `any((*p)[:])` for `p : *A`, at `A = a`, an array type. Not yet used by the
   reflect Go model (`goose/model/overlay`); planned for S2: `Value.Index` on arrays. -/
   | "ArraySliceAt" => ∃ (a e : go.GoType) (n : Int) (l : Loc),
@@ -352,33 +344,7 @@ theorem go.Shape.ofVal_toVal (s : go.Shape) : go.Shape.ofVal s.toVal = some s :=
   | _ => simp only [go.Shape.toVal, go.Shape.ofVal] <;> decide
 
 
-theorem go.TypeQ.ofOp_FieldRefAt : go.TypeQ.ofOp "FieldRefAt" = none := rfl
 theorem go.TypeQ.ofOp_ArraySliceAt : go.TypeQ.ofOp "ArraySliceAt" = none := rfl
-
-/-- `FieldRefAt`: `&(*p).f` boxed in `any`, for the `i`th field `f` of the struct type `st`. -/
-theorem wp_reflect_FieldRefAt (st : go.GoType) (fs : List go.field_decl) (l : Loc) (i : w64)
-    (fd : go.field_decl) (hst : underlying st = go.StructType fs)
-    (hm : go.layoutModelled st = false) (hl : l ≠ null) (hi : 0 ≤ sint.Z i)
-    (hfd : fs[sint.nat i]? = some fd) (hblank : go.isBlankField (go.fieldDeclName fd) = false)
-    (Φ : val → IProp GF) :
-    ▷ WP gl(Convert (go.PointerType (go.fieldDeclType fd)) go.any
-        (StructFieldRef st (go.fieldDeclName fd) (Val #l))) @ s; E {{ Φ }} ⊢
-      WP (ExternalOp reflectExtName "FieldRefAt"
-        (Val (PairV #(interface.mkOk (go.PointerType st) #l) #i))) @ s; E {{ Φ }} := by
-  apply wp_reflectStep _ _ _ rfl (by simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt]; exact ⟨st, fs, l, i, fd, rfl, hst, hm, hl, hi, hfd, hblank, rfl⟩)
-  intro e' Hst
-  simp only [ReflectOpStep, go.TypeQ.ofOp_FieldRefAt] at Hst
-  obtain ⟨st', fs', l', i', fd', hv, hst', -, -, -, hfd', -, rfl⟩ := Hst
-  injection hv with hv1 hv2
-  obtain ⟨hs, hl'⟩ := go.mkOk_val_inj hv1
-  cases hs
-  obtain rfl := go.intoVal_inj hl'
-  obtain rfl := go.intoVal_inj hv2
-  have : go.StructType fs = go.StructType fs' := hst.symm.trans hst'
-  cases this
-  rw [hfd] at hfd'
-  cases hfd'
-  rfl
 
 /-- `ArraySliceAt`: `(*p)[:]` boxed in `any`, for `p` a pointer to the array type `a`. -/
 theorem wp_reflect_ArraySliceAt (a e : go.GoType) (n : Int) (l : Loc)
@@ -407,26 +373,7 @@ theorem wp_reflect_EqNilAt (t : go.GoType) (w : val) (hn : go.IsNilable (underly
 ### `Perennial/Golang/Theory/Reflect.lean`
 
 ```lean
-/-! ## `FieldRefAt` and `ArraySliceAt` -/
-
-/-- `FieldRefAt` of a non-null pointer to a struct and the index of a non-blank field. -/
-theorem wp_FieldRefAt {st : go.GoType} {fs : List go.field_decl} [st ↓u go.StructType fs]
-    [hm : go.NotLayoutModelled st]
-    {V : Type} [ZeroVal V] [TypeRepr (go.StructType fs) V] (l : Loc) (i : w64)
-    (fd : go.field_decl) (hl : l ≠ null) (hi : 0 ≤ sint.Z i) (hfd : fs[sint.nat i]? = some fd)
-    (hblank : go.isBlankField (go.fieldDeclName fd) = false) :
-    {{ (True : IProp GF) }}
-      (ExternalOp reflectExtName "FieldRefAt"
-        (Val (PairV #(interface.mkOk (go.PointerType st) #l) #i))) @ s; E
-    {{ RET #(interface.mkOk (go.PointerType (go.fieldDeclType fd))
-        #(structFieldRef V (go.fieldDeclName fd) l)); True }} := by
-  iintro %Φ _ HΦ
-  iapply wp_reflect_FieldRefAt st fs l i fd go.is_underlying hm.not_layout_modelled hl hi hfd
-    hblank
-  inext
-  wp_pures
-  iapply HΦ
-  itrivial
+/-! ## `ArraySliceAt` -/
 
 /-- `ArraySliceAt` of a non-null pointer to an array: the slice of all its elements. -/
 theorem wp_ArraySliceAt {a e : go.GoType} {n : Int} [a ↓u go.ArrayType n e]
@@ -452,22 +399,12 @@ theorem wp_ArraySliceAt {a e : go.GoType} {n : Int} [a ↓u go.ArrayType n e]
 ### `Perennial/TrustedCode/internal/reflectcore.lean` (the stubs) and `goose/model/overlay/internal/reflectcore/core.go`
 
 ```lean
-/-- `FieldRefAt(p, i)`: the operation `FieldRefAt`. -/
-def FieldRefAt.impl : val :=
-  λ: "p" "i", ExternalOp reflectExtName "FieldRefAt" ("p", "i")
-
 /-- `ArraySliceAt(p)`: the operation `ArraySliceAt`. -/
 def ArraySliceAt.impl : val :=
   λ: "p", ExternalOp reflectExtName "ArraySliceAt" "p"
 ```
 
 ```go
-// FieldRefAt is &(*p).f, a pointer-any to field i of the struct a
-// pointer-any p points to.
-func FieldRefAt(p any, i int) any {
-	panic("reflectcore: primitive stub")
-}
-
 // ArraySliceAt is (*p)[:] for a pointer-any p to an array.
 func ArraySliceAt(p any) any {
 	panic("reflectcore: primitive stub")
@@ -475,4 +412,4 @@ func ArraySliceAt(p any) any {
 
 ```
 
-`Perennial/Code/internal/reflectcore.toml`'s `trusted` list named `"FieldRefAt", "ArraySliceAt"`. The harness's Go versions and tests are on `reflect-ext-full/2026-11-28` (paths above).
+`Perennial/Code/internal/reflectcore.toml`'s `trusted` list named `"ArraySliceAt"`. The harness's Go versions and tests are on `reflect-ext-full/2026-11-28` (paths above).
