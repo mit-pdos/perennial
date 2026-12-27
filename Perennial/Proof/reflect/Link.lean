@@ -11,6 +11,7 @@ public import Perennial.Proof.iter.Link
 public import Perennial.Proof.reflect.Copy
 public import Perennial.Proof.reflect.Kind__String
 public import Perennial.Proof.reflect.MakeSlice
+public import Perennial.Proof.reflect.MapEntries
 public import Perennial.Proof.reflect.New
 public import Perennial.Proof.reflect.PointerTo
 public import Perennial.Proof.reflect.PtrTo
@@ -25,6 +26,7 @@ public import Perennial.Proof.reflect.Value__CanSet
 public import Perennial.Proof.reflect.Value__CanUint
 public import Perennial.Proof.reflect.Value__Cap
 public import Perennial.Proof.reflect.Value__Elem
+public import Perennial.Proof.reflect.Value__Field
 public import Perennial.Proof.reflect.Value__Grow
 public import Perennial.Proof.reflect.Value__Index
 public import Perennial.Proof.reflect.Value__Int
@@ -33,6 +35,7 @@ public import Perennial.Proof.reflect.Value__IsNil
 public import Perennial.Proof.reflect.Value__IsValid
 public import Perennial.Proof.reflect.Value__Kind
 public import Perennial.Proof.reflect.Value__Len
+public import Perennial.Proof.reflect.Value__NumField
 public import Perennial.Proof.reflect.Value__Set
 public import Perennial.Proof.reflect.Value__SetLen
 public import Perennial.Proof.reflect.Value__String
@@ -41,12 +44,15 @@ public import Perennial.Proof.reflect.Value__Uint
 public import Perennial.Proof.reflect.Value__UnsafePointer
 public import Perennial.Proof.reflect.Value__assignTo
 public import Perennial.Proof.reflect.Value__grow_
+public import Perennial.Proof.reflect.Value__mapData
 public import Perennial.Proof.reflect.Zero
+public import Perennial.Proof.reflect.copyVal
 public import Perennial.Proof.reflect.directlyAssignable
 public import Perennial.Proof.reflect.elem
 public import Perennial.Proof.reflect.flag__kind
 public import Perennial.Proof.reflect.initialize
 public import Perennial.Proof.reflect.isDirectIface
+public import Perennial.Proof.reflect.isExportedField
 public import Perennial.Proof.reflect.isZeroSize
 public import Perennial.Proof.reflect.rtype__Elem
 public import Perennial.Proof.reflect.rtype__Kind
@@ -89,6 +95,21 @@ theorem reflect.wp_typeTok : reflect.typeTok.spec (GF := GF) (hG := hG) :=
 theorem reflect.wp_MakeSlice [HasExt reflectExt] : reflect.MakeSlice.spec (GF := GF) (hG := hG) :=
   reflect.MakeSlice.wp_proof reflect.rtype.wp_Kind reflect.wp_typeTok internal.reflectcore.wp_TypeElem internal.reflectcore.wp_MakeSliceAt internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_Box
 
+theorem reflect.Value.wp_mapData [HasExt reflectExt] : reflect.Value.mapData.spec (GF := GF) (hG := hG) :=
+  reflect.Value.mapData.wp_proof internal.reflectcore.wp_Load internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_ConvertAt
+
+theorem reflect.wp_isZeroSize [HasExt reflectExt] : reflect.isZeroSize.spec (GF := GF) (hG := hG) :=
+  reflect.isZeroSize.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType
+
+theorem reflect.wp_isDirectIface [HasExt reflectExt] : reflect.isDirectIface.spec (GF := GF) (hG := hG) :=
+  reflect.isDirectIface.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_isZeroSize
+
+theorem reflect.wp_copyVal [HasExt reflectExt] : reflect.copyVal.spec (GF := GF) (hG := hG) :=
+  reflect.copyVal.wp_proof reflect.wp_isDirectIface internal.reflectcore.wp_Load
+
+theorem reflect.wp_MapEntries [HasExt reflectExt] : reflect.MapEntries.spec (GF := GF) (hG := hG) :=
+  reflect.MapEntries.wp_proof reflect.flag.wp_kind reflect.Value.wp_mapData reflect.wp_copyVal internal.reflectcore.wp_TypeKey internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeKind internal.reflectcore.wp_MapEntries
+
 theorem reflect.wp_New [HasExt reflectExt] : reflect.New.spec (GF := GF) (hG := hG) :=
   reflect.New.wp_proof reflect.wp_typeTok internal.reflectcore.wp_PtrTok internal.reflectcore.wp_Alloc
 
@@ -128,8 +149,17 @@ theorem reflect.Value.wp_CanUint : reflect.Value.CanUint.spec (GF := GF) (hG := 
 theorem reflect.Value.wp_Cap [HasExt reflectExt] : reflect.Value.Cap.spec (GF := GF) (hG := hG) :=
   reflect.Value.Cap.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceCap
 
+theorem reflect.wp_unpackEface [HasExt reflectExt] : reflect.unpackEface.spec (GF := GF) (hG := hG) :=
+  reflect.unpackEface.wp_proof internal.reflectcore.wp_TokOf internal.reflectcore.wp_TypeKind reflect.wp_isDirectIface internal.reflectcore.wp_Box
+
 theorem reflect.Value.wp_Elem [HasExt reflectExt] : reflect.Value.Elem.spec (GF := GF) (hG := hG) :=
-  reflect.Value.Elem.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_EqNilAt internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeKind internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt
+  reflect.Value.Elem.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_EqNilAt internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeKind internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_Load reflect.wp_unpackEface
+
+theorem reflect.wp_isExportedField : reflect.isExportedField.spec (GF := GF) (hG := hG) :=
+  reflect.isExportedField.wp_proof
+
+theorem reflect.Value.wp_Field [HasExt reflectExt] : reflect.Value.Field.spec (GF := GF) (hG := hG) :=
+  reflect.Value.Field.wp_proof reflect.flag.wp_kind reflect.wp_isExportedField internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeFieldName internal.reflectcore.wp_TypeFieldEmbedded internal.reflectcore.wp_FieldRefAt
 
 theorem reflect.Value.wp_grow [HasExt reflectExt] : reflect.Value.grow.spec (GF := GF) (hG := hG) :=
   reflect.Value.grow.wp_proof internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen internal.reflectcore.wp_SliceCap internal.reflectcore.wp_SliceGrow
@@ -142,12 +172,6 @@ theorem reflect.Value.wp_Index [HasExt reflectExt] : reflect.Value.Index.spec (G
 
 theorem reflect.Value.wp_Int [HasExt reflectExt] : reflect.Value.Int.spec (GF := GF) (hG := hG) :=
   reflect.Value.Int.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_Load internal.reflectcore.wp_ConvertAt
-
-theorem reflect.wp_isZeroSize [HasExt reflectExt] : reflect.isZeroSize.spec (GF := GF) (hG := hG) :=
-  reflect.isZeroSize.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType
-
-theorem reflect.wp_isDirectIface [HasExt reflectExt] : reflect.isDirectIface.spec (GF := GF) (hG := hG) :=
-  reflect.isDirectIface.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeLen internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_isZeroSize
 
 theorem reflect.Value.wp_Interface [HasExt reflectExt] : reflect.Value.Interface.spec (GF := GF) (hG := hG) :=
   reflect.Value.Interface.wp_proof reflect.flag.wp_kind reflect.wp_isDirectIface internal.reflectcore.wp_Load
@@ -162,7 +186,10 @@ theorem reflect.Value.wp_Kind : reflect.Value.Kind.spec (GF := GF) (hG := hG) :=
   reflect.Value.Kind.wp_proof reflect.flag.wp_kind
 
 theorem reflect.Value.wp_Len [HasExt reflectExt] : reflect.Value.Len.spec (GF := GF) (hG := hG) :=
-  reflect.Value.Len.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen
+  reflect.Value.Len.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_PtrTok internal.reflectcore.wp_ConvertAt internal.reflectcore.wp_SliceLen internal.reflectcore.wp_TypeKey reflect.Value.wp_mapData internal.reflectcore.wp_MapLen
+
+theorem reflect.Value.wp_NumField [HasExt reflectExt] : reflect.Value.NumField.spec (GF := GF) (hG := hG) :=
+  reflect.Value.NumField.wp_proof internal.reflectcore.wp_TypeNumField
 
 theorem reflect.wp_tokIdent [HasExt reflectExt] : reflect.tokIdent.spec (GF := GF) (hG := hG) :=
   reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_TypeElem
@@ -190,9 +217,6 @@ theorem reflect.Value.wp_Uint [HasExt reflectExt] : reflect.Value.Uint.spec (GF 
 
 theorem reflect.Value.wp_UnsafePointer [HasExt reflectExt] : reflect.Value.UnsafePointer.spec (GF := GF) (hG := hG) :=
   reflect.Value.UnsafePointer.wp_proof reflect.flag.wp_kind internal.reflectcore.wp_ConvertAt
-
-theorem reflect.wp_unpackEface [HasExt reflectExt] : reflect.unpackEface.spec (GF := GF) (hG := hG) :=
-  reflect.unpackEface.wp_proof internal.reflectcore.wp_TokOf internal.reflectcore.wp_TypeKind reflect.wp_isDirectIface internal.reflectcore.wp_Box
 
 theorem reflect.wp_ValueOf [HasExt reflectExt] : reflect.ValueOf.spec (GF := GF) (hG := hG) :=
   reflect.ValueOf.wp_proof reflect.wp_unpackEface

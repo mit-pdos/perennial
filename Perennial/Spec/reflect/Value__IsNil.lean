@@ -20,7 +20,7 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
-/-- `v.IsNil()`, in four cases:
+/-- `v.IsNil()`, in five cases:
 * a direct `Value` of kind `Pointer` (22) holding a pointer `l` (not a method value): whether
   `l` is nil;
 * a `Value` of kind `Slice` (23) holding `any(q)` for a variable `q` of slice type: whether the
@@ -30,7 +30,9 @@ variable [package_sem : reflect.Assumptions]
   `&ValueError{"reflect.Value.IsNil", k}` for the kind `k`;
 * an indirect `Value` (`flagIndir`) of kind `Pointer`, not a method value, holding `any(q)` for a
   variable `q` of pointer type (the addressable `Value` that `Elem()` of a `Value` of a `**T` and
-  `Index(i)` of a `Value` of a `[]*T` return): whether the pointer `*q` is nil. -/
+  `Index(i)` of a `Value` of a `[]*T` return): whether the pointer `*q` is nil;
+* a `Value` of kind `Interface` (20) holding `any(q)` for a variable `q` of an interface type
+  (always indirect), whose value is the interface `i`: whether `i` is nil. -/
 abbrev reflect.Value.IsNil.spec : Prop :=
   (∀ (v : Value) {t e : go.GoType} [t ↓u go.PointerType e] [go.NotLayoutModelled t] (l : Loc),
   v.flag' &&& W64 31 = W64 22 → v.flag' &&& W64 640 = W64 0 →
@@ -56,7 +58,14 @@ abbrev reflect.Value.IsNil.spec : Prop :=
   v.ptr' = interface.mkOk (go.PointerType t) #q →
     {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦{dq} l }}
       (App (Val (v @!! Value.ty @!! go!"IsNil")) (Val #()))
-    {{ RET #(decide (l = null)); q ↦{dq} l }})
+    {{ RET #(decide (l = null)); q ↦{dq} l }}) ∧
+  (∀ (v : Value) {Y : Type} [ZeroVal Y] [TypedPointsto (GF := GF) Y] {T : go.GoType}
+    {elems : List go.InterfaceElem} [T ↓u go.InterfaceType elems] [IntoValTyped (GF := GF) Y T]
+    (q : Loc) (dq : DFrac) (y : Y) (i : GoInterface),
+  (#y : val) = #i → v.ptr' = interface.mkOk (go.PointerType T) #q → v.flag' &&& W64 31 = W64 20 →
+    {{ isPkgInit (PROP := IProp GF) pkg_id.reflect ∗ q ↦{dq} y }}
+      (App (Val (v @!! Value.ty @!! go!"IsNil")) (Val #()))
+    {{ RET #(decide (i = interface.nil)); q ↦{dq} y }})
 
 end spec
 

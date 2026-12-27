@@ -286,7 +286,7 @@ theorem Value.wp_Interface_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.
       (App (Val (v @!! Value.ty @!! go!"Interface")) (Val #()))
     {{ RET #(interface.mkOk (go.PointerType T) #p); q ↦{dq} p }} := by
   have hv := reflElem_ptr_eq h
-  exact reflect.Value.wp_Interface.2 v (P := go.PointerType T) (E := T) q dq p (by rw [hv])
+  exact reflect.Value.wp_Interface.2.1 v (P := go.PointerType T) (E := T) q dq p (by rw [hv])
     (by rw [hv]) (by rw [hv]; exact ptrElemFlag_bits.1) (by rw [hv]; exact ptrElemFlag_bits.2.2.1)
     (by rw [hv]; exact ptrElemFlag_bits.2.2.2)
 
@@ -302,7 +302,7 @@ theorem Value.wp_Elem_reflPtr [HasExt reflectExt] (w : Value) (T : go.GoType) [g
     {{ (e : Value), RET #e; ⌜reflElem e T p⌝ }} := by
   have hf : w.flag' = W64 22 := by rw [h]
   iintro %Φ #Hinit HΦ
-  wp_apply reflect.Value.wp_Elem w T k p hk (by rw [h]) (by rw [h])
+  wp_apply reflect.Value.wp_Elem.1 w T k p hk (by rw [h]) (by rw [h])
     (by rw [hf]; exact ptrFlag_bits.1) (by rw [hf]; exact ptrFlag_bits.2.2.2.2.2.2.2.2)
   rw [ite_eq_right hp, hf, elemOfPtr_flag k (kindOf_lt hk)]
   iapply HΦ
@@ -317,7 +317,7 @@ theorem Value.wp_Elem_reflPtr_nil [HasExt reflectExt] (w : Value) (T : go.GoType
       (App (Val (w @!! Value.ty @!! go!"Elem")) (Val #()))
     {{ RET #(_root_.Perennial.zero_val reflect.Value); True }} := by
   have hf : w.flag' = W64 22 := by rw [h]
-  have h := (reflect.Value.wp_Elem : reflect.Value.Elem.spec (GF := GF) (hG := hG)) w T k null hk (by rw [h]) (by rw [h])
+  have h := (reflect.Value.wp_Elem : reflect.Value.Elem.spec (GF := GF) (hG := hG)).1 w T k null hk (by rw [h]) (by rw [h])
     (by rw [hf]; exact ptrFlag_bits.1) (by rw [hf]; exact ptrFlag_bits.2.2.2.2.2.2.2.2)
   rwa [ite_eq_left rfl] at h
 
@@ -357,7 +357,7 @@ theorem Value.wp_IsNil_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoTy
       (App (Val (v @!! Value.ty @!! go!"IsNil")) (Val #()))
     {{ RET #(decide (p = null)); q ↦{dq} p }} := by
   have hv := reflElem_ptr_eq h
-  exact (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.2 v
+  exact (reflect.Value.wp_IsNil : reflect.Value.IsNil.spec (GF := GF) (hG := hG)).2.2.2.1 v
     (t := go.PointerType T) (e := T) q dq p (by rw [hv]; exact ptrElemFlag_bits.1)
     (by rw [hv]; exact ptrElemFlag_bits.2.1) (by rw [hv]; exact ptrElemFlag_bits.2.2.2) (by rw [hv])
 
