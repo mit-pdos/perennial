@@ -10,8 +10,11 @@ public import Perennial.Proof.internal.reflectcore.AssertOk
 public import Perennial.Proof.internal.reflectcore.Box
 public import Perennial.Proof.internal.reflectcore.ConvertAt
 public import Perennial.Proof.internal.reflectcore.EqNilAt
+public import Perennial.Proof.internal.reflectcore.FieldRefAt
 public import Perennial.Proof.internal.reflectcore.Load
 public import Perennial.Proof.internal.reflectcore.MakeSliceAt
+public import Perennial.Proof.internal.reflectcore.MapEntries
+public import Perennial.Proof.internal.reflectcore.MapLen
 public import Perennial.Proof.internal.reflectcore.PtrTok
 public import Perennial.Proof.internal.reflectcore.SliceCap
 public import Perennial.Proof.internal.reflectcore.SliceGrow
@@ -21,8 +24,11 @@ public import Perennial.Proof.internal.reflectcore.SliceSetLen
 public import Perennial.Proof.internal.reflectcore.Store
 public import Perennial.Proof.internal.reflectcore.TokOf
 public import Perennial.Proof.internal.reflectcore.TypeElem
+public import Perennial.Proof.internal.reflectcore.TypeFieldEmbedded
+public import Perennial.Proof.internal.reflectcore.TypeFieldName
 public import Perennial.Proof.internal.reflectcore.TypeFieldType
 public import Perennial.Proof.internal.reflectcore.TypeIdentByName
+public import Perennial.Proof.internal.reflectcore.TypeKey
 public import Perennial.Proof.internal.reflectcore.TypeKind
 public import Perennial.Proof.internal.reflectcore.TypeLen
 public import Perennial.Proof.internal.reflectcore.TypeNumField
@@ -33,6 +39,8 @@ public import Perennial.Proof.internal.reflectcore.box_
 public import Perennial.Proof.internal.reflectcore.initialize
 public import Perennial.Proof.internal.reflectcore.load_
 public import Perennial.Proof.internal.reflectcore.makeSlice
+public import Perennial.Proof.internal.reflectcore.mapEntries_
+public import Perennial.Proof.internal.reflectcore.mapLen_
 public import Perennial.Proof.internal.reflectcore.ptrTok_
 public import Perennial.Proof.internal.reflectcore.sliceCap_
 public import Perennial.Proof.internal.reflectcore.sliceGrow_
@@ -79,6 +87,9 @@ theorem internal.reflectcore.wp_ConvertAt [HasExt reflectExt] : internal.reflect
 theorem internal.reflectcore.wp_EqNilAt [HasExt reflectExt] : internal.reflectcore.EqNilAt.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.EqNilAt.wp_proof
 
+theorem internal.reflectcore.wp_FieldRefAt [HasExt reflectExt] : internal.reflectcore.FieldRefAt.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.FieldRefAt.wp_proof
+
 theorem internal.reflectcore.wp_load : internal.reflectcore.load.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.load.wp_proof
 
@@ -90,6 +101,18 @@ theorem internal.reflectcore.wp_makeSlice : internal.reflectcore.makeSlice.spec 
 
 theorem internal.reflectcore.wp_MakeSliceAt [HasExt reflectExt] : internal.reflectcore.MakeSliceAt.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.MakeSliceAt.wp_proof internal.reflectcore.wp_makeSlice
+
+theorem internal.reflectcore.wp_mapEntries : internal.reflectcore.mapEntries.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.mapEntries.wp_proof
+
+theorem internal.reflectcore.wp_MapEntries [HasExt reflectExt] : internal.reflectcore.MapEntries.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.MapEntries.wp_proof internal.reflectcore.wp_mapEntries
+
+theorem internal.reflectcore.wp_mapLen : internal.reflectcore.mapLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.mapLen.wp_proof
+
+theorem internal.reflectcore.wp_MapLen [HasExt reflectExt] : internal.reflectcore.MapLen.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.MapLen.wp_proof internal.reflectcore.wp_mapLen
 
 theorem internal.reflectcore.wp_ptrTok : internal.reflectcore.ptrTok.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.ptrTok.wp_proof
@@ -142,11 +165,20 @@ theorem internal.reflectcore.wp_TokOf [HasExt reflectExt] : internal.reflectcore
 theorem internal.reflectcore.wp_TypeElem [HasExt reflectExt] : internal.reflectcore.TypeElem.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.TypeElem.wp_proof
 
+theorem internal.reflectcore.wp_TypeFieldEmbedded [HasExt reflectExt] : internal.reflectcore.TypeFieldEmbedded.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.TypeFieldEmbedded.wp_proof
+
+theorem internal.reflectcore.wp_TypeFieldName [HasExt reflectExt] : internal.reflectcore.TypeFieldName.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.TypeFieldName.wp_proof
+
 theorem internal.reflectcore.wp_TypeFieldType [HasExt reflectExt] : internal.reflectcore.TypeFieldType.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.TypeFieldType.wp_proof
 
 theorem internal.reflectcore.wp_TypeIdentByName [HasExt reflectExt] : internal.reflectcore.TypeIdentByName.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.TypeIdentByName.wp_proof
+
+theorem internal.reflectcore.wp_TypeKey [HasExt reflectExt] : internal.reflectcore.TypeKey.spec (GF := GF) (hG := hG) :=
+  internal.reflectcore.TypeKey.wp_proof
 
 theorem internal.reflectcore.wp_TypeKind [HasExt reflectExt] : internal.reflectcore.TypeKind.spec (GF := GF) (hG := hG) :=
   internal.reflectcore.TypeKind.wp_proof

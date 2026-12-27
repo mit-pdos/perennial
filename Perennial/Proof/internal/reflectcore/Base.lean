@@ -210,6 +210,48 @@ theorem directIfaceN_struct_last {t : go.GoType} {fs : List go.field_decl}
 
 end shapes
 
+/-! ## Maps -/
+
+section maps
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable {K V : Type} [ZeroVal K] [DecidableEq K] [MapKeys K] [ZeroVal V] [go.IntoValInj K]
+
+/-- The map `m` holds the entries `E`, owned with the fraction `dq`; or it is nil and `E` empty. -/
+def ownMapOrNil (m : Loc) (dq : DFrac) (E : GMap K V) : IProp GF :=
+  iprop((m ↦${dq} E) ∨ ⌜m = map.nil ∧ E = ∅⌝)
+
+end maps
+
+/-- An entry of a map, its key and element, with what holds the copy of each (a variable, or a
+`reflect.Value`). -/
+structure MapEntry (K V H : Type) where
+  key : K
+  elem : V
+  keyH : H
+  elemH : H
+
+/-- `es` lists the entries of `E`, each once, in some order. -/
+def isEntries {K V H : Type} [DecidableEq K] (es : List (MapEntry K V H)) (E : GMap K V) : Prop :=
+  (es.map (·.key)).Nodup ∧ ∀ k x, (∃ e ∈ es, e.key = k ∧ e.elem = x) ↔ E !! k = some x
+
+/-- `isEntries` is about the keys and elements only. -/
+theorem isEntries_congr {K V H H' : Type} [DecidableEq K] {es : List (MapEntry K V H)}
+    {es' : List (MapEntry K V H')} {E : GMap K V}
+    (h : es'.map (fun e => (e.key, e.elem)) = es.map (fun e => (e.key, e.elem)))
+    (hes : isEntries es E) : isEntries es' E := by
+  have hk : ∀ {H : Type} (l : List (MapEntry K V H)),
+      l.map (·.key) = (l.map (fun e => (e.key, e.elem))).map Prod.fst := by
+    intro H l; simp [List.map_map, Function.comp_def]
+  have hm : ∀ {H : Type} (l : List (MapEntry K V H)) k x,
+      (∃ e ∈ l, e.key = k ∧ e.elem = x) ↔ (k, x) ∈ l.map (fun e => (e.key, e.elem)) := by
+    intro H l k x; simp [List.mem_map]
+  refine ⟨?_, fun k x => ?_⟩
+  · rw [hk, h, ← hk]; exact hes.1
+  · rw [hm, h, ← hm]; exact hes.2 k x
+
 end reflect
 
 end Perennial
