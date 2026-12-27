@@ -60,6 +60,15 @@ noncomputable def SliceSetLen [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def SliceGrow [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.SliceGrow"
 
+noncomputable def MapLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.MapLen"
+
+noncomputable def MapEntries [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.MapEntries"
+
+noncomputable def FieldRefAt [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.FieldRefAt"
+
 noncomputable def ConvertAt [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.ConvertAt"
 
@@ -72,11 +81,20 @@ noncomputable def TypeKind [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def TypeElem [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.TypeElem"
 
+noncomputable def TypeKey [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.TypeKey"
+
 noncomputable def TypeLen [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.TypeLen"
 
 noncomputable def TypeNumField [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.TypeNumField"
+
+noncomputable def TypeFieldName [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.TypeFieldName"
+
+noncomputable def TypeFieldEmbedded [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.TypeFieldEmbedded"
 
 noncomputable def TypeFieldType [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.TypeFieldType"
@@ -125,6 +143,12 @@ noncomputable def sliceSetLen [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def sliceGrow [GooseExts] [GoGlobalContext] : GoString :=
   go!"internal/reflectcore.sliceGrow"
+
+noncomputable def mapLen [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.mapLen"
+
+noncomputable def mapEntries [GooseExts] [GoGlobalContext] : GoString :=
+  go!"internal/reflectcore.mapEntries"
 
 /-- go: helpers.go:6:6 -/
 noncomputable def tokOf.impl [GooseExts] [GoGlobalContext] («T#tp» : go.GoType) : val :=
@@ -377,6 +401,69 @@ noncomputable def sliceGrow.impl [GooseExts] [GoGlobalContext] («T#tp» : go.Go
   (App (Val (GoInstruction (GoStore (go.GoType.PointerType (go.GoType.SliceType «T#tp»))))) (Pair (Var "q") (Var "$r0"))))))))))
   (Val #()))))
 
+/-- mapLen is len(m) for m a map[K]E in any (MapLen).
+
+    go: helpers.go:77:6 -/
+noncomputable def mapLen.impl [GooseExts] [GoGlobalContext] («K#tp» «E#tp» : go.GoType) : val :=
+  (LamV "m"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.any))) (Var "m"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (TypeAssert (go.GoType.MapType «K#tp» «E#tp»)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "m")))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.MapType «K#tp» «E#tp»)]))) (Val #())) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
+
+/-- mapEntries is the entries of m, a map[K]E in any, in the order one range
+    over m produces them: keys[i], of type *K in any, and elems[i], of type *E
+    in any, point to new variables holding the i'th entry's key and element
+    (MapEntries).
+
+    go: helpers.go:85:6 -/
+noncomputable def mapEntries.impl [GooseExts] [GoGlobalContext] («K#tp» «E#tp» : go.GoType) : val :=
+  (LamV "m"
+  (Let "keys" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.any)))) (Val #())))
+  (Let "$res0" (Var "keys")
+  (Let "elems" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.any)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.any)))) (Val #())))
+  (Let "$res1" (Var "elems")
+  (Seq (App (Val exceptionDo)
+  (Let "m" (App (Val (GoInstruction (GoAlloc go.any))) (Var "m"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "keys"))
+  (Let "$r1" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "elems"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (Var "$res0") (Var "$r0")))))))))
+  (Let "$range" (App (Val (GoInstruction (TypeAssert (go.GoType.MapType «K#tp» «E#tp»)))) (App (Val (GoInstruction (GoLoad go.any))) (Var "m")))
+  (App (App (Val (map.forRange «K#tp» «E#tp»)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (Let "e" (App (Val (GoInstruction (GoAlloc «E#tp»))) (Var "$value"))
+  (Let "k" (App (Val (GoInstruction (GoAlloc «K#tp»))) (Var "$key"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "keys"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Convert (go.GoType.PointerType «K#tp») go.any))) (Var "k"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.any)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "elems"))
+  (Let "$a1" (Let "$sl0" (App (Val (GoInstruction (Convert (go.GoType.PointerType «E#tp») go.any))) (Var "e"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$sl0")))])))
+  (App (App (App (Val (GoInstruction (FuncResolve go.append [(go.GoType.SliceType go.any)]))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (Var "elems") (Var "$r0")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.any)))) (Pair (Var "keys") (Var "$r0")))))))))))))))
+  (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "$res0")) (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.any)))) (Var "$res1")))))))))
+
 noncomputable instance info' : PkgInfo pkg_id.internal.reflectcore where
   pkgImportedPkgs := []
 
@@ -403,12 +490,18 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   SliceIndex_unfold : FuncUnfold SliceIndex [] SliceIndex.impl
   SliceSetLen_unfold : FuncUnfold SliceSetLen [] SliceSetLen.impl
   SliceGrow_unfold : FuncUnfold SliceGrow [] SliceGrow.impl
+  MapLen_unfold : FuncUnfold MapLen [] MapLen.impl
+  MapEntries_unfold : FuncUnfold MapEntries [] MapEntries.impl
+  FieldRefAt_unfold : FuncUnfold FieldRefAt [] FieldRefAt.impl
   ConvertAt_unfold : FuncUnfold ConvertAt [] ConvertAt.impl
   EqNilAt_unfold : FuncUnfold EqNilAt [] EqNilAt.impl
   TypeKind_unfold : FuncUnfold TypeKind [] TypeKind.impl
   TypeElem_unfold : FuncUnfold TypeElem [] TypeElem.impl
+  TypeKey_unfold : FuncUnfold TypeKey [] TypeKey.impl
   TypeLen_unfold : FuncUnfold TypeLen [] TypeLen.impl
   TypeNumField_unfold : FuncUnfold TypeNumField [] TypeNumField.impl
+  TypeFieldName_unfold : FuncUnfold TypeFieldName [] TypeFieldName.impl
+  TypeFieldEmbedded_unfold : FuncUnfold TypeFieldEmbedded [] TypeFieldEmbedded.impl
   TypeFieldType_unfold : FuncUnfold TypeFieldType [] TypeFieldType.impl
   TypeUnderlying_unfold : FuncUnfold TypeUnderlying [] TypeUnderlying.impl
   TypeIdentByName_unfold : FuncUnfold TypeIdentByName [] TypeIdentByName.impl
@@ -425,6 +518,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   sliceIndex_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sliceIndex [«T#tp»] (sliceIndex.impl «T#tp»)
   sliceSetLen_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sliceSetLen [«T#tp»] (sliceSetLen.impl «T#tp»)
   sliceGrow_unfold : ∀ («T#tp» : go.GoType), FuncUnfold sliceGrow [«T#tp»] (sliceGrow.impl «T#tp»)
+  mapLen_unfold : ∀ («K#tp» «E#tp» : go.GoType), FuncUnfold mapLen [«K#tp», «E#tp»] (mapLen.impl «K#tp» «E#tp»)
+  mapEntries_unfold : ∀ («K#tp» «E#tp» : go.GoType), FuncUnfold mapEntries [«K#tp», «E#tp»] (mapEntries.impl «K#tp» «E#tp»)
 
 attribute [instance] Assumptions.TokOf_unfold
   Assumptions.Box_unfold
@@ -439,12 +534,18 @@ attribute [instance] Assumptions.TokOf_unfold
   Assumptions.SliceIndex_unfold
   Assumptions.SliceSetLen_unfold
   Assumptions.SliceGrow_unfold
+  Assumptions.MapLen_unfold
+  Assumptions.MapEntries_unfold
+  Assumptions.FieldRefAt_unfold
   Assumptions.ConvertAt_unfold
   Assumptions.EqNilAt_unfold
   Assumptions.TypeKind_unfold
   Assumptions.TypeElem_unfold
+  Assumptions.TypeKey_unfold
   Assumptions.TypeLen_unfold
   Assumptions.TypeNumField_unfold
+  Assumptions.TypeFieldName_unfold
+  Assumptions.TypeFieldEmbedded_unfold
   Assumptions.TypeFieldType_unfold
   Assumptions.TypeUnderlying_unfold
   Assumptions.TypeIdentByName_unfold
@@ -461,6 +562,8 @@ attribute [instance] Assumptions.TokOf_unfold
   Assumptions.sliceIndex_unfold
   Assumptions.sliceSetLen_unfold
   Assumptions.sliceGrow_unfold
+  Assumptions.mapLen_unfold
+  Assumptions.mapEntries_unfold
 
 end internal.reflectcore
 

@@ -934,6 +934,24 @@ noncomputable def SortFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp»
   (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "n") (Var "$r0"))))))))))
   (Val #()))))
 
+/-- SortStableFunc sorts the slice x while keeping the original order of equal
+    elements, using cmp to compare elements in the same way as [SortFunc].
+
+    go: sort.go:37:6 -/
+noncomputable def SortStableFunc.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
+  (LamV "x"
+  (Lam "cmp"
+  (Seq (App (Val exceptionDo)
+  (Let "cmp" (App (Val (GoInstruction (GoAlloc (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc «S#tp»))) (Var "x"))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert «S#tp» (go.GoType.SliceType «E#tp»)))) (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x")))
+  (Let "$a1" (Let "$a0" (App (Val (GoInstruction (GoLoad «S#tp»))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [«S#tp»]))) (Val #())) (Var "$a0")))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad (go.GoType.FunctionType (go.signature.Signature [«E#tp», «E#tp»] false [go.int]))))) (Var "cmp"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve stableCmpFunc [«E#tp»]))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))))))
+  (Val #()))))
+
 /-- go: sort.go:181:20 -/
 noncomputable def xorshift.Next.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "r"
@@ -4184,6 +4202,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Repeat_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold Repeat [«S#tp», «E#tp»] (Repeat.impl «S#tp» «E#tp»)
   Sort_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold «Sort» [«S#tp», «E#tp»] («Sort».impl «S#tp» «E#tp»)
   SortFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold SortFunc [«S#tp», «E#tp»] (SortFunc.impl «S#tp» «E#tp»)
+  SortStableFunc_unfold : ∀ («S#tp» «E#tp» : go.GoType), FuncUnfold SortStableFunc [«S#tp», «E#tp»] (SortStableFunc.impl «S#tp» «E#tp»)
   nextPowerOfTwo_unfold : FuncUnfold nextPowerOfTwo [] nextPowerOfTwo.impl
   insertionSortCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold insertionSortCmpFunc [«E#tp»] (insertionSortCmpFunc.impl «E#tp»)
   siftDownCmpFunc_unfold : ∀ («E#tp» : go.GoType), FuncUnfold siftDownCmpFunc [«E#tp»] (siftDownCmpFunc.impl «E#tp»)
@@ -4240,6 +4259,7 @@ attribute [instance] Assumptions.sortedHint_instance
   Assumptions.Repeat_unfold
   Assumptions.Sort_unfold
   Assumptions.SortFunc_unfold
+  Assumptions.SortStableFunc_unfold
   Assumptions.nextPowerOfTwo_unfold
   Assumptions.insertionSortCmpFunc_unfold
   Assumptions.siftDownCmpFunc_unfold

@@ -29,6 +29,7 @@ def layoutModelledNames : List GoString := [
   go!"github.com/goose-lang/primitive.ProphId",
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/modeloverlay.Counter",
   go!"github.com/mit-pdos/perennial/proph.ProphId",
+  go!"internal/fmtsort.KeyValue",
   go!"internal/reflectlite.Value",
   go!"internal/reflectlite.rtype",
   go!"reflect.MapIter",
