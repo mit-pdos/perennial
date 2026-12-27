@@ -4,7 +4,9 @@ Package initialization of `internal/fmtsort`: its `isPkgInit`.
 module
 
 public import Perennial.Proof.ProofPrelude
+public import Perennial.Proof.cmp.Base
 public import Perennial.Proof.reflect.Base
+public import Perennial.Proof.slices.Base
 public import Perennial.Code.internal.fmtsort
 public import Perennial.GeneratedProof.internal.fmtsort
 
