@@ -6,7 +6,14 @@ around), checked on every rune the tables name.
 -/
 module
 
-public import Perennial.Proof.unicode.Base
+public import Perennial.Proof.unicode.OrbitCheck0
+public import Perennial.Proof.unicode.OrbitCheck1
+public import Perennial.Proof.unicode.OrbitCheck2
+public import Perennial.Proof.unicode.OrbitCheck3
+public import Perennial.Proof.unicode.OrbitCheck4
+public import Perennial.Proof.unicode.OrbitCheck5
+public import Perennial.Proof.unicode.OrbitCheck6
+public import Perennial.Proof.unicode.OrbitCheck7
 
 @[expose] public section
 
@@ -14,128 +21,16 @@ namespace Perennial
 
 namespace unicode
 
-/-- `SimpleFold` applied `k` times. -/
-def foldIter : Nat → w32 → w32
-  | 0, r => r
-  | k + 1, r => foldIter k (simpleFoldOf r)
-
-/-- `a` and `b` are equivalent under Unicode simple case folding: `b` is in the orbit of `a`
-under `SimpleFold`. -/
-def foldEquiv (a b : w32) : Prop := ∃ k, foldIter k a = b
-
-/-- The length of `r`'s orbit (at most 4 in Go's tables; `0` if longer). -/
-def cycleLen (r : w32) : Nat :=
-  if foldIter 1 r = r then 1 else if foldIter 2 r = r then 2 else if foldIter 3 r = r then 3
-  else if foldIter 4 r = r then 4 else 0
-
-/-- `r`'s orbit is a cycle in which every rune above `r` is reached through runes between `r`
-and it: what makes `EqualFold`'s search (`SimpleFold` from `r` until `r` or a rune at least the
-target) find every target in the orbit. -/
-def orbitOK (r : w32) : Bool :=
-  decide (cycleLen r ≠ 0) && (List.range (cycleLen r)).all fun m => (List.range m).all fun j =>
-    decide (j = 0 ∨ ¬ sint.Z r < sint.Z (foldIter m r) ∨
-      (foldIter j r ≠ r ∧ sint.Z (foldIter j r) < sint.Z (foldIter m r)))
-
 /-! The tables, rune by rune: the runes `SimpleFold` does not fix are the ASCII ones, the
 `From`s of `caseOrbit`, and the runes of the ranges of `CaseRanges`. -/
-
-theorem orbitOK_ascii : ((List.range 128).all fun n => orbitOK (W32 n)) = true := by
-  decide +kernel
-
-theorem orbitOK_caseOrbit : (caseOrbitTab.all fun p => orbitOK (W32 (uint.Z p.1))) = true := by
-  decide +kernel
-
-/-- The orbit check of the runes of the case ranges `ts` (`orbitOK_caseRanges`). -/
-def rangesOK (ts : List CaseRangeT) : Bool :=
-  ts.all fun t => (List.range' (sint.Z t.1).toNat ((sint.Z t.2.1 - sint.Z t.1).toNat + 1)).all
-    fun n => orbitOK (W32 n)
-
-theorem rangesOK_split (k : Nat) (ts : List CaseRangeT) (h₁ : rangesOK (ts.take k) = true)
-    (h₂ : rangesOK (ts.drop k) = true) : rangesOK ts = true := by
-  rw [← List.take_append_drop k ts]
-  simp only [rangesOK, List.all_append, Bool.and_eq_true] at *
-  exact ⟨h₁, h₂⟩
 
 /-! `orbitOK_caseRanges` is checked in the kernel in slices of `CaseRanges` (`caseRangesTab.drop a`
 taken to `b`), each its own declaration: the kernel's cache lives for one declaration, and grows
 with the work (the whole table in one: 43 GB, #729). The slices balance the work, which grows with
 a range's runes and its position in the table (`simpleFoldOf` searches it from the start): at most
-about 10 s of kernel time each. -/
-
-theorem orbitOK_caseRanges_0 : rangesOK ((caseRangesTab.drop 0).take 128) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_128 : rangesOK ((caseRangesTab.drop 128).take 29) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_157 : rangesOK ((caseRangesTab.drop 157).take 5) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_162 : rangesOK ((caseRangesTab.drop 162).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_164 : rangesOK ((caseRangesTab.drop 164).take 6) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_170 : rangesOK ((caseRangesTab.drop 170).take 16) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_186 : rangesOK ((caseRangesTab.drop 186).take 1) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_187 : rangesOK ((caseRangesTab.drop 187).take 9) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_196 : rangesOK ((caseRangesTab.drop 196).take 36) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_232 : rangesOK ((caseRangesTab.drop 232).take 21) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_253 : rangesOK ((caseRangesTab.drop 253).take 12) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_265 : rangesOK ((caseRangesTab.drop 265).take 5) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_270 : rangesOK ((caseRangesTab.drop 270).take 6) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_276 : rangesOK ((caseRangesTab.drop 276).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_278 : rangesOK ((caseRangesTab.drop 278).take 8) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_286 : rangesOK ((caseRangesTab.drop 286).take 19) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_305 : rangesOK ((caseRangesTab.drop 305).take 1) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_306 : rangesOK ((caseRangesTab.drop 306).take 3) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_309 : rangesOK ((caseRangesTab.drop 309).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_311 : rangesOK ((caseRangesTab.drop 311).take 6) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_317 : rangesOK ((caseRangesTab.drop 317).take 4) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_321 : rangesOK ((caseRangesTab.drop 321).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_323 : rangesOK ((caseRangesTab.drop 323).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_325 : rangesOK ((caseRangesTab.drop 325).take 2) = true := by
-  decide +kernel
-
-theorem orbitOK_caseRanges_327 : rangesOK (caseRangesTab.drop 327) = true := by
-  decide +kernel
+about 10 s of kernel time each. They (and the other checks of the tables) are in the modules
+`OrbitCheck0` to `OrbitCheck7`, about 27 s each, which are checked in parallel: in one module they
+took 204 s, one after the other. -/
 
 theorem orbitOK_caseRanges : (caseRangesTab.all fun t =>
     (List.range' (sint.Z t.1).toNat ((sint.Z t.2.1 - sint.Z t.1).toNat + 1)).all
@@ -298,13 +193,6 @@ theorem foldIter_search (lo hi : w32) (hlt : sint.Z lo < sint.Z hi) (k : Nat) (h
         · omega
     · rfl
     · have := (hpre m (by omega) hkm).2; omega
-
-/-- On ASCII runes, folding is Go's ASCII case rule: `lo` an upper-case letter and `hi` its
-lower case. -/
-theorem foldEquiv_ascii_rule : ((List.range 128).all fun a => (List.range 128).all fun b =>
-    decide (a < b → ((65 ≤ a ∧ a ≤ 90 ∧ b = a + 32) ↔
-      ∃ m, m < cycleLen (W32 a) ∧ foldIter m (W32 a) = W32 b))) = true := by
-  decide +kernel
 
 theorem foldEquiv_ascii (lo hi : w32) (h0 : 0 ≤ sint.Z lo) (hlt : sint.Z lo < sint.Z hi)
     (hhi : sint.Z hi < 128) :
