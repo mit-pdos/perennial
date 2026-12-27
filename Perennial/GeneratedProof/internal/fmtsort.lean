@@ -3,6 +3,7 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.GeneratedProof.cmp
+public import Perennial.GeneratedProof.internal.gomodel
 public import Perennial.GeneratedProof.reflect
 public import Perennial.GeneratedProof.slices
 public import Perennial.Golang.Theory

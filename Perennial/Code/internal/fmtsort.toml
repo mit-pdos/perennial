@@ -1,9 +1,10 @@
 # fmt.pp.printValue calls Sort. The model gets the map's entries from
-# reflect.MapEntries (reflect's model has no MapIter); the rest is Go's text.
+# reflect.MapEntries (reflect's model has no MapIter), and its compare is stuck on two complex
+# numbers, pointers or non-nil channels; the rest is Go's text.
 translate = ["Sort", "compare", "nilCompare"]
-imports = ["!*", "cmp", "reflect", "slices"]
+imports = ["!*", "cmp", "internal/gomodel", "reflect", "slices"]
 translate_types = true
 
 [model]
 dir = "goose/model/overlay/internal/fmtsort"
-replaces = ["Sort"]
+replaces = ["Sort", "compare"]

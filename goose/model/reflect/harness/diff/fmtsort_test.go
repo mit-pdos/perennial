@@ -3,7 +3,9 @@ package diff
 import (
 	"fmt"
 	"math"
+	"os"
 	"reflect"
+	"regexp"
 	"sort"
 	"strings"
 	"sync/atomic"
@@ -254,4 +256,39 @@ func TestPrintMapsStructs(t *testing.T) {
 		}
 	}
 	t.Logf("%d prints, %d stuck", n, nstuck)
+}
+
+// TestCompareText: the model's compare is Go's text but for three arms, which are gomodel.Stuck there.
+func TestCompareText(t *testing.T) {
+	body := func(file string) string {
+		b, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f := regexp.MustCompile(`(?ms)^func compare\(.*?^}$`).FindString(string(b))
+		if f == "" {
+			t.Fatalf("no compare in %s", file)
+		}
+		return f
+	}
+	want, stuck := body("../fmtsortreal/sort.go"), "\t\tgomodel.Stuck()\n\t\tpanic(\"unreachable\")\n"
+	for _, arm := range []struct {
+		text string
+		n    int
+	}{
+		// complex numbers
+		{"\t\ta, b := aVal.Complex(), bVal.Complex()\n" +
+			"\t\tif c := cmp.Compare(real(a), real(b)); c != 0 {\n\t\t\treturn c\n\t\t}\n" +
+			"\t\treturn cmp.Compare(imag(a), imag(b))\n", 1},
+		// pointers, and channels
+		{"\t\treturn cmp.Compare(aVal.Pointer(), bVal.Pointer())\n", 2},
+	} {
+		if n := strings.Count(want, arm.text); n != arm.n {
+			t.Fatalf("Go's compare has %d times, not %d:\n%s", n, arm.n, arm.text)
+		}
+		want = strings.ReplaceAll(want, arm.text, stuck)
+	}
+	if got := body("../../../overlay/internal/fmtsort/sort.go"); got != want {
+		t.Errorf("the model's compare is not Go's with three arms stuck:\n%s\nwant:\n%s", got, want)
+	}
 }

@@ -34,30 +34,3 @@ func testComplexZeroValue() bool {
 	return ok64 && !ok128 && yok && x == any([1]complex64{}[0]) &&
 		y == any([1]complex128{}[0]) && x != y
 }
-
-// The parts of a complex value: translated, but real and imag have no semantics, so
-// GooseLang is stuck at the calls.
-func complexParts(c128 complex128, c64 complex64) (float64, float32) {
-	return real(c128), imag(c64)
-}
-
-func failing_testRealImag() bool {
-	r, i := complexParts([1]complex128{}[0], [1]complex64{}[0])
-	return r == 0 && i == 0
-}
-
-// A function that takes the parts of a complex value runs on its other operands (as
-// internal/fmtsort's compare).
-func realOrInt(x any) int {
-	switch x := x.(type) {
-	case complex128:
-		return int(real(x))
-	case int:
-		return x
-	}
-	return -1
-}
-
-func testRealNotReached() bool {
-	return realOrInt(3) == 3 && realOrInt("") == -1
-}

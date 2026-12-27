@@ -532,7 +532,7 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   - `MapIter`, `Value.MapRange`, `Value.MapKeys` and `Value.MapIndex` are names-only.
     `internal/fmtsort.Sort` (`fmt`, `text/template`) reads the entries with one `range` loop
     (`reflect.MapEntries`, an addition of the model). Its comparison of two keys is stuck on pointers,
-    on two non-nil channels, on complex numbers (`real` and `imag` have no semantics), on arrays, on
+    on two non-nil channels, on complex numbers, on arrays, on
     two non-nil interface values, and on structs in which it reaches such a field, an
     unexported or a blank one, or any field if the struct is held directly (`struct{ P *int }`). So
     `Sort` is stuck on most maps of two or more such keys.

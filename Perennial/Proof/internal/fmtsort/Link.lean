@@ -9,6 +9,7 @@ public import Perennial.Proof.cmp.Link
 public import Perennial.Proof.internal.fmtsort.Sort
 public import Perennial.Proof.internal.fmtsort.compare
 public import Perennial.Proof.internal.fmtsort.initialize
+public import Perennial.Proof.internal.gomodel.Link
 public import Perennial.Proof.reflect.Link
 public import Perennial.Proof.slices.Link
 
@@ -32,7 +33,7 @@ theorem internal.fmtsort.wp_compare [HasExt reflectExt] : internal.fmtsort.compa
   internal.fmtsort.compare.wp_proof reflect.Value.wp_Type reflect.Value.wp_Kind reflect.Value.wp_Int reflect.Value.wp_Uint reflect.Value.wp_String reflect.Value.wp_Bool cmp.wp_Compare
 
 theorem internal.fmtsort.wp_initialize' [HasExt reflectExt] : internal.fmtsort.initialize'.spec (GF := GF) (hG := hG) :=
-  internal.fmtsort.initialize'.wp_proof cmp.wp_initialize' reflect.wp_initialize' slices.wp_initialize'
+  internal.fmtsort.initialize'.wp_proof cmp.wp_initialize' internal.gomodel.wp_initialize' reflect.wp_initialize' slices.wp_initialize'
 
 end link
 

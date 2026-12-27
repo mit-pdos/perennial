@@ -5,6 +5,7 @@ module
 
 public import Perennial.Spec.cmp.initialize
 public import Perennial.Spec.internal.fmtsort.initialize
+public import Perennial.Spec.internal.gomodel.initialize
 public import Perennial.Spec.reflect.initialize
 public import Perennial.Spec.slices.initialize
 
@@ -25,6 +26,7 @@ variable [package_sem : internal.fmtsort.Assumptions]
 
 theorem internal.fmtsort.initialize'.wp_proof
     (wp_cmp_initialize : cmp.initialize'.spec (GF := GF) (hG := hG))
+    (wp_gomodel_initialize : internal.gomodel.initialize'.spec (GF := GF) (hG := hG))
     (wp_reflect_initialize : reflect.initialize'.spec (GF := GF) (hG := hG))
     (wp_slices_initialize : slices.initialize'.spec (GF := GF) (hG := hG)) :
     internal.fmtsort.initialize'.spec (GF := GF) (hG := hG) := by
@@ -34,9 +36,10 @@ theorem internal.fmtsort.initialize'.wp_proof
   iframe Hown
   iintro Hown
   wp_auto
-  wp_apply wp_slices_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
-  wp_apply wp_reflect_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #_⟩
-  wp_apply wp_cmp_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_slices_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_reflect_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_cmp_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #_⟩
+  wp_apply wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #_⟩
   iframe Hown
   is_pkg_init_finish
 

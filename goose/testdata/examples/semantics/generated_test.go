@@ -167,14 +167,6 @@ func (suite *GoTestSuite) TestComplexZeroValue() {
 	suite.Equal(true, testComplexZeroValue())
 }
 
-func (suite *GoTestSuite) TestRealImag() {
-	suite.Equal(true, failing_testRealImag())
-}
-
-func (suite *GoTestSuite) TestRealNotReached() {
-	suite.Equal(true, testRealNotReached())
-}
-
 func (suite *GoTestSuite) TestConstantCalls() {
 	suite.Equal(true, testConstantCalls())
 }

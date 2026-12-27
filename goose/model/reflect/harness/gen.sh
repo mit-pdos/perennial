@@ -54,9 +54,10 @@ rm -rf "$here/fmtsortreal" "$here/fmtsortmodel"
 mkdir "$here/fmtsortreal" "$here/fmtsortmodel"
 cp "$fmtsort" "$here/fmtsortreal/sort.go"
 {
-	sed -e "s#\"reflect\"#\"cmp\"; reflect \"$mod/reflectmodel\"#" \
+	sed -e "s#\"reflect\"#reflect \"$mod/reflectmodel\"#" \
+		-e "s#\"internal/gomodel\"#\"$mod/gomodel\"#" \
 		"$overlay/internal/fmtsort/sort.go"
-	sed -n '/^type SortedMap /p; /^type KeyValue struct {/,/^}/p; /^func compare(/,/^}/p
+	sed -n '/^type SortedMap /p; /^type KeyValue struct {/,/^}/p
 		/^func nilCompare(/,/^}/p' "$fmtsort"
 } >"$here/fmtsortmodel/sort.go"
 

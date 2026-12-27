@@ -2035,10 +2035,6 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testTypeSwitchComplex_unfold : FuncUnfold testTypeSwitchComplex [] testTypeSwitchComplex.impl
   testAssertComplexFails_unfold : FuncUnfold testAssertComplexFails [] testAssertComplexFails.impl
   testComplexZeroValue_unfold : FuncUnfold testComplexZeroValue [] testComplexZeroValue.impl
-  complexParts_unfold : FuncUnfold complexParts [] complexParts.impl
-  failing_testRealImag_unfold : FuncUnfold failing_testRealImag [] failing_testRealImag.impl
-  realOrInt_unfold : FuncUnfold realOrInt [] realOrInt.impl
-  testRealNotReached_unfold : FuncUnfold testRealNotReached [] testRealNotReached.impl
   testConstantCalls_unfold : FuncUnfold testConstantCalls [] testConstantCalls.impl
   fallthroughSwitch_unfold : FuncUnfold fallthroughSwitch [] fallthroughSwitch.impl
   testFallthrough_unfold : FuncUnfold testFallthrough [] testFallthrough.impl
@@ -2626,10 +2622,6 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testTypeSwitchComplex_unfold
   Assumptions.testAssertComplexFails_unfold
   Assumptions.testComplexZeroValue_unfold
-  Assumptions.complexParts_unfold
-  Assumptions.failing_testRealImag_unfold
-  Assumptions.realOrInt_unfold
-  Assumptions.testRealNotReached_unfold
   Assumptions.testConstantCalls_unfold
   Assumptions.fallthroughSwitch_unfold
   Assumptions.testFallthrough_unfold

@@ -873,18 +873,6 @@ noncomputable def testAssertComplexFails [GooseExts] [GoGlobalContext] : GoStrin
 noncomputable def testComplexZeroValue [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testComplexZeroValue"
 
-noncomputable def complexParts [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.complexParts"
-
-noncomputable def failing_testRealImag [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.failing_testRealImag"
-
-noncomputable def realOrInt [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.realOrInt"
-
-noncomputable def testRealNotReached [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testRealNotReached"
-
 noncomputable def testConstantCalls [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testConstantCalls"
 

@@ -2035,10 +2035,6 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testTypeSwitchComplex_unfold : FuncUnfold testTypeSwitchComplex [] testTypeSwitchComplex.impl
   testAssertComplexFails_unfold : FuncUnfold testAssertComplexFails [] testAssertComplexFails.impl
   testComplexZeroValue_unfold : FuncUnfold testComplexZeroValue [] testComplexZeroValue.impl
-  complexParts_unfold : FuncUnfold complexParts [] complexParts.impl
-  failing_testRealImag_unfold : FuncUnfold failing_testRealImag [] failing_testRealImag.impl
-  realOrInt_unfold : FuncUnfold realOrInt [] realOrInt.impl
-  testRealNotReached_unfold : FuncUnfold testRealNotReached [] testRealNotReached.impl
   testConstantCalls_unfold : FuncUnfold testConstantCalls [] testConstantCalls.impl
   fallthroughSwitch_unfold : FuncUnfold fallthroughSwitch [] fallthroughSwitch.impl
   testFallthrough_unfold : FuncUnfold testFallthrough [] testFallthrough.impl
@@ -2626,10 +2622,6 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testTypeSwitchComplex_unfold
   Assumptions.testAssertComplexFails_unfold
   Assumptions.testComplexZeroValue_unfold
-  Assumptions.complexParts_unfold
-  Assumptions.failing_testRealImag_unfold
-  Assumptions.realOrInt_unfold
-  Assumptions.testRealNotReached_unfold
   Assumptions.testConstantCalls_unfold
   Assumptions.fallthroughSwitch_unfold
   Assumptions.testFallthrough_unfold
@@ -3938,18 +3930,6 @@ noncomputable def testAssertComplexFails [GooseExts] [GoGlobalContext] : GoStrin
 
 noncomputable def testComplexZeroValue [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testComplexZeroValue"
-
-noncomputable def complexParts [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.complexParts"
-
-noncomputable def failing_testRealImag [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.failing_testRealImag"
-
-noncomputable def realOrInt [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.realOrInt"
-
-noncomputable def testRealNotReached [GooseExts] [GoGlobalContext] : GoString :=
-  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testRealNotReached"
 
 noncomputable def testConstantCalls [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testConstantCalls"
@@ -8504,119 +8484,6 @@ noncomputable def testComplexZeroValue.impl [GooseExts] [GoGlobalContext] : val 
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "y") (Var "$r0")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.any))) (Pair (Var "x") (Var "$r0"))))))))
-  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-/-- The parts of a complex value: translated, but real and imag have no semantics, so
-    GooseLang is stuck at the calls.
-
-    go: complex_types.go:40:6 -/
-noncomputable def complexParts.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV "c128"
-  (Lam "c64"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
-  (Let "$res1" (App (Val (GoInstruction (GoAlloc go.float32))) (App (Val (GoInstruction (GoZeroVal go.float32))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "c64" (App (Val (GoInstruction (GoAlloc go.complex64))) (Var "c64"))
-  (Let "c128" (App (Val (GoInstruction (GoAlloc go.complex128))) (Var "c128"))
-  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.complex128))) (Var "c128"))
-  (App (App (Val (GoInstruction (FuncResolve go.real [go.complex128]))) (Val #())) (Var "$a0")))
-  (Let "$r1" (Let "$a0" (App (Val (GoInstruction (GoLoad go.complex64))) (Var "c64"))
-  (App (App (Val (GoInstruction (FuncResolve go.imag [go.complex64]))) (Val #())) (Var "$a0")))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.float32))) (Pair (Var "$res1") (Var "$r1")))))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "$res0") (Var "$r0"))))))))))
-  (Pair (App (Val (GoInstruction (GoLoad go.float64))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.float32))) (Var "$res1"))))))))
-
-/-- go: complex_types.go:44:6 -/
-noncomputable def failing_testRealImag.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "__p" (Let "$a0" (App (Val (GoInstruction (Index (go.GoType.ArrayType 1 go.complex128)))) (Pair (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 1 go.complex128)))) (LiteralValue [])) (Val #(W64 0))))
-  (Let "$a1" (App (Val (GoInstruction (Index (go.GoType.ArrayType 1 go.complex64)))) (Pair (App (Val (GoInstruction (CompositeLiteral (go.GoType.ArrayType 1 go.complex64)))) (LiteralValue [])) (Val #(W64 0))))
-  (App (App (App (Val (GoInstruction (FuncResolve complexParts []))) (Val #())) (Var "$a0")) (Var "$a1"))))
-  (Let "$ret0" (Fst (Var "__p"))
-  (Let "$ret1" (Snd (Var "__p"))
-  (Let "$r0" (Var "$ret0")
-  (Let "$r1" (Var "$ret1")
-  (Let "i" (App (Val (GoInstruction (GoAlloc go.float32))) (App (Val (GoInstruction (GoZeroVal go.float32))) (Val #())))
-  (Let "r" (App (Val (GoInstruction (GoAlloc go.float64))) (App (Val (GoInstruction (GoZeroVal go.float64))) (Val #())))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.float64))) (Pair (App (Val (GoInstruction (GoLoad go.float64))) (Var "r")) (Val #(W64 0)))) (App (Val (GoInstruction (GoOp GoEquals go.float32))) (Pair (App (Val (GoInstruction (GoLoad go.float32))) (Var "i")) (Val #(W32 0)))) (Val #false))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.float32))) (Pair (Var "i") (Var "$r1")))))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.float64))) (Pair (Var "r") (Var "$r0")))))))))))))
-  (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
-
-/-- A function that takes the parts of a complex value runs on its other operands (as
-    internal/fmtsort's compare).
-
-    go: complex_types.go:51:6 -/
-noncomputable def realOrInt.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV "x"
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "x"))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(1 : Int))))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0"))))))))
-  (Let "$y" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
-  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.complex128))) (Var "$y"))
-  (Let "$x" (Fst (Var "__p"))
-  (Let "$ok" (Snd (Var "__p"))
-  (If (Var "$ok")
-  (Let "x" (App (Val (GoInstruction (GoAlloc go.complex128))) (Var "$x"))
-  (Let "$r0" (App (Val (GoInstruction (Convert go.float64 go.int))) (Let "$a0" (App (Val (GoInstruction (GoLoad go.complex128))) (Var "x"))
-  (App (App (Val (GoInstruction (FuncResolve go.real [go.complex128]))) (Val #())) (Var "$a0"))))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))
-  (Let "__p" (App (Val (GoInstruction (TypeAssert2 go.int))) (Var "$y"))
-  (Let "$x" (Fst (Var "__p"))
-  (Let "$ok" (Snd (Var "__p"))
-  (If (Var "$ok")
-  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (Var "$x"))
-  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "x"))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "$res0") (Var "$r0")))))))
-  (App (Val doExecute)
-  (Val #()))))))))))))))
-  (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0")))))
-
-/-- go: complex_types.go:61:6 -/
-noncomputable def testRealNotReached.impl [GooseExts] [GoGlobalContext] : val :=
-  (LamV BAnon
-  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
-  (Seq (App (Val exceptionDo)
-  (Let "$r0" (If (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (Convert go.int go.any))) (Val #(W64 3)))
-  (App (App (Val (GoInstruction (FuncResolve realOrInt []))) (Val #())) (Var "$a0"))) (Val #(W64 3)))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (Convert go.string go.any))) (Val #(go!"")))
-  (App (App (Val (GoInstruction (FuncResolve realOrInt []))) (Val #())) (Var "$a0"))) (App (Val (GoInstruction (Convert go.untypedInt go.int))) (App (Val (GoInstruction (GoUnOp GoNeg go.untypedInt))) (Val #(1 : Int)))))) (Val #false))
-  (App (App (Val exceptionSeq) (Lam BAnon
-  (App (Val doReturn)
-  (Val #()))))
-  (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res0") (Var "$r0")))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
 /-- go: constant_calls.go:5:6 -/
@@ -14327,30 +14194,6 @@ noncomputable def LoopStruct.forLoopWait.impl [GooseExts] [GoGlobalContext] : va
   (Val #()))))))
   (Val #()))))
 
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk2
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
 /-- tests
 
     go: loops.go:40:6 -/
@@ -14443,6 +14286,30 @@ noncomputable def testBreakFromLoopWithContinue.impl [GooseExts] [GoGlobalContex
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "i") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk2
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: loops.go:71:6 -/
 noncomputable def testBreakFromLoopNoContinue.impl [GooseExts] [GoGlobalContext] : val :=
@@ -21948,30 +21815,6 @@ noncomputable def testIndexGenericBytes.impl [GooseExts] [GoGlobalContext] : val
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "b") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
 
-end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
-end
-end Perennial
-
--- module chunk3
--- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
-module
-
-public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
-
-@[expose] public section
-
-set_option autoImplicit false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-set_option linter.all false
-set_option linter.deprecated true
-
-namespace Perennial
-noncomputable section
-
-namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
-
 /-- go: slices.go:187:6 -/
 noncomputable def testIndexGenericNamedBytes.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -22085,6 +21928,30 @@ noncomputable def testSliceNonIntBounds.impl [GooseExts] [GoGlobalContext] : val
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.byte)))) (Pair (Var "x") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res0")))))
+
+end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
+
+end
+end Perennial
+
+-- module chunk3
+-- autogenerated from github.com/mit-pdos/perennial/goose/testdata/examples/semantics
+module
+
+public import Perennial.Code.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.all false
+set_option linter.deprecated true
+
+namespace Perennial
+noncomputable section
+
+namespace github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 
 /-- go: slices.go:213:6 -/
 noncomputable def moveThroughReslice.impl [GooseExts] [GoGlobalContext] («S#tp» «E#tp» : go.GoType) : val :=
