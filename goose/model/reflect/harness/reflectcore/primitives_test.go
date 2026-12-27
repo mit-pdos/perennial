@@ -6,6 +6,7 @@ package reflectcore
 // rule where real Go panics, or where the rule is less defined than Go.
 
 import (
+	"math"
 	"reflect"
 	"testing"
 	"unsafe"
@@ -257,4 +258,135 @@ func TestStoreAssertOk(t *testing.T) {
 	mustStuck(t, "Store on a named pointer", func() { Store(myPtr(&anInt), 1) })
 	mustStuck(t, "AssertOk on nil", func() { AssertOk(nil, 1) })
 	mustStuck(t, "AssertOk on an int", func() { AssertOk(3, 1) })
+}
+
+// FieldRefAt(any(&s), i) is any(&s.f_i): the same address, so writes through it reach s, for
+// exported and embedded (value and pointer) fields and generic instances; stuck on an unexported
+// field (private_test.go has more) and a blank one, an out-of-range index, a nil pointer, a named pointer type and a non-struct.
+func TestFieldRefAt(t *testing.T) {
+	s := S{A: 1, b: "b", Emb: Emb{2}, EmbP: &EmbP{3}, C: []int{4}, d: [2]byte{5, 6}}
+	want := []any{&s.A, nil, nil, &s.Emb, &s.EmbP, &s.C, nil}
+	for i, w := range want {
+		if w == nil {
+			mustStuck(t, "FieldRefAt unexported or blank field", func() { FieldRefAt(&s, i) })
+			continue
+		}
+		if got := FieldRefAt(&s, i); got != w {
+			t.Errorf("FieldRefAt(&s, %d) = %#v, want %#v", i, got, w)
+		}
+	}
+	*FieldRefAt(&s, 0).(*int) = 10
+	FieldRefAt(&s, 3).(*Emb).X = 20
+	*FieldRefAt(&s, 4).(**EmbP) = &EmbP{30}
+	(*FieldRefAt(&s, 5).(*[]int))[0] = 50
+	if s.A != 10 || s.X != 20 || s.Y != 30 || s.C[0] != 50 {
+		t.Errorf("writes through FieldRefAt did not reach s: %+v", s)
+	}
+	// the embedded field's own fields, through the embedded struct's address
+	if FieldRefAt(FieldRefAt(&s, 3), 0) != any(&s.X) {
+		t.Errorf("FieldRefAt of an embedded field's field")
+	}
+	g := Pair[string, []int]{"k", nil}
+	if FieldRefAt(&g, 1) != any(&g.V) {
+		t.Errorf("FieldRefAt of a generic instance")
+	}
+	var anon struct{ x, Y int }
+	if FieldRefAt(&anon, 1) != any(&anon.Y) {
+		t.Errorf("FieldRefAt of an unnamed struct")
+	}
+	mustStuck(t, "FieldRefAt index -1", func() { FieldRefAt(&s, -1) })
+	mustStuck(t, "FieldRefAt index n", func() { FieldRefAt(&s, 7) })
+	mustStuck(t, "FieldRefAt nil pointer", func() { FieldRefAt((*S)(nil), 0) })
+	mustStuck(t, "FieldRefAt named pointer", func() { FieldRefAt(PS1(&s), 0) })
+	mustStuck(t, "FieldRefAt non-struct", func() { FieldRefAt(&anInt, 0) })
+	mustStuck(t, "FieldRefAt struct value", func() { FieldRefAt(s, 0) })
+	mustStuck(t, "FieldRefAt nil", func() { FieldRefAt(nil, 0) })
+	mustStuck(t, "FieldRefAt empty struct", func() { FieldRefAt(&struct{}{}, 0) })
+}
+
+// checkMap checks MapLen and MapEntries at K, E on m against mapLen[K, E], mapEntries[K, E] and
+// the map itself: each entry once, in new variables.
+func checkMap[K comparable, E any](t *testing.T, m map[K]E) {
+	t.Helper()
+	k, e := tok[K](), tok[E]()
+	if n := MapLen(k, e, m); n != len(m) || n != mapLen[K, E](m) {
+		t.Errorf("MapLen(%T) = %d, len %d", m, n, len(m))
+	}
+	for name, f := range map[string]func(any) ([]any, []any){
+		"MapEntries": func(m any) ([]any, []any) { return MapEntries(k, e, m) },
+		"mapEntries": mapEntries[K, E],
+	} {
+		ks, es := f(m)
+		if len(ks) != len(m) || len(es) != len(m) || (ks == nil) != (len(m) == 0) || (es == nil) != (len(m) == 0) {
+			t.Errorf("%s(%T): %d keys, %d elems, len %d", name, m, len(ks), len(es), len(m))
+			continue
+		}
+		seen := map[K]bool{}
+		nan := 0
+		for i := range ks {
+			kp, ep := ks[i].(*K), es[i].(*E)
+			if *kp != *kp {
+				nan++
+				continue
+			}
+			if seen[*kp] {
+				t.Errorf("%s(%T): key %v twice", name, m, *kp)
+			}
+			seen[*kp] = true
+			if v, ok := m[*kp]; !ok || !same(any(v), any(*ep)) {
+				t.Errorf("%s(%T): %v -> %v, map %v", name, m, *kp, *ep, v)
+			}
+		}
+		if len(seen)+nan != len(m) {
+			t.Errorf("%s(%T): %d keys and %d NaNs of %d entries", name, m, len(seen), nan, len(m))
+		}
+		// the entries are copies
+		for i := range es {
+			var zero E
+			*es[i].(*E) = zero
+		}
+		for i := range ks {
+			for j := range i {
+				if reflect.TypeFor[K]().Size() > 0 && ks[i] == ks[j] {
+					t.Errorf("%s(%T): keys %d and %d share a variable", name, m, i, j)
+				}
+			}
+		}
+	}
+}
+
+// MapLen and MapEntries (FuncResolveAt [deref self, deref self]) are len and one range over the
+// map: nil and empty maps, NaN keys (each entry produced), interface keys and elements (pointers
+// to the interface type); Go's failed assertion on any other type, a named map type among them;
+// stuck on a dispatch argument that is not an unnamed pointer.
+func TestMapLenEntries(t *testing.T) {
+	checkMap(t, map[string]int{"a": 1, "b": 2, "c": 3})
+	checkMap(t, map[string]int{})
+	checkMap(t, map[string]int(nil))
+	checkMap(t, map[myString]bool{"x": true, "y": false})
+	checkMap(t, map[any]error{1: nil, "a": nil, nil: nil})
+	checkMap(t, map[*int][]int{nil: {1}, &anInt: nil})
+	checkMap(t, map[Emb]S{{1}: {A: 1}, {2}: {b: "b"}})
+	checkMap(t, map[struct{}]struct{}{{}: {}})
+	nan := math.NaN()
+	checkMap(t, map[float64]int{nan: 1, 0: 2, -nan: 1, 1.5: 3})
+	m := map[string]int{"a": 1}
+	_, es := MapEntries(tok[string](), tok[int](), m)
+	*es[0].(*int) = 7
+	if m["a"] != 1 {
+		t.Errorf("a write through MapEntries reached the map")
+	}
+	for name, x := range map[string]any{"named": myMap{"a": 1}, "elem": map[string]bool{}, "key": map[myString]int{}, "nil": nil, "int": 3} {
+		for _, f := range []func(){
+			func() { MapLen(tok[string](), tok[int](), x) }, func() { mapLen[string, int](x) },
+			func() { MapEntries(tok[string](), tok[int](), x) }, func() { mapEntries[string, int](x) },
+		} {
+			if p, ok := catch(f); !ok || IsStuck(p) {
+				t.Errorf("map helper on %s: panicked %v (%v), want Go's failed assertion", name, ok, p)
+			}
+		}
+	}
+	mustStuck(t, "MapLen nil key token", func() { MapLen(nil, tok[int](), m) })
+	mustStuck(t, "MapLen named pointer", func() { MapLen(tok[string](), myPtr(nil), m) })
+	mustStuck(t, "MapEntries of a value", func() { MapEntries("", tok[int](), m) })
 }

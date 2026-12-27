@@ -8,7 +8,9 @@
 #                           its import of internal/abi rewritten to the harness's abi (Kind);
 #   errorsmodel/            the real errors/wrap.go (of the go on PATH) over reflectlitemodel.
 #   fmtsortreal/            the real internal/fmtsort (an internal package, so copied).
-#   fmtsortmodel/           its types and the overlay's Sort over reflectmodel.
+#   fmtsortmodel/           the overlay's sort.go, and the rest of the real one, over reflectmodel.
+#   fmtmodel/               the real fmt's print.go and format.go, over reflectmodel and
+#                           fmtsortmodel.
 # and checks that the harness declares every stub of the overlay's reflectcore and gomodel.
 #
 # Usage: gen.sh [overlay dir]   (default: this checkout's goose/model/overlay)
@@ -48,14 +50,25 @@ sed -e 's/^package errors$/package errorsmodel/' \
 	"$(go env GOROOT)/src/errors/wrap.go" >"$here/errorsmodel/wrap.go"
 
 fmtsort="$(go env GOROOT)/src/internal/fmtsort/sort.go"
-mkdir -p "$here/fmtsortreal" "$here/fmtsortmodel"
+rm -rf "$here/fmtsortreal" "$here/fmtsortmodel"
+mkdir "$here/fmtsortreal" "$here/fmtsortmodel"
 cp "$fmtsort" "$here/fmtsortreal/sort.go"
 {
-	sed -e "s#\"reflect\"#reflect \"$mod/reflectmodel\"#" \
-		-e "s#\"internal/gomodel\"#\"$mod/gomodel\"#" \
+	sed -e "s#\"reflect\"#\"cmp\"; reflect \"$mod/reflectmodel\"#" \
 		"$overlay/internal/fmtsort/sort.go"
-	sed -n '/^type SortedMap /p; /^type KeyValue struct {/,/^}/p' "$fmtsort"
+	sed -n '/^type SortedMap /p; /^type KeyValue struct {/,/^}/p; /^func compare(/,/^}/p
+		/^func nilCompare(/,/^}/p' "$fmtsort"
 } >"$here/fmtsortmodel/sort.go"
+
+# the real fmt (not the overlay's) over the reflect and fmtsort models, as package fmtmodel
+rm -rf "$here/fmtmodel"
+mkdir "$here/fmtmodel"
+for f in print.go format.go; do
+	sed -e 's/^package fmt$/package fmtmodel/' \
+		-e "s#^\t\"reflect\"#\treflect \"$mod/reflectmodel\"#" \
+		-e "s#^\t\"internal/fmtsort\"#\tfmtsort \"$mod/fmtsortmodel\"#" \
+		"$(go env GOROOT)/src/fmt/$f" >"$here/fmtmodel/$f"
+done
 
 # signatures: `func Name(params) results`, without the body
 sigs() { grep -o '^func [A-Z][^{]*' "$1" | sed 's/ *$//'; }

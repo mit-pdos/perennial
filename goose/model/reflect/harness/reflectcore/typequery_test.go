@@ -134,6 +134,9 @@ func TestTypeQueryRows(t *testing.T) {
 				t.Errorf("TypeElem(%v)", T)
 			}
 		}
+		if T.Kind() == reflect.Map && TypeKey(e.tok) != Token(T.Key()) {
+			t.Errorf("TypeKey(%v)", T)
+		}
 		if T.Kind() == reflect.Array && TypeLen(e.tok) != T.Len() {
 			t.Errorf("TypeLen(%v)", T)
 		}
@@ -143,7 +146,8 @@ func TestTypeQueryRows(t *testing.T) {
 			}
 			for i := 0; i < T.NumField(); i++ {
 				f := T.Field(i)
-				if TypeFieldType(e.tok, i) != Token(f.Type) {
+				if TypeFieldName(e.tok, i) != f.Name || TypeFieldType(e.tok, i) != Token(f.Type) ||
+					TypeFieldEmbedded(e.tok, i) != f.Anonymous {
 					t.Errorf("field %d of %v", i, T)
 				}
 			}

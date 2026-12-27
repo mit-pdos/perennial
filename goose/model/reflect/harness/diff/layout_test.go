@@ -29,8 +29,8 @@ func init() {
 
 func tq(q reflectcore.TypeQ, tok any, i int) any { return reflectcore.TypeQuery(q, tok, i) }
 
-// TestLayoutModelledOpaque: for MS, Kind, NumField, Field(i).Name/Type, ValueOf(s) and the
-// address of field 1 (Value.Field(1)'s primitive) answer as in Go; every question about Mutex
+// TestLayoutModelledOpaque: for MS, Kind, NumField, Field(i).Name/Type and ValueOf(s)
+// answer as in Go, as do the addresses of exported fields; every question about Mutex
 // itself, or one that recurses into it or depends on its size, is stuck.
 func TestLayoutModelledOpaque(t *testing.T) {
 	for _, c := range []struct {
@@ -48,6 +48,9 @@ func TestLayoutModelledOpaque(t *testing.T) {
 			t.Errorf("NumField(%s) = %d, Go %d", c.name, got, T.NumField())
 		}
 		for i := 0; i < T.NumField(); i++ {
+			if got := tq(reflectcore.QFieldName, c.tok, i); got != T.Field(i).Name {
+				t.Errorf("Field(%d).Name of %s = %v, Go %s", i, c.name, got, T.Field(i).Name)
+			}
 			if got := reflectcore.TypeFieldType(c.tok, i); got != reflectcore.Token(T.Field(i).Type) {
 				t.Errorf("Field(%d).Type of %s = %T, Go %v", i, c.name, got, T.Field(i).Type)
 			}
@@ -65,6 +68,18 @@ func TestLayoutModelledOpaque(t *testing.T) {
 	}
 	if got, ok := v.Interface().(MS); !ok || got != s {
 		t.Errorf("ValueOf(s).Interface() = %v", v.Interface())
+	}
+	// Value.Field's primitive at the exported fields of a struct like MS: their addresses
+	type exported struct {
+		Mu Mutex
+		N  int
+	}
+	x := exported{N: 7}
+	if p, ok := reflectcore.FieldRefAt(&x, 1).(*int); !ok || p != &x.N {
+		t.Errorf("FieldRefAt(&x, 1) = %v", reflectcore.FieldRefAt(&x, 1))
+	}
+	if p, ok := reflectcore.FieldRefAt(&x, 0).(*Mutex); !ok || p != &x.Mu {
+		t.Errorf("FieldRefAt(&x, 0) = %v", reflectcore.FieldRefAt(&x, 0))
 	}
 	// a pointer to a Mutex is not opaque: only the Mutex itself
 	if got := reflectcore.TypeKind(tk[*Mutex]()); got != int(reflect.Pointer) {
@@ -84,6 +99,7 @@ func TestLayoutModelledOpaque(t *testing.T) {
 		"Underlying(Mutex)":     func() { reflectcore.TypeUnderlying(tk[Mutex]()) },
 		"ValueOf(&s.mu).Elem()": func() { rm.ValueOf(&s).Elem(); rm.ValueOf(m).Elem() },
 		"ValueOf(Mutex{})":      func() { rm.ValueOf(Mutex{}) },
+		"FieldRefAt(&m, 0)":     func() { reflectcore.FieldRefAt(m, 0) },
 		"isZeroSize(MS) (struct{MS; *int})": func() {
 			rm.ValueOf(struct {
 				s MS

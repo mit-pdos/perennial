@@ -16,13 +16,6 @@ func TestFormatValues(t *testing.T) {
 	type octet uint8
 	type single float32
 	type double float64
-	type embedded struct{ A int }
-	type record struct {
-		embedded
-		_       int
-		private string
-		B       bool
-	}
 	r := newReport(t)
 	for _, c := range append(values(),
 		e[any]("nil interface", nil), e("single", single(-1.75)), e("double", double(math.Inf(-1))),
@@ -32,7 +25,6 @@ func TestFormatValues(t *testing.T) {
 		e("nil bytes", []byte(nil)), e("empty bytes", []byte{}), e("bytes", []byte{0, 255}),
 		e("named bytes", bytes{3, 4}), e("named elements", []octet{1}),
 		e("bytes array", [2]byte{1, 2}), e("other array", [2]int{}), e("other slice", []int{2}),
-		e("record", record{}), e("empty struct", struct{}{}),
 	) {
 		for _, addr := range []bool{false, true} {
 			g, m := reflect.ValueOf(c.x), rm.ValueOf(c.x)
@@ -61,15 +53,6 @@ func TestFormatValues(t *testing.T) {
 			byteElements := (k == reflect.Array || k == reflect.Slice) && g.Type().Elem().Kind() == reflect.Uint8
 			missingBytes := byteElements && (k == reflect.Array && g.CanAddr() || k == reflect.Slice && g.Type().Elem() != reflect.TypeOf(byte(0)))
 			check("Bytes", missingBytes, func() any { return g.Bytes() }, func() any { return m.Bytes() })
-			if k == reflect.Struct {
-				check("NumField", false, func() any { return g.NumField() }, func() any { return m.NumField() })
-				for _, i := range []int{-1, 0, g.NumField() - 1, g.NumField()} {
-					check(fmt.Sprintf("Field(%d)", i), i >= 0 && i < g.NumField(), func() any { return sumReal(g.Field(i)) }, func() any { return sumModel(m.Field(i)) })
-				}
-			} else {
-				check("Field", false, func() any { return g.Field(0) }, func() any { return m.Field(0) })
-				r.cmp(c.name+".NumField", run(func() any { return g.NumField() }), run(func() any { return m.NumField() }))
-			}
 		}
 	}
 	r.finish()

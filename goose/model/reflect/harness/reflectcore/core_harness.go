@@ -276,6 +276,37 @@ func SliceGrow(t, p any, n int) {
 	s.Set(g.Slice(0, l))
 }
 
+// mapOf is m.(map[k]e) of the map helpers: Go's failed type assertion panic if m's dynamic type
+// is not map[k]e.
+func mapOf(m any, k, e reflect.Type) reflect.Value {
+	if m == nil || reflect.TypeOf(m).Name() != "" || reflect.TypeOf(m).Kind() != reflect.Map ||
+		reflect.TypeOf(m).Key() != k || reflect.TypeOf(m).Elem() != e {
+		panic(fmt.Sprintf("interface conversion: interface {} is %v, not map[%v]%v", reflect.TypeOf(m), k, e))
+	}
+	return reflect.ValueOf(m)
+}
+
+// MapLen is FuncResolveAt [deref self, deref self] mapLen: mapLen[K, E](m) = len(m.(map[K]E))
+// for the dynamic types *K of k and *E of e.
+func MapLen(k, e, m any) int {
+	ts := FuncResolveAt([]Shape{DerefSelf, DerefSelf}, "mapLen", k, e)
+	return mapOf(m, ts[0], ts[1]).Len()
+}
+
+// MapEntries is FuncResolveAt [deref self, deref self] mapEntries: mapEntries[K, E](m), pointers
+// to a copy of each entry's key and element, in the order of one range over m.(map[K]E), for the
+// dynamic types *K of k and *E of e.
+func MapEntries(k, e, m any) (keys, elems []any) {
+	ts := FuncResolveAt([]Shape{DerefSelf, DerefSelf}, "mapEntries", k, e)
+	for it := mapOf(m, ts[0], ts[1]).MapRange(); it.Next(); {
+		p, q := reflect.New(ts[0]), reflect.New(ts[1])
+		p.Elem().Set(it.Key())
+		q.Elem().Set(it.Value())
+		keys, elems = append(keys, p.Interface()), append(elems, q.Interface())
+	}
+	return keys, elems
+}
+
 // target is U for a token or pointer-any of dynamic type the unnamed *U; stuck otherwise.
 func target(t any, what string) reflect.Type {
 	if t == nil {
@@ -312,6 +343,46 @@ func ConvertAt(x, t any) any {
 		stuck("ConvertAt: no Convert rule from %v to %v", from, u)
 	}
 	return v.Interface()
+}
+
+// FieldRefAt is FieldRefAt: any(&(*p).f) for the i-th field f of p's struct type, p of dynamic
+// type the unnamed *S. Stuck: S not a struct, p nil, i out of range, f blank, f not exported
+// (unless S is one of privateFieldsSeen), or its name's first byte not ASCII.
+func FieldRefAt(p any, i int) any {
+	s := target(p, "FieldRefAt")
+	if s.Kind() != reflect.Struct {
+		stuck("FieldRefAt: %v is not a struct type", s)
+	}
+	if LayoutModelled(s) {
+		stuck("FieldRefAt: %v is layoutModelled", s)
+	}
+	pv := reflect.ValueOf(p)
+	if pv.IsNil() {
+		stuck("FieldRefAt: nil pointer")
+	}
+	if i < 0 || i >= s.NumField() {
+		stuck("FieldRefAt: field %d of %v", i, s)
+	}
+	f := s.Field(i)
+	if f.Name == "_" {
+		stuck("FieldRefAt: blank field %d of %v", i, s)
+	}
+	if !fieldSeen(s, f.Name) {
+		stuck("FieldRefAt: unexported field %d of %v", i, s)
+	}
+	return reflect.NewAt(f.Type, unsafe.Add(pv.UnsafePointer(), f.Offset)).Interface()
+}
+
+// privateFieldsSeen is go.privateFieldsSeen: the struct types whose unexported fields
+// FieldRefAt gives.
+func privateFieldsSeen(s reflect.Type) bool {
+	return s.PkgPath() == "sync/atomic" && s.Name() == "Value"
+}
+
+// fieldSeen is go.fieldSeen for the field name of s.
+func fieldSeen(s reflect.Type, name string) bool {
+	c := name[0]
+	return c < 0x80 && ('A' <= c && c <= 'Z' || privateFieldsSeen(s))
 }
 
 func nilable(k reflect.Kind) bool {
@@ -384,7 +455,7 @@ var NoneInS0 = map[TypeQ]bool{
 // 2026-11-28: no stub emitted them); stuck until a stage re-adds one. Their cases below are kept,
 // so that re-adding a row is deleting it here.
 var Deferred = map[TypeQ]bool{
-	QNumTypeArgs: true, QKey: true, QChanDir: true, QFieldName: true, QFieldEmbedded: true,
+	QNumTypeArgs: true, QChanDir: true,
 	QNumIn: true, QInType: true, QNumOut: true, QOutType: true, QVariadic: true,
 }
 
@@ -509,11 +580,20 @@ func TypeKind(t any) int { return TypeQuery(QKind, t, 0).(int) }
 // TypeElem is TypeQuery elem.
 func TypeElem(t any) any { return TypeQuery(QElem, t, 0) }
 
+// TypeKey is TypeQuery key.
+func TypeKey(t any) any { return TypeQuery(QKey, t, 0) }
+
 // TypeLen is TypeQuery len.
 func TypeLen(t any) int { return TypeQuery(QLen, t, 0).(int) }
 
 // TypeNumField is TypeQuery numField.
 func TypeNumField(t any) int { return TypeQuery(QNumField, t, 0).(int) }
+
+// TypeFieldName is TypeQuery fieldName.
+func TypeFieldName(t any, i int) string { return TypeQuery(QFieldName, t, i).(string) }
+
+// TypeFieldEmbedded is TypeQuery fieldEmbedded.
+func TypeFieldEmbedded(t any, i int) bool { return TypeQuery(QFieldEmbedded, t, i).(bool) }
 
 // TypeFieldType is TypeQuery fieldType.
 func TypeFieldType(t any, i int) any { return TypeQuery(QFieldType, t, i) }
