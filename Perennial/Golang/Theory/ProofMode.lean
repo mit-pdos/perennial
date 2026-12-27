@@ -2906,6 +2906,176 @@ meta def simpReduct (ext : Lean.Expr) (K : List Lean.Expr) (e2 : Lean.Expr) (kno
     let f ← withLocalDeclD `x exprTy fun x => do mkLambdaFVars #[x] (← fillExpr K x)
     return (filled, some (← mkCongrArg f p))
 
+/-! ### Array literals of composite literals
+
+`[n]T{{a, b}, {c, d}, ...}`: each element is evaluated on its own, by pure steps, to a value
+(a `PureEval`, `Golang/Theory/ArrayLit.lean`), once per *shape* of element (its machine-word
+and struct payloads abstracted, as in `synthPureWp`); the array literal then takes one step
+(`pure_wp_array_lit_lits`). Stepping through the literal's `ArraySet` chain instead simplifies
+the rest of the chain at every step: quadratic in the length of the literal. -/
+
+/-- The side condition of a pure step, solved without the proof mode: `True`, `v.isPanic =
+false` (`notPanicProof?`) and conjunctions of them. -/
+meta partial def pureSideConditionMeta? (φ : Lean.Expr) : MetaM (Option Lean.Expr) := do
+  let φ ← instantiateMVars φ
+  if φ.isConstOf ``True then return some (mkConst ``True.intro)
+  if let some (_, lhs, rhs) := φ.eq? then
+    if lhs.isAppOfArity ``Perennial.val.isPanic 2 && rhs.isConstOf ``Bool.false then
+      return ← notPanicProof? (lhs.getArg! 1)
+  if φ.isAppOfArity ``And 2 then
+    let a := φ.getArg! 0
+    let b := φ.getArg! 1
+    let some pa ← pureSideConditionMeta? a | return none
+    let some pb ← pureSideConditionMeta? b | return none
+    return some (mkApp4 (mkConst ``And.intro) a b pa pb)
+  return none
+
+/-- Evaluate the closed expression `e` by pure steps (at most `fuel`, at least one) to a value
+`v`: returns `v` and a proof of `PureEval e v` (`pureEval_step`, `pureEval_last`). The steps
+are the ones `wp_pures` would take: the outermost redex with a `PureWp` instance. -/
+meta partial def pureEvalMeta? (gs : Array Lean.Expr) (e : Lean.Expr) (fuel : Nat) :
+    MetaM (Option (Lean.Expr × Lean.Expr)) := do
+  if fuel == 0 then return none
+  let ext := gs[0]!
+  for (K, e1) in ← allEctx e do
+    let some (φ, e2, inst) ← synthPureWp gs e1 | continue
+    let some hφ ← pureSideConditionMeta? φ | return none
+    let e2 ← instantiateMVars e2
+    let (e', heq?) ← simpReduct ext K e2
+    let heq ← match heq? with
+      | some p => pure p
+      | none => mkEqRefl e'
+    let Kq := quoteEctx ext K
+    if let some v ← isGooseVal? e' then
+      let some pf ← mkAppPositional? `Perennial.pureEval_last gs
+          #[fun _ => pure φ, fun _ => pure e1, fun _ => pure e2, fun _ => pure inst,
+            fun _ => pure Kq, fun _ => pure v, fun _ => pure hφ, fun _ => pure heq]
+        | return none
+      return some (v, pf)
+    let some (v, H) ← pureEvalMeta? gs e' (fuel - 1) | return none
+    let some pf ← mkAppPositional? `Perennial.pureEval_step gs
+        #[fun _ => pure φ, fun _ => pure e1, fun _ => pure e2, fun _ => pure e', fun _ => pure inst,
+          fun _ => pure Kq, fun _ => pure v, fun _ => pure hφ, fun _ => pure heq, fun _ => pure H]
+      | return none
+    return some (v, pf)
+  return none
+
+/-- The step of an array literal whose elements are all composite literals
+(`KeyedElement none (ElementLiteralValue l)`) of the element type `t`, giving every element of
+the array, each of which evaluates purely to a value `#x` (`pureEvalMeta?`): one `PureWp` step
+to the array value (`pure_wp_array_lit_lits`, if `Golang/Theory/ArrayLit.lean` is imported).
+The evaluation is done once per shape of element: the payloads of its machine-word and struct
+values (`genericPayloads`) are abstracted, and the result instantiated for each element.
+Returns the same as `synthPureWp`. -/
+meta def arrayLitLitsPureWp? (gs : Array Lean.Expr) (e : Lean.Expr) :
+    MetaM (Option (Lean.Expr × Lean.Expr × Lean.Expr)) := do
+  unless gs.size == 8 do return none
+  let e ← whnfR e
+  let_expr Perennial.Expr.App _ f a := e | return none
+  let some fv ← isGooseVal? f | return none
+  let fv ← whnfR fv
+  let_expr Perennial.val.GoInstruction _ i := fv | return none
+  let i ← whnfR i
+  let_expr Perennial.GoInstruction.CompositeLiteral ty := i | return none
+  let ty ← whnfR ty
+  let_expr Perennial.go.GoType.ArrayType nE t := ty | return none
+  let some lv ← isGooseVal? a | return none
+  let lv ← whnfR lv
+  let_expr Perennial.val.LiteralValueV _ kvs := lv | return none
+  -- the elements' literals `l`
+  let mut ls := #[]
+  let mut l ← whnfR kvs
+  repeat
+    match_expr l with
+    | List.cons _ ke rest =>
+      let ke ← whnfR ke
+      let_expr Perennial.keyed_element.KeyedElement _ k el := ke | return none
+      unless (← whnfR k).isAppOfArity ``Option.none 1 do return none
+      let el ← whnfR el
+      let_expr Perennial.Element.ElementLiteralValue _ lit := el | return none
+      ls := ls.push lit
+      l ← whnfR rest
+    | List.nil _ => break
+    | _ => return none
+  if ls.isEmpty then return none
+  unless (← getEnv).contains `Perennial.pure_wp_array_lit_lits do return none
+  let some n ← getIntValue? nE | return none
+  unless ls.size == n.toNat && n.toNat < 2 ^ 63 do return none
+  if t.hasLooseBVars || ls.any (·.hasLooseBVars) then return none
+  let ext := gs[0]!
+  let elem (lit : Lean.Expr) : Lean.Expr :=
+    mkApp3 (mkConst ``Perennial.Expr.App) ext
+      (mkApp2 (mkConst ``Perennial.Expr.Val) ext
+        (mkApp2 (mkConst ``Perennial.val.GoInstruction) ext
+          (mkApp (mkConst ``Perennial.GoInstruction.CompositeLiteral) t)))
+      (mkApp2 (mkConst ``Perennial.Expr.LiteralValue) ext lit)
+  -- evaluate each shape of element once
+  let mut cache : Std.HashMap Lean.Expr (Lean.Expr × Lean.Expr) := {}
+  let mut xs := #[]
+  let mut pfs := #[]
+  let mut V? : Option Lean.Expr := none
+  for lit in ls do
+    let el := elem lit
+    let (payloads, isGeneric) ← genericPayloads el
+    let r? ← withLocalDeclsDND (payloads.map fun (V, _) => (`y, V)) fun ys => do
+      let el' := replaceGenericPayloads el isGeneric ys
+      let key ← mkLambdaFVars ys el'
+      if let some (v, pf) := cache[key]? then return some (v, pf, key)
+      let some (v, pf) ← pureEvalMeta? gs el' 64 | return none
+      let v ← instantiateMVars v
+      let pf ← instantiateMVars pf
+      if v.hasMVar || pf.hasMVar then return none
+      return some (← mkLambdaFVars ys v, ← mkLambdaFVars ys pf, key)
+    let some (vAbs, pfAbs, key) := r? | return none
+    cache := cache.insert key (vAbs, pfAbs)
+    let args := payloads.map (·.2)
+    let v := (vAbs.beta args).headBeta
+    let pf := pfAbs.beta args
+    -- the value is `#x`, with `x : V` for one `V`
+    let v ← whnfR v
+    unless v.isAppOfArity ``GoGlobalContext.intoVal 4 do return none
+    let V := v.getArg! 2
+    if let some V0 := V? then
+      unless V0 == V do return none
+    else V? := some V
+    xs := xs.push (v.getArg! 3)
+    pfs := pfs.push pf
+  let some V := V? | return none
+  if V.hasLooseBVars then return none
+  let some zv ← synthInstance? (mkApp (mkConst ``ZeroVal) V) | return none
+  let lsE ← mkListLit (← inferType ls[0]!) ls.toList
+  let xsE ← mkListLit V xs.toList
+  let ofDecide (d : Lean.Expr) : MetaM Lean.Expr := do
+    let inst ← synthInstance (mkApp (mkConst ``Decidable) d)
+    return mkApp3 (mkConst ``of_decide_eq_true) d inst
+      (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true))
+  -- `List.Forall₂ R ls xs`, from the elements' `PureEval`s (`R` read off the binder's type)
+  let hel : Lean.Expr → MetaM Lean.Expr := fun d => do
+    let d ← whnfR d
+    unless d.isAppOfArity ``List.Forall₂ 5 do throwError "arrayLitLits: unexpected binder {d}"
+    let lvls := d.getAppFn.constLevels!
+    let α := d.getArg! 0
+    let β := d.getArg! 1
+    let R := d.getArg! 2
+    let mut acc := mkApp3 (mkConst ``List.Forall₂.nil lvls) α β R
+    let mut accL := mkApp (mkConst ``List.nil [0]) α
+    let mut accX := mkApp (mkConst ``List.nil [lvls[1]!]) β
+    for j in (List.range ls.size).reverse do
+      acc := mkAppN (mkConst ``List.Forall₂.cons lvls)
+        #[α, β, R, ls[j]!, xs[j]!, accL, accX, pfs[j]!, acc]
+      accL := mkApp3 (mkConst ``List.cons [0]) α ls[j]! accL
+      accX := mkApp3 (mkConst ``List.cons [lvls[1]!]) β xs[j]! accX
+    return acc
+  let some inst ← mkAppPositional? `Perennial.pure_wp_array_lit_lits gs
+      #[fun _ => pure nE, fun _ => pure t, fun _ => pure V, fun _ => pure zv, fun _ => pure lsE,
+        fun _ => pure xsE, hel, fun _ => pure kvs,
+        fun _ => mkEqRefl kvs, fun _ => mkEqRefl (mkNatLit n.toNat), ofDecide]
+    | return none
+  let iTy ← inferType inst
+  let args := iTy.getAppArgs
+  unless args.size == gs.size + 3 do return none
+  return some (args[gs.size]!, args[gs.size + 2]!, inst)
+
 /-- `(modality_laterN 1)` at the given BI. -/
 meta def laterModality {u} (prop : Q(Type u)) (bi : Q(BI $prop)) : MetaM Q(Modality $prop $prop) :=
   mkAppOptM ``modality_laterN #[some prop, some (mkNatLit 1), some bi]
@@ -3058,7 +3228,10 @@ meta def iWpPureStepFind (wp : GooseWpGoal) (failOnUnsolved : Bool)
           unless ← valApp 8 (e1'.getArg! 1) do throwError "skip"
         else
           unless (← isGooseVal? hole).isSome do throwError "skip"
-      let some (φ, e2, inst) ← synthPureWp gs e1 | throwError "no PureWp instance"
+      let r? ← match ← arrayLitLitsPureWp? gs e1 with
+        | some r => pure (some r)
+        | none => synthPureWp gs e1
+      let some (φ, e2, inst) := r? | throwError "no PureWp instance"
       -- `wp_pures`/`wp_auto` stop at slice composite literals
       -- (`go.composite_literal_slice` is not an instance): use `wp_slice_literal`
       if multi && !stepSliceLits then
