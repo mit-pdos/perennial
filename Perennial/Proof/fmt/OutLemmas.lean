@@ -27,6 +27,7 @@ def dirOutFn (zw : Option Nat) (v : w8) : Arg → GoString
   | .str s => if v = verb_x then bytesHex false s else s
   | .bytes bs _ => if v = verb_s then bs else if v = verb_x then bytesHex false bs else bytesDec bs
   | .method _ => []
+  | .tree t _ => t.text
 
 /-- What Go writes for the directive `%.Pverb` of an integer (`PrecOut`; nothing for the other
 arguments, which `PrecOk` excludes). -/

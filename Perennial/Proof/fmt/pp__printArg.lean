@@ -13,6 +13,7 @@ public import Perennial.Spec.fmt.pp__printValue
 public import Perennial.Spec.fmt.fmt__padString
 public import Perennial.Spec.reflect.ValueOf
 public import Perennial.Proof.fmt.OutLemmas
+public import Perennial.Proof.fmt.ValueTreeLemmas
 
 @[expose] public section
 
@@ -144,8 +145,8 @@ private theorem wp_printArg_named_signed
   rw [decide_eq_false hne112]
   repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
     h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-  wp_apply (wp_handleMethods.2 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
-    rfl hnm md.flags_sharpV hverb.2.2) $$
+  wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
+    rfl hnm.2.2 md.flags_sharpV hverb.2.2) $$
     [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
   · unfold fmt.isPrinterA; iframe
   have hdi : reflect.directIfaceN 1 T = some false := by
@@ -208,8 +209,8 @@ private theorem wp_printArg_named_unsigned
   rw [decide_eq_false hne112]
   repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
     h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-  wp_apply (wp_handleMethods.2 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
-    rfl hnm md.flags_sharpV hverb.2.2) $$
+  wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #x) ⟨T, #x⟩ bs md.flags md.wid md.precW verb
+    rfl hnm.2.2 md.flags_sharpV hverb.2.2) $$
     [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
   · unfold fmt.isPrinterA; iframe
   have hdi : reflect.directIfaceN 1 T = some false := by
@@ -222,6 +223,87 @@ private theorem wp_printArg_named_unsigned
   · iframe Hq; unfold fmt.isPrinter; iexists _; iexact Hp
   iapply HΦ
   unfold fmt.isPrinter; iexists _; iexact Hp
+
+set_option maxHeartbeats 4000000 in
+/-- An argument that `fmt` prints by reflection (`HoldsTree`), under `%v`: `handleMethods = false` ->
+`reflect.ValueOf` -> `printValue`. -/
+private theorem wp_printArg_tree
+    [go.IsUnderlying go.complex64 go.complex64] [go.IsUnderlying go.complex128 go.complex128]
+    {z64 z128 : val} [go.IsGoStepPureDet (GoZeroVal go.complex64) #() (Val z64)]
+    [go.IsGoStepPureDet (GoZeroVal go.complex128) #() (Val z128)]
+    (hz64 : z64.isPanic = false) (hz128 : z128.isPanic = false)
+    (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
+    (wp_ValueOf : reflect.ValueOf.spec (GF := GF) (hG := hG))
+    (wp_printValue : fmt.pp.printValue.spec (GF := GF) (hG := hG))
+    {T : go.GoType} (X : fmt.GoVal (GF := GF) T) (t : fmt.Tree) (R : IProp GF)
+    (hnm : fmt.NoMethodType T)
+    (hni : go.isInterfaceType (_root_.Perennial.underlying T) = false)
+    (h : fmt.HoldsTree (W64 0) T X t R) (p : Loc) (bs : GoString)
+    (verb : w8) (hverb : verb = fmt.verb_v) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
+        fmt.isPrinter p bs fmt.noFlags (W64 0) (W64 0) ∗ R }}
+      (App (App (Val (p @!! go.GoType.PointerType fmt.pp.ty @!! go!"printArg"))
+        (Val #(interface.mkOk T #X.x))) (Val #(W32 (uint.nat verb))))
+    {{ RET #(); fmt.isPrinter p (bs ++ t.text) fmt.noFlags (W64 0) (W64 0) ∗ R }} := by
+  have hne : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by rw [hverb]; decide
+  have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hne.1; word
+  have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hne.2.1; word
+  have wp_pv := wp_printValue.2.2.2.2 X t R p
+  rw [← hverb] at wp_pv
+  haveI : go.NotLayoutModelled T := ⟨hnm.2.1⟩
+  haveI := X.intoValTyped
+  haveI : T ↓u _root_.Perennial.underlying T := ⟨rfl⟩
+  obtain ⟨k, hkind⟩ := h.kind
+  obtain ⟨n, d, hd⟩ := h.direct hni
+  have hkl := reflect.kindOf_lt hkind
+  have hsw := hnm.1
+  simp only [fmt.SwitchType, not_or] at hsw
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
+  wp_start as ⟨Hp, HR⟩
+  iunfold fmt.isPrinter at Hp
+  icases Hp with ⟨%x0, Hp⟩
+  iunfold fmt.isPrinterA at Hp
+  icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+  wp_auto
+  rw [decide_eq_false hne84]
+  wp_auto
+  rw [decide_eq_false hne112]
+  repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
+    h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
+  wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #X.x) ⟨T, #X.x⟩ bs fmt.noFlags (W64 0) (W64 0)
+    verb rfl hnm.2.2 rfl hne.2.2) $$
+    [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
+  · unfold fmt.isPrinterA; iframe
+  have hb : ∀ k : Nat, k < 27 → W64 k &&& W64 31 = W64 k ∧ W64 k &&& W64 512 = W64 0 ∧
+      W64 k &&& W64 128 = W64 0 ∧ W64 k &&& W64 96 = W64 0 ∧
+      (W64 k ||| W64 128) &&& W64 31 = W64 k ∧ (W64 k ||| W64 128) &&& W64 512 = W64 0 ∧
+      (W64 k ||| W64 128) &&& W64 128 ≠ W64 0 ∧ (W64 k ||| W64 128) &&& W64 96 = W64 0 := by decide
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := hb k hkl
+  cases d
+  · wp_apply (wp_ValueOf.2.1 (V := X.V) (t := T) k n X.x hkind hd hni) as %q Hq
+    ihave ⟨Hv, -⟩ := reflect.Value.holds_var (v := reflect.Value.mk (go.tok T)
+      (interface.mkOk (go.PointerType T) #q) (W64 k ||| W64 128)) rfl hkind b5 b6 b7 rfl $$ Hq
+    try wp_auto
+    wp_apply (wp_pv _ (DFrac.own 1) bs (W64 0) (by rw [b8]; exact h)) $$
+      [Hp Hv HR] as ⟨Hp, -, HR⟩
+    · iframe Hv HR; unfold fmt.isPrinter; iexists _; iexact Hp
+    iapply HΦ
+    iframe
+  · wp_apply (wp_ValueOf.1 (t := T) k n (#X.x) hkind hd)
+    try wp_auto
+    wp_apply (wp_pv _ (DFrac.own 1) bs (W64 0) (by rw [b4]; exact h)) $$
+      [Hp HR] as ⟨Hp, -, HR⟩
+    · iframe HR
+      isplitl
+      · unfold fmt.isPrinter; iexists _; iexact Hp
+      unfold reflect.Value.holds
+      isplitr
+      · ipureintro; exact ⟨rfl, ⟨k, hkind, b1⟩, b2⟩
+      ileft
+      ipureintro
+      exact ⟨⟨n, hd⟩, b3, rfl⟩
+    iapply HΦ
+    iframe
 
 set_option maxHeartbeats 4000000 in
 /-- `printArg`'s spec, given what the semantics lacks for `complex64` and `complex128`: their
@@ -246,6 +328,30 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
     fun p arg a bs md verb hok => by
   cases a with
+  | tree t lent =>
+    rcases md with (_ | N) | pr
+    rotate_left
+    · simp [Mod.Ok, DirOk] at hok
+    · simp [Mod.Ok, PrecOk] at hok
+    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    subst hok
+    iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
+    iunfold isArg at Ha
+    icases Ha with ⟨%T, %X, %R, %Ha, HR⟩
+    obtain ⟨rfl, hnm, hni, h, rfl⟩ := Ha
+    rw [show dirFlags none = noFlags from rfl, show dirWid none = W64 0 from rfl]
+    wp_apply (wp_printArg_tree hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue X t R hnm hni h
+      p bs verb_v rfl) $$ [$Hp $HR] as ⟨Hp, HR⟩
+    iapply HΦ
+    iexists t.text
+    isplitr
+    · ipureintro; exact DirOut.tree_v t _
+    iframe Hp
+    unfold isArg
+    iexists T, X, R
+    iframe HR
+    ipureintro
+    exact ⟨rfl, hnm, hni, h, rfl⟩
   | nil =>
     rcases md with (_ | N) | pr
     rotate_left
@@ -327,8 +433,8 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       rw [decide_eq_false hne112]
       repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
         h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-      wp_apply (wp_handleMethods.2 p (interface.mkOk T #b) ⟨T, #b⟩ bs noFlags (dirWid none)
-        (W64 0) verb rfl hnm rfl hne.2.2) $$
+      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #b) ⟨T, #b⟩ bs noFlags (dirWid none)
+        (W64 0) verb rfl hnm.2.2 rfl hne.2.2) $$
         [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
       have hkb : go.kindOf go.bool = some 1 := by simp [go.kindOf, go.bool]
@@ -603,8 +709,8 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       rw [decide_eq_false hne112]
       repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
         h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-      wp_apply (wp_handleMethods.2 p (interface.mkOk T #t) ⟨T, #t⟩ bs noFlags (dirWid none)
-        (W64 0) verb rfl hnm rfl hne.2.2) $$
+      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #t) ⟨T, #t⟩ bs noFlags (dirWid none)
+        (W64 0) verb rfl hnm.2.2 rfl hne.2.2) $$
         [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
       have hks : go.kindOf go.string = some 24 := by
@@ -615,7 +721,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         reflect.directIfaceN_of_kind (t := T) (u := go.string) 0 hks (by omega) (by omega)
       wp_apply (wp_ValueOf.2.1 (V := GoString) (t := T) (u := go.string) 24 1 t hks hdi rfl) as %q Hq
       try wp_auto
-      wp_apply (wp_printValue.2.2.2 (T := T) p q (DFrac.own 1) t _ bs (dirWid none) (W64 0) verb
+      wp_apply (wp_printValue.2.2.2.1 (T := T) p q (DFrac.own 1) t _ bs (dirWid none) (W64 0) verb
         ⟨rfl, by dsimp only; exact (by decide : (W64 (24 : Nat) ||| W64 128) &&& W64 31 = W64 24)⟩ hverb hlen) $$ [Hp Hq] as ⟨%o, %Ho, Hp, -⟩
       · iframe Hq; unfold isPrinter; iexists _; iexact Hp
       iapply HΦ

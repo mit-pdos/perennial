@@ -12,6 +12,16 @@ public import Perennial.Spec.reflect.Value__Bool
 public import Perennial.Spec.reflect.Value__Int
 public import Perennial.Spec.reflect.Value__Uint
 public import Perennial.Spec.reflect.Value__String
+public import Perennial.Spec.fmt.pp__handleMethods
+public import Perennial.Spec.fmt.getField
+public import Perennial.Spec.fmt.buffer__writeByte
+public import Perennial.Spec.fmt.buffer__writeString
+public import Perennial.Spec.reflect.Value__IsValid
+public import Perennial.Spec.reflect.Value__CanInterface
+public import Perennial.Spec.reflect.Value__Interface
+public import Perennial.Spec.reflect.Value__NumField
+public import Perennial.Spec.internal.fmtsort.Sort
+public import Perennial.Proof.fmt.PrintTreeLemmas
 
 @[expose] public section
 
@@ -32,13 +42,24 @@ theorem fmt.pp.printValue.wp_proof
     (wp_fmtBool : fmt.pp.fmtBool.spec (GF := GF) (hG := hG))
     (wp_fmtInteger : fmt.pp.fmtInteger.spec (GF := GF) (hG := hG))
     (wp_fmtString : fmt.pp.fmtString.spec (GF := GF) (hG := hG))
+    (wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG))
+    (wp_getField : fmt.getField.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
     (wp_Kind : reflect.Value.Kind.spec (GF := GF) (hG := hG))
     (wp_Bool : reflect.Value.Bool.spec (GF := GF) (hG := hG))
     (wp_Int : reflect.Value.Int.spec (GF := GF) (hG := hG))
     (wp_Uint : reflect.Value.Uint.spec (GF := GF) (hG := hG))
-    (wp_String : reflect.Value.String.spec (GF := GF) (hG := hG)) :
+    (wp_String : reflect.Value.String.spec (GF := GF) (hG := hG))
+    (wp_IsValid : reflect.Value.IsValid.spec (GF := GF) (hG := hG))
+    (wp_CanInterface : reflect.Value.CanInterface.spec (GF := GF) (hG := hG))
+    (wp_Interface : reflect.Value.Interface.spec (GF := GF) (hG := hG))
+    (wp_NumField : reflect.Value.NumField.spec (GF := GF) (hG := hG))
+    (wp_Elem : reflect.Value.Elem.spec (GF := GF) (hG := hG))
+    (wp_Sort : internal.fmtsort.Sort.spec (GF := GF) (hG := hG))
+    (wp_compare : internal.fmtsort.compare.spec (GF := GF) (hG := hG)) :
     fmt.pp.printValue.spec (GF := GF) (hG := hG) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- Bool
     intro T _ _ p q dq b v bs wid prec verb hind hv
     have hk := hind.2
@@ -122,6 +143,12 @@ theorem fmt.pp.printValue.wp_proof
     iframe
     ipureintro
     exact Ho
+  · -- a printable value
+    intro T X t R p v dq bs depth h
+    exact fmt.printTree wp_fmtBool wp_fmtInteger wp_fmtString wp_handleMethods wp_getField wp_writeByte wp_writeString
+      wp_Kind wp_Bool wp_Int wp_Uint wp_String wp_IsValid wp_CanInterface
+      wp_Interface wp_NumField wp_Elem wp_Sort wp_compare (sizeOf t + 1) X t R p v dq bs depth
+      _ _ rfl (Nat.lt_succ_self _) rfl h
 
 end proof
 

@@ -7,6 +7,7 @@ arguments that are all `nil` or `ArgWf` (`fmt.ArgsWf`), for the callers that pas
 -/
 module
 
+public import Perennial.Proof.fmt.AtomicValue
 public import Perennial.Proof.fmt.PureArgs
 public import Perennial.Proof.fmt.Link
 public import Perennial.Proof.fmt.BytesResults
@@ -118,6 +119,20 @@ theorem fmt.wp_Sprintf_walName [HasExt reflectExt] :
         sl ↦*{dq} [interface.mkOk go.uint64 #seq, interface.mkOk go.uint64 #index] ∗
         ⌜r = fmt.hexPad 16 (uint.Z seq) ++ go!"-" ++ fmt.hexPad 16 (uint.Z index) ++ go!".wal"⌝ }} :=
   fmt.Sprintf_walName_of fmt.wp_Sprintf
+
+/-- `fmt.Sprintf(p + "%v", v)`, for `p` without a `%` and `v` an `atomic.Value` whose field is the
+interface `i`, a printable value `t` (`fmt.holds_stored`, for a map with string keys and boolean
+elements): `p` and `{t}`. -/
+theorem fmt.wp_Sprintf_atomicValue [HasExt reflectExt] [sync.atomic.Assumptions]
+    (p format : GoString) (hp : W8 37 ∉ p) (hf : format = p ++ go!"%v") (i : GoInterface)
+    (t : fmt.Tree) (R : IProp GF) (sl : GoSlice) (dq : DFrac)
+    (h : fmt.HoldsTree (W64 32) go.any ⟨GoInterface, i⟩ t R) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
+        sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }}
+      (App (App (Val (@! fmt.Sprintf)) (Val #format)) (Val #sl))
+    {{ RET #(p ++ (fmt.Tree.struct [t]).text);
+        sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }} :=
+  fmt.Sprintf_atomicValue_of fmt.wp_Sprintf p format hp hf i t R sl dq h
 
 /-- `fmt.Printf` of arguments that are all `nil` or `ArgWf`. -/
 theorem fmt.wp_Printf_argsWf :

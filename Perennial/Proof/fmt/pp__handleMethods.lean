@@ -26,7 +26,7 @@ theorem fmt.pp.handleMethods.wp_proof
     (wp_fmtString : fmt.pp.fmtString.spec (GF := GF) (hG := hG))
     (wp_catchPanic : fmt.pp.catchPanic'deferred.spec (GF := GF) (hG := hG)) :
     fmt.pp.handleMethods.spec (GF := GF) (hG := hG) := by
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · intro p x ii m P bs wid prec verb hx hm hverb hlen
     subst hx
     obtain ⟨hsw, hF, hm⟩ := hm
@@ -68,7 +68,7 @@ theorem fmt.pp.handleMethods.wp_proof
       exact ⟨Hs, Ho⟩
   · intro p x ii bs F wid prec verb hx hnm hsharp hw
     subst hx
-    obtain ⟨-, -, hF, hE, hS⟩ := hnm
+    obtain ⟨hF, hE, hS⟩ := hnm
     have hw' : W32 (uint.nat verb : Int) ≠ W32 119 := by
       intro h; apply hw; word
     wp_start as Hp
@@ -105,6 +105,19 @@ theorem fmt.pp.handleMethods.wp_proof
       rw [decide_eq_false h118]; wp_auto
       iapply HΦ
       iunfold isPrinterA; iunfold fmtOwn; iframe
+  · intro p bs F wid prec hsharp
+    rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl]
+    wp_start as Hp
+    iunfold isPrinterA at Hp
+    icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, Hval, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
+    iunfold fmtOwn at Hfmt
+    icases Hfmt with ⟨Hfbuf, Hflags, Hwid, Hprec⟩
+    wp_auto
+    wp_apply wp_with_defer_recover as %defer %pnc defer pnc
+    simp only [hsharp]
+    wp_auto
+    iapply HΦ
+    iunfold isPrinterA; iunfold fmtOwn; iframe
 
 end proof
 

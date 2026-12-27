@@ -24,8 +24,10 @@ variable [package_sem : fmt.Assumptions]
 * when Go formats `x` by its method `m` (`MethodArg`), without flags, `verb` one of `s v x q`:
   calls `m`, which returns some `s` with `P s`, appends what `fmtString` writes for it (`StrOut`),
   and returns `true`;
-* when `x`'s type has no formatting methods (`NoMethodType`), `F.sharpV' = false`, and
-  `verb ≠ 'w'` (119): returns `false` and leaves the printer unchanged. -/
+* when `x`'s type has no formatting methods (`NoFormatMethods`), `F.sharpV' = false`, and
+  `verb ≠ 'w'` (119): returns `false` and leaves the printer unchanged;
+* the same when `x` is nil (`printValue` puts a nil interface that it reads out of a `Value` there),
+  for the verb `v`. -/
 abbrev fmt.pp.handleMethods.spec : Prop :=
   (∀ (p : Loc) (x : GoInterface) (ii : GoInterfaceOk) (m : GoString) (P : GoString → Prop)
     (bs : GoString) (wid prec : w64) (verb : w8),
@@ -39,10 +41,15 @@ abbrev fmt.pp.handleMethods.spec : Prop :=
         isPrinterA p x (bs ++ o) noFlags wid prec }}) ∧
   (∀ (p : Loc) (x : GoInterface) (ii : GoInterfaceOk) (bs : GoString) (F : fmtFlags)
     (wid prec : w64) (verb : w8),
-    x = interface.ok ii → NoMethodType ii.ty → F.sharpV' = false → verb ≠ W8 119 →
+    x = interface.ok ii → NoFormatMethods ii.ty → F.sharpV' = false → verb ≠ W8 119 →
     {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinterA (GF := GF) p x bs F wid prec }}
       (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"handleMethods")) (Val #(W32 (uint.nat verb))))
-    {{ RET #false; isPrinterA p x bs F wid prec }})
+    {{ RET #false; isPrinterA p x bs F wid prec }}) ∧
+  (∀ (p : Loc) (bs : GoString) (F : fmtFlags) (wid prec : w64), F.sharpV' = false →
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
+        isPrinterA (GF := GF) p interface.nil bs F wid prec }}
+      (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"handleMethods")) (Val #(W32 (uint.nat verb_v))))
+    {{ RET #false; isPrinterA p interface.nil bs F wid prec }})
 
 end spec
 

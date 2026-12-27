@@ -23,9 +23,10 @@ variable [package_sem : fmt.Assumptions]
 /-- `fmt.Sprintf(format, args...)`, for a format made of the pieces `ps` and arguments that are
 the `as` (`fmt.isArg`), in the verified subset (`fmt.Fits`: literal text, `%%`, `%d %v %x` and
 `%0Nd %0Nv %0Nx` of an integer, `%v` of a bool or `nil`, `%s %v %x` of a string or of a value with
-an `Error()` or `String()` method, `%s %v %d %x` of a `[]byte`; one argument per directive):
+an `Error()` or `String()` method, `%s %v %d %x` of a `[]byte`, `%v` of a struct or a map of
+printable values; one argument per directive):
 returns the string `s` with `fmt.Out ps as s`, the pieces' outputs in order. The arguments' slice
-and what `isArg` holds (a `[]byte`'s contents) come back. -/
+and what `isArg` holds (a `[]byte`'s contents, those of the maps in a value) come back. -/
 abbrev fmt.Sprintf.spec : Prop :=
   ∀ (format : GoString) (ps : List Piece) (args_sl : GoSlice) (xs : List GoInterface)
     (args : List Arg) (dq : DFrac),

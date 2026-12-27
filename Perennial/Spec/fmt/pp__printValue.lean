@@ -20,10 +20,14 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : fmt.Assumptions]
 
-/-- `p.printValue(value, verb, 0)` for scalar `reflect.Value`s (`Bool`, signed integers, unsigned
-integers, and `String`, including named types): reads the underlying value via `reflect.Value`'s
-getter and delegates to `fmtBool` / `fmtInteger` / `fmtString`, setting `p.arg = nil` and returning
-the value's points-to. -/
+/-- `p.printValue(value, verb, depth)`:
+* at depth 0, for scalar `reflect.Value`s (`Bool`, signed integers, unsigned
+  integers, and `String`, including named types): reads the underlying value via `reflect.Value`'s
+  getter and delegates to `fmtBool` / `fmtInteger` / `fmtString`, setting `p.arg = nil` and returning
+  the value's points-to;
+* at any depth, for `%v` without flags of a `Value` that holds a printable value `t` (`HoldsTree`: a
+  scalar, an interface, a struct or a map, nested in any way), by the `Value`'s read-only bits:
+  appends `t.text`, and gives back what it read. -/
 abbrev fmt.pp.printValue.spec : Prop :=
   (∀ {T : go.GoType} [T ↓u go.bool] [go.NotLayoutModelled T]
     (p q : Loc) (dq : DFrac) (b : Bool) (v : reflect.Value) (bs : GoString)
@@ -73,7 +77,15 @@ abbrev fmt.pp.printValue.spec : Prop :=
       (App (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printValue")) (Val #v))
         (Val #(W32 (uint.nat verb)))) (Val #(W64 0)))
     {{ RET #(); ∃ o : GoString, ⌜StrOut verb s o⌝ ∗
-        isPrinterA p interface.nil (bs ++ o) noFlags wid prec ∗ q ↦{dq} s }})
+        isPrinterA p interface.nil (bs ++ o) noFlags wid prec ∗ q ↦{dq} s }}) ∧
+  (∀ {T : go.GoType} (X : GoVal (GF := GF) T) (t : Tree) (R : IProp GF) (p : Loc)
+    (v : reflect.Value) (dq : DFrac) (bs : GoString) (depth : w64),
+    HoldsTree (v.flag' &&& W64 96) T X t R →
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs noFlags (W64 0) (W64 0) ∗
+        v.holds T dq X.x ∗ R }}
+      (App (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printValue")) (Val #v))
+        (Val #(W32 (uint.nat verb_v)))) (Val #depth))
+    {{ RET #(); isPrinter p (bs ++ t.text) noFlags (W64 0) (W64 0) ∗ v.holds T dq X.x ∗ R }})
 
 end spec
 

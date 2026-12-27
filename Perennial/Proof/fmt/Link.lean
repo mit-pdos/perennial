@@ -30,6 +30,7 @@ public import Perennial.Proof.fmt.fmt__padString
 public import Perennial.Proof.fmt.fmt__truncate
 public import Perennial.Proof.fmt.fmt__truncateString
 public import Perennial.Proof.fmt.fmt__writePadding
+public import Perennial.Proof.fmt.getField
 public import Perennial.Proof.fmt.initialize
 public import Perennial.Proof.fmt.newPrinter
 public import Perennial.Proof.fmt.parsenum
@@ -169,8 +170,11 @@ theorem fmt.pp.wp_catchPanic'deferred : fmt.pp.catchPanic'deferred.spec (GF := G
 theorem fmt.pp.wp_handleMethods : fmt.pp.handleMethods.spec (GF := GF) (hG := hG) :=
   fmt.pp.handleMethods.wp_proof fmt.pp.wp_fmtString fmt.pp.wp_catchPanic'deferred
 
+theorem fmt.wp_getField [HasExt reflectExt] : fmt.getField.spec (GF := GF) (hG := hG) :=
+  fmt.getField.wp_proof reflect.Value.wp_Field reflect.Value.wp_Kind reflect.Value.wp_IsNil reflect.Value.wp_Elem
+
 theorem fmt.pp.wp_printValue [HasExt reflectExt] : fmt.pp.printValue.spec (GF := GF) (hG := hG) :=
-  fmt.pp.printValue.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString reflect.Value.wp_Kind reflect.Value.wp_Bool reflect.Value.wp_Int reflect.Value.wp_Uint reflect.Value.wp_String
+  fmt.pp.printValue.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString fmt.pp.wp_handleMethods fmt.wp_getField fmt.buffer.wp_writeByte fmt.buffer.wp_writeString reflect.Value.wp_Kind reflect.Value.wp_Bool reflect.Value.wp_Int reflect.Value.wp_Uint reflect.Value.wp_String reflect.Value.wp_IsValid reflect.Value.wp_CanInterface reflect.Value.wp_Interface reflect.Value.wp_NumField reflect.Value.wp_Elem internal.fmtsort.wp_Sort internal.fmtsort.wp_compare
 
 theorem fmt.pp.wp_printArg [HasExt reflectExt] : fmt.pp.printArg.spec (GF := GF) (hG := hG) :=
   fmt.pp.printArg.wp_proof fmt.pp.wp_fmtBool fmt.pp.wp_fmtInteger fmt.pp.wp_fmtString fmt.pp.wp_fmtBytes fmt.pp.wp_handleMethods fmt.pp.wp_printValue fmt.fmt.wp_padString reflect.wp_ValueOf

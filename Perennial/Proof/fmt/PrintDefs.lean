@@ -7,14 +7,17 @@ The verified subset: literal text, `%%`, and `%d %v %x` of an integer (also `%0N
 `%.Pd %.Pv %.Px %.PX`), `%v %t` of a bool, `%v` of `nil`, `%s %v %x %q` of a string and of a value
 with an `Error()` or `String()` method, `%s %v %d %x` of a `[]byte`, with exactly one argument per
 directive; named types whose underlying type is `bool`, an integer type or `string` (without
-`Formatter`, `error` or `Stringer`) are also supported through `printValue`. Everything else (other
+`Formatter`, `error` or `Stringer`) are also supported through `printValue`, and so is `%v` of a
+struct or a map made of such values (`Tree`, `HoldsTree`). Everything else (other
 verbs or flags, a width with a precision, a precision of anything but an integer, argument indices,
-`%T`, `%p`, floats, extra or missing arguments, and `%v` of composite values `printValue` formats
-by reflection) is outside the precondition: the translated code is stuck there or not verified.
+`%T`, `%p`, floats, extra or missing arguments, and `%v` of pointers, arrays, slices other than
+`[]byte`, channels and functions) is outside the precondition: the translated code is stuck there or
+not verified.
 -/
 module
 
 public import Perennial.Proof.fmt.Base
+public import Perennial.Proof.fmt.ValueTree
 
 @[expose] public section
 
@@ -77,6 +80,11 @@ inductive Arg where
   /-- A value whose `Error()` (or, if it is not an `error`, whose `String()`) Go calls, which
   returns some string `s` with `P s`. -/
   | method (P : GoString → Prop)
+  /-- A value `fmt` prints by reflection, of a type without formatting methods: a struct or a map
+  of printable values (`HoldsTree`), or a named boolean, integer or string. `lent` is the assertion
+  that holds what the printing reads, the contents of the maps in it, lent as a `[]byte`'s contents
+  are (with the ghost functors it is over, which an `Arg` does not otherwise mention). -/
+  | tree (t : Tree) (lent : Σ GF : BundledGFunctors, IProp GF)
 
 /-- The width of `%0N` is between 1 and `10^6` (Go's `parsenum` gives up on more digits). -/
 def ZeroWidthOk : Option Nat → Prop
@@ -95,6 +103,7 @@ def DirOk : Option Nat → w8 → Arg → Prop
     v = verb_s ∨ v = verb_v ∨ v = verb_d ∨ (v = verb_x ∧ bs.length < 2 ^ 62)
   | none, v, .method P =>
     v = verb_s ∨ v = verb_v ∨ (v = verb_x ∧ ∀ s, P s → s.length < 2 ^ 62) ∨ v = verb_q
+  | none, v, .tree _ _ => v = verb_v
   | some _, _, _ => False
 
 /-- The directive `%.Pverb` of the argument `a` is in the verified subset: an integer under `d`,
@@ -171,6 +180,8 @@ inductive DirOut : Option Nat → w8 → Arg → GoString → Prop
       P s → DirOut none verb_x (.method P) (bytesHex false s)
   /-- `%q` of the method's result `s`: as `str_q`, any string. -/
   | method_q (P : GoString → Prop) (s o : GoString) : P s → DirOut none verb_q (.method P) o
+  | tree_v (t : Tree) (lent : Σ GF : BundledGFunctors, IProp GF) :
+      DirOut none verb_v (.tree t lent) t.text
 
 /-- What `pp.fmtString` writes for the verb `verb` (`s`, `v`, `x` or `q`, without flags) of the
 string `s`: `s` itself (`s`, `v`), its hexadecimal (`x`), or, for `q`, any string (`DirOut.str_q`). -/
@@ -317,7 +328,7 @@ instance methodSpec_persistent (ii : GoInterfaceOk) (m : GoString) (P : GoString
   unfold methodSpec; infer_instance
 
 /-- The Go value `x` is the argument `a`: what `Sprintf` needs of it (a `[]byte`'s contents, the
-spec of a method it calls). -/
+spec of a method it calls, the contents of the maps in a value it prints by reflection). -/
 def isArg (x : GoInterface) : Arg → IProp GF
   | .nil => iprop(⌜x = interface.nil⌝)
   | .bool b => iprop(⌜BoolArg x b⌝)
@@ -327,6 +338,10 @@ def isArg (x : GoInterface) : Arg → IProp GF
       ⌜x = interface.mkOk (go.GoType.SliceType go.byte) #sl⌝ ∗ sl ↦*{dq} bs)
   | .method P => iprop(∃ (ii : GoInterfaceOk) (m : GoString),
       ⌜x = interface.ok ii ∧ MethodArg ii m⌝ ∗ methodSpec ii m P)
+  | .tree t lent => iprop(∃ (T : go.GoType) (X : GoVal (GF := GF) T) (R : IProp GF),
+      ⌜x = interface.mkOk T #X.x ∧ NoMethodType T ∧
+        go.isInterfaceType (_root_.Perennial.underlying T) = false ∧
+        HoldsTree (W64 0) T X t R ∧ lent = ⟨GF, R⟩⌝ ∗ R)
 
 /-! ## The printer -/
 
