@@ -5,6 +5,7 @@ The pure facts and the loop lemmas of the proofs of `insertionSortCmpFunc` and
 module
 
 public import Perennial.Proof.slices.SortBasics
+public import Perennial.Proof.slices.StableBasics
 
 @[expose] public section
 
@@ -141,23 +142,24 @@ theorem ins_wp_cmp (cmp_code : GoFunc) (x y : E) :
 omit package_sem in
 /-- The inner loop of `insertionSortCmpFunc` (a separate theorem, so that it
 elaborates in parallel). -/
-theorem ins_wp_insertion_inner (data : GoSlice) (a b i_val : w64) (cmp : GoFunc)
+theorem ins_wp_insertion_inner (D : E → Prop) (data : GoSlice) (a b i_val : w64) (cmp : GoFunc)
     (xs : List E) (cmp_ptr a_ptr data_ptr j_ptr : Loc) (Φ : val → IProp GF)
     (Hab_bound : 0 ≤ sint.Z a ∧ sint.Z a ≤ sint.Z b ∧ sint.Z b ≤ xs.length ∧ xs.length ≤ 2 ^ 62)
     (Hlen : xs.length = sint.nat data.len ∧ 0 ≤ sint.Z data.len)
     (irange : sint.Z a + 1 ≤ sint.Z i_val ∧ sint.Z i_val ≤ max (sint.Z a + 1) (sint.Z b))
-    (Hif : sint.Z i_val < sint.Z b) :
-    ⊢ cmpImplements R cmp -∗ cmp_ptr ↦ cmp -∗ a_ptr ↦ a -∗ data_ptr ↦ data -∗
+    (Hif : sint.Z i_val < sint.Z b) (HD : ∀ x ∈ xs, D x) :
+    ⊢ cmpImplementsOn R D cmp -∗ cmp_ptr ↦ cmp -∗ a_ptr ↦ a -∗ data_ptr ↦ data -∗
       (∃ (j_val : w64) (xs'' : List E),
         "j" ∷ j_ptr ↦ j_val ∗
         "Hxs" ∷ data ↦* xs'' ∗
         "%jrange" ∷ ⌜sint.Z a ≤ sint.Z j_val ∧ sint.Z j_val ≤ sint.Z i_val⌝ ∗
         "%Hperm2" ∷ ⌜xs ≡ₚ xs''⌝ ∗
         "%HsortedBr" ∷ ⌜InsBr R xs'' (sint.nat a) (sint.nat i_val) (sint.nat j_val)⌝ ∗
-        "%Houtside2" ∷ ⌜OutsideSame xs xs'' (sint.nat a) (sint.nat b)⌝ : IProp GF) -∗
+        "%Houtside2" ∷ ⌜OutsideSame xs xs'' (sint.nat a) (sint.nat b)⌝ ∗
+        "%Hstable2" ∷ ⌜StableSame R xs xs''⌝ : IProp GF) -∗
       (∀ xs'' : List E, data ↦* xs'' ∗ cmp_ptr ↦ cmp ∗ a_ptr ↦ a ∗ data_ptr ↦ data ∗
         ⌜xs ≡ₚ xs'' ∧ IsSortedSeg R xs'' (sint.nat a) (sint.nat i_val + 1) ∧
-          OutsideSame xs xs'' (sint.nat a) (sint.nat b)⌝ -∗ Φ executeVal) -∗
+          OutsideSame xs xs'' (sint.nat a) (sint.nat b) ∧ StableSame R xs xs''⌝ -∗ Φ executeVal) -∗
       WP (((doFor
           glv(λ: <>,
               if: ![go.int] #j_ptr >⟨go.int⟩ ![go.int] #a_ptr then
@@ -188,7 +190,8 @@ theorem ins_wp_insertion_inner (data : GoSlice) (a b i_val : w64) (cmp : GoFunc)
     wp_apply wp_load_slice_index data (sint.Z (j_val - W64 1)) xs'' _ x1 (by word) $$ [Hxs]
       with Hxs
     · iframe Hxs; ipureintro; exact Hx1_lookup
-    wp_apply ins_wp_cmp R cmp $$ Hcmp with %r %Hr
+    wp_apply wp_cmpOn R D cmp (perm_lookup Hperm2 HD Hx0_lookup)
+      (perm_lookup Hperm2 HD Hx1_lookup) $$ Hcmp with %r %Hr
     cleanup_bool_decide
     by_cases hc : sint.Z r < sint.Z (W64 0)
     · simp only [hc, _root_.decide_true, ↓reduceIte]
@@ -220,11 +223,12 @@ theorem ins_wp_insertion_inner (data : GoSlice) (a b i_val : w64) (cmp : GoFunc)
         show (sint.Z j_val).toNat = sint.nat j_val from rfl]
       rw [hj1] at Hx1_lookup ⊢
       have hR := Hr.1 (by word)
-      refine ⟨⟨by word, by word⟩, ?_, ?_, ?_⟩
+      refine ⟨⟨by word, by word⟩, ?_, ?_, ?_, ?_⟩
       · exact Hperm2.trans (swap_perm _ _ _ _ _ Hx1_lookup Hx0_lookup)
       · exact insBr_swap R _ _ _ _ _ _ HsortedBr (by word) (by word) Hx0_lookup Hx1_lookup hR
       · exact outsideSame_trans _ _ _ _ _ Houtside2
           (outsideSame_swap _ _ _ _ _ _ _ ⟨by word, by word⟩ ⟨by word, by word⟩)
+      · exact Hstable2.trans (stableSame_swap R _ _ _ _ (by word) Hx0_lookup Hx1_lookup hR)
     · simp only [hc, decide_false, Bool.false_eq_true, ↓reduceIte]
       iapply HΦ
       iframe
@@ -232,12 +236,12 @@ theorem ins_wp_insertion_inner (data : GoSlice) (a b i_val : w64) (cmp : GoFunc)
       have hj1 : sint.nat (j_val - W64 1) = sint.nat j_val - 1 := by word
       rw [hj1] at Hx1_lookup
       have hR : ¬ R x0 x1 := fun h => hc (Hr.2 h)
-      refine ⟨Hperm2, ?_, Houtside2⟩
+      refine ⟨Hperm2, ?_, Houtside2, Hstable2⟩
       exact insBr_done_cmp R _ _ _ _ _ _ HsortedBr (by word) (by word) Hx0_lookup Hx1_lookup hR
   · iapply HΦ
     iframe
     ipureintro
-    refine ⟨Hperm2, ?_, Houtside2⟩
+    refine ⟨Hperm2, ?_, Houtside2, Hstable2⟩
     exact insBr_done_a R _ _ _ _ HsortedBr (by word)
 
 omit package_sem in

@@ -20,6 +20,7 @@ public import Perennial.Proof.slices.IndexFunc
 public import Perennial.Proof.slices.Repeat
 public import Perennial.Proof.slices.Sort
 public import Perennial.Proof.slices.SortFunc
+public import Perennial.Proof.slices.SortStableFunc
 public import Perennial.Proof.slices.Sorted
 public import Perennial.Proof.slices.breakPatternsCmpFunc
 public import Perennial.Proof.slices.breakPatternsOrdered
@@ -47,8 +48,12 @@ public import Perennial.Proof.slices.pdqsortCmpFunc
 public import Perennial.Proof.slices.pdqsortOrdered
 public import Perennial.Proof.slices.reverseRangeCmpFunc
 public import Perennial.Proof.slices.reverseRangeOrdered
+public import Perennial.Proof.slices.rotateCmpFunc
 public import Perennial.Proof.slices.siftDownCmpFunc
 public import Perennial.Proof.slices.siftDownOrdered
+public import Perennial.Proof.slices.stableCmpFunc
+public import Perennial.Proof.slices.swapRangeCmpFunc
+public import Perennial.Proof.slices.symMergeCmpFunc
 public import Perennial.Proof.slices.xorshift__Next
 
 @[expose] public section
@@ -184,6 +189,21 @@ theorem slices.wp_pdqsortCmpFunc : slices.pdqsortCmpFunc.spec (GF := GF) (hG := 
 
 theorem slices.wp_SortFunc : slices.SortFunc.spec (GF := GF) (hG := hG) :=
   slices.SortFunc.wp_proof math.bits.wp_Len slices.wp_pdqsortCmpFunc
+
+theorem slices.wp_swapRangeCmpFunc : slices.swapRangeCmpFunc.spec (GF := GF) (hG := hG) :=
+  slices.swapRangeCmpFunc.wp_proof
+
+theorem slices.wp_rotateCmpFunc : slices.rotateCmpFunc.spec (GF := GF) (hG := hG) :=
+  slices.rotateCmpFunc.wp_proof slices.wp_swapRangeCmpFunc
+
+theorem slices.wp_symMergeCmpFunc : slices.symMergeCmpFunc.spec (GF := GF) (hG := hG) :=
+  slices.symMergeCmpFunc.wp_proof slices.wp_rotateCmpFunc
+
+theorem slices.wp_stableCmpFunc : slices.stableCmpFunc.spec (GF := GF) (hG := hG) :=
+  slices.stableCmpFunc.wp_proof slices.wp_insertionSortCmpFunc slices.wp_symMergeCmpFunc
+
+theorem slices.wp_SortStableFunc : slices.SortStableFunc.spec (GF := GF) (hG := hG) :=
+  slices.SortStableFunc.wp_proof slices.wp_stableCmpFunc
 
 theorem slices.wp_Sorted : slices.Sorted.spec (GF := GF) (hG := hG) :=
   slices.Sorted.wp_proof slices.wp_Collect slices.wp_Sort

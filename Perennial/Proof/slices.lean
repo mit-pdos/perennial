@@ -11,6 +11,8 @@ public import Perennial.Proof.slices.HeapSortBasics
 public import Perennial.Proof.slices.InsertionSortBasics
 public import Perennial.Proof.slices.PartitionBasics
 public import Perennial.Proof.slices.PdqSortBasics
+public import Perennial.Proof.slices.StableBasics
+public import Perennial.Proof.slices.SymMergeBasics
 public import Perennial.Proof.slices.OrderedBasics
 public import Perennial.Proof.slices.OrderedInsertionSortBasics
 public import Perennial.Proof.slices.OrderedPartitionBasics

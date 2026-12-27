@@ -3,8 +3,9 @@ Results of `slices` derived from the linked ones: `wp_siftDownCmpFunc_Trivial` a
 `wp_siftDownOrdered_Trivial` (the second conjuncts of the specs of `siftDownCmpFunc` and
 `siftDownOrdered`, under their old names), `lessImplements_uint64` (from `cmp.wp_Less_uint64`)
 `wp_Sort_uint64` (`Sort` on `[]uint64`), `lessImplements_uint8` and `wp_Sort_uint8` (the same at
-`uint8`), `wp_ContainsFunc_pure` (`ContainsFunc` of a function
-computing a pure predicate) and `wp_Compact_eq` (`Compact` where `==` is equality of values).
+`uint8`), `cmpImplements_Compare_string`, `cmpImplements_Compare_int64` and
+`cmpImplements_Compare_uint64` (from `cmp.wp_Compare`), `wp_ContainsFunc_pure` (`ContainsFunc` of a
+function computing a pure predicate) and `wp_Compact_eq` (`Compact` where `==` is equality of values).
 -/
 module
 
@@ -91,6 +92,54 @@ theorem lessImplements_uint8 :
   iapply HΦ
   ipureintro
   exact Hb
+
+/-- `cmp.Compare` at `string` implements Go's order on strings: the comparison function of a `SortFunc` or
+`SortStableFunc`. -/
+theorem cmpImplements_Compare_string :
+    ⊢ cmpImplements (GF := GF) go.GoStringLt (functions cmp.Compare [go.string]) := by
+  unfold cmpImplements
+  iintro %x %y
+  imodintro
+  iintro %Φ _ HΦ
+  wp_apply cmp.wp_Compare.1 x y with %r %Hr
+  iapply HΦ
+  ipureintro
+  rcases Hr with ⟨h, hl⟩ | ⟨h, rfl⟩ | ⟨h, hl⟩
+  · exact ⟨fun _ => hl, fun _ => by omega⟩
+  · exact ⟨fun hn => by omega, fun hl => absurd hl (go.goStringLt_irrefl _)⟩
+  · exact ⟨fun hn => by omega, fun hl' => absurd hl' (go.goStringLt_asymm hl)⟩
+
+/-- `cmp.Compare` at `int64` implements `<` on the signed values: the comparison function of a `SortFunc` or
+`SortStableFunc`. -/
+theorem cmpImplements_Compare_int64 :
+    ⊢ cmpImplements (GF := GF) (fun (x y : w64) => sint.Z x < sint.Z y) (functions cmp.Compare [go.int64]) := by
+  unfold cmpImplements
+  iintro %x %y
+  imodintro
+  iintro %Φ _ HΦ
+  wp_apply cmp.wp_Compare.2.2.1 x y with %r %Hr
+  iapply HΦ
+  ipureintro
+  rcases Hr with ⟨h, hl⟩ | ⟨h, rfl⟩ | ⟨h, hl⟩
+  · exact ⟨fun _ => hl, fun _ => by omega⟩
+  · exact ⟨fun hn => by omega, fun hl => absurd hl (Int.lt_irrefl _)⟩
+  · exact ⟨fun hn => by omega, fun hl' => absurd hl' (Int.not_lt.2 (Int.le_of_lt hl))⟩
+
+/-- `cmp.Compare` at `uint64` implements `<` on the unsigned values: the comparison function of a `SortFunc` or
+`SortStableFunc`. -/
+theorem cmpImplements_Compare_uint64 :
+    ⊢ cmpImplements (GF := GF) (fun (x y : w64) => uint.Z x < uint.Z y) (functions cmp.Compare [go.uint64]) := by
+  unfold cmpImplements
+  iintro %x %y
+  imodintro
+  iintro %Φ _ HΦ
+  wp_apply cmp.wp_Compare.2.2.2.2.2.2.2.1 x y with %r %Hr
+  iapply HΦ
+  ipureintro
+  rcases Hr with ⟨h, hl⟩ | ⟨h, rfl⟩ | ⟨h, hl⟩
+  · exact ⟨fun _ => hl, fun _ => by omega⟩
+  · exact ⟨fun hn => by omega, fun hl => absurd hl (Int.lt_irrefl _)⟩
+  · exact ⟨fun hn => by omega, fun hl' => absurd hl' (Int.not_lt.2 (Int.le_of_lt hl))⟩
 
 end uint64
 

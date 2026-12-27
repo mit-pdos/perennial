@@ -76,7 +76,7 @@ theorem slices.pdqsortCmpFunc.wp_proof
   have Hlen_x' := HPerm1.length_eq
   wp_if_destruct
   · -- falls to insertionSort
-    wp_apply wp_insertionSortCmpFunc R data a_val b_val cmp_code xs' $$ [Hxs]
+    wp_apply wp_insertionSortCmpFunc.1 R data a_val b_val cmp_code xs' $$ [Hxs]
       with %xs'' ⟨Hxs, %Hperm1, %Hsorted, %Houtside⟩
     · iframe Hxs; iframe #; ipureintro; word
     wp_for_post
