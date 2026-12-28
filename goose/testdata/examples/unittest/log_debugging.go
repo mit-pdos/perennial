@@ -12,3 +12,9 @@ func ToBeDebugged(x uint64) uint64 {
 func DoNothing() {
 	log.Println("doing nothing")
 }
+
+// PrintConstant logs one constant string, as etcd's client does for an invalid
+// ETCD_CLIENT_DEBUG.
+func PrintConstant() {
+	log.Print("using the default level")
+}

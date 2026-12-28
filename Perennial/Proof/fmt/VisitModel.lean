@@ -767,7 +767,7 @@ theorem wp_visitArg (B : GoInterface → Option Lent) (dqb : DFrac) (x : GoInter
     wp_auto
     simp only [hts, ↓reduceIte, _root_.decide_true, hv]
     wp_auto
-    wp_apply (wp_joinStrings sl ss dqb) $$ Hsl as %s ⟨Hsl, -⟩
+    wp_apply (wp_readStrings sl ss dqb) $$ Hsl as Hsl
     try wp_auto
     iapply HΦ; iapply Hback; iexact Hsl
 

@@ -23,11 +23,13 @@ end pkg_id
 
 namespace crypto.internal.fips140
 
-opaque indicatorUnset [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def indicatorUnset [GooseExts] [GoGlobalContext] : val :=
+  #(W8 0)
 
 opaque indicatorFalse [GooseExts] [GoGlobalContext] : val
 
-opaque indicatorTrue [GooseExts] [GoGlobalContext] : val
+@[reducible] noncomputable def indicatorTrue [GooseExts] [GoGlobalContext] : val :=
+  #(W8 2)
 
 opaque asanEnabled [GooseExts] [GoGlobalContext] : val
 
@@ -146,6 +148,26 @@ noncomputable def init.«0».impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "v") (Var "$r0"))))))))
   (Val #())))
 
+/-- RecordApproved is an internal function that records the use of an approved
+    service. It does not override RecordNonApproved calls in the same span.
+
+    It should be called by exposed functions that perform a whole cryptographic
+    alrgorithm (e.g. by Sum, not by New, unless a cryptographic Instantiate
+    algorithm is performed) and should be called after any checks that may cause
+    the function to error out or panic.
+
+    go: indicator.go:52:6 -/
+noncomputable def RecordApproved.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.uint8))) (Pair (App (App (Val (GoInstruction (FuncResolve getIndicator []))) (Val #())) (Val #())) (Val indicatorUnset))))
+  (App (Val doExecute)
+  (Let "$a0" (Val indicatorTrue)
+  (App (App (Val (GoInstruction (FuncResolve setIndicator []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (Val #())))
+
 /-- The package variables goose does not translate (the `skip` entries of the package's
 goose config): no Lean name, allocation or initialization step, so no translated code names
 them. Trusted: not running each one's Go initializer is unobservable (it terminates, cannot
@@ -183,12 +205,18 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   CAST_unfold : FuncUnfold CAST [] CAST.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
+  getIndicator_unfold : FuncUnfold getIndicator [] getIndicator.impl
+  setIndicator_unfold : FuncUnfold setIndicator [] setIndicator.impl
+  RecordApproved_unfold : FuncUnfold RecordApproved [] RecordApproved.impl
   stuck_unfold : FuncUnfold stuck [] stuck.impl
   import_godebug_Assumption : _root_.Perennial.crypto.internal.fips140deps.godebug.Assumptions
   import_strings_Assumption : _root_.Perennial.strings.Assumptions
 
 attribute [instance] Assumptions.CAST_unfold
   Assumptions.«init.0_unfold»
+  Assumptions.getIndicator_unfold
+  Assumptions.setIndicator_unfold
+  Assumptions.RecordApproved_unfold
   Assumptions.stuck_unfold
   Assumptions.import_godebug_Assumption
   Assumptions.import_strings_Assumption

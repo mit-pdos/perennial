@@ -2127,8 +2127,8 @@ with a general `==` and no `CheckComparable` rule, gets one. Cost: 3 rules chang
 
 **Not taken.** The first line alone: sound, but `==` gets stuck on interfaces that hold any generated struct.
 
-**Left out.** `==` of arrays has no rule (incomplete); a map key's check, `k == k`, can still miss an
-uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
+**Left out.** `==` of arrays has no rule (incomplete; Case 72); a map key's check, `k == k`, can still miss an
+uncomparable component behind a NaN field (Case 73).
 
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
 and sent as a pull request.
@@ -2300,3 +2300,155 @@ does not translate or the semantics has no rule for; they stay.
 
 **Why.** Closest cases: 54 (translate the real code) and 70 (`ToLower`, the same outdated overflow). The specs' pure
 functions are compared with Go's in `docs/design/strings-split`, also `Split` with `SplitN` at `-1`.
+
+## Case 72 — PROPOSED — `==` of arrays compares their elements in index order (branch `go-eq-array`)
+
+**Symptom.** Incomplete. `==` of two arrays was stuck: `ArraySemantics` had the rule for whether an array type is
+comparable (`equals_array`) and none for the comparison (left out in Case 65).
+
+**Witness.** `[16]byte{} == [16]byte{}` is `true` in Go; the model was stuck, and with it otel's `SpanContext.Equal`,
+whose `TraceID` is a `[16]byte`.
+
+**Taken.** One rule, `go_eq_array`, the sibling of `go_eq_struct`: a fold over the indices that compares the elements
+with their type's `==` and stops at the first two that differ. The Go spec: "The elements are compared in ascending
+index order, and comparison stops as soon as two element values differ (or all elements have been compared)." The
+element type must be comparable, the premise of `equals_array`: Go does not compile the others, and `==` of
+`[0][]int` would otherwise be `true`. Cost: 1 semantics rule, 0 goose changes, 1 negative test file. Two interface
+elements of the same uncomparable type are the run-time panic (stuck), after a difference they are not reached, as in
+gc (`array_compare.go`). `wp_go_eq_array` (proved) gives equality of Lean values where the elements' `==` is.
+
+**Not taken.** A rule for element types whose `==` is equality of values: a pure result, but no `==` of arrays of
+interfaces, structs or floats.
+
+## Case 73 — ACCEPTED (plan, etcd-grove#102) — a map key's check visits every part of the key (branch `go-map-key-check`)
+
+**Symptom.** Unsound. A map operation checked its key `k` by running `k == k` and dropping the result. `==` of structs
+stops at the first field that differs, and a `NaN` differs from itself, so the check never reached an unhashable part
+after one. (`==` of arrays, Case 72, would have had the same gap.)
+
+**Witness.**
+
+```go
+type S struct{ f float64; v any }
+m := map[S]int{}
+m[S{math.NaN(), []int{}}] = 1 // Go: panic "hash of unhashable type []int"; the model inserted the entry
+```
+
+The same for a lookup or a delete, also in a nil or an empty map, and for the key in an interface.
+
+**Taken.** The check follows gc's (`mapKeyError2` and `typehash`), which recurses on three kinds of types and does not
+stop early: an interface's dynamic type must be comparable and its value is checked; every field of a struct is
+checked; every element of an array is checked. The other comparable kinds are listed (`IsFlatKey`) and pass. The type
+is checked apart from the value: `any([0][]int{})` panics. Cost: 1 rule replaced by 4, 1 class, 0 goose changes.
+`SafeMapKey` says in addition that the key can be hashed (proved by stepping the check, by default); the map specs do
+not change.
+
+**Not taken.** Documenting the gap for arrays as it was for structs (`docs/KNOWN_LIMITATIONS.md`). coordinator-E: "fix
+the key check, don't document the gap". A branch for blank fields, which gc skips: they always hold their zero value
+(Case 14), which passes.
+
+## Case 74 — ACCEPTED (reviewed, etcd-grove#102 8163765202) — reflect: a struct's own field by name (branch `reflect-fieldbyname`)
+
+**Symptom.** Incomplete. `Value.FieldByName`, `Value.FieldByIndex` and `rtype.FieldByName` were unmodelled (stuck).
+
+**Witness.** `reflect.ValueOf(struct{ A int }{1}).FieldByName("A")` returns the field in Go; the model was stuck.
+
+**Taken.** Go's code, over the model's `Field`: `FieldByName` returns the struct's first own field of that name, and
+"not found" for `""` or if the struct has no embedded field. Go then searches the embedded structs
+(`FieldByNameFunc`); the model is stuck there, also where Go would answer "not found". `FieldByIndex` is Go's body.
+A field promoted from an embedded struct never hides one of the struct's own, so the first loop's answer is final.
+Cost: 3 methods of the Go model, 0 primitives, 0 goose changes, 0 semantics rules.
+
+**Tests.** `fieldbyname_test.go`, against the real `reflect`: every field name of a corpus of structs, `""`, `"_"`,
+missing names; shadowed, promoted (by value, by pointer, through a nil pointer), ambiguous and unexported fields; other
+kinds of values. The model agrees or is stuck.
+
+**Not taken.** The search through embedded structs (`FieldByNameFunc`: a breadth-first search with counts of
+ambiguous names).
+
+## Case 75 — ACCEPTED (reviewed, etcd-grove#102 8163765202) — reflect: `Type.AssignableTo` (branch `reflect-fieldbyname`)
+
+**Symptom.** Incomplete. `rtype.AssignableTo` was unmodelled (stuck) in `reflect`'s model; `reflectlite`'s has it.
+
+**Witness.** `reflect.TypeOf(x).AssignableTo(reflect.TypeOf(y))` for two values of one defined type is `true` in Go; the
+model was stuck.
+
+**Taken.** Go's method, over the model's `directlyAssignable` and `implements`, which `Value.assignTo` already uses:
+the same body as `reflectlite`'s. A `nil` argument panics, as in Go. Cost: 1 method of the Go model, 0 primitives, 0 goose
+changes, 0 semantics rules. The two functions stay stuck where they were: identical or same-kind unnamed types they do not
+decide (channels, functions, structs, a defined type and its unnamed underlying type), and an interface assigned to
+another interface.
+
+**Tests.** `assignableto_test.go`, against the real `reflect`: every pair of a corpus of types, a `nil` argument, and the
+pairs the rules single out (named and unnamed, channel directions, interface targets), each with whether the model decides
+it. The model agrees or is stuck.
+
+**Not taken.** `Implements` and `ConvertibleTo`, the siblings still unmodelled: no program here needs them.
+
+## Case 76 — ACCEPTED (reviewed, etcd-grove#102 8164703597) — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
+
+**Symptom.** Unsound, in the model; no proved triple is known to be wrong (below). `doPrintf`, the printer of the Go models of
+`Fprintf`, `Errorf` and `Printf`, collected the output of the directives it formats in a string and appended it to the
+printer's buffer with one append. Go's printer appends each run of text, each operand and each element of a slice on
+its own. The contents of the buffer are the same, but an append that does not fit moves the buffer to a new array and
+leaves the earlier pieces in the old one. `Fprintf` hands its buffer to `w.Write`, and the pool hands the printer out
+again, so a writer that keeps the slice reads the old array. The single append is as old as the model printer's
+buffer (`e417d45c0`, `91ddf36c4`, 2026-11-24). `91ddf36c4` was itself the fix of an aliasing gap: it made the buffer hold
+what Go has appended by each method call, and did not consider a reallocation between two of Go's appends.
+
+**Witness.** `goose/testdata/examples/fmtpieces`:
+
+```go
+fmt.Fprintf(k, "XXXXXXXX")         // k keeps the slice Write receives
+fmt.Fprintf(discard{}, "ab%s", s)  // s of 128 KiB
+string(k.saved)                    // Go: "abXXXXXX", 200 times of 200 (go1.26.11, go1.27.3)
+```
+
+The old model has two outcomes here, `"XXXXXXXX"` (another printer, or the one append does not fit) and, if its
+append were to fit, `"abssssss"`; never Go's. `TestModelAlias` has 19 such cases: the old model fails 8 of them, the new one
+none.
+
+**What it let one prove.** No triple was proved for the program above, before or after. Today's specs hide the
+difference: `fmt.writeSpec` and `io.writeSpec` make `Write` give back exactly the ownership it was lent, so a writer
+that keeps the slice does not meet them (the documentation of `io.Writer` also forbids it: "Implementations must not
+retain p"), and `pp.free` puts the buffer in the pool. A proof that steps through the translated bodies instead of using the
+specs could in principle have excluded Go's outcome.
+
+**Taken.** Superset of Go is the test for every directive.
+* Exact pieces, where Go's code fixes them: a run of text, `%%`, a string, an integer (with its zero padding, also one too
+  wide for the printer's `intbuf`: `fmtInteger` pads in the array it formats in), `%s` and `%q` of a `[]byte`, one append each;
+  `%x` and `%X` of a `[]byte`, one append a byte (`fmtSbx`); `%v` and `%d` of a `[]byte` and `%v` and `%s` of a
+  `[]string`, one append for each bracket, space and element.
+* Any pieces, where the model does not format: from the first directive it does not follow (space padding, a precision,
+  a bad verb, a missing argument, ...), `writeArbitrary` appends one or more arbitrary strings, as before.
+
+The triples of `Fprintf`, `Errorf`, `Printf` and `Sprintf` do not change. Cost: 0 semantics rules, 0 goose changes.
+
+**The same pattern elsewhere.** Looked for in the models that build output (`goose/model/overlay`, `TrustedCode`):
+* `Sprintf`, `Sprint`, `Sprintln`, `Fprint`, `Fprintln` run Go's own code around the printer. `Sprintf`'s printer is Go's,
+  translated, so its pieces are Go's, also for structs and maps (`printValue` over the models of `reflect` and
+  `internal/fmtsort`, which write to no buffer). `doPrint` and `doPrintln` use `writeArbitrary`: any pieces.
+* `strings.Builder`: only `copyCheck`, `String` and `Reset` are models, and none of them appends; the writes are Go's.
+* `strconv.Append*`, `slices`, `bytes` (but `Compare`): translated. `bufio` is not translated.
+* `log.Print*`: do nothing (`docs/KNOWN_LIMITATIONS.md`, "log").
+
+**Not taken.** Arbitrary pieces everywhere: also a superset, and simpler to argue, but `Fprintf`'s exact output would then need a
+model that chooses how to split a known string, where Go's code already says how.
+
+## Case 77 — PROPOSED — `Fprintln`'s output is exact for strings and integers (branch `fmt-doprintln-pieces`)
+
+**Symptom.** Incomplete. The model of `pp.doPrintln` appended arbitrary strings for the whole output, so no proof could say
+what `Fprintln` writes, not even that a line ends with a newline.
+
+**Witness.** `goose/testdata/examples/fmtprintln`: `fmt.Fprintln(r, "a", 12, "b c")` writes `a 12 b c` and a newline, and
+the program panics otherwise; its proof needs the exact bytes. The real use is `net/http.Error`, which writes its
+message with `Fprintln(w, error)`.
+
+**Taken.** `doPrintln` is Go's, but for the printer of one operand (`printOperand`): an operand the model printer
+formats exactly under `%v` (`formatArg`: the integers and strings, named types without methods included) is
+appended as Go appends it, with one append; for any other operand the model calls what Go calls (`visitArg`) among
+arbitrary strings, in any pieces. The spaces and the newline are Go's. The change makes the model claim more: it
+excludes outputs Go does not give. No second formatter: `formatArg` is `Fprintf`'s. Cost: 0 semantics rules, 0
+goose changes.
+
+**Not taken.** The exact output of a `[]byte` or `[]string` operand: `Fprintln`'s spec does not say what they hold.

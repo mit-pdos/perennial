@@ -1,8 +1,7 @@
-translate = ["!*"]
-imports = ["!*"]
+translate = ["!*", "New"]
+imports = ["!*", "crypto/internal/boring", "crypto/internal/fips140/sha256", "hash"]
 
-# `Sum256` is the hash primitive of the sha256 extension (TrustedCode/crypto/sha256.lean):
-# its Go body runs the FIPS 140 implementation, which is not translated.
-# `init.0` registers `New224` and `New` with `crypto.RegisterHash`; `crypto` is not translated,
-# so nothing a translated program does reads the registration (TrustedCode/crypto/sha256.lean).
+# Sum256 is the existing SHA-256 extension primitive (TrustedCode/crypto/sha256.lean).
+# init.0 registers New224 and New with crypto.RegisterHash. The crypto package
+# is outside the translation, so no translated client reads the registration.
 trusted = ["init.0", "Sum256"]

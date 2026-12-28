@@ -67,6 +67,24 @@ attribute [instance] anonStructHolder.TypeAssumptions.type_repr
   anonStructHolder.TypeAssumptions.method_set
   anonStructHolder.TypeAssumptions.ptr_method_set
 
+class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
+  method_set : go.MethodSetIs cmpId.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
+
+attribute [instance] cmpId.TypeAssumptions.underlying
+  cmpId.TypeAssumptions.method_set
+  cmpId.TypeAssumptions.ptr_method_set
+
+class cmpIds.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpIds.ty cmpIds.underlying
+  method_set : go.MethodSetIs cmpIds.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpIds.ty) []
+
+attribute [instance] cmpIds.TypeAssumptions.underlying
+  cmpIds.TypeAssumptions.method_set
+  cmpIds.TypeAssumptions.ptr_method_set
+
 class localPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying localPair.underlying localPair
   underlying : go.UnderlyingDirectedEq localPair.ty localPair.underlying
@@ -493,15 +511,6 @@ class Uint32.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
 attribute [instance] Uint32.TypeAssumptions.underlying
   Uint32.TypeAssumptions.method_set
   Uint32.TypeAssumptions.ptr_method_set
-
-class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
-  method_set : go.MethodSetIs cmpId.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
-
-attribute [instance] cmpId.TypeAssumptions.underlying
-  cmpId.TypeAssumptions.method_set
-  cmpId.TypeAssumptions.ptr_method_set
 
 class cmpPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying cmpPair.underlying cmpPair
@@ -946,6 +955,59 @@ attribute [instance] loopCounter.TypeAssumptions.type_repr
   loopCounter.TypeAssumptions.method_set
   loopCounter.TypeAssumptions.ptr_method_set
   loopCounter.TypeAssumptions.ptr_ptr_unfold
+
+class mapKeyStruct.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mapKeyStruct.underlying mapKeyStruct
+  underlying : go.UnderlyingDirectedEq mapKeyStruct.ty mapKeyStruct.underlying
+  get_f : ∀ (x : mapKeyStruct), go.IsGoStepPureDetTagged under (StructFieldGet mapKeyStruct.underlying go!"f") #x (Val #(x.f'))
+  set_f : ∀ (x : mapKeyStruct) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mapKeyStruct.underlying go!"f") (PairV #x #y) (Val #(({ x with f' := y } : mapKeyStruct)))
+  get_v : ∀ (x : mapKeyStruct), go.IsGoStepPureDetTagged under (StructFieldGet mapKeyStruct.underlying go!"v") #x (Val #(x.v'))
+  set_v : ∀ (x : mapKeyStruct) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet mapKeyStruct.underlying go!"v") (PairV #x #y) (Val #(({ x with v' := y } : mapKeyStruct)))
+  method_set : go.MethodSetIs mapKeyStruct.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mapKeyStruct.ty) []
+
+attribute [instance] mapKeyStruct.TypeAssumptions.type_repr
+  mapKeyStruct.TypeAssumptions.underlying
+  mapKeyStruct.TypeAssumptions.get_f
+  mapKeyStruct.TypeAssumptions.set_f
+  mapKeyStruct.TypeAssumptions.get_v
+  mapKeyStruct.TypeAssumptions.set_v
+  mapKeyStruct.TypeAssumptions.method_set
+  mapKeyStruct.TypeAssumptions.ptr_method_set
+
+class mapKeyArray.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mapKeyArray.underlying mapKeyArray
+  underlying : go.UnderlyingDirectedEq mapKeyArray.ty mapKeyArray.underlying
+  get_parts : ∀ (x : mapKeyArray), go.IsGoStepPureDetTagged under (StructFieldGet mapKeyArray.underlying go!"parts") #x (Val #(x.parts'))
+  set_parts : ∀ (x : mapKeyArray) (y : (GoArray GoInterface 2)), go.IsGoStepPureDetTagged under (StructFieldSet mapKeyArray.underlying go!"parts") (PairV #x #y) (Val #(({ x with parts' := y } : mapKeyArray)))
+  method_set : go.MethodSetIs mapKeyArray.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mapKeyArray.ty) []
+
+attribute [instance] mapKeyArray.TypeAssumptions.type_repr
+  mapKeyArray.TypeAssumptions.underlying
+  mapKeyArray.TypeAssumptions.get_parts
+  mapKeyArray.TypeAssumptions.set_parts
+  mapKeyArray.TypeAssumptions.method_set
+  mapKeyArray.TypeAssumptions.ptr_method_set
+
+class mapKeyBlank.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying mapKeyBlank.underlying mapKeyBlank
+  underlying : go.UnderlyingDirectedEq mapKeyBlank.ty mapKeyBlank.underlying
+  «get__#0» : ∀ (x : mapKeyBlank), go.IsGoStepPureDetTagged under (StructFieldGet mapKeyBlank.underlying go!"_#0") #x (Val #(x.«_#0'»))
+  «set__#0» : ∀ (x : mapKeyBlank) (y : GoInterface), go.IsGoStepPureDetTagged under (StructFieldSet mapKeyBlank.underlying go!"_#0") (PairV #x #y) (Val #(({ x with «_#0'» := y } : mapKeyBlank)))
+  get_x : ∀ (x : mapKeyBlank), go.IsGoStepPureDetTagged under (StructFieldGet mapKeyBlank.underlying go!"x") #x (Val #(x.x'))
+  set_x : ∀ (x : mapKeyBlank) (y : w64), go.IsGoStepPureDetTagged under (StructFieldSet mapKeyBlank.underlying go!"x") (PairV #x #y) (Val #(({ x with x' := y } : mapKeyBlank)))
+  method_set : go.MethodSetIs mapKeyBlank.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType mapKeyBlank.ty) []
+
+attribute [instance] mapKeyBlank.TypeAssumptions.type_repr
+  mapKeyBlank.TypeAssumptions.underlying
+  mapKeyBlank.TypeAssumptions.«get__#0»
+  mapKeyBlank.TypeAssumptions.«set__#0»
+  mapKeyBlank.TypeAssumptions.get_x
+  mapKeyBlank.TypeAssumptions.set_x
+  mapKeyBlank.TypeAssumptions.method_set
+  mapKeyBlank.TypeAssumptions.ptr_method_set
 
 class msGetter.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   underlying : go.UnderlyingDirectedEq msGetter.ty msGetter.underlying
@@ -1878,6 +1940,7 @@ attribute [instance] «struct#568e4f73».TypeAssumptions.type_repr
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   unit_instance : unit.TypeAssumptions
   anonStructHolder_instance : anonStructHolder.TypeAssumptions
+  cmpIds_instance : cmpIds.TypeAssumptions
   localPair_instance : localPair.TypeAssumptions
   pair_instance : pair.TypeAssumptions
   pairs_instance : pairs.TypeAssumptions
@@ -1932,6 +1995,9 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   mutexHolder_instance : mutexHolder.TypeAssumptions
   LoopStruct_instance : LoopStruct.TypeAssumptions
   loopCounter_instance : loopCounter.TypeAssumptions
+  mapKeyStruct_instance : mapKeyStruct.TypeAssumptions
+  mapKeyArray_instance : mapKeyArray.TypeAssumptions
+  mapKeyBlank_instance : mapKeyBlank.TypeAssumptions
   msGetter_instance : msGetter.TypeAssumptions
   msSetter_instance : msSetter.TypeAssumptions
   msValRecv_instance : msValRecv.TypeAssumptions
@@ -2003,6 +2069,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testAnonStructArray_unfold : FuncUnfold testAnonStructArray [] testAnonStructArray.impl
   testAnonStructTagged_unfold : FuncUnfold testAnonStructTagged [] testAnonStructTagged.impl
   testAnonStructTagTypesEqual_unfold : FuncUnfold testAnonStructTagTypesEqual [] testAnonStructTagTypesEqual.impl
+  testArrayCompare_unfold : FuncUnfold testArrayCompare [] testArrayCompare.impl
+  testArrayCompareElems_unfold : FuncUnfold testArrayCompareElems [] testArrayCompareElems.impl
+  testArrayCompareEmpty_unfold : FuncUnfold testArrayCompareEmpty [] testArrayCompareEmpty.impl
+  testArrayCompareInterfaceElems_unfold : FuncUnfold testArrayCompareInterfaceElems [] testArrayCompareInterfaceElems.impl
+  testArrayCompareStops_unfold : FuncUnfold testArrayCompareStops [] testArrayCompareStops.impl
+  testInterfaceCompareArray_unfold : FuncUnfold testInterfaceCompareArray [] testInterfaceCompareArray.impl
+  arrayCompareUncomparableElem_unfold : FuncUnfold arrayCompareUncomparableElem [] arrayCompareUncomparableElem.impl
+  interfaceCompareUncomparableArray_unfold : FuncUnfold interfaceCompareUncomparableArray [] interfaceCompareUncomparableArray.impl
   testRangeArray_unfold : FuncUnfold testRangeArray [] testRangeArray.impl
   testRangeArrayCopy_unfold : FuncUnfold testRangeArrayCopy [] testRangeArrayCopy.impl
   testRangeArrayPtr_unfold : FuncUnfold testRangeArrayPtr [] testRangeArrayPtr.impl
@@ -2220,6 +2294,19 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testLoopVarSelectAssign_unfold : FuncUnfold testLoopVarSelectAssign [] testLoopVarSelectAssign.impl
   testRangeVarSelectClosure_unfold : FuncUnfold testRangeVarSelectClosure [] testRangeVarSelectClosure.impl
   testLoopVarSelectNested_unfold : FuncUnfold testLoopVarSelectNested [] testLoopVarSelectNested.impl
+  mapKeyInsertArray_unfold : FuncUnfold mapKeyInsertArray [] mapKeyInsertArray.impl
+  mapKeyInsertAnyArray_unfold : FuncUnfold mapKeyInsertAnyArray [] mapKeyInsertAnyArray.impl
+  mapKeyInsertArrayField_unfold : FuncUnfold mapKeyInsertArrayField [] mapKeyInsertArrayField.impl
+  mapKeyInsertStruct_unfold : FuncUnfold mapKeyInsertStruct [] mapKeyInsertStruct.impl
+  mapKeyInsertAnyStruct_unfold : FuncUnfold mapKeyInsertAnyStruct [] mapKeyInsertAnyStruct.impl
+  mapKeyLookupNil_unfold : FuncUnfold mapKeyLookupNil [] mapKeyLookupNil.impl
+  mapKeyDeleteNil_unfold : FuncUnfold mapKeyDeleteNil [] mapKeyDeleteNil.impl
+  mapKeyLookupEmpty_unfold : FuncUnfold mapKeyLookupEmpty [] mapKeyLookupEmpty.impl
+  mapKeyDeleteEmpty_unfold : FuncUnfold mapKeyDeleteEmpty [] mapKeyDeleteEmpty.impl
+  mapKeyInsertAny_unfold : FuncUnfold mapKeyInsertAny [] mapKeyInsertAny.impl
+  testMapKeyParts_unfold : FuncUnfold testMapKeyParts [] testMapKeyParts.impl
+  testMapKeyMissing_unfold : FuncUnfold testMapKeyMissing [] testMapKeyMissing.impl
+  testMapKeyBlankField_unfold : FuncUnfold testMapKeyBlankField [] testMapKeyBlankField.impl
   IterateMapKeys_unfold : FuncUnfold IterateMapKeys [] IterateMapKeys.impl
   IterateMapValues_unfold : FuncUnfold IterateMapValues [] IterateMapValues.impl
   testIterateMap_unfold : FuncUnfold testIterateMap [] testIterateMap.impl
@@ -2465,6 +2552,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
 
 attribute [instance] Assumptions.unit_instance
   Assumptions.anonStructHolder_instance
+  Assumptions.cmpIds_instance
   Assumptions.localPair_instance
   Assumptions.pair_instance
   Assumptions.pairs_instance
@@ -2519,6 +2607,9 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.mutexHolder_instance
   Assumptions.LoopStruct_instance
   Assumptions.loopCounter_instance
+  Assumptions.mapKeyStruct_instance
+  Assumptions.mapKeyArray_instance
+  Assumptions.mapKeyBlank_instance
   Assumptions.msGetter_instance
   Assumptions.msSetter_instance
   Assumptions.msValRecv_instance
@@ -2590,6 +2681,14 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testAnonStructArray_unfold
   Assumptions.testAnonStructTagged_unfold
   Assumptions.testAnonStructTagTypesEqual_unfold
+  Assumptions.testArrayCompare_unfold
+  Assumptions.testArrayCompareElems_unfold
+  Assumptions.testArrayCompareEmpty_unfold
+  Assumptions.testArrayCompareInterfaceElems_unfold
+  Assumptions.testArrayCompareStops_unfold
+  Assumptions.testInterfaceCompareArray_unfold
+  Assumptions.arrayCompareUncomparableElem_unfold
+  Assumptions.interfaceCompareUncomparableArray_unfold
   Assumptions.testRangeArray_unfold
   Assumptions.testRangeArrayCopy_unfold
   Assumptions.testRangeArrayPtr_unfold
@@ -2807,6 +2906,19 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testLoopVarSelectAssign_unfold
   Assumptions.testRangeVarSelectClosure_unfold
   Assumptions.testLoopVarSelectNested_unfold
+  Assumptions.mapKeyInsertArray_unfold
+  Assumptions.mapKeyInsertAnyArray_unfold
+  Assumptions.mapKeyInsertArrayField_unfold
+  Assumptions.mapKeyInsertStruct_unfold
+  Assumptions.mapKeyInsertAnyStruct_unfold
+  Assumptions.mapKeyLookupNil_unfold
+  Assumptions.mapKeyDeleteNil_unfold
+  Assumptions.mapKeyLookupEmpty_unfold
+  Assumptions.mapKeyDeleteEmpty_unfold
+  Assumptions.mapKeyInsertAny_unfold
+  Assumptions.testMapKeyParts_unfold
+  Assumptions.testMapKeyMissing_unfold
+  Assumptions.testMapKeyBlankField_unfold
   Assumptions.IterateMapKeys_unfold
   Assumptions.IterateMapValues_unfold
   Assumptions.testIterateMap_unfold

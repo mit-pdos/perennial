@@ -301,7 +301,8 @@ Guides: [`docs/PERENNIAL_PROOF_TUTORIAL.md`](docs/PERENNIAL_PROOF_TUTORIAL.md),
   `runtime.Stack`, `math/rand.Seed`/`Float64`, `log.Default` and
   `(*Logger).Printf`/`Println`, `fmt.Sscanf`/`Println`, `reflect.DeepEqual`/`Value.Addr`/
   `rtype.String`, `time.Time.Format`, `sync/atomic.OrUint64` and `encoding/binary`'s `dataSize` and
-  `(*encoder).value`. Each docstring says why the body is not translated.
+  `(*encoder).value`, and `crypto/internal/fips140`'s runtime indicator operations
+  `getIndicator` and `setIndicator`. Each docstring says why the body is not translated.
 * **Environment premises (the build's `runtime.buildVersion`), opt-in.** The string `Version`
   returns is the trusted initializer's `runtime.buildVersionValue` (`TrustedCode/runtime.lean`),
   an opaque string standing for what the linker wrote into the binary, of which nothing is

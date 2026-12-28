@@ -60,6 +60,160 @@ noncomputable instance loopCounter_access_store_n (l : Loc) (v : github_com.mit_
 end def_
 end loopCounter
 
+namespace mapKeyStruct
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance mapKeyStruct_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct where
+  typedPointstoDef l v dq := iprop(
+    "f" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"f" l) v.f' dq ∗
+    "v" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"v" l) v.v' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance mapKeyStruct_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance mapKeyStruct_access_load_f (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"f" l) v.f' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"f" l) v.f' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyStruct_access_store_f (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (f' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"f" l) v.f' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"f" l) f' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with f' := f' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyStruct_access_load_v (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"v" l) v.v' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"v" l) v.v' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyStruct_access_store_v (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (v' : GoInterface) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"v" l) v.v' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct go!"v" l) v' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with v' := v' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyStruct) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end mapKeyStruct
+
+namespace mapKeyArray
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance mapKeyArray_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray where
+  typedPointstoDef l v dq := iprop(
+    "parts" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray go!"parts" l) v.parts' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance mapKeyArray_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance mapKeyArray_access_load_parts (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray go!"parts" l) v.parts' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray go!"parts" l) v.parts' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyArray_access_store_parts (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray) (parts' : (GoArray GoInterface 2)) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray go!"parts" l) v.parts' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray go!"parts" l) parts' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with parts' := parts' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyArray) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end mapKeyArray
+
+namespace mapKeyBlank
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+noncomputable instance mapKeyBlank_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank where
+  typedPointstoDef l v dq := iprop(
+    "«_#0»" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"_#0" l) v.«_#0'» dq ∗
+    "x" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"x" l) v.x' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance mapKeyBlank_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance «mapKeyBlank_access_load__#0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"_#0" l) v.«_#0'» dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance «mapKeyBlank_access_store__#0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) («_#0'» : GoInterface) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"_#0" l) v.«_#0'» (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"_#0" l) «_#0'» (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyBlank_access_load_x (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"x" l) v.x' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"x" l) v.x' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance mapKeyBlank_access_store_x (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) (x' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"x" l) v.x' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank go!"x" l) x' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with x' := x' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.mapKeyBlank) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end mapKeyBlank
+
 namespace msValRecv
 section def_
 
@@ -1349,183 +1503,6 @@ noncomputable instance «struct#45c926a9_access_store_A» (l : Loc) (v : github_
 
 end def_
 end «struct#45c926a9»
-
-namespace «struct#50e5a5ff»
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
-
-noncomputable instance «struct#50e5a5ff_typed_pointsto» :
-    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» where
-  typedPointstoDef l v dq := iprop(
-    "A" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» go!"A" l) v.A' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance «struct#50e5a5ff_into_val_typed» :
-    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff».underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance «struct#50e5a5ff_access_load_A» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff») (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» go!"A" l) v.A' dq)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» go!"A" l) v.A' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#50e5a5ff_access_store_A» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff») (A' : w64) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» go!"A" l) v.A' (DFrac.own 1))
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff» go!"A" l) A' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with A' := A' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#50e5a5ff») (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end «struct#50e5a5ff»
-
-namespace «struct#3e1ef20f»
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
-
-noncomputable instance «struct#3e1ef20f_typed_pointsto» :
-    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» where
-  typedPointstoDef l v dq := iprop(
-    "_0" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» go!"_0" l) v._0' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance «struct#3e1ef20f_into_val_typed» :
-    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f».underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance «struct#3e1ef20f_access_load__0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f») (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» go!"_0" l) v._0' dq)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» go!"_0" l) v._0' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#3e1ef20f_access_store__0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f») (_0' : w64) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» go!"_0" l) v._0' (DFrac.own 1))
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f» go!"_0" l) _0' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with _0' := _0' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3e1ef20f») (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end «struct#3e1ef20f»
-
-namespace «struct#448f9a0d»
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
-
-noncomputable instance «struct#448f9a0d_typed_pointsto» :
-    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» where
-  typedPointstoDef l v dq := iprop(
-    "«_#0»" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» go!"_#0" l) v.«_#0'» dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance «struct#448f9a0d_into_val_typed» :
-    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d».underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance «struct#448f9a0d_access_load__#0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d») (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» go!"_#0" l) v.«_#0'» dq)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» go!"_#0" l) v.«_#0'» dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#448f9a0d_access_store__#0» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d») («_#0'» : w64) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» go!"_#0" l) v.«_#0'» (DFrac.own 1))
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d» go!"_#0" l) «_#0'» (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with «_#0'» := «_#0'» } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#448f9a0d») (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end «struct#448f9a0d»
-
-namespace «struct#3273c538»
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
-
-noncomputable instance «struct#3273c538_typed_pointsto» :
-    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» where
-  typedPointstoDef l v dq := iprop(
-    "a" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"a" l) v.a' dq ∗
-    "b" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"b" l) v.b' dq ∗
-    "_" ∷ True)
-  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
-  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
-  typedPointsto_agree := by solve_typed_pointsto_agree
-
-noncomputable instance «struct#3273c538_into_val_typed» :
-    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538».underlying := by
-  solve_into_val_typed_struct
-
-noncomputable instance «struct#3273c538_access_load_a» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"a" l) v.a' dq)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"a" l) v.a' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#3273c538_access_store_a» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (a' : w64) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"a" l) v.a' (DFrac.own 1))
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"a" l) a' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with a' := a' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#3273c538_access_load_b» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (dq : DFrac) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"b" l) v.b' dq)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"b" l) v.b' dq)
-      (typedPointsto l v dq) (typedPointsto l v dq) :=
- by
-  solve_pointsto_access_struct
-
-noncomputable instance «struct#3273c538_access_store_b» (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (b' : w64) :
-    AccessStrict (PROP := IProp GF)
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"b" l) v.b' (DFrac.own 1))
-      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538» go!"b" l) b' (DFrac.own 1))
-      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with b' := b' } : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.«struct#3273c538») (DFrac.own 1)) :=
- by
-  solve_pointsto_access_struct
-
-end def_
-end «struct#3273c538»
 
 end github_com.mit_pdos.perennial.goose.testdata.examples.semantics
 end

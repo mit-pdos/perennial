@@ -46,6 +46,11 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAnonStructSameType
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAnonStructTagTypesEqual
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAnonStructTagged
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompare
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareElems
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareEmpty
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareInterfaceElems
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareStops
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAssertComplexFails
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testBreakLoopFromSwitch
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testBreakSwitch
@@ -90,6 +95,7 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIndexGenericString
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat32
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArray
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareNested
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareStruct
@@ -105,6 +111,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectAssign
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectDefine
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralStructKey
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMaxUint64
@@ -351,6 +360,21 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testA
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testAnonStructTagged : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAnonStructTagged.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAnonStructTagged.wp_proof
 
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testArrayCompare : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompare.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompare.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testArrayCompareElems : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareElems.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareElems.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testArrayCompareEmpty : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareEmpty.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareEmpty.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testArrayCompareInterfaceElems : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareInterfaceElems.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareInterfaceElems.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testArrayCompareStops : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareStops.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testArrayCompareStops.wp_proof
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testAssertComplexFails : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAssertComplexFails.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testAssertComplexFails.wp_proof
 
@@ -483,6 +507,9 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testI
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testIntToFloat64 : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testIntToFloat64.wp_proof
 
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareArray : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArray.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArray.wp_proof
+
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testInterfaceCompareArrayField : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testInterfaceCompareArrayField.wp_proof
 
@@ -545,6 +572,15 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyBlankField : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyMissing : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyParts : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapLiteralEvalOrder : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_mapLitOrderStep

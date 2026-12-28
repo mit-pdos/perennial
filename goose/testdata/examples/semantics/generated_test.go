@@ -51,6 +51,30 @@ func (suite *GoTestSuite) TestAnonStructTagTypesEqual() {
 	suite.Equal(true, testAnonStructTagTypesEqual())
 }
 
+func (suite *GoTestSuite) TestArrayCompare() {
+	suite.Equal(true, testArrayCompare())
+}
+
+func (suite *GoTestSuite) TestArrayCompareElems() {
+	suite.Equal(true, testArrayCompareElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareEmpty() {
+	suite.Equal(true, testArrayCompareEmpty())
+}
+
+func (suite *GoTestSuite) TestArrayCompareInterfaceElems() {
+	suite.Equal(true, testArrayCompareInterfaceElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareStops() {
+	suite.Equal(true, testArrayCompareStops())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareArray() {
+	suite.Equal(true, testInterfaceCompareArray())
+}
+
 func (suite *GoTestSuite) TestRangeArray() {
 	suite.Equal(true, testRangeArray())
 }
@@ -693,6 +717,18 @@ func (suite *GoTestSuite) TestRangeVarSelectClosure() {
 
 func (suite *GoTestSuite) TestLoopVarSelectNested() {
 	suite.Equal(true, testLoopVarSelectNested())
+}
+
+func (suite *GoTestSuite) TestMapKeyParts() {
+	suite.Equal(true, testMapKeyParts())
+}
+
+func (suite *GoTestSuite) TestMapKeyMissing() {
+	suite.Equal(true, testMapKeyMissing())
+}
+
+func (suite *GoTestSuite) TestMapKeyBlankField() {
+	suite.Equal(true, testMapKeyBlankField())
 }
 
 func (suite *GoTestSuite) TestIterateMap() {

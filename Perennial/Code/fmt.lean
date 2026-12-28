@@ -531,10 +531,11 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   hexNibble_unfold : FuncUnfold hexNibble [] hexNibble.impl
   quoteByte_unfold : FuncUnfold quoteByte [] quoteByte.impl
   quoteBytes_unfold : FuncUnfold quoteBytes [] quoteBytes.impl
-  decBytes_unfold : FuncUnfold decBytes [] decBytes.impl
-  hexBytes_unfold : FuncUnfold hexBytes [] hexBytes.impl
-  joinStrings_unfold : FuncUnfold joinStrings [] joinStrings.impl
-  formatSlice_unfold : FuncUnfold formatSlice [] formatSlice.impl
+  writeDecBytes_unfold : FuncUnfold writeDecBytes [] writeDecBytes.impl
+  writeHexBytes_unfold : FuncUnfold writeHexBytes [] writeHexBytes.impl
+  writeStrings_unfold : FuncUnfold writeStrings [] writeStrings.impl
+  readStrings_unfold : FuncUnfold readStrings [] readStrings.impl
+  writeSlice_unfold : FuncUnfold writeSlice [] writeSlice.impl
   isBasic_unfold : FuncUnfold isBasic [] isBasic.impl
   isIntKind_unfold : FuncUnfold isIntKind [] isIntKind.impl
   isStrKind_unfold : FuncUnfold isStrKind [] isStrKind.impl
@@ -546,6 +547,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   callError_unfold : FuncUnfold callError [] callError.impl
   callString_unfold : FuncUnfold callString [] callString.impl
   visitArg_unfold : FuncUnfold visitArg [] visitArg.impl
+  printOperand_unfold : FuncUnfold printOperand [] printOperand.impl
   visitRest_unfold : FuncUnfold visitRest [] visitRest.impl
   writeArbitrary_unfold : FuncUnfold writeArbitrary [] writeArbitrary.impl
   doPrintf_unfold : FuncUnfold doPrintf [] doPrintf.impl
@@ -615,10 +617,11 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.hexNibble_unfold
   Assumptions.quoteByte_unfold
   Assumptions.quoteBytes_unfold
-  Assumptions.decBytes_unfold
-  Assumptions.hexBytes_unfold
-  Assumptions.joinStrings_unfold
-  Assumptions.formatSlice_unfold
+  Assumptions.writeDecBytes_unfold
+  Assumptions.writeHexBytes_unfold
+  Assumptions.writeStrings_unfold
+  Assumptions.readStrings_unfold
+  Assumptions.writeSlice_unfold
   Assumptions.isBasic_unfold
   Assumptions.isIntKind_unfold
   Assumptions.isStrKind_unfold
@@ -630,6 +633,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.callError_unfold
   Assumptions.callString_unfold
   Assumptions.visitArg_unfold
+  Assumptions.printOperand_unfold
   Assumptions.visitRest_unfold
   Assumptions.writeArbitrary_unfold
   Assumptions.doPrintf_unfold

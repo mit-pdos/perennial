@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// Struct access in reflect/value.go, go1.26.11 lines 1262-1311 and 1953-1959.
+// Struct access in reflect/value.go, go1.26.11 lines 1262-1326, 1351-1360 and 1953-1959.
 
 package reflect
 
@@ -61,4 +61,37 @@ func isExportedField(name string) bool {
 func (v Value) NumField() int {
 	v.mustBe(Struct)
 	return reflectcore.TypeNumField(v.typ())
+}
+
+// FieldByIndex returns the nested field corresponding to index.
+// It panics if evaluation requires stepping through a nil
+// pointer or a field that is not a struct.
+func (v Value) FieldByIndex(index []int) Value {
+	if len(index) == 1 {
+		return v.Field(index[0])
+	}
+	v.mustBe(Struct)
+	for i, x := range index {
+		if i > 0 {
+			if v.Kind() == Pointer && Kind(reflectcore.TypeKind(reflectcore.TypeElem(v.typ()))) == Struct {
+				if v.IsNil() {
+					panic("reflect: indirection through nil pointer to embedded struct")
+				}
+				v = v.Elem()
+			}
+		}
+		v = v.Field(x)
+	}
+	return v
+}
+
+// FieldByName returns the struct field with the given name.
+// It returns the zero Value if no field was found.
+// It panics if v's Kind is not [Struct].
+func (v Value) FieldByName(name string) Value {
+	v.mustBe(Struct)
+	if f, ok := toRType(v.typ()).FieldByName(name); ok {
+		return v.FieldByIndex(f.Index)
+	}
+	return Value{}
 }

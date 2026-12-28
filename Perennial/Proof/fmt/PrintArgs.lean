@@ -5,7 +5,7 @@ lends (and gets back); and the spec of the model's `visitArg` under `%v` for suc
 -/
 module
 
-public import Perennial.Proof.fmt.VisitModel
+public import Perennial.Proof.fmt.DoPrintf
 public import Perennial.Spec.bytes.Buffer__String
 
 @[expose] public section
@@ -20,12 +20,48 @@ open Iris Iris.BI Iris.ProgramLogic Iris.Std
 
 namespace fmt
 
+section println
+variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
+
+/-- `PrintlnSep xs out`: `out` is a possible output of the operands `xs`, each as a bare `%v` prints
+it (`SprintfOut`), with a space between every two. -/
+inductive PrintlnSep : List GoInterface → GoString → Prop
+  | nil : PrintlnSep [] []
+  | one (x : GoInterface) (o : GoString) : SprintfOut go!"%v" [x] o → PrintlnSep [x] o
+  | snoc (xs : List GoInterface) (x : GoInterface) (s o : GoString) :
+      xs ≠ [] → PrintlnSep xs s → SprintfOut go!"%v" [x] o → PrintlnSep (xs ++ [x]) (s ++ [W8 32] ++ o)
+
+/-- `PrintlnOut xs out`: `out` is a possible output of `fmt.Fprintln` of the operands `xs`: each as a
+bare `%v` prints it, a space between every two, and a newline. -/
+def PrintlnOut (xs : List GoInterface) (out : GoString) : Prop :=
+  ∃ s, PrintlnSep xs s ∧ out = s ++ [W8 10]
+
+end println
+
 section wps
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : fmt.Assumptions]
+
+/-- `writeSpec` for the byte strings of `ok` only: the method `Write` of `ii`, called once with `P` and
+a slice of bytes `bs` with `ok bs`. What a function whose output is known to be of `ok` needs of its
+writer, so that a `Write` that asks something of the bytes it is given has it. -/
+def writeSpecOf (ok : GoString → Prop) (ii : GoInterfaceOk) (P : IProp GF)
+    (Q : GoString → w64 → GoInterface → IProp GF) : IProp GF :=
+  iprop(∀ (sl : GoSlice) (bs : GoString) (Φ : val → IProp GF),
+    ⌜ok bs⌝ -∗ P -∗ sl ↦* bs -∗
+    ▷ (∀ (n : w64) (err : GoInterface), sl ↦* bs -∗ Q bs n err -∗ Φ (PairV #n #err)) -∗
+    WP (App (Val #(methods ii.ty go!"Write" ii.v)) (Val #sl)) {{ Φ }})
+
+/-- A `Write` of any bytes is one of the bytes of `ok`. -/
+theorem writeSpecOf_of_writeSpec (ok : GoString → Prop) (ii : GoInterfaceOk) (P : IProp GF)
+    (Q : GoString → w64 → GoInterface → IProp GF) :
+    writeSpec (GF := GF) ii P Q ⊢ writeSpecOf ok ii P Q := by
+  unfold writeSpec writeSpecOf
+  iintro HW %sl %bs %Φ - HP Hsl HΦ
+  iapply HW $$ HP Hsl HΦ
 
 /-- Method `m` of the interface value `ii`, called with no arguments, given `R`, returns some string
 and gives `R` back (persistently: the spec may be used for several calls). `stringMethodSpec` is the
@@ -246,6 +282,89 @@ theorem wp_visitArg_print (x : GoInterface) (R : IProp GF) :
       all_goals first
         | (iapply HΦ; iexact HR)
         | (exfalso; simp_all; done)
+
+/-- An inert operand `printArgOk` is well formed: it has no method for Go to call. -/
+theorem argWf_of_printArgOk_inert (R : IProp GF) (ii : GoInterfaceOk) (hi : InertTy ii.ty) :
+    printArgOk (GF := GF) R (.ok ii) ⊢ ⌜ArgWf ii⌝ := by
+  unfold printArgOk
+  iintro (%Hwf | ⟨-, %hE⟩ | ⟨-, %hS⟩)
+  · ipureintro; exact Hwf
+  · exfalso; exact inertTy_no_sig hi (.inl rfl) hE.2
+  · exfalso; exact inertTy_no_sig hi (.inr rfl) hS.2.2.1
+
+/-- The helper `fmt.printOperand` (Go's `printArg(x, 'v')` on a printer without flags): appends to
+the buffer what a bare `%v` prints of `x` (`SprintfOut`: exact for an integer or a string, any
+string otherwise), after the call Go makes of `x`'s method, with `R`. -/
+theorem wp_printOperand
+    (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
+    (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG))
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (b : Loc) (bs : GoString) (x : GoInterface) (R : IProp GF) :
+    {{ bufferOwn (GF := GF) b bs ∗ printArgOk R x ∗ R }}
+      (App (App (Val (@! printOperand)) (Val #b)) (Val #x))
+    {{ RET #(); ∃ o : GoString, ⌜SprintfOut go!"%v" [x] o⌝ ∗ bufferOwn b (bs ++ o) ∗ R }} := by
+  wp_start as ⟨Hb, #Hok, HR⟩
+  wp_auto
+  wp_apply wp_inert as %bi %Hbi
+  wp_if_destruct
+  · have hns : ¬ SimpleDirective go!"v" [x] := by
+      have hni : ¬ (x = interface.nil ∨ ∃ ii, x = interface.ok ii ∧ InertTy ii.ty) := by
+        intro h; have := Hbi.2 h; simp_all
+      rintro (h | ⟨-, ii, rest, h, ht⟩ | ⟨-, ii, rest, h, ht⟩ | ⟨-, ii, rest, h, ht⟩)
+      · exact absurd h (by decide)
+      · cases h; exact hni (.inr ⟨ii, rfl, inertTy_of_isStrArgType ht⟩)
+      · cases h; exact hni (.inr ⟨ii, rfl, inertTy_of_isIntArgType ht⟩)
+      · cases h; exact hni (.inr ⟨ii, rfl, inertTy_of_isIntArgType ht⟩)
+    wp_apply (wp_writeArbitrary wp_Choose wp_ChooseUint64 wp_writeString b bs) $$ Hb as ⟨%r, Hb⟩
+    wp_apply (wp_visitArg_print x R) $$ [HR] as HR
+    · iframe #; iframe
+    wp_apply (wp_writeArbitrary wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ r)) $$ Hb
+      as ⟨%r', Hb⟩
+    try wp_auto
+    iapply HΦ
+    iexists (r ++ r')
+    simp only [List.append_assoc]
+    iframe
+    ipureintro; exact .other _ _ _ hns
+  · ihave %HxWf : ⌜∀ ii, x = interface.ok ii → ArgWf ii⌝ $$ []
+    · cases x with
+      | nil => ipureintro; intro ii h; cases h
+      | ok ii =>
+        have hi : InertTy ii.ty := by
+          rcases Hbi.1 rfl with h | ⟨ii', h, hi⟩
+          · cases h
+          · cases h; exact hi
+        ihave %hwf := argWf_of_printArgOk_inert R ii hi $$ Hok
+        ipureintro; intro ii' h; cases h; exact hwf
+    wp_apply wp_formatArg (fun _ => none) go!"%v" (W64 0) x ⟨by decide, by decide⟩
+      (fun _ => HxWf) as %s %next %ok ⟨%Hf1, %Hf2⟩
+    wp_if_destruct
+    · have hns : ¬ SimpleDirective go!"v" [x] := Hf2 rfl (by decide) []
+      wp_apply (wp_writeArbitrary wp_Choose wp_ChooseUint64 wp_writeString b bs) $$ Hb as ⟨%r, Hb⟩
+      wp_apply (wp_visitArg_print x R) $$ [HR] as HR
+      · iframe #; iframe
+      wp_apply (wp_writeArbitrary wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ r)) $$ Hb
+        as ⟨%r', Hb⟩
+      try wp_auto
+      iapply HΦ
+      iexists (r ++ r')
+      simp only [List.append_assoc]
+      iframe
+      ipureintro; exact .other _ _ _ hns
+    · obtain ⟨h1, h2, h3, -⟩ := Hf1 rfl
+      have hn : sint.nat next = 2 := by
+        have : (go!"%v" : GoString).length = 2 := rfl
+        word
+      have hout : SprintfOut go!"%v" [x] s := by
+        have h := h3 [] [] (by rw [hn]; exact .done)
+        rw [List.append_nil] at h
+        exact h.toSprintfOut
+      wp_apply wp_writeString $$ Hb as Hb
+      try wp_auto
+      iapply HΦ
+      iexists s
+      iframe
+      ipureintro; exact hout
 
 end wps
 

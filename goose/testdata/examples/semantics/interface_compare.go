@@ -48,7 +48,6 @@ func testInterfaceCompareNested() bool {
 	return a == b && a != c
 }
 
-// The model has no rule for == of arrays, so n differs.
 func testInterfaceCompareArrayField() bool {
 	var a any = cmpArray{n: 1}
 	var b any = cmpArray{n: 2}

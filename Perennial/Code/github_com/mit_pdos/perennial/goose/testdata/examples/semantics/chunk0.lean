@@ -34,6 +34,11 @@ noncomputable def anonStructHolder.ty [GooseExts] [GoGlobalContext] : go.GoType 
 
 attribute [irreducible] anonStructHolder.ty
 
+noncomputable def cmpIds.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpIds" [])
+
+attribute [irreducible] cmpIds.ty
+
 noncomputable def localPair.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.localPair" [])
 
@@ -303,6 +308,21 @@ noncomputable def loopCounter.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.loopCounter" [])
 
 attribute [irreducible] loopCounter.ty
+
+noncomputable def mapKeyStruct.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyStruct" [])
+
+attribute [irreducible] mapKeyStruct.ty
+
+noncomputable def mapKeyArray.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyArray" [])
+
+attribute [irreducible] mapKeyArray.ty
+
+noncomputable def mapKeyBlank.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyBlank" [])
+
+attribute [irreducible] mapKeyBlank.ty
 
 noncomputable def msGetter.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.msGetter" [])
@@ -776,6 +796,30 @@ noncomputable def testAnonStructTagged [GooseExts] [GoGlobalContext] : GoString 
 
 noncomputable def testAnonStructTagTypesEqual [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testAnonStructTagTypesEqual"
+
+noncomputable def testArrayCompare [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompare"
+
+noncomputable def testArrayCompareElems [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareElems"
+
+noncomputable def testArrayCompareEmpty [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareEmpty"
+
+noncomputable def testArrayCompareInterfaceElems [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareInterfaceElems"
+
+noncomputable def testArrayCompareStops [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareStops"
+
+noncomputable def testInterfaceCompareArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareArray"
+
+noncomputable def arrayCompareUncomparableElem [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.arrayCompareUncomparableElem"
+
+noncomputable def interfaceCompareUncomparableArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.interfaceCompareUncomparableArray"
 
 noncomputable def testRangeArray [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testRangeArray"
@@ -1427,6 +1471,45 @@ noncomputable def testRangeVarSelectClosure [GooseExts] [GoGlobalContext] : GoSt
 
 noncomputable def testLoopVarSelectNested [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testLoopVarSelectNested"
+
+noncomputable def mapKeyInsertArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertArray"
+
+noncomputable def mapKeyInsertAnyArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertAnyArray"
+
+noncomputable def mapKeyInsertArrayField [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertArrayField"
+
+noncomputable def mapKeyInsertStruct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertStruct"
+
+noncomputable def mapKeyInsertAnyStruct [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertAnyStruct"
+
+noncomputable def mapKeyLookupNil [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyLookupNil"
+
+noncomputable def mapKeyDeleteNil [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyDeleteNil"
+
+noncomputable def mapKeyLookupEmpty [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyLookupEmpty"
+
+noncomputable def mapKeyDeleteEmpty [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyDeleteEmpty"
+
+noncomputable def mapKeyInsertAny [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.mapKeyInsertAny"
+
+noncomputable def testMapKeyParts [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMapKeyParts"
+
+noncomputable def testMapKeyMissing [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMapKeyMissing"
+
+noncomputable def testMapKeyBlankField [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testMapKeyBlankField"
 
 noncomputable def IterateMapKeys [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.IterateMapKeys"
@@ -2233,6 +2316,16 @@ noncomputable instance equals_unfold_anonStructHolder [GooseExts] [GoGlobalConte
 @[reducible] noncomputable def anonStructHolder.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType anonStructHolder.fields)
 
+abbrev cmpId [GooseExts] : Type := w64
+
+@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.uint64
+
+abbrev cmpIds [GooseExts] : Type := (GoArray cmpId 2)
+
+@[reducible] noncomputable def cmpIds.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.ArrayType 2 cmpId.ty)
+
 structure localPair [GooseExts] where
   mk ::
   a' : w64
@@ -2632,11 +2725,6 @@ abbrev Uint32 [GooseExts] : Type := w32
 @[reducible] noncomputable def Uint32.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint32
 
-abbrev cmpId [GooseExts] : Type := w64
-
-@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
-  go.uint64
-
 structure cmpPair [GooseExts] where
   mk ::
   a' : w64
@@ -3023,6 +3111,70 @@ noncomputable instance equals_unfold_loopCounter [GooseExts] [GoGlobalContext] :
 
 @[reducible] noncomputable def loopCounter.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType loopCounter.fields)
+
+structure mapKeyStruct [GooseExts] where
+  mk ::
+  f' : w64
+  v' : GoInterface
+
+noncomputable instance mapKeyStruct.zero_val [GooseExts] : ZeroVal mapKeyStruct :=
+  ⟨mapKeyStruct.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def mapKeyStruct.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"f" go.float64),
+(go.field_decl.FieldDecl go!"v" go.any)]
+
+@[irreducible] noncomputable def mapKeyStruct.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mapKeyStruct.fieldsUnsealed
+
+noncomputable instance equals_unfold_mapKeyStruct [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mapKeyStruct.fields mapKeyStruct.fieldsUnsealed :=
+  ⟨by unfold mapKeyStruct.fields; rfl⟩
+
+@[reducible] noncomputable def mapKeyStruct.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mapKeyStruct.fields)
+
+structure mapKeyArray [GooseExts] where
+  mk ::
+  parts' : (GoArray GoInterface 2)
+
+noncomputable instance mapKeyArray.zero_val [GooseExts] : ZeroVal mapKeyArray :=
+  ⟨mapKeyArray.mk zeroValDef⟩
+
+@[reducible] noncomputable def mapKeyArray.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"parts" (go.GoType.ArrayType 2 go.any))]
+
+@[irreducible] noncomputable def mapKeyArray.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mapKeyArray.fieldsUnsealed
+
+noncomputable instance equals_unfold_mapKeyArray [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mapKeyArray.fields mapKeyArray.fieldsUnsealed :=
+  ⟨by unfold mapKeyArray.fields; rfl⟩
+
+@[reducible] noncomputable def mapKeyArray.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mapKeyArray.fields)
+
+structure mapKeyBlank [GooseExts] where
+  mk ::
+  «_#0'» : GoInterface
+  x' : w64
+
+noncomputable instance mapKeyBlank.zero_val [GooseExts] : ZeroVal mapKeyBlank :=
+  ⟨mapKeyBlank.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def mapKeyBlank.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"_#0" go.any),
+(go.field_decl.FieldDecl go!"x" go.int)]
+
+@[irreducible] noncomputable def mapKeyBlank.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  mapKeyBlank.fieldsUnsealed
+
+noncomputable instance equals_unfold_mapKeyBlank [GooseExts] [GoGlobalContext] :
+    EqualsUnfold mapKeyBlank.fields mapKeyBlank.fieldsUnsealed :=
+  ⟨by unfold mapKeyBlank.fields; rfl⟩
+
+@[reducible] noncomputable def mapKeyBlank.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType mapKeyBlank.fields)
 
 abbrev msGetter [GooseExts] : Type := GoInterface
 

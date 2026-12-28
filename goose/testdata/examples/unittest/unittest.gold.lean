@@ -896,6 +896,9 @@ noncomputable def ToBeDebugged [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def DoNothing [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.DoNothing"
 
+noncomputable def PrintConstant [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.PrintConstant"
+
 noncomputable def DoSomething [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.DoSomething"
 
@@ -4500,6 +4503,19 @@ noncomputable def DoNothing.impl [GooseExts] [GoGlobalContext] : val :=
   (Let "$a0" (Let "$sl0" (App (Val (GoInstruction (Convert go.string go.any))) (Val #(go!"doing nothing")))
   (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$sl0")))])))
   (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.log.Println []))) (Val #())) (Var "$a0")))))
+  (Val #())))
+
+/-- PrintConstant logs one constant string, as etcd's client does for an invalid
+    ETCD_CLIENT_DEBUG.
+
+    go: log_debugging.go:18:6 -/
+noncomputable def PrintConstant.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (Let "$sl0" (App (Val (GoInstruction (Convert go.string go.any))) (Val #(go!"using the default level")))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.any)))) (LiteralValue [(KeyedElement none (ElementExpression go.any (Var "$sl0")))])))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.log.Print []))) (Val #())) (Var "$a0")))))
   (Val #())))
 
 /-- DoSomething is an impure function
@@ -9691,6 +9707,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   useCondVar_unfold : FuncUnfold useCondVar [] useCondVar.impl
   ToBeDebugged_unfold : FuncUnfold ToBeDebugged [] ToBeDebugged.impl
   DoNothing_unfold : FuncUnfold DoNothing [] DoNothing.impl
+  PrintConstant_unfold : FuncUnfold PrintConstant [] PrintConstant.impl
   DoSomething_unfold : FuncUnfold DoSomething [] DoSomething.impl
   standardForLoop_unfold : FuncUnfold standardForLoop [] standardForLoop.impl
   conditionalInLoop_unfold : FuncUnfold conditionalInLoop [] conditionalInLoop.impl
@@ -10016,6 +10033,7 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.useCondVar_unfold
   Assumptions.ToBeDebugged_unfold
   Assumptions.DoNothing_unfold
+  Assumptions.PrintConstant_unfold
   Assumptions.DoSomething_unfold
   Assumptions.standardForLoop_unfold
   Assumptions.conditionalInLoop_unfold

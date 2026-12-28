@@ -90,12 +90,9 @@ type mapEntry struct {
 // or empty map would check the key with mapKeyError instead, whose panic
 // value differs, map.go:893), so in gc the model's panic is Go's. The map is
 // the call's own, so no other access races the assignment. In GooseLang the
-// assignment first compares the key with itself (map.insert's
-// InternalMapCheckKey), which panics on such a key, with one exception
-// inherited from that rule: == stops at the first unequal field, so a struct
-// key whose earlier field is a NaN and whose later field holds an unhashable
-// dynamic value (struct{ F float64; X any }{NaN, []int{}}) passes the check,
-// where Go's hash panics (as for a plain map[any]any assignment).
+// assignment first checks the key (map.insert's InternalMapCheckKey), which
+// panics on the same keys: it visits every part of the key, as gc's hasher
+// does.
 func mapCheckKey(key any) {
 	probe := make(map[any]any)
 	probe[key] = nil

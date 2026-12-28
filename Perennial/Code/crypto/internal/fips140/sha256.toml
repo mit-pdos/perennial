@@ -1,0 +1,4 @@
+# The standard library translation uses purego, including blockGeneric.
+translate = ["*"]
+imports = ["!*", "bytes", "crypto/internal/fips140", "crypto/internal/fips140deps/byteorder",
+  "errors", "hash", "math/bits"]

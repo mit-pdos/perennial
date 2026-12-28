@@ -28,6 +28,8 @@ public import Perennial.Proof.reflect.Value__CanUint
 public import Perennial.Proof.reflect.Value__Cap
 public import Perennial.Proof.reflect.Value__Elem
 public import Perennial.Proof.reflect.Value__Field
+public import Perennial.Proof.reflect.Value__FieldByIndex
+public import Perennial.Proof.reflect.Value__FieldByName
 public import Perennial.Proof.reflect.Value__Grow
 public import Perennial.Proof.reflect.Value__Index
 public import Perennial.Proof.reflect.Value__Int
@@ -52,13 +54,17 @@ public import Perennial.Proof.reflect.copyVal
 public import Perennial.Proof.reflect.directlyAssignable
 public import Perennial.Proof.reflect.elem
 public import Perennial.Proof.reflect.flag__kind
+public import Perennial.Proof.reflect.implements
 public import Perennial.Proof.reflect.initialize
+public import Perennial.Proof.reflect.isDefined
 public import Perennial.Proof.reflect.isDirectIface
 public import Perennial.Proof.reflect.isExportedField
 public import Perennial.Proof.reflect.isZeroSize
 public import Perennial.Proof.reflect.newStaticInts
+public import Perennial.Proof.reflect.rtype__AssignableTo
 public import Perennial.Proof.reflect.rtype__Elem
 public import Perennial.Proof.reflect.rtype__Field
+public import Perennial.Proof.reflect.rtype__FieldByName
 public import Perennial.Proof.reflect.rtype__Kind
 public import Perennial.Proof.reflect.toRType
 public import Perennial.Proof.reflect.toType
@@ -102,8 +108,11 @@ theorem reflect.Value.wp_Index [HasExt reflectExt] : reflect.Value.Index.spec (G
 theorem reflect.wp_tokIdent [HasExt reflectExt] : reflect.tokIdent.spec (GF := GF) (hG := hG) :=
   reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_TypeElem
 
+theorem reflect.wp_isDefined [HasExt reflectExt] : reflect.isDefined.spec (GF := GF) (hG := hG) :=
+  reflect.isDefined.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_PtrTok
+
 theorem reflect.wp_directlyAssignable [HasExt reflectExt] : reflect.directlyAssignable.spec (GF := GF) (hG := hG) :=
-  reflect.directlyAssignable.wp_proof reflect.wp_tokIdent
+  reflect.directlyAssignable.wp_proof reflect.wp_tokIdent internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying reflect.wp_isDefined
 
 theorem reflect.Value.wp_assignTo [HasExt reflectExt] : reflect.Value.assignTo.spec (GF := GF) (hG := hG) :=
   reflect.Value.assignTo.wp_proof reflect.wp_directlyAssignable internal.reflectcore.wp_TypeKind
@@ -192,6 +201,21 @@ theorem reflect.wp_isExportedField : reflect.isExportedField.spec (GF := GF) (hG
 theorem reflect.Value.wp_Field [HasExt reflectExt] : reflect.Value.Field.spec (GF := GF) (hG := hG) :=
   reflect.Value.Field.wp_proof reflect.flag.wp_kind reflect.wp_isExportedField internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeFieldName internal.reflectcore.wp_TypeFieldEmbedded internal.reflectcore.wp_FieldRefAt
 
+theorem reflect.Value.wp_FieldByIndex [HasExt reflectExt] : reflect.Value.FieldByIndex.spec (GF := GF) (hG := hG) :=
+  reflect.Value.FieldByIndex.wp_proof reflect.Value.wp_Field
+
+theorem reflect.wp_toType : reflect.toType.spec (GF := GF) (hG := hG) :=
+  reflect.toType.wp_proof reflect.wp_toRType
+
+theorem reflect.rtype.wp_Field [HasExt reflectExt] : reflect.rtype.Field.spec (GF := GF) (hG := hG) :=
+  reflect.rtype.Field.wp_proof reflect.rtype.wp_Kind internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_toType internal.reflectcore.wp_TypeFieldName internal.reflectcore.wp_TypeFieldEmbedded reflect.wp_isExportedField internal.gomodel.wp_ChooseString internal.gomodel.wp_ChooseUint64 internal.gomodel.wp_StartRead
+
+theorem reflect.rtype.wp_FieldByName [HasExt reflectExt] : reflect.rtype.FieldByName.spec (GF := GF) (hG := hG) :=
+  reflect.rtype.FieldByName.wp_proof reflect.rtype.wp_Kind internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldName reflect.rtype.wp_Field internal.reflectcore.wp_TypeFieldEmbedded
+
+theorem reflect.Value.wp_FieldByName [HasExt reflectExt] : reflect.Value.FieldByName.spec (GF := GF) (hG := hG) :=
+  reflect.Value.FieldByName.wp_proof reflect.wp_toRType reflect.rtype.wp_FieldByName reflect.Value.wp_FieldByIndex
+
 theorem reflect.Value.wp_Grow [HasExt reflectExt] : reflect.Value.Grow.spec (GF := GF) (hG := hG) :=
   reflect.Value.Grow.wp_proof reflect.Value.wp_grow
 
@@ -237,20 +261,20 @@ theorem reflect.wp_Zero [HasExt reflectExt] : reflect.Zero.spec (GF := GF) (hG :
 theorem reflect.wp_elem [HasExt reflectExt] : reflect.elem.spec (GF := GF) (hG := hG) :=
   reflect.elem.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem
 
+theorem reflect.wp_implements [HasExt reflectExt] : reflect.implements.spec (GF := GF) (hG := hG) :=
+  reflect.implements.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_Alloc internal.reflectcore.wp_Load internal.reflectcore.wp_AssertOk
+
 theorem reflect.wp_newStaticInts : reflect.newStaticInts.spec (GF := GF) (hG := hG) :=
   reflect.newStaticInts.wp_proof
 
 theorem reflect.wp_initialize' [HasExt reflectExt] : reflect.initialize'.spec (GF := GF) (hG := hG) :=
   reflect.initialize'.wp_proof reflect.wp_newStaticInts internal.gomodel.wp_initialize' internal.reflectcore.wp_initialize' iter.wp_initialize' strconv.wp_initialize' «unsafe».wp_initialize'
 
-theorem reflect.wp_toType : reflect.toType.spec (GF := GF) (hG := hG) :=
-  reflect.toType.wp_proof reflect.wp_toRType
+theorem reflect.rtype.wp_AssignableTo [HasExt reflectExt] : reflect.rtype.AssignableTo.spec (GF := GF) (hG := hG) :=
+  reflect.rtype.AssignableTo.wp_proof reflect.wp_directlyAssignable reflect.wp_implements
 
 theorem reflect.rtype.wp_Elem [HasExt reflectExt] : reflect.rtype.Elem.spec (GF := GF) (hG := hG) :=
   reflect.rtype.Elem.wp_proof reflect.wp_elem reflect.wp_toType
-
-theorem reflect.rtype.wp_Field [HasExt reflectExt] : reflect.rtype.Field.spec (GF := GF) (hG := hG) :=
-  reflect.rtype.Field.wp_proof reflect.rtype.wp_Kind internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_toType internal.reflectcore.wp_TypeFieldName internal.reflectcore.wp_TypeFieldEmbedded reflect.wp_isExportedField internal.gomodel.wp_ChooseString internal.gomodel.wp_ChooseUint64 internal.gomodel.wp_StartRead
 
 end link
 

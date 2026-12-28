@@ -37,3 +37,47 @@ func TestMethodPanicRecovered(t *testing.T) {
 		}
 	}
 }
+
+// nestedStringer's String and nestedError's Error panic with a value whose own method panics again.
+type nestedStringer struct{}
+
+func (nestedStringer) String() string { panic(nestedStringer{}) }
+
+type nestedError struct{}
+
+func (nestedError) Error() string { panic(nestedError{}) }
+
+// TestMethodPanicNested: when the value of a method's panic panics again as it is printed, gc's
+// catchPanic panics with it, so the panic leaves the call (and, not recovered, ends the program:
+// "fatal error: panic while printing panic value"). The model neither returns nor panics there: it
+// is stuck, as for every panic of a method.
+func TestMethodPanicNested(t *testing.T) {
+	for _, arg := range []any{nestedStringer{}, nestedError{}} {
+		var buf bytes.Buffer
+		for name, f := range map[string]func(){
+			"Fprintf":  func() { fmt.Fprintf(&buf, "%v", arg) },
+			"Fprint":   func() { fmt.Fprint(&buf, arg) },
+			"Fprintln": func() { fmt.Fprintln(&buf, arg) },
+			"Sprintf":  func() { _ = fmt.Sprintf("%v", arg) },
+			"Errorf":   func() { _ = fmt.Errorf("%v", arg) },
+		} {
+			got := func() (r any) {
+				defer func() { r = recover() }()
+				f()
+				return nil
+			}()
+			if got != arg {
+				t.Errorf("%s of %T: recovered %T, want the method's own panic value", name, arg, got)
+			}
+		}
+		for name, f := range map[string]func(){
+			"Fprintf":  func() { modelFprintf(&buf, "%v", arg) },
+			"Sprintf":  func() { modelSprintf("%v", arg) },
+			"visitArg": func() { visitArg(arg, 'v', false, false) },
+		} {
+			if !runModel(f) {
+				t.Errorf("the model's %s of %T is not stuck", name, arg)
+			}
+		}
+	}
+}

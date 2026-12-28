@@ -241,12 +241,17 @@ class SafeMapKey {K : Type} [DecidableEq K] [keys : MapKeys K] (key_type : go.Go
   wp_go_eq_map_key : ∀ (k' : K), MapKeys.keyOk k' → ∀ (s : Stuckness) (E : CoPset)
     (Φ : val → IProp GF), Φ #(decide (k = k')) ⊢
       WP (App (Val (GoInstruction (GoOp GoEquals key_type))) (Val (PairV #k #k'))) @ s; E {{ Φ }}
+  /-- `k` can be hashed. -/
+  wp_check_key : ∀ (s : Stuckness) (E : CoPset) (Φ : val → IProp GF), Φ #() ⊢
+      WP (App (Val (GoInstruction (InternalMapCheckKey key_type))) (Val #k)) @ s; E {{ Φ }} := by
+    (intro s E Φ; iintro HΦ; wp_auto; iapply HΦ)
 
-export SafeMapKey (key_ok wp_go_eq_map_key)
+export SafeMapKey (key_ok wp_go_eq_map_key wp_check_key)
 
-/-- A key type whose `==` is equality of values: every key is safe. -/
+/-- A key type whose `==` is equality of values and whose keys can be hashed: every key is safe. -/
 instance safeMapKey_of_go_eq {K : Type} [DecidableEq K] (key_type : go.GoType) (k : K)
-    [h : ∀ k' : K, ⟦GoOp GoEquals key_type, (#k, #k')⟧ ⤳ #(decide (k = k'))] :
+    [h : ∀ k' : K, ⟦GoOp GoEquals key_type, (#k, #k')⟧ ⤳ #(decide (k = k'))]
+    [hc : ⟦InternalMapCheckKey key_type, #k⟧ ⤳ #()] :
     SafeMapKey (GF := GF) (keys := mapKeys_all K) key_type k where
   key_ok := trivial
   wp_go_eq_map_key k' _ s E Φ := by
@@ -485,7 +490,7 @@ theorem wp_mapInsert (key_type : go.GoType) (l : Loc) (m : GMap K V) (k : K) (v 
   iNamed Hm
   obtain ⟨rfl, Hnd, Hok, Hagree⟩ := Hrepr
   wp_call
-  wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+  wp_apply (wp_check_key (GF := GF) (key_type := key_type) (k := k))
   wp_apply (_internal_wp_untyped_read _ _ _ (map.mapV_not_panic _ _)) $$ Hown with Hown
   wp_pures
   have hid : k ∉ ps.map Prod.fst → map.freshId #k (ps.map map.toE) = map.keyId k :=
@@ -518,7 +523,7 @@ theorem wp_mapDelete_underlying {t key_type elem_type : go.GoType}
   iNamed Hm
   ihave %Hnn := heapPointsto_non_null _ _ _ $$ Hown
   obtain ⟨rfl, Hnd, Hok, Hagree⟩ := Hrepr
-  wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+  wp_apply (wp_check_key (GF := GF) (key_type := key_type) (k := k))
   rw [decide_eq_false (show ¬ l = map.nil from Hnn)]
   wp_pures
   wp_apply (_internal_wp_untyped_read _ _ _ (map.mapV_not_panic _ _)) $$ Hown with Hown
@@ -554,7 +559,7 @@ theorem wp_map_lookup2 (key_type elem_type : go.GoType) (mref : Loc) (m : GMap K
   ihave %Hnn := heapPointsto_non_null _ _ _ $$ Hown
   obtain ⟨rfl, Hnd, Hok, Hagree⟩ := Hrepr
   wp_call
-  wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+  wp_apply (wp_check_key (GF := GF) (key_type := key_type) (k := k))
   rw [decide_eq_false (show ¬ mref = map.nil from Hnn)]
   wp_pures
   wp_apply (_internal_wp_untyped_read _ _ _ (map.mapV_not_panic _ _)) $$ Hown with Hown
@@ -580,7 +585,7 @@ instance pure_wp_map_nil_delete {t key_type elem_type : go.GoType}
     rw [func_unfold]
     iintro HΦ
     wp_call_lc Hlc
-    wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+    wp_apply (wp_check_key (GF := GF) (key_type := key_type) (k := k))
     iapply HΦ $$ Hlc
 
 instance pure_wp_map_nil_clear {t key_type elem_type : go.GoType}
@@ -602,7 +607,7 @@ instance pure_wp_map_nil_lookup2 (key_type elem_type : go.GoType) (k : K)
   pure_wp_val True _ (PairV #(zero_val V) #false) fun s E Φ _ => by
     iintro HΦ
     wp_call_lc Hlc
-    wp_apply (wp_go_eq_map_key (GF := GF) (key_type := key_type) (k := k) k Hsafe.key_ok)
+    wp_apply (wp_check_key (GF := GF) (key_type := key_type) (k := k))
     iapply HΦ $$ Hlc
 
 theorem wp_map_lookup1 (key_type elem_type : go.GoType) (mref : Loc) (m : GMap K V) (k : K)

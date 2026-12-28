@@ -49,7 +49,7 @@ theorem fmt.wp_Fprintf_bytes :
   unfold fmt.isPrinterAny fmt.isPrinter fmt.isPrinterA
   icases Hp with ⟨%hnn, %F, %wid, %prec, %x', Hb, Hrest⟩
   have hdo := fmt.wp_doPrintfB (internal.gomodel.wp_Choose (GF := GF) (hG := hG))
-    (internal.gomodel.wp_ChooseUint64 (GF := GF) (hG := hG)) fmt.buffer.wp_writeString
+    (internal.gomodel.wp_ChooseUint64 (GF := GF) (hG := hG)) fmt.buffer.wp_writeString fmt.buffer.wp_writeByte
     (p.[fmt.pp, go!"buf"]) [] B dqb format args_sl xs dq false
   rw [fmt.modeVerbs_false] at hdo
   wp_apply hdo $$ [$Hb $Hsl $Hown $Hok] as %wsl %unk ⟨%s, Hb, Hsl, Hown, %Hs, -⟩
@@ -81,7 +81,7 @@ names lent (`fmt.Errorf.spec_bytes`): the message `s` with `SprintfOutB B format
 lent `[]byte` holding `bs` gives `bs`: `fmt.SprintfOutB.bytesS_inv`); the lent contents come back. -/
 theorem fmt.wp_Errorf_bytes : fmt.Errorf.spec_bytes (GF := GF) (hG := hG) :=
   fmt.Errorf.wp_proof_bytes internal.stringslite.wp_IndexByte fmt.wp_newPrinter
-    fmt.buffer.wp_writeString fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
+    fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
 
 /-- `fmt.Sprintf` without `%q` and without method arguments returns `render ps args`
 (`fmt.Out.eq_render`). -/

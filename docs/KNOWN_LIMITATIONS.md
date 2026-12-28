@@ -99,25 +99,6 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
 ## Maps
 
-- **A key that `==` cannot test fully is accepted (unsound).** Go hashes every component
-  of a map key before comparing, so a key with an incomparable component panics on every
-  map operation. The model checks a key with `k == k` (`internal_map_check_key_step`,
-  `Golang/Defn/Map.lean`), and struct `==` stops at the first unequal field, so a NaN
-  field before the incomparable one hides it.
-
-  ```go
-  type S struct{ F float64; A any }
-  k := S{math.NaN(), []int{}}
-  m := map[S]int{}
-  m[k] = 1 // Go: panic "hash of unhashable type []int"; the model inserts the entry
-  ```
-
-  The same holds for lookup and delete (on a nil, empty or non-empty map) and for the key
-  inside an interface (`map[any]int` with key `any(k)`). With the fields the other way
-  round (`struct{ A any; F float64 }`) the model is stuck, which is sound. Fix: a key
-  check that tests every component's comparability, without short-circuiting.
-  Found 2026-10-26 by the trusted-base review of the map change (`f10733083`).
-
 - **Entries added during `range` are not produced (unsound).** Go may or may not produce
   an entry added while ranging over a map. The model produces one only if it gets the id
   of an entry not yet reached (a key deleted and re-added, for value-equality keys), and
@@ -365,6 +346,16 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   var e any = (*error)(nil)
   _, ok := e.(*interface{ Error() string }) // Go: false; the model: true
   _ = reflect.TypeOf((*error)(nil)) == reflect.TypeOf((*interface{ Error() string })(nil)) // Go: false; the model: true
+  ```
+  A method signature is compared the same way, so a type whose method returns
+  `interface{ Error() string }` implements an interface whose method returns `error`, in a type
+  assertion and in `reflect`'s `implements` (`Type.AssignableTo`, `Value.Set`):
+  ```go
+  type I interface{ M() error }
+  type T struct{}
+  func (T) M() interface{ Error() string } { return nil }
+  _, ok := any(T{}).(I)                                   // Go: false; the model: true
+  _ = reflect.TypeFor[T]().AssignableTo(reflect.TypeFor[I]()) // Go: false; the model: true
   ```
   Conversions inherit it: a composite type that names `error` is the same Lean type as the one
   that names `interface{ Error() string }` there, so `convert_same`, `is_convert_underlying_same`,
@@ -666,21 +657,33 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
 
 ## log
 
-- **`log.Printf` and `log.Println` do nothing: they read no operand and run no method of one
+- **`log.Printf`, `log.Print` and `log.Println` do nothing: they read no operand and run no method of one
   (unsound, accepted).** Go's `log.Printf(format, v...)` formats its operands with
   `fmt.Appendf` before writing the line (`log/log.go`), and `fmt` reads each operand, through
   pointers and into struct fields and slice elements at the verbs' depth, and calls an
   operand's `Error`, `String`, `Format` or `GoString` method when it has one. The models
-  (`TrustedCode/log.lean`, `Printf.impl`, `Println.impl`) are `λ: "format" "vs", #()` and
-  `λ: "vs", #()`, so a proof over them needs no ownership of the printed values and never runs
+  (`TrustedCode/log.lean`, `Printf.impl`, `Print.impl`, `Println.impl`) are
+  `λ: "format" "vs", #()` and `λ: "vs", #()` (the last two), so a proof over them needs no ownership of the printed values and never runs
   those methods. A data race between a print and a write to a printed value, or a `String`
-  method that blocks or has an effect, can verify while Go races, blocks or does the effect
-  (a panic in such a method `fmt` recovers and prints as `%!v(PANIC=...)`):
+  method that blocks or has an effect, can verify while Go races, blocks or does the effect:
   ```go
   type T struct{}
   func (T) String() string { select {} }
   func main() { log.Printf("%v", T{}); println("done") } // Go: never prints (fatal error: all goroutines are asleep - deadlock!, tested go1.27.3); the model: prints "done"
   ```
+  So can a program that **crashes** in Go. `fmt` recovers a panic of an operand's `String` or
+  `Error` and prints it as `%!v(PANIC=String method: ...)`, but if printing the panic's value
+  panics too, `fmt` panics with that value (`catchPanic`, `fmt/print.go`). A caller can recover
+  that panic; if none does, the program dies:
+  ```go
+  type T struct{}
+  func (T) String() string { panic(T{}) }
+  func main() { log.Println(T{}); println("done") } // Go: fatal error: panic while printing panic value: type main.T (exit status 2); the model: prints "done"
+  ```
+  The same with `log.Print` and `log.Printf`, and with an `Error` method (`Println` and `Printf`
+  tested on go1.26.11 and go1.27.3). (Not so for `fmt` itself: its model printer, of `Fprintf`
+  and `Errorf`, is stuck when an operand's method panics, `TestMethodPanicNested` in
+  `goose/model/fmt`, and `Sprintf` is Go's own printer, translated, `catchPanic` included.)
   Tolerated as a known limitation (2026-11-30): proofs about printing and logging are low
   priority. A proof does rely on it: etcd-grove's dsverify craq challenge run `craq-s5-2`
   proves `craq_remote_robust` through these models (etcd-grove issues 71 and 56). Proofs that

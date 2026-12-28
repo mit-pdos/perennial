@@ -288,82 +288,93 @@ func quoteBytes(b []byte) (string, bool) {
 	return out + "\"", true
 }
 
-// decBytes: %v and %d of b, as fmtBytes prints them: its bytes in decimal, separated by spaces,
-// in brackets.
-func decBytes(b []byte) string {
-	out := "["
-	for k, c := range b {
+// writeDecBytes: %v and %d of v, appended to b as fmtBytes appends them: '[', then for each byte a
+// space unless it is the first and its decimal, then ']', each with an append of its own.
+func writeDecBytes(b *buffer, v []byte) {
+	b.writeByte('[')
+	for k, c := range v {
 		if k > 0 {
-			out += " "
+			b.writeByte(' ')
 		}
-		out += formatInt(false, uint64(c), 0)
+		b.writeString(formatInt(false, uint64(c), 0))
 	}
-	return out + "]"
+	b.writeByte(']')
 }
 
-// hexBytes: %x (upper false) and %X of b, as fmtBytes prints them: two hexadecimal digits a byte.
-func hexBytes(b []byte, upper bool) string {
-	var out string
-	for _, c := range b {
-		out += string([]byte{hexNibble(c/16, upper), hexNibble(c%16, upper)})
+// writeHexBytes: %x (upper false) and %X of v, appended to b as fmtSbx appends them: two hexadecimal
+// digits a byte, those of each byte with one append.
+func writeHexBytes(b *buffer, v []byte, upper bool) {
+	for _, c := range v {
+		b.writeString(string([]byte{hexNibble(c/16, upper), hexNibble(c%16, upper)}))
 	}
-	return out
 }
 
-// joinStrings: %v and %s of ss, as printValue prints a []string: its elements (each by fmtS, the
-// string itself), separated by spaces, in brackets.
-func joinStrings(ss []string) string {
-	out := "["
+// writeStrings: %v and %s of ss, appended to b as printValue appends a []string: '[', then for each
+// element a space unless it is the first and the element (fmtS, the string itself), then ']', each
+// with an append of its own.
+func writeStrings(b *buffer, ss []string) {
+	b.writeByte('[')
 	for k, s := range ss {
 		if k > 0 {
-			out += " "
+			b.writeByte(' ')
 		}
-		out += s
+		b.writeString(s)
 	}
-	return out + "]"
+	b.writeByte(']')
 }
 
-// formatSlice: at format[i], a '%': the output of the directive for the argument x, if it is of
-// type []byte or []string, and the index after it. Of a []byte, as Go's fmtBytes prints it, if
-// the directive is %s, %v, %d, %x, %X or %q, without flags, width or precision (%q only of ASCII
-// bytes, quoteBytes). Of a []string, as printValue prints it (no method of a []string or a string
-// to call), if the directive is %s or %v without flags, width or precision (joinStrings). It reads
-// every byte or element of x then, as Go does, and nothing otherwise.
-func formatSlice(format string, i int, x any) (string, int, bool) {
+// readStrings reads the elements of ss.
+func readStrings(ss []string) {
+	for _, s := range ss {
+		_ = s
+	}
+}
+
+// writeSlice: at format[i], a '%': if the argument x is of type []byte or []string and the
+// directive is one of those below, appends its output to b, in the pieces Go's printer appends, and
+// returns the index after the directive and true; otherwise it appends nothing. Of a []byte, as Go's
+// fmtBytes prints it, if the directive is %s, %v, %d, %x, %X or %q, without flags, width or
+// precision (%s and %q with one append; %q only of ASCII bytes, quoteBytes). Of a []string, as
+// printValue prints it (no method of a []string or a string to call), if the directive is %s or %v
+// without flags, width or precision. It reads every byte or element of x then, as Go does, and
+// nothing otherwise.
+func writeSlice(b *buffer, format string, i int, x any) (int, bool) {
 	if i+1 >= len(format) {
-		return "", 0, false
+		return 0, false
 	}
 	verb := format[i+1]
 	if verb != 's' && verb != 'v' && verb != 'd' && verb != 'x' && verb != 'X' && verb != 'q' {
-		return "", 0, false
+		return 0, false
 	}
 	if ss, ok := x.([]string); ok {
 		if verb == 's' || verb == 'v' {
-			return joinStrings(ss), i + 2, true
+			writeStrings(b, ss)
+			return i + 2, true
 		}
-		return "", 0, false
+		return 0, false
 	}
-	b, ok := x.([]byte)
+	v, ok := x.([]byte)
 	if !ok {
-		return "", 0, false
+		return 0, false
 	}
 	if verb == 's' {
-		return string(b), i + 2, true
+		b.writeString(string(v))
+		return i + 2, true
 	}
 	if verb == 'v' || verb == 'd' {
-		return decBytes(b), i + 2, true
+		writeDecBytes(b, v)
+		return i + 2, true
 	}
 	if verb == 'x' || verb == 'X' {
-		return hexBytes(b, verb == 'X'), i + 2, true
+		writeHexBytes(b, v, verb == 'X')
+		return i + 2, true
 	}
-	if verb == 'q' {
-		s, ok := quoteBytes(b)
-		if !ok {
-			return "", 0, false
-		}
-		return s, i + 2, true
+	s, ok := quoteBytes(v)
+	if !ok {
+		return 0, false
 	}
-	return "", 0, false
+	b.writeString(s)
+	return i + 2, true
 }
 
 // isBasic: whether x's dynamic type is one of the predeclared types that printArg formats by its
@@ -539,7 +550,7 @@ func visitArg(x any, verb byte, sharpV bool, wrapErrs bool) {
 		return
 	}
 	if ss, ok := x.([]string); ok {
-		_ = joinStrings(ss) // printValue: reads the elements, calls no method, under every verb
+		readStrings(ss) // printValue: reads the elements, calls no method, under every verb
 		return
 	}
 	if verb == 'w' {
@@ -570,6 +581,25 @@ func visitArg(x any, verb byte, sharpV bool, wrapErrs bool) {
 		}
 	}
 	visitKind(x)
+}
+
+// printOperand prints x as Go's p.printArg(x, 'v') does on a printer without flags, width or
+// precision, as newPrinter leaves it and as doPrintf does before a bare %v (clearflags): it formats
+// x as doPrintf formats an inert argument of %v (formatArg: the integers and strings, named types
+// without methods included), with one append, as Go does. For any other x it calls what printArg
+// calls of x (visitArg) and appends arbitrary strings, in any pieces. A []byte or []string, which
+// doPrintf formats (writeSlice), is among those: Fprintln's spec does not say what they hold.
+func printOperand(b *buffer, x any) {
+	if inert(x) {
+		s, _, ok := formatArg("%v", 0, x)
+		if ok {
+			b.writeString(s)
+			return
+		}
+	}
+	writeArbitrary(b)
+	visitArg(x, 'v', false, false)
+	writeArbitrary(b)
 }
 
 // visitRest goes through the directives of format from index i, the arguments from argNum,
@@ -628,30 +658,34 @@ func writeArbitrary(b *buffer) {
 }
 
 // doPrintf appends the formatted string to b and returns the indices of the arguments of the %w
-// directives, and whether those are unknown (visitRest gave up). It formats as the trusted model of
-// Sprintf did before stage 1 of perennial#671, up to the first directive it does not format or
-// whose argument is not inert, and appends that prefix to b, which Go's printer has appended by
-// then, before any method call; from there visitRest makes the calls Go makes, with arbitrary
-// strings appended before each, and arbitrary strings end the output.
+// directives, and whether those are unknown (visitRest gave up). It formats, up to the first
+// directive it does not format or whose argument is not inert, in the pieces Go's printer appends:
+// each run of the format without a '%' with one append, a "%%" with one, a string or an integer
+// (formatArg: fmtS and fmtInteger, whose padding is in the same append) with one, and a []byte or
+// []string as writeSlice says. The pieces matter: an append that does not fit leaves the earlier
+// ones in the old array, which a writer that kept the slice of an earlier call reads
+// (TestModelAlias). From that directive on, visitRest makes the calls Go makes, with arbitrary
+// strings appended before each, and arbitrary strings end the output (writeArbitrary: any pieces).
 func doPrintf(b *buffer, format string, a []any, wrapErrs bool) ([]int, bool) {
-	var out string
 	var argNum int
 	var i int
 	for i < len(format) {
 		if format[i] != '%' {
-			out += string([]byte{format[i]})
-			i++
+			lasti := i
+			for i < len(format) && format[i] != '%' {
+				i++
+			}
+			b.writeString(format[lasti:i])
 			continue
 		}
 		if i+1 < len(format) && format[i+1] == '%' {
-			out += "%"
+			b.writeByte('%')
 			i += 2
 			continue
 		}
 		if argNum < len(a) {
-			s, next, ok := formatSlice(format, i, a[argNum])
+			next, ok := writeSlice(b, format, i, a[argNum])
 			if ok {
-				out += s
 				argNum++
 				i = next
 				continue
@@ -660,18 +694,16 @@ func doPrintf(b *buffer, format string, a []any, wrapErrs bool) ([]int, bool) {
 		if argNum < len(a) && inert(a[argNum]) {
 			s, next, ok := formatArg(format, i, a[argNum])
 			if ok {
-				out += s
+				b.writeString(s)
 				argNum++
 				i = next
 				continue
 			}
 		}
-		b.writeString(out)
 		wrapped, unknown := visitRest(b, format, i, a, argNum, wrapErrs)
 		writeArbitrary(b)
 		return wrapped, unknown
 	}
-	b.writeString(out)
 	if argNum < len(a) {
 		wrapped, unknown := visitRest(b, format, i, a, argNum, wrapErrs)
 		writeArbitrary(b)

@@ -7,6 +7,7 @@ module
 
 public import Perennial.Proof.unicode.utf8.AppendRune
 public import Perennial.Proof.unicode.utf8.DecodeLastRuneInString
+public import Perennial.Proof.unicode.utf8.DecodeRune
 public import Perennial.Proof.unicode.utf8.DecodeRuneInString
 public import Perennial.Proof.unicode.utf8.RuneCount
 public import Perennial.Proof.unicode.utf8.RuneCountInString
@@ -15,6 +16,7 @@ public import Perennial.Proof.unicode.utf8.RuneStart
 public import Perennial.Proof.unicode.utf8.ValidRune
 public import Perennial.Proof.unicode.utf8.appendRuneNonASCII
 public import Perennial.Proof.unicode.utf8.decodeRuneInStringSlow
+public import Perennial.Proof.unicode.utf8.decodeRuneSlow
 public import Perennial.Proof.unicode.utf8.initialize
 
 @[expose] public section
@@ -48,6 +50,12 @@ theorem unicode.utf8.wp_DecodeRuneInString : unicode.utf8.DecodeRuneInString.spe
 
 theorem unicode.utf8.wp_DecodeLastRuneInString : unicode.utf8.DecodeLastRuneInString.spec (GF := GF) (hG := hG) :=
   unicode.utf8.DecodeLastRuneInString.wp_proof unicode.utf8.wp_RuneStart unicode.utf8.wp_DecodeRuneInString
+
+theorem unicode.utf8.wp_decodeRuneSlow : unicode.utf8.decodeRuneSlow.spec (GF := GF) (hG := hG) :=
+  unicode.utf8.decodeRuneSlow.wp_proof
+
+theorem unicode.utf8.wp_DecodeRune : unicode.utf8.DecodeRune.spec (GF := GF) (hG := hG) :=
+  unicode.utf8.DecodeRune.wp_proof unicode.utf8.wp_decodeRuneSlow
 
 theorem unicode.utf8.wp_RuneCount : unicode.utf8.RuneCount.spec (GF := GF) (hG := hG) :=
   unicode.utf8.RuneCount.wp_proof

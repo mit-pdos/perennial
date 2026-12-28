@@ -12,6 +12,8 @@ package fmt_test
 import (
 	"errors"
 	"fmt"
+	"io"
+	"math"
 	"reflect"
 	"strings"
 	"testing"
@@ -60,6 +62,37 @@ type goStr struct{ s string }
 
 func (g *goStr) GoString() string { calls = append(calls, "GoString"); return "G" }
 func (g *goStr) String() string   { calls = append(calls, "gsString"); return "GS" }
+
+// Named integers and strings with Format, and with GoString only (which %v does not call).
+type fmtInt int
+
+func (fmtInt) Format(f fmt.State, c rune) { calls = append(calls, "fmtInt"); f.Write([]byte("FI")) }
+
+type fmtStr string
+
+func (fmtStr) Format(f fmt.State, c rune) { calls = append(calls, "fmtStr"); f.Write([]byte("FS")) }
+
+type goInt int
+
+func (goInt) GoString() string { calls = append(calls, "goInt"); return "GI" }
+
+type goName string
+
+func (goName) GoString() string { calls = append(calls, "goName"); return "GN" }
+
+// Named unsigned integers without methods, and a named integer and string whose String and Error
+// are on the pointer: a value of them has no method for printArg to call.
+type plainU8 uint8
+
+type plainU64 uint64
+
+type ptrErrInt int
+
+func (*ptrErrInt) Error() string { calls = append(calls, "ptrErrInt"); return "PE" }
+
+type ptrStrName string
+
+func (*ptrStrName) String() string { calls = append(calls, "ptrStrName"); return "PS" }
 
 // A pointer to a struct without methods.
 type plainStruct struct{ a []int }
@@ -597,8 +630,9 @@ func TestModelFprint(t *testing.T) {
 }
 
 // Fprintln, as Fprint (over pp.doPrintln): the calls Go's printArg makes of each operand under %v,
-// in order, then one Write, returning what Write returns; the output is arbitrary. Admitted (the
-// spec's fmt.printArgOk): each operand as argOkAt admits it under %v.
+// in order, then one Write, returning what Write returns; the output is one the model allows (which
+// operands are exact: TestModelFprintlnExact). Admitted (the spec's fmt.printArgOk): each operand
+// as argOkAt admits it under %v.
 func TestModelFprintln(t *testing.T) {
 	werr := errors.New("w")
 	admitted := 0
@@ -615,7 +649,7 @@ func TestModelFprintln(t *testing.T) {
 		for _, res := range []struct {
 			n   int
 			err error
-		}{{3, nil}, {0, werr}} {
+		}{{3, nil}, {0, werr}, {1, io.ErrShortWrite}} {
 			calls = nil
 			gw := &recWriter{n: res.n, err: res.err}
 			gn, gerr := fmt.Fprintln(gw, a...)
@@ -709,6 +743,98 @@ func TestModelErrorf(t *testing.T) {
 			if !found {
 				t.Errorf("Errorf(%s): Go's error is of kind %d wrapping %v, no choice of the "+
 					"model's is", describe(format, a), gk, gw)
+			}
+		}
+	}
+}
+
+// printCases are operands for the exact output of pp.doPrintln, with whether the model
+// formats the operand exactly.
+func printCases() []struct {
+	x     any
+	exact bool
+} {
+	return []struct {
+		x     any
+		exact bool
+	}{
+		{"", true}, {"msg", true}, {"a\nb\n", true}, {"%d %s %%", true}, {"\xff\x80a", true},
+		{"\u00e9\x00", true}, {plainName("pn"), true}, {plainName(""), true},
+		{ptrStringName("p"), true}, {oddStringName("o"), true},
+		{0, true}, {-3, true}, {math.MinInt, true}, {math.MaxInt, true},
+		{int8(math.MinInt8), true}, {int8(math.MaxInt8), true},
+		{int16(math.MinInt16), true}, {int16(math.MaxInt16), true},
+		{int32(math.MinInt32), true}, {int32(math.MaxInt32), true},
+		{int64(math.MinInt64), true}, {int64(math.MaxInt64), true},
+		{uint(0), true}, {uint(math.MaxUint), true}, {uint8(0), true}, {uint8(math.MaxUint8), true},
+		{uint16(0), true}, {uint16(math.MaxUint16), true}, {uint32(0), true},
+		{uint32(math.MaxUint32), true}, {uint64(0), true}, {uint64(math.MaxUint64), true},
+		{plainInt(-12), true}, {plainInt(math.MinInt64), true}, {plainInt(math.MaxInt64), true},
+		{plainU8(math.MaxUint8), true}, {plainU64(math.MaxUint64), true}, {plainName("\xff\xfe"), true},
+		{ptrErrInt(-7), true}, {ptrStrName("v"), true},
+		{new(ptrErrInt), false}, {new(ptrStrName), false},
+		{uintptr(0), false}, {uintptr(math.MaxUint), false},
+		{&goStr{"g"}, false}, {goInt(5), false}, {goName("gn"), false},
+		{nil, false}, {true, false}, {false, false}, {2.5, false}, {uintptr(9), false},
+		{&recErr{"e"}, false}, {valErr{"v"}, false}, {&recStr{"s"}, false}, {decision(2), false},
+		{errCode(3), false}, {stringerName("sn"), false}, {errorName("en"), false},
+		{[]byte("by"), false}, {[]byte(nil), false}, {[]string{"a", "b c"}, false},
+	}
+}
+
+// TestModelFprintlnExact: the model's output is Go's for operands it formats exactly, and for the
+// others the arbitrary string stands for that operand alone: the other operands, the spaces and
+// the newline are exact. No type with String, Error, Format or GoString is formatted exactly, nor
+// is a uintptr. The model calls the methods Go calls, and is stuck on an operand with Format
+// (visitArg does not follow it).
+func TestModelFprintlnExact(t *testing.T) {
+	cases := printCases()
+	check := func(a []any, exact []bool) {
+		want := ""
+		for k, x := range a {
+			if k > 0 {
+				want += " "
+			}
+			if exact[k] {
+				want += fmt.Sprint(x)
+			} else {
+				want += arbitraryMark
+			}
+		}
+		want += "\n"
+		var g, m strings.Builder
+		calls = nil
+		fmt.Fprintln(&g, a...)
+		goCalls := calls
+		calls = nil
+		if runModel(func() { modelFprintln(&m, a...) }) {
+			t.Errorf("Fprintln(%s): the model is stuck", describe("", a))
+			return
+		}
+		if !reflect.DeepEqual(goCalls, calls) {
+			t.Errorf("Fprintln(%s): Go calls %v, the model %v", describe("", a), goCalls, calls)
+		}
+		if m.String() != want {
+			t.Errorf("Fprintln(%s): the model writes %q, want %q", describe("", a), m.String(), want)
+		}
+		if !matches(m.String(), g.String()) {
+			t.Errorf("Fprintln(%s) writes %q, the model %q", describe("", a), g.String(), m.String())
+		}
+	}
+	check(nil, nil)
+	for _, x := range cases {
+		check([]any{x.x}, []bool{x.exact})
+		for _, y := range cases {
+			check([]any{x.x, y.x}, []bool{x.exact, y.exact})
+			for _, z := range cases {
+				check([]any{x.x, y.x, z.x}, []bool{x.exact, y.exact, z.exact})
+			}
+		}
+	}
+	for _, f := range []any{fmter{}, fmtInt(4), fmtStr("f")} {
+		for _, a := range [][]any{{f}, {"a", f}, {1, f, "b"}} {
+			if !runModel(func() { modelFprintln(io.Discard, a...) }) {
+				t.Errorf("Fprintln(%s): the model is not stuck on Format", describe("", a))
 			}
 		}
 	}

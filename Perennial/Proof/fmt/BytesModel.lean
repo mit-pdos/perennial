@@ -1,9 +1,11 @@
 /-
 Specs of the helpers of the model printer of `fmt` (`goose/model/overlay/fmt/printmodel.go`) that
-format a `[]byte` argument: `quoteByte`, `quoteBytes` and `formatSlice`.
+format a `[]byte` argument: `quoteByte`, `quoteBytes` and `writeSlice`.
 -/
 module
 
+public import Perennial.Spec.fmt.buffer__writeString
+public import Perennial.Spec.fmt.buffer__writeByte
 public import Perennial.Proof.fmt.Args
 public import Perennial.Proof.fmt.SprintfModel
 
@@ -197,23 +199,28 @@ theorem wp_quoteBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
     rw [Ho]; simp [quoteASCII]
 
 set_option maxHeartbeats 2000000 in
-/-- The helper `fmt.hexBytes`: `bytesHex upper bs`; it reads the bytes and gives them back. -/
-theorem wp_hexBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) (upper : Bool) :
-    {{ (sl ↦*{dq} bs : IProp GF) }}
-      (App (App (Val (@! hexBytes)) (Val #sl)) (Val #upper))
-    {{ (s : GoString), RET #s; sl ↦*{dq} bs ∗ ⌜s = bytesHex upper bs⌝ }} := by
-  wp_start as Hsl
+/-- The helper `fmt.writeHexBytes`: appends `bytesHex upper bs` to the buffer; it reads the bytes and
+gives them back. -/
+theorem wp_writeHexBytes
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (b : Loc) (acc : GoString) (sl : GoSlice) (bs : GoString) (dq : DFrac) (upper : Bool) :
+    {{ bufferOwn (GF := GF) b acc ∗ sl ↦*{dq} bs }}
+      (App (App (App (Val (@! writeHexBytes)) (Val #b)) (Val #sl)) (Val #upper))
+    {{ RET #(); bufferOwn b (acc ++ bytesHex upper bs) ∗ sl ↦*{dq} bs }} := by
+  wp_start as ⟨Hb, Hsl⟩
   wp_auto
   ihave %Hlen := ownSlice_len $$ Hsl
-  ihave IH : iprop(∃ (i : w64) (o : GoString) (cv : w8),
-      "i" ∷ i_ptr ↦ i ∗ "out" ∷ out_ptr ↦ o ∗ "c" ∷ c_ptr ↦ cv ∗
+  ihave IH : iprop(∃ (i : w64) (cv : w8),
+      "i" ∷ i_ptr ↦ i ∗ "c" ∷ c_ptr ↦ cv ∗
       "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ (bs.length : Int)⌝ ∗
-      "%Ho" ∷ ⌜o = bytesHex upper (bs.take (sint.nat i))⌝) $$ [i out c]
-  · iexists _, _, _
+      "Hb" ∷ bufferOwn (GF := GF) b (acc ++ bytesHex upper (bs.take (sint.nat i)))) $$ [i c Hb]
+  · iexists _, _
+    iframe i c
+    rw [show sint.nat (W64 0) = 0 from rfl, show bytesHex upper (bs.take 0) = [] by simp [bytesHex],
+      List.append_nil]
     iframe
     ipureintro
-    rw [show sint.nat (W64 0) = 0 from rfl]
-    exact ⟨⟨by word, by word⟩, by simp [bytesHex]; rfl⟩
+    exact ⟨by word, by word⟩
   wp_for IH
   split
   · rename_i Hif
@@ -229,49 +236,61 @@ theorem wp_hexBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) (upper : Bool) :
     try wp_auto
     wp_apply (wp_hexNibble _ upper (by word)) as %r2 %Hr2
     try wp_auto
-    wp_apply wp_bytesLit2 as %bsl Hb
-    wp_apply wp_bytes_to_string $$ Hb as -
+    wp_apply wp_bytesLit2 as %bsl Hlit
+    wp_apply wp_bytes_to_string $$ Hlit as -
+    wp_apply wp_writeString $$ Hb as Hb
     try wp_auto
     wp_for_post
     iframe
-    iexists _, _, _
+    iexists _, _
+    iframe i c
+    have Hstep : acc ++ bytesHex upper (bs.take (sint.nat i)) ++ [r1, r2] =
+        acc ++ bytesHex upper (bs.take (sint.nat (i + W64 1))) := by
+      rw [Hsucc, List.take_add_one, Hc, Hr1, Hr2, List.append_assoc]
+      simp only [bytesHex, Option.toList_some, List.flatMap_append, List.flatMap_cons,
+        List.flatMap_nil, List.append_nil]
+      rw [show uint.nat (c / W8 16) = uint.nat c / 16 by word,
+        show uint.nat (c % W8 16) = uint.nat c % 16 by word]
+    rw [Hstep]
     iframe
     ipureintro
-    refine ⟨⟨by word, by word⟩, ?_⟩
-    rw [Ho, Hsucc, List.take_add_one, Hc, Hr1, Hr2]
-    simp only [bytesHex, Option.toList_some, List.flatMap_append, List.flatMap_cons,
-      List.flatMap_nil, List.append_nil]
-    rw [show uint.nat (c / W8 16) = uint.nat c / 16 by word,
-      show uint.nat (c % W8 16) = uint.nat c % 16 by word]
+    exact ⟨by word, by word⟩
   · rename_i Hif
     have Hnot : ¬ (sint.Z i < sint.Z sl.len) := by simpa using Hif
     have Hend : sint.nat i = bs.length := by word
-    rw [Hend, List.take_length] at Ho
+    rw [Hend, List.take_length]
     wp_auto
     iapply HΦ
     iframe
-    ipureintro
-    exact Ho
 
 set_option maxHeartbeats 2000000 in
-/-- The helper `fmt.decBytes`: `bytesDec bs`; it reads the bytes and gives them back. -/
-theorem wp_decBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
-    {{ (sl ↦*{dq} bs : IProp GF) }}
-      (App (Val (@! decBytes)) (Val #sl))
-    {{ (s : GoString), RET #s; sl ↦*{dq} bs ∗ ⌜s = bytesDec bs⌝ }} := by
-  wp_start as Hsl
+/-- The helper `fmt.writeDecBytes`: appends `bytesDec bs` to the buffer; it reads the bytes and gives
+them back. -/
+theorem wp_writeDecBytes
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
+    (b : Loc) (acc : GoString) (sl : GoSlice) (bs : GoString) (dq : DFrac) :
+    {{ bufferOwn (GF := GF) b acc ∗ sl ↦*{dq} bs }}
+      (App (App (Val (@! writeDecBytes)) (Val #b)) (Val #sl))
+    {{ RET #(); bufferOwn b (acc ++ bytesDec bs) ∗ sl ↦*{dq} bs }} := by
+  wp_start as ⟨Hb, Hsl⟩
   wp_auto
+  wp_apply wp_writeByte $$ Hb as Hb
+  try wp_auto
   ihave %Hlen := ownSlice_len $$ Hsl
-  ihave IH : iprop(∃ (i : w64) (o : GoString) (kv : w64) (cv : w8),
-      "i" ∷ i_ptr ↦ i ∗ "out" ∷ out_ptr ↦ o ∗ "k" ∷ k_ptr ↦ kv ∗ "c" ∷ c_ptr ↦ cv ∗
+  let body := fun n : Nat => W8 91 :: ((bs.take n).mapIdx fun k c =>
+    (if k = 0 then [] else [W8 32]) ++ decimalPad 0 (uint.Z c)).flatten
+  have Hbody0 : body 0 = [W8 91] := by simp [body]
+  ihave IH : iprop(∃ (i : w64) (kv : w64) (cv : w8),
+      "i" ∷ i_ptr ↦ i ∗ "k" ∷ k_ptr ↦ kv ∗ "c" ∷ c_ptr ↦ cv ∗
       "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ (bs.length : Int)⌝ ∗
-      "%Ho" ∷ ⌜o = W8 91 :: ((bs.take (sint.nat i)).mapIdx fun k c =>
-        (if k = 0 then [] else [W8 32]) ++ decimalPad 0 (uint.Z c)).flatten⌝) $$ [i out k c]
-  · iexists _, _, _, _
+      "Hb" ∷ bufferOwn (GF := GF) b (acc ++ body (sint.nat i))) $$ [i k c Hb]
+  · iexists _, _, _
+    iframe i k c
+    rw [show sint.nat (W64 0) = 0 from rfl, Hbody0]
     iframe
     ipureintro
-    rw [show sint.nat (W64 0) = 0 from rfl]
-    exact ⟨⟨by word, by word⟩, by simp⟩
+    exact ⟨by word, by word⟩
   wp_for IH
   split
   · rename_i Hif
@@ -281,12 +300,9 @@ theorem wp_decBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
     have Hsucc : sint.nat (i + W64 1) = sint.nat i + 1 := by word
     have Htk : (bs.take (sint.nat i)).length = sint.nat i := by simp; omega
     have Hstep : ∀ sep : GoString, (sep = if sint.nat i = 0 then [] else [W8 32]) →
-        (W8 91 :: ((bs.take (sint.nat i)).mapIdx fun k c =>
-          (if k = 0 then [] else [W8 32]) ++ decimalPad 0 (uint.Z c)).flatten) ++ sep ++
-            decimalPad 0 (uint.Z c) =
-        W8 91 :: ((bs.take (sint.nat (i + W64 1))).mapIdx fun k c =>
-          (if k = 0 then [] else [W8 32]) ++ decimalPad 0 (uint.Z c)).flatten := by
+        body (sint.nat i) ++ (sep ++ decimalPad 0 (uint.Z c)) = body (sint.nat (i + W64 1)) := by
       intro sep hsep
+      simp only [body]
       rw [Hsucc, List.take_add_one, Hc, Option.toList_some, List.mapIdx_append, Htk]
       simp [hsep]
     wp_auto
@@ -295,66 +311,90 @@ theorem wp_decBytes (sl : GoSlice) (bs : GoString) (dq : DFrac) :
     · iframe; ipureintro; exact Hc
     try wp_auto
     wp_if_destruct
-    · -- not the first byte: a space
-      try wp_auto
-      wp_apply (wp_formatInt false _ (W64 0) (fun h => nomatch h) ⟨by word, by word⟩)
-      try wp_auto
-      wp_for_post
-      iframe
-      iexists _, _, _, _
-      iframe
-      ipureintro
-      refine ⟨⟨by word, by word⟩, ?_⟩
+    · -- not the first: a space
       have hs : ([W8 32] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
         rw [ite_eq_right (by word)]
-      rw [← Hstep [W8 32] hs, Ho]
-      have hsv : signedValue false (W64 (uint.Z c)) = uint.Z c := by
-        unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
+      wp_apply wp_writeByte $$ Hb as Hb
+      try wp_auto
+      have hsv : decimalPad 0 (signedValue false (W64 (uint.Z c))) =
+          decimalPad 0 (uint.Z c) := by
+        have : signedValue false (W64 (uint.Z c)) = uint.Z c := by
+          unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
+        rw [this]
+      wp_apply (wp_formatInt false _ (W64 0) (fun h => nomatch h) ⟨by word, by word⟩)
       rw [hsv]
-      rfl
-    · wp_apply (wp_formatInt false _ (W64 0) (fun h => nomatch h) ⟨by word, by word⟩)
+      try wp_auto
+      wp_apply wp_writeString $$ Hb as Hb
       try wp_auto
       wp_for_post
       iframe
-      iexists _, _, _, _
+      iexists _, _, _
+      iframe i k c
+      rw [List.append_assoc, List.append_assoc, Hstep [W8 32] hs]
       iframe
       ipureintro
-      refine ⟨⟨by word, by word⟩, ?_⟩
-      have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
+      exact ⟨by word, by word⟩
+    · have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
         rw [ite_eq_left (by word)]
-      rw [← Hstep [] hs, Ho]
-      have hsv : signedValue false (W64 (uint.Z c)) = uint.Z c := by
-        unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
-      rw [hsv, List.append_nil]
+      try wp_auto
+      have hsv : decimalPad 0 (signedValue false (W64 (uint.Z c))) =
+          decimalPad 0 (uint.Z c) := by
+        have : signedValue false (W64 (uint.Z c)) = uint.Z c := by
+          unfold signedValue; simp only [Bool.false_eq_true, ↓reduceIte]; word
+        rw [this]
+      wp_apply (wp_formatInt false _ (W64 0) (fun h => nomatch h) ⟨by word, by word⟩)
+      rw [hsv]
+      try wp_auto
+      wp_apply wp_writeString $$ Hb as Hb
+      try wp_auto
+      wp_for_post
+      iframe
+      iexists _, _, _
+      iframe i k c
+      rw [List.append_assoc, ← Hstep [] hs, List.nil_append]
+      iframe
+      ipureintro
+      exact ⟨by word, by word⟩
   · rename_i Hif
     have Hnot : ¬ (sint.Z i < sint.Z sl.len) := by simpa using Hif
     have Hend : sint.nat i = bs.length := by word
-    rw [Hend, List.take_length] at Ho
+    have Hfin : body (sint.nat i) ++ [W8 93] = bytesDec bs := by
+      simp [body, Hend, bytesDec]
     wp_auto
+    wp_apply wp_writeByte $$ Hb as Hb
+    try wp_auto
     iapply HΦ
+    rw [List.append_assoc, Hfin]
     iframe
-    ipureintro
-    rw [Ho]; simp [bytesDec]
 
 set_option maxHeartbeats 2000000 in
-/-- The helper `fmt.joinStrings`: `stringsJoin ss`; it reads the strings and gives them back. -/
-theorem wp_joinStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
-    {{ (sl ↦*{dq} ss : IProp GF) }}
-      (App (Val (@! joinStrings)) (Val #sl))
-    {{ (s : GoString), RET #s; sl ↦*{dq} ss ∗ ⌜s = stringsJoin ss⌝ }} := by
-  wp_start as Hsl
+/-- The helper `fmt.writeStrings`: appends `stringsJoin ss` to the buffer; it reads the strings and
+gives them back. -/
+theorem wp_writeStrings
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
+    (b : Loc) (acc : GoString) (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
+    {{ bufferOwn (GF := GF) b acc ∗ sl ↦*{dq} ss }}
+      (App (App (Val (@! writeStrings)) (Val #b)) (Val #sl))
+    {{ RET #(); bufferOwn b (acc ++ stringsJoin ss) ∗ sl ↦*{dq} ss }} := by
+  wp_start as ⟨Hb, Hsl⟩
   wp_auto
+  wp_apply wp_writeByte $$ Hb as Hb
+  try wp_auto
   ihave %Hlen := ownSlice_len $$ Hsl
-  ihave IH : iprop(∃ (i : w64) (o : GoString) (kv : w64) (sv : GoString),
-      "i" ∷ i_ptr ↦ i ∗ "out" ∷ out_ptr ↦ o ∗ "k" ∷ k_ptr ↦ kv ∗ "s" ∷ s_ptr ↦ sv ∗
+  let body := fun n : Nat => W8 91 :: ((ss.take n).mapIdx fun k c =>
+    (if k = 0 then [] else [W8 32]) ++ c).flatten
+  have Hbody0 : body 0 = [W8 91] := by simp [body]
+  ihave IH : iprop(∃ (i : w64) (kv : w64) (cv : GoString),
+      "i" ∷ i_ptr ↦ i ∗ "k" ∷ k_ptr ↦ kv ∗ "s" ∷ s_ptr ↦ cv ∗
       "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ (ss.length : Int)⌝ ∗
-      "%Ho" ∷ ⌜o = W8 91 :: ((ss.take (sint.nat i)).mapIdx fun k s =>
-        (if k = 0 then [] else [W8 32]) ++ s).flatten⌝) $$ [i out k s]
-  · iexists _, _, _, _
+      "Hb" ∷ bufferOwn (GF := GF) b (acc ++ body (sint.nat i))) $$ [i k s Hb]
+  · iexists _, _, _
+    iframe i k s
+    rw [show sint.nat (W64 0) = 0 from rfl, Hbody0]
     iframe
     ipureintro
-    rw [show sint.nat (W64 0) = 0 from rfl]
-    exact ⟨⟨by word, by word⟩, by simp⟩
+    exact ⟨by word, by word⟩
   wp_for IH
   split
   · rename_i Hif
@@ -364,11 +404,9 @@ theorem wp_joinStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
     have Hsucc : sint.nat (i + W64 1) = sint.nat i + 1 := by word
     have Htk : (ss.take (sint.nat i)).length = sint.nat i := by simp; omega
     have Hstep : ∀ sep : GoString, (sep = if sint.nat i = 0 then [] else [W8 32]) →
-        (W8 91 :: ((ss.take (sint.nat i)).mapIdx fun k s =>
-          (if k = 0 then [] else [W8 32]) ++ s).flatten) ++ sep ++ c =
-        W8 91 :: ((ss.take (sint.nat (i + W64 1))).mapIdx fun k s =>
-          (if k = 0 then [] else [W8 32]) ++ s).flatten := by
+        body (sint.nat i) ++ (sep ++ c) = body (sint.nat (i + W64 1)) := by
       intro sep hsep
+      simp only [body]
       rw [Hsucc, List.take_add_one, Hc, Option.toList_some, List.mapIdx_append, Htk]
       simp [hsep]
     wp_auto
@@ -377,69 +415,119 @@ theorem wp_joinStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
     · iframe; ipureintro; exact Hc
     try wp_auto
     wp_if_destruct
-    · -- not the first string: a space
+    · -- not the first: a space
+      have hs : ([W8 32] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
+        rw [ite_eq_right (by word)]
+      wp_apply wp_writeByte $$ Hb as Hb
+      try wp_auto
+      wp_apply wp_writeString $$ Hb as Hb
       try wp_auto
       wp_for_post
       iframe
-      iexists _, _, _, _
+      iexists _, _, _
+      iframe i k s
+      rw [List.append_assoc, List.append_assoc, Hstep [W8 32] hs]
       iframe
       ipureintro
-      refine ⟨⟨by word, by word⟩, ?_⟩
-      have hs : ([W8 32] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [ite_eq_right (by word)]
-      rw [← Hstep [W8 32] hs, Ho]
-      rfl
-    · try wp_auto
+      exact ⟨by word, by word⟩
+    · have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
+        rw [ite_eq_left (by word)]
+      try wp_auto
+      wp_apply wp_writeString $$ Hb as Hb
+      try wp_auto
       wp_for_post
       iframe
-      iexists _, _, _, _
+      iexists _, _, _
+      iframe i k s
+      rw [List.append_assoc, ← Hstep [] hs, List.nil_append]
       iframe
       ipureintro
-      refine ⟨⟨by word, by word⟩, ?_⟩
-      have hs : ([] : GoString) = if sint.nat i = 0 then [] else [W8 32] := by
-        rw [ite_eq_left (by word)]
-      rw [← Hstep [] hs, Ho, List.append_nil]
+      exact ⟨by word, by word⟩
   · rename_i Hif
     have Hnot : ¬ (sint.Z i < sint.Z sl.len) := by simpa using Hif
     have Hend : sint.nat i = ss.length := by word
-    rw [Hend, List.take_length] at Ho
+    have Hfin : body (sint.nat i) ++ [W8 93] = stringsJoin ss := by
+      simp [body, Hend, stringsJoin]
     wp_auto
+    wp_apply wp_writeByte $$ Hb as Hb
+    try wp_auto
     iapply HΦ
+    rw [List.append_assoc, Hfin]
+    iframe
+
+/-- The helper `fmt.readStrings`: reads the strings and gives them back. -/
+theorem wp_readStrings (sl : GoSlice) (ss : List GoString) (dq : DFrac) :
+    {{ (sl ↦*{dq} ss : IProp GF) }}
+      (App (Val (@! readStrings)) (Val #sl))
+    {{ RET #(); sl ↦*{dq} ss }} := by
+  wp_start as Hsl
+  wp_auto
+  ihave %Hlen := ownSlice_len $$ Hsl
+  ihave IH : iprop(∃ (i : w64) (sv : GoString),
+      "i" ∷ i_ptr ↦ i ∗ "s" ∷ s_ptr ↦ sv ∗
+      "%Hi" ∷ ⌜0 ≤ sint.Z i ∧ sint.Z i ≤ (ss.length : Int)⌝) $$ [i s]
+  · iexists _, _
     iframe
     ipureintro
-    rw [Ho]; simp [stringsJoin]
+    exact ⟨by word, by word⟩
+  wp_for IH
+  split
+  · rename_i Hif
+    replace Hif := of_decide_eq_true Hif
+    have Hlt : sint.nat i < ss.length := by word
+    obtain ⟨c, Hc⟩ : ∃ c, ss[sint.nat i]? = some c := ⟨_, List.getElem?_eq_getElem Hlt⟩
+    wp_auto
+    rw [ite_eq_left ⟨Hi.1, Hif⟩]
+    wp_apply wp_load_slice_index sl (sint.Z i) ss dq c Hi.1 $$ [Hsl] as Hsl
+    · iframe; ipureintro; exact Hc
+    try wp_auto
+    wp_for_post
+    iframe
+    iexists _, _
+    iframe
+    ipureintro
+    exact ⟨by word, by word⟩
+  · wp_auto
+    iapply HΦ
+    iframe
 
 set_option maxHeartbeats 8000000 in
-/-- The helper `fmt.formatSlice`, at an argument whose contents are lent (`B`) when it is a `[]byte`
+/-- The helper `fmt.writeSlice`, at an argument whose contents are lent (`B`) when it is a `[]byte`
 or a `[]string` under a verb of `byteVerbs`: it formats the directive (`SprintfOutB`'s `bytes*` and
-`strs`) when the model does, reading the lent bytes or strings and giving them back; otherwise it
-formats nothing, and the directive is neither `BytesSimple` nor `StringsSimple`. -/
-theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format : GoString)
+`strs`) into the buffer when the model does, reading the lent bytes or strings and giving them back;
+otherwise it appends nothing, and the directive is neither `BytesSimple` nor `StringsSimple`. -/
+theorem wp_writeSliceB
+    (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
+    (b : Loc) (bs0 : GoString) (B : GoInterface → Option Lent) (dqb : DFrac) (format : GoString)
     (i : w64) (x : GoInterface) (Hi : 0 ≤ sint.Z i ∧ sint.Z i < (format.length : Int))
     (Hx : ∀ c, (format.drop (sint.nat i + 1)).head? = some c → c ∈ byteVerbs →
       ∀ ii, x = interface.ok ii → (ii.ty = go.SliceType go.byte ∨ ii.ty = go.SliceType go.string) →
         (B x).isSome) :
-    {{ bytesArgOwn (GF := GF) dqb B x }}
-      (App (App (App (Val (@! formatSlice)) (Val #format)) (Val #i)) (Val #x))
-    {{ (s : GoString) (next : w64) (ok : Bool), RET (PairV (PairV #s #next) #ok);
-        bytesArgOwn dqb B x ∗
+    {{ bufferOwn (GF := GF) b bs0 ∗ bytesArgOwn (GF := GF) dqb B x }}
+      (App (App (App (App (Val (@! writeSlice)) (Val #b)) (Val #format)) (Val #i)) (Val #x))
+    {{ (next : w64) (ok : Bool), RET (PairV #next #ok);
+        ∃ s : GoString, bufferOwn b (bs0 ++ s) ∗ bytesArgOwn dqb B x ∗
         ⌜ok = true → sint.Z next = sint.Z i + 2 ∧ sint.Z i < sint.Z next ∧
           sint.Z next ≤ (format.length : Int) ∧
           (∀ args r, SprintfOutB B (format.drop (sint.nat next)) args r →
             SprintfOutB B (W8 37 :: format.drop (sint.nat i + 1)) (x :: args) (s ++ r)) ∧
           AuxStep format (sint.nat i) (sint.nat next)⌝ ∗
-        ⌜ok = false → ∀ args, ¬ BytesSimple B (format.drop (sint.nat i + 1)) (x :: args) ∧
+        ⌜ok = false → s = [] ∧ ∀ args, ¬ BytesSimple B (format.drop (sint.nat i + 1)) (x :: args) ∧
           ¬ StringsSimple B (format.drop (sint.nat i + 1)) (x :: args)⌝ }} := by
-  wp_start as Hown
+  wp_start as ⟨Hb, Hown⟩
+  ihave Hb : iprop(bufferOwn (GF := GF) b (bs0 ++ [])) $$ [Hb]
+  · rw [List.append_nil]; iexact Hb
   wp_auto
   wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %Hflen
   wp_if_destruct
   · iapply HΦ
+    iexists []
     iframe
     have hdn : format.drop (sint.nat i + 1) = [] := List.drop_eq_nil_of_le (by word)
     isplitl []
     · ipureintro; intro h; cases h
-    · ipureintro; intro _ args
+    · ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
       rw [hdn]; simp [BytesSimple, StringsSimple]
   have Hlt : sint.nat i + 1 < format.length := by word
   obtain ⟨c, Hc, Hdrop⟩ : ∃ c, format[sint.nat i + 1]? = some c ∧
@@ -459,10 +547,10 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
     repeat' (first | wp_if_destruct | wp_auto)
     all_goals first
       | (exfalso; simp_all [byteVerbs]; done)
-      | (iapply HΦ; iframe
+      | (iapply HΦ; iexists []; iframe
          isplitl []
          · ipureintro; intro h; cases h
-         ipureintro; intro _ args
+         ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
          rw [Hdrop]
          constructor
          · rintro ⟨ii, bs, -, -, -, hcs⟩
@@ -478,10 +566,10 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
     repeat' (first | wp_if_destruct | wp_auto)
     all_goals first
       | (exfalso; simp_all [byteVerbs]; done)
-      | (iapply HΦ; iframe
+      | (iapply HΦ; iexists []; iframe
          isplitl []
          · ipureintro; intro h; cases h
-         ipureintro; intro _ args
+         ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
          rw [Hdrop]
          constructor
          · rintro ⟨ii, bs, h, -⟩
@@ -519,9 +607,13 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
           | (exfalso; simp_all; done)
           | skip
         all_goals
-          wp_apply (wp_joinStrings sl ss dqb) $$ Hsl as %s ⟨Hsl, %Hs⟩
+          wp_apply (wp_writeStrings wp_writeString wp_writeByte b _ sl ss dqb) $$ [$Hb $Hsl] as ⟨Hb, Hsl⟩
           try wp_auto
+          simp only [List.append_nil]
           iapply HΦ
+          iexists _
+          isplitl [Hb]
+          · iexact Hb
           isplitl [Hback Hsl]
           · iapply Hback; iexact Hsl
           ipureintro
@@ -529,17 +621,19 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
             auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
           rw [Hdrop]
           rw [Hdrop2] at hr
-          rw [Hs]
           exact SprintfOutB.strs _ ii ss _ args r (by decide) hts hL hr
       · repeat' (first | wp_if_destruct | wp_auto | simp only [hts, hv, ↓reduceIte, _root_.decide_true])
         all_goals first
           | (exfalso; simp_all; done)
           | (iapply HΦ
+             iexists []
+             isplitl [Hb]
+             · iexact Hb
              isplitl [Hback Hsl]
              · iapply Hback; iexact Hsl
              isplitl []
              · ipureintro; intro h; cases h
-             ipureintro; intro _ args
+             ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
              rw [Hdrop]
              constructor
              · rintro ⟨ii', bs, h, h2, -⟩
@@ -552,10 +646,10 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
     · repeat' (first | wp_if_destruct | wp_auto | simp only [hty, hts, ↓reduceIte, decide_false])
       all_goals first
         | (exfalso; simp_all [byteVerbs]; done)
-        | (iapply HΦ; iframe
+        | (iapply HΦ; iexists []; iframe
            isplitl []
            · ipureintro; intro h; cases h
-           ipureintro; intro _ args
+           ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
            rw [Hdrop]
            constructor
            · rintro ⟨ii', bs, h, h2, -⟩
@@ -591,8 +685,13 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         | (exfalso; simp_all; done)
         | skip
       wp_apply wp_bytes_to_string $$ Hsl as Hsl
+      wp_apply wp_writeString $$ Hb as Hb
       try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -606,9 +705,13 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
       all_goals first
         | (exfalso; simp_all; done)
         | skip
-      wp_apply (wp_decBytes sl bs dqb) $$ Hsl as %s ⟨Hsl, %Hs⟩
+      wp_apply (wp_writeDecBytes wp_writeString wp_writeByte b _ sl bs dqb) $$ [$Hb $Hsl] as ⟨Hb, Hsl⟩
       try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -616,16 +719,19 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
       rw [Hdrop]
       rw [Hdrop2] at hr
-      rw [Hs]
       exact SprintfOutB.bytesV (W8 118) ii bs _ args r (.inl rfl) hty hbs hr
     · -- `%d`
       repeat' (first | wp_if_destruct | wp_auto | simp only [hty, hts, hv, ↓reduceIte, _root_.decide_true, decide_false])
       all_goals first
         | (exfalso; simp_all; done)
         | skip
-      wp_apply (wp_decBytes sl bs dqb) $$ Hsl as %s ⟨Hsl, %Hs⟩
+      wp_apply (wp_writeDecBytes wp_writeString wp_writeByte b _ sl bs dqb) $$ [$Hb $Hsl] as ⟨Hb, Hsl⟩
       try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -633,16 +739,19 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
       rw [Hdrop]
       rw [Hdrop2] at hr
-      rw [Hs]
       exact SprintfOutB.bytesV (W8 100) ii bs _ args r (.inr rfl) hty hbs hr
     · -- `%x`
       repeat' (first | wp_if_destruct | wp_auto | simp only [hty, hts, hv, ↓reduceIte, _root_.decide_true, decide_false])
       all_goals first
         | (exfalso; simp_all; done)
         | skip
-      wp_apply (wp_hexBytes sl bs dqb _) $$ Hsl as %s ⟨Hsl, %Hs⟩
+      wp_apply (wp_writeHexBytes wp_writeString b _ sl bs dqb _) $$ [$Hb $Hsl] as ⟨Hb, Hsl⟩
       try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -650,16 +759,19 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
       rw [Hdrop]
       rw [Hdrop2] at hr
-      rw [Hs]
       exact SprintfOutB.bytesX false ii bs _ args r hty hbs hr
     · -- `%X`
       repeat' (first | wp_if_destruct | wp_auto | simp only [hty, hts, hv, ↓reduceIte, _root_.decide_true, decide_false])
       all_goals first
         | (exfalso; simp_all; done)
         | skip
-      wp_apply (wp_hexBytes sl bs dqb _) $$ Hsl as %s ⟨Hsl, %Hs⟩
+      wp_apply (wp_writeHexBytes wp_writeString b _ sl bs dqb _) $$ [$Hb $Hsl] as ⟨Hb, Hsl⟩
       try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -667,7 +779,6 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
       rw [Hdrop]
       rw [Hdrop2] at hr
-      rw [Hs]
       exact SprintfOutB.bytesX true ii bs _ args r hty hbs hr
     · -- `%q`
       repeat' (first | wp_if_destruct | wp_auto | simp only [hty, hts, hv, ↓reduceIte, _root_.decide_true, decide_false])
@@ -679,11 +790,14 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
       · -- a byte from `0x80`: not formatted
         repeat' (first | wp_if_destruct | wp_auto)
         iapply HΦ
+        iexists []
+        isplitl [Hb]
+        · iexact Hb
         isplitl [Hback Hsl]
         · iapply Hback; iexact Hsl
         isplitl []
         · ipureintro; intro h; cases h
-        ipureintro; intro _ args
+        ipureintro; intro _; refine ⟨rfl, ?_⟩; intro args
         rw [Hdrop]
         constructor
         · rintro ⟨ii', bs', h1, -, h3, hcs⟩
@@ -698,7 +812,13 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
           cases h1
           exact hts h2
       repeat' (first | wp_if_destruct | wp_auto)
+      wp_apply wp_writeString $$ Hb as Hb
+      try wp_auto
+      simp only [List.append_nil]
       iapply HΦ
+      iexists _
+      isplitl [Hb]
+      · iexact Hb
       isplitl [Hback Hsl]
       · iapply Hback; iexact Hsl
       ipureintro
@@ -706,7 +826,7 @@ theorem wp_formatSliceB (B : GoInterface → Option Lent) (dqb : DFrac) (format 
         auxStep_byteVerb format _ _ _ hc Hnext⟩, fun h => nomatch h⟩
       rw [Hdrop]
       rw [Hdrop2] at hr
-      rw [Hq.2 rfl]
+      rw [Hq.2 rfl] at *
       exact SprintfOutB.bytesQ ii bs _ args r hty hbs (Hq.1.1 rfl) hr
 
 end wps

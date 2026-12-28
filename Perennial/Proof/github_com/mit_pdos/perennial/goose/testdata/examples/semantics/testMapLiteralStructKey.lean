@@ -65,7 +65,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapL
       · simp only [TwoInts.mk.injEq, hx, _root_.false_and, _root_.decide_false]
         wp_auto; iapply HΦ
       · simp only [TwoInts.mk.injEq, hx, _root_.false_and, _root_.decide_false]
-        wp_auto; iapply HΦ⟩
+        wp_auto; iapply HΦ,
+     fun _ _ _ => by iintro HΦ; wp_auto; iapply HΦ⟩
   intro Φ
   iintro HΦ
   wp_func_call
