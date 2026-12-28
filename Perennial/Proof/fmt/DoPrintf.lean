@@ -225,6 +225,7 @@ theorem wp_doPrintfB
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
     (b : Loc) (bs : GoString)
     (B : GoInterface → Option Lent) (dqb : DFrac) (format : GoString)
     (sl : GoSlice) (xs : List GoInterface) (dq : DFrac) (wrapErrs : Bool) :
@@ -246,7 +247,7 @@ theorem wp_doPrintfB
   ihave IH : iprop(∃ (n k : w64) (acc : GoString),
       "i" ∷ i_ptr ↦ n ∗
       "argNum" ∷ argNum_ptr ↦ k ∗
-      "out" ∷ out_ptr ↦ acc ∗
+      "Hb" ∷ bufferOwn (GF := GF) b (bs ++ acc) ∗
       "%Hn" ∷ ⌜0 ≤ sint.Z n ∧ sint.Z n ≤ (format.length : Int)⌝ ∗
       "%Hk" ∷ ⌜0 ≤ sint.Z k ∧ sint.Z k ≤ (xs.length : Int)⌝ ∗
       "%Hacc" ∷ ⌜∀ r, SprintfOutB B (format.drop (sint.nat n)) (xs.drop (sint.nat k)) r →
@@ -255,7 +256,7 @@ theorem wp_doPrintfB
         (∀ d ∈ pre, d.verb ≠ W8 119) ∧ pre.length = sint.nat k ∧
         fmtDirectivesAux none (format.drop (sint.nat n)) = some ds'⌝ ∗
       "#Hargs" ∷ (⌜ArgsWf xs⌝ ∨ ∃ ds, ⌜fmtDirectivesAux none (format.drop (sint.nat n)) = some ds⌝ ∗
-          argsOkAtB (GF := GF) B (modeVerbs wrapErrs) ds (xs.drop (sint.nat k)))) $$ [i argNum out Hok]
+          argsOkAtB (GF := GF) B (modeVerbs wrapErrs) ds (xs.drop (sint.nat k)))) $$ [i argNum Hb Hok]
   · ihave #Hargs0 : iprop(⌜ArgsWf xs⌝ ∨ ∃ ds, ⌜fmtDirectivesAux none (format.drop 0) = some ds⌝ ∗
         argsOkAtB (GF := GF) B (modeVerbs wrapErrs) ds (xs.drop 0)) $$ [Hok]
     · iunfold argsOkB at Hok
@@ -264,9 +265,8 @@ theorem wp_doPrintfB
       · iright; iexists ds; isplitr
         · ipureintro; simpa [fmtDirectives] using Hds
         · simp only [List.drop_zero]; iexact Hds
-    iexists _, _, _
-    rw [show zero_val w64 = W64 0 from rfl, show zero_val GoString = [] from rfl,
-      show sint.nat (W64 0) = 0 from rfl]
+    iexists _, _, []
+    rw [show zero_val w64 = W64 0 from rfl, show sint.nat (W64 0) = 0 from rfl, List.append_nil]
     iframe
     iframe Hargs0
     ipureintro
@@ -304,10 +304,12 @@ theorem wp_doPrintfB
               fmtDirectivesAux none (format.drop (sint.nat (n + W64 2))) := by
             rw [Hdrop, Hdrop1, show sint.nat (n + W64 2) = sint.nat n + 2 by word]
             exact fmtDirectivesAux_pct_pct _
+          wp_apply wp_writeByte $$ Hb as Hb
+          try wp_auto
           wp_for_post
           iframe
-          iexists _, _, _
-          rw [← hpp]
+          iexists _, _, (acc ++ [W8 37])
+          rw [← hpp, List.append_assoc]
           iframe
           iframe Hargs
           ipureintro
@@ -328,7 +330,7 @@ theorem wp_doPrintfB
               _root_.and_self, ↓reduceIte]
             wp_apply wp_load_slice_index sl (sint.Z k) xs dq x Hk.1 $$ [Hsl] with Hsl
             · iframe; ipureintro; exact Hx
-            -- `formatSlice`: a `[]byte` under its verbs is lent
+            -- `writeSlice`: a `[]byte` under its verbs is lent
             have HxBty : ∀ ii, x = interface.ok ii → (B x).isSome → ∃ t, ii.ty = go.SliceType t := by
               intro ii h hs
               obtain ⟨L, hL⟩ := Option.isSome_iff_exists.mp hs
@@ -374,8 +376,8 @@ theorem wp_doPrintfB
                       ipureintro; intro _ _ _ ii' h; cases h; exact hn
                   · ipureintro; intro c'' h1 h2; exact absurd ⟨c'', h1, h2⟩ hcond
             icases (bytesOwn_lookup_acc (k := sint.nat k) Hx) $$ Hown with ⟨Hxb, Hclose⟩
-            wp_apply (wp_formatSliceB B dqb format n x ⟨Hn.1, by word⟩ HxB) $$ [$Hxb]
-              as %bs_s %bs_next %bs_ok ⟨Hxb, %Hb1, %Hb2⟩
+            wp_apply (wp_writeSliceB wp_writeString wp_writeByte b (bs ++ acc) B dqb format n x ⟨Hn.1, by word⟩ HxB) $$ [$Hb $Hxb]
+              as %bs_next %bs_ok ⟨%bs_s, Hb, Hxb, %Hb1, %Hb2⟩
             ihave Hown := Hclose $$ Hxb
             cases bs_ok
             rotate_left
@@ -398,7 +400,8 @@ theorem wp_doPrintfB
               try wp_auto
               wp_for_post
               iframe
-              iexists _, _, _
+              iexists _, _, (acc ++ bs_s)
+              rw [List.append_assoc]
               iframe
               iframe Hargs'
               ipureintro
@@ -413,7 +416,8 @@ theorem wp_doPrintfB
                   · exact hnw e he
                   · rw [List.mem_singleton.mp he]; exact hw
                 · rw [List.length_append, hlen]; simp only [List.length_singleton]; word
-            have HnB := Hb2 rfl
+            obtain ⟨rfl, HnB⟩ := Hb2 rfl
+            rw [List.append_nil]
             try wp_auto
             wp_if_destruct
             rotate_left
@@ -431,8 +435,6 @@ theorem wp_doPrintfB
                 · exact absurd (Hbi.2 (.inr ⟨ii, h, inertTy_of_isStrArgType hs⟩)) (by simp)
                 · exact absurd (Hbi.2 (.inr ⟨ii, h, inertTy_of_isIntArgType hi⟩)) (by simp)
               wp_auto
-              wp_apply wp_writeString $$ Hb as Hb
-              try wp_auto
               ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
               · iexists []; simp only [List.append_nil]; iexact Hb
               wp_apply (wp_visitRest wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ acc) B dqb format n sl xs dq k
@@ -488,8 +490,6 @@ theorem wp_doPrintfB
             cases ok
             · -- not formatted: from here on, `visitRest`
               wp_auto
-              wp_apply wp_writeString $$ Hb as Hb
-              try wp_auto
               ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
               · iexists []; simp only [List.append_nil]; iexact Hb
               wp_apply (wp_visitRest wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ acc) B dqb format n sl xs dq k
@@ -522,9 +522,12 @@ theorem wp_doPrintfB
                   icases Hds with ⟨-, Hds⟩
                   iexact Hds
               wp_auto
+              wp_apply wp_writeString $$ Hb as Hb
+              try wp_auto
               wp_for_post
               iframe
-              iexists _, _, _
+              iexists _, _, (acc ++ s)
+              rw [List.append_assoc]
               iframe
               iframe Hargs'
               ipureintro
@@ -543,8 +546,6 @@ theorem wp_doPrintfB
             try wp_auto
             wp_if_destruct
             · exfalso; word
-            try wp_auto
-            wp_apply wp_writeString $$ Hb as Hb
             try wp_auto
             ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
             · iexists []; simp only [List.append_nil]; iexact Hb
@@ -577,16 +578,18 @@ theorem wp_doPrintfB
           wp_apply wp_load_slice_index sl (sint.Z k) xs dq x Hk.1 $$ [Hsl] with Hsl
           · iframe; ipureintro; exact Hx
           have hdn : format.drop (sint.nat n + 1) = [] := List.drop_eq_nil_of_le (by word)
-          -- `formatSlice`: nothing after the `%`
+          -- `writeSlice`: nothing after the `%`
           icases (bytesOwn_lookup_acc (k := sint.nat k) Hx) $$ Hown with ⟨Hxb, Hclose⟩
-          wp_apply (wp_formatSliceB B dqb format n x ⟨Hn.1, by word⟩ (by rw [hdn]; intro _ h; cases h))
-            $$ [$Hxb] as %bs_s %bs_next %bs_ok ⟨Hxb, %Hb1, %Hb2⟩
+          wp_apply (wp_writeSliceB wp_writeString wp_writeByte b (bs ++ acc) B dqb format n x ⟨Hn.1, by word⟩ (by rw [hdn]; intro _ h; cases h))
+            $$ [$Hb $Hxb] as %bs_next %bs_ok ⟨%bs_s, Hb, Hxb, %Hb1, %Hb2⟩
           ihave Hown := Hclose $$ Hxb
           cases bs_ok
           rotate_left
           · exfalso
             obtain ⟨h2, -, h3, -⟩ := Hb1 rfl
             word
+          obtain ⟨rfl, -⟩ := Hb2 rfl
+          rw [List.append_nil]
           try wp_auto
           wp_if_destruct
           rotate_left
@@ -598,8 +601,6 @@ theorem wp_doPrintfB
           wp_apply wp_inert as %bi %Hbi
           cases bi
           · try wp_auto
-            wp_apply wp_writeString $$ Hb as Hb
-            try wp_auto
             ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
             · iexists []; simp only [List.append_nil]; iexact Hb
             wp_apply (wp_visitRest wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ acc) B dqb format n sl xs dq k
@@ -630,8 +631,6 @@ theorem wp_doPrintfB
             wp_apply wp_formatArg B format n x ⟨Hn.1, by word⟩ HxWf as %s %next %ok ⟨%Hf1, %Hf2⟩
             cases ok
             · wp_auto
-              wp_apply wp_writeString $$ Hb as Hb
-              try wp_auto
               ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
               · iexists []; simp only [List.append_nil]; iexact Hb
               wp_apply (wp_visitRest wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ acc) B dqb format n sl xs dq k
@@ -657,8 +656,6 @@ theorem wp_doPrintfB
           wp_if_destruct
           · exfalso; word
           try wp_auto
-          wp_apply wp_writeString $$ Hb as Hb
-          try wp_auto
           ihave Hb : iprop(∃ r : GoString, bufferOwn (GF := GF) b ((bs ++ acc) ++ r)) $$ [Hb]
           · iexists []; simp only [List.append_nil]; iexact Hb
           wp_apply (wp_visitRest wp_Choose wp_ChooseUint64 wp_writeString b (bs ++ acc) B dqb format n sl xs dq k
@@ -675,41 +672,87 @@ theorem wp_doPrintfB
           refine ⟨Hacc junk ?_, doPrintf_exit_wrap Hpre Hvr⟩
           rw [Hdrop, show xs.drop (sint.nat k) = [] from List.drop_eq_nil_of_le (by word)]
           exact .other _ _ _ (not_simpleDirective_nil _ Hnp) (bytesSimple_nil _ _) (stringsSimple_nil _ _)
-    · -- a byte other than `%`
-      have hlit : fmtDirectivesAux none (format.drop (sint.nat n)) =
-          fmtDirectivesAux none (format.drop (sint.nat (n + W64 1))) := by
-        rw [Hdrop, show sint.nat (n + W64 1) = sint.nat n + 1 by word]
-        exact fmtDirectivesAux_lit _ Hif
-      rw [ite_eq_left (show 0 ≤ sint.Z n by word), Hc]
-      wp_auto
-      wp_bind (App (Val (GoInstruction (CompositeLiteral (go.SliceType go.byte))))
-        (Val (LiteralValueV _)))
-      iapply wp_slice_literal (V := w8) (t := go.byte) [c]
-      wp_auto
-      rw [show go.arrayLiteralSize
-        [KeyedElement none (ElementExpression go.byte #c)] = 1 from rfl]
-      isplitl []
-      · ipureintro; rfl
-      iintro %sl_ptr ⟨Hc_sl, -⟩
-      wp_apply wp_bytes_to_string $$ Hc_sl as -
-      wp_for_post
-      iframe
-      iexists _, _, _
-      rw [← hlit]
-      iframe
-      iframe Hargs
-      ipureintro
-      refine ⟨⟨by word, by word⟩, ⟨by word, by word⟩, fun r h => ?_, Hpre⟩
-      rw [show sint.nat (n + W64 1) = sint.nat n + 1 by word] at h
-      have := Hacc (c :: r) (by rw [Hdrop]; exact .byte c _ _ _ Hif h)
-      simpa using this
+    · -- a run of bytes other than `%`
+      ihave HJ : iprop(∃ m : w64, "i" ∷ i_ptr ↦ m ∗
+          "%Hm" ∷ ⌜sint.Z n ≤ sint.Z m ∧ sint.Z m ≤ (format.length : Int)⌝ ∗
+          "%Hrun" ∷ ⌜(∀ args r, SprintfOutB B (format.drop (sint.nat m)) args r →
+              SprintfOutB B (format.drop (sint.nat n)) args
+                ((format.drop (sint.nat n)).take (sint.nat m - sint.nat n) ++ r)) ∧
+            fmtDirectivesAux none (format.drop (sint.nat n)) =
+              fmtDirectivesAux none (format.drop (sint.nat m))⌝) $$ [i]
+      · iexists n
+        iframe
+        ipureintro
+        exact ⟨⟨Int.le_refl _, Hn.2⟩, fun args r h => by simpa using h, rfl⟩
+      wp_for HJ
+      wp_join (Q := fun v => iprop(⌜v = #(decide (sint.nat m < format.length ∧
+            format[sint.nat m]? ≠ some (W8 37)))⌝ ∗
+          "format" ∷ format_ptr ↦ format ∗ "i" ∷ i_ptr ↦ m)) at (if: _ then _ else _)
+        with [format i]
+      · wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len with %-
+        by_cases hml : sint.nat m < format.length
+        · obtain ⟨e, He⟩ : ∃ e, format[sint.nat m]? = some e := ⟨_, List.getElem?_eq_getElem hml⟩
+          rw [decide_eq_true (show sint.Z m < sint.Z (W64 format.length) by word)]
+          wp_auto
+          rw [ite_eq_left (show 0 ≤ sint.Z m by word), He]
+          wp_auto
+          iframe
+          ipureintro
+          rw [show decide (sint.nat m < format.length ∧ some e ≠ some (W8 37)) =
+            !decide (e = W8 37) by simp [hml]]
+        · rw [decide_eq_false (show ¬ sint.Z m < sint.Z (W64 format.length) by word)]
+          wp_auto
+          iframe
+          ipureintro
+          rw [decide_eq_false (fun h => hml h.1)]
+      iintro ⟨%hv, format, i⟩
+      subst hv
+      cleanup_bool_decide
+      wp_if_destruct
+      · -- one more byte of the run
+        have hP : sint.nat m < format.length ∧ format[sint.nat m]? ≠ some (W8 37) := by
+          first | assumption | simp_all
+        obtain ⟨e, He, Hdrope⟩ : ∃ e, format[sint.nat m]? = some e ∧
+            format.drop (sint.nat m) = e :: format.drop (sint.nat m + 1) :=
+          ⟨_, List.getElem?_eq_getElem hP.1, List.drop_eq_getElem_cons hP.1⟩
+        have hne : e ≠ W8 37 := fun h => hP.2 (by rw [He, h])
+        have hm1 : sint.nat (m + W64 1) = sint.nat m + 1 := by word
+        wp_for_post
+        iframe
+        iexists _
+        iframe
+        ipureintro
+        refine ⟨⟨by word, by word⟩, fun args r h => ?_, ?_⟩
+        · rw [hm1] at h
+          have := Hrun.1 args (e :: r) (by rw [Hdrope]; exact .byte e _ _ _ hne h)
+          rw [hm1, show sint.nat m + 1 - sint.nat n = (sint.nat m - sint.nat n) + 1 by word,
+            List.take_add_one, List.getElem?_drop,
+            show sint.nat n + (sint.nat m - sint.nat n) = sint.nat m by word, He,
+            Option.toList_some, List.append_assoc]
+          exact this
+        · rw [Hrun.2, hm1, Hdrope]
+          exact fmtDirectivesAux_lit _ hne
+      · -- the end of the run
+        simp only [show 0 ≤ sint.Z n ∧ sint.Z n ≤ sint.Z m ∧ sint.Z m ≤ format.length from
+          ⟨Hn.1, Hm.1, Hm.2⟩, _root_.and_self, ite_true]
+        wp_auto
+        wp_apply wp_writeString $$ Hb as Hb
+        try wp_auto
+        wp_for_post
+        iframe
+        iexists _, _, (acc ++ (format.drop (sint.nat n)).take (sint.nat m - sint.nat n))
+        rw [← Hrun.2, List.append_assoc]
+        iframe
+        iframe Hargs
+        ipureintro
+        refine ⟨⟨by word, by word⟩, ⟨by word, by word⟩, fun r h => ?_, Hpre⟩
+        rw [List.append_assoc]
+        exact Hacc _ (Hrun.1 _ _ h)
   · -- the end of the format
     have Hnot : ¬ sint.Z n < sint.Z (W64 format.length) := fun h => Hif (by rw [decide_eq_true h])
     simp only [decide_eq_false Hnot, Bool.false_eq_true, ↓reduceIte]
     have Hend : sint.nat n = format.length := by word
     rw [Hend, List.drop_length] at Hacc Hpre
-    wp_auto
-    wp_apply wp_writeString $$ Hb as Hb
     try wp_auto
     wp_if_destruct
     · -- arguments are left: under `%v`
@@ -758,6 +801,7 @@ theorem wp_doPrintf
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
     (b : Loc) (bs : GoString)
     (format : GoString) (sl : GoSlice) (xs : List GoInterface) (dq : DFrac)
     (wrapErrs : Bool) :
@@ -773,7 +817,7 @@ theorem wp_doPrintf
   iintro %Φ ⟨Hb, Hsl, Hok⟩ HΦ
   ihave Hown := bytesOwn_none (GF := GF) (DFrac.own 1) xs
   ihave #HokB := argsOkB_of_argsOk (GF := GF) (fun _ => none) _ _ _ $$ Hok
-  wp_apply (wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString b bs (fun _ => none) (DFrac.own 1)
+  wp_apply (wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString wp_writeByte b bs (fun _ => none) (DFrac.own 1)
       format sl xs dq wrapErrs) $$ [$Hb $Hsl $Hown $HokB]
     as %wsl %unk ⟨%s, Hb, Hsl, -, %Hs, Hws⟩
   iapply HΦ

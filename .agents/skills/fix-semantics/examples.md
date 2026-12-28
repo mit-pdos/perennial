@@ -2346,3 +2346,53 @@ not change.
 **Not taken.** Documenting the gap for arrays as it was for structs (`docs/KNOWN_LIMITATIONS.md`). coordinator-E: "fix
 the key check, don't document the gap". A branch for blank fields, which gc skips: they always hold their zero value
 (Case 14), which passes.
+
+## Case 74 — PROPOSED — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
+
+**Symptom.** Unsound, in the model; no proved triple is known to be wrong (below). `doPrintf`, the printer of the Go models of
+`Fprintf`, `Errorf` and `Printf`, collected the output of the directives it formats in a string and appended it to the
+printer's buffer with one append. Go's printer appends each run of text, each operand and each element of a slice on
+its own. The contents of the buffer are the same, but an append that does not fit moves the buffer to a new array and
+leaves the earlier pieces in the old one. `Fprintf` hands its buffer to `w.Write`, and the pool hands the printer out
+again, so a writer that keeps the slice reads the old array. The single append is as old as the model printer's
+buffer (`e417d45c0`, `91ddf36c4`, 2026-11-24). `91ddf36c4` was itself the fix of an aliasing gap: it made the buffer hold
+what Go has appended by each method call, and did not consider a reallocation between two of Go's appends.
+
+**Witness.** `goose/testdata/examples/fmtpieces`:
+
+```go
+fmt.Fprintf(k, "XXXXXXXX")         // k keeps the slice Write receives
+fmt.Fprintf(discard{}, "ab%s", s)  // s of 128 KiB
+string(k.saved)                    // Go: "abXXXXXX", 200 times of 200 (go1.26.11, go1.27.3)
+```
+
+The old model has two outcomes here, `"XXXXXXXX"` (another printer, or the one append does not fit) and, if its
+append were to fit, `"abssssss"`; never Go's. `TestModelAlias` has 19 such cases: the old model fails 8 of them, the new one
+none.
+
+**What it let one prove.** No triple was proved for the program above, before or after. Today's specs hide the
+difference: `fmt.writeSpec` and `io.writeSpec` make `Write` give back exactly the ownership it was lent, so a writer
+that keeps the slice does not meet them (the documentation of `io.Writer` also forbids it: "Implementations must not
+retain p"), and `pp.free` puts the buffer in the pool. A proof that steps through the translated bodies instead of using the
+specs could in principle have excluded Go's outcome.
+
+**Taken.** Superset of Go is the test for every directive.
+* Exact pieces, where Go's code fixes them: a run of text, `%%`, a string, an integer (with its zero padding, also one too
+  wide for the printer's `intbuf`: `fmtInteger` pads in the array it formats in), `%s` and `%q` of a `[]byte`, one append each;
+  `%x` and `%X` of a `[]byte`, one append a byte (`fmtSbx`); `%v` and `%d` of a `[]byte` and `%v` and `%s` of a
+  `[]string`, one append for each bracket, space and element.
+* Any pieces, where the model does not format: from the first directive it does not follow (space padding, a precision,
+  a bad verb, a missing argument, ...), `writeArbitrary` appends one or more arbitrary strings, as before.
+
+The triples of `Fprintf`, `Errorf`, `Printf` and `Sprintf` do not change. Cost: 0 semantics rules, 0 goose changes.
+
+**The same pattern elsewhere.** Looked for in the models that build output (`goose/model/overlay`, `TrustedCode`):
+* `Sprintf`, `Sprint`, `Sprintln`, `Fprint`, `Fprintln` run Go's own code around the printer. `Sprintf`'s printer is Go's,
+  translated, so its pieces are Go's, also for structs and maps (`printValue` over the models of `reflect` and
+  `internal/fmtsort`, which write to no buffer). `doPrint` and `doPrintln` use `writeArbitrary`: any pieces.
+* `strings.Builder`: only `copyCheck`, `String` and `Reset` are models, and none of them appends; the writes are Go's.
+* `strconv.Append*`, `slices`, `bytes` (but `Compare`): translated. `bufio` is not translated.
+* `log.Print*`: do nothing (`docs/KNOWN_LIMITATIONS.md`, "log").
+
+**Not taken.** Arbitrary pieces everywhere: also a superset, and simpler to argue, but `Fprintf`'s exact output would then need a
+model that chooses how to split a known string, where Go's code already says how.

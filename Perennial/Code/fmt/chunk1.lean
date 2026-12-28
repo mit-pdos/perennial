@@ -73,7 +73,7 @@ noncomputable def Errorf.impl [GooseExts] [GoGlobalContext] : val :=
     what a later errorf writes into the same printer's buffer, or write into it itself
     (TestModelAlias, goose/model/fmt).
 
-    go: print.go:51:6 -/
+    go: print.go:53:6 -/
 noncomputable def errorf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "format"
   (Lam "a"
@@ -2010,7 +2010,7 @@ noncomputable def pp.WriteString.impl [GooseExts] [GoGlobalContext] : val :=
     TestModelAlias a method reading p.buf through a slice an earlier Write kept). The printer, its
     pool (ppFree), the one w.Write(p.buf) and p.free() are Go's own.
 
-    go: print.go:70:6 -/
+    go: print.go:72:6 -/
 noncomputable def Fprintf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "w"
   (Lam "format"
@@ -4912,7 +4912,7 @@ noncomputable def pp.doPrintf.impl [GooseExts] [GoGlobalContext] : val :=
     rest of Go's output (TestModelFprint checks the calls, TestModelAlias the buffer). Fprint and
     Sprint, Go's own, print with it.
 
-    go: print.go:99:14 -/
+    go: print.go:101:14 -/
 noncomputable def pp.doPrint.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "p"
   (Lam "a"
@@ -4953,7 +4953,7 @@ noncomputable def pp.doPrint.impl [GooseExts] [GoGlobalContext] : val :=
     arbitrary strings, which cover the rest and the newline (TestModelFprintln checks the calls).
     Fprintln and Sprintln, Go's own, print with it.
 
-    go: print.go:113:14 -/
+    go: print.go:115:14 -/
 noncomputable def pp.doPrintln.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "p"
   (Lam "a"
@@ -4994,7 +4994,7 @@ noncomputable def pp.doPrintln.impl [GooseExts] [GoGlobalContext] : val :=
     error for it (the model of os has no Stdout, and translating the write would need a semantics
     primitive for an arbitrary interface value, Go's error of it).
 
-    go: print.go:84:6 -/
+    go: print.go:86:6 -/
 noncomputable def printfFormat.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "format"
   (Lam "a"
@@ -5020,7 +5020,7 @@ noncomputable def printfFormat.impl [GooseExts] [GoGlobalContext] : val :=
 /-- chooseString is an arbitrary string, the model printer's output from where it stops following
     Go: it can return every string (and may also not terminate, which partial correctness allows).
 
-    go: print.go:123:6 -/
+    go: print.go:125:6 -/
 noncomputable def chooseString.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Let "$res0" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
@@ -5044,7 +5044,7 @@ noncomputable def chooseString.impl [GooseExts] [GoGlobalContext] : val :=
 
 /-- notModelled is the model printer's stuck point, where it does not follow Go: gomodel.Stuck.
 
-    go: print.go:132:6 -/
+    go: print.go:134:6 -/
 noncomputable def notModelled.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
   (Seq (App (Val exceptionDo)

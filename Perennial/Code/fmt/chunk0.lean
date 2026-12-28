@@ -382,17 +382,20 @@ noncomputable def quoteByte [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def quoteBytes [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.quoteBytes"
 
-noncomputable def decBytes [GooseExts] [GoGlobalContext] : GoString :=
-  go!"fmt.decBytes"
+noncomputable def writeDecBytes [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.writeDecBytes"
 
-noncomputable def hexBytes [GooseExts] [GoGlobalContext] : GoString :=
-  go!"fmt.hexBytes"
+noncomputable def writeHexBytes [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.writeHexBytes"
 
-noncomputable def joinStrings [GooseExts] [GoGlobalContext] : GoString :=
-  go!"fmt.joinStrings"
+noncomputable def writeStrings [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.writeStrings"
 
-noncomputable def formatSlice [GooseExts] [GoGlobalContext] : GoString :=
-  go!"fmt.formatSlice"
+noncomputable def readStrings [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.readStrings"
+
+noncomputable def writeSlice [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.writeSlice"
 
 noncomputable def isBasic [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.isBasic"

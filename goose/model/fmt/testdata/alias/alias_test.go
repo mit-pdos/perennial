@@ -15,6 +15,7 @@ package fmt_test
 import (
 	"fmt"
 	"runtime/debug"
+	"strings"
 	"testing"
 )
 
@@ -45,6 +46,21 @@ func (peek) String() string { seen = string(saved[:4]); return "" }
 type poke struct{}
 
 func (poke) String() string { saved[0] = 'Z'; return "" }
+
+// big does not fit the buffer of a printer that has printed little.
+var big = strings.Repeat("s", 1<<17)
+
+// pieces is what a kept buffer that held "XXXXXXXX" holds after Fprintf(format, a...): an append that
+// does not fit moves the printer to a new array, and leaves in the old one what was appended before.
+func pieces(format string, a ...any) func() string {
+	return func() string {
+		fmt.Fprintf(&rec{}, "%s", big) // free drops a buffer this large: the next one is new, and small
+		fmt.Fprintf(keep{}, "XXXXXXXX")
+		b := saved
+		fmt.Fprintf(&rec{}, format, a...)
+		return string(b)
+	}
+}
 
 // chooseStringScript is the choices that make the model's chooseString return s.
 func chooseStringScript(s string) []uint64 {
@@ -90,6 +106,28 @@ func TestModelAlias(t *testing.T) {
 			fmt.Fprintf(keep{}, "hello world")
 			return fmt.Errorf("ab%v", poke{}).Error()
 		}, "Zb"},
+		// The pieces Go appends one by one (doPrintf, writeSlice).
+		{"pieces: text, string", nil, pieces("ab%s", big), "abXXXXXX"},
+		{"pieces: string, string", nil, pieces("%s%v", "abc", big), "abcXXXXX"},
+		{"pieces: integer, string", nil, pieces("%d%s", -12, big), "-12XXXXX"},
+		{"pieces: text, %%, string", nil, pieces("ab%%%s", big), "ab%XXXXX"},
+		{"pieces: one string", nil, pieces("%s", big), "XXXXXXXX"},
+		{"pieces: %v of a []byte", nil, pieces("%v", make([]byte, 1<<13)), "[0 0 0 0"},
+		{"pieces: %x of a []byte", nil, pieces("%x", make([]byte, 1<<13)), "00000000"},
+		{"pieces: %s of a []byte", nil, pieces("%s", []byte(big)), "XXXXXXXX"},
+		{"pieces: %q of a []byte", nil, pieces("%q", []byte(big[:2000])), "XXXXXXXX"},
+		{"pieces: %v of a []string", nil, pieces("%v", []string{"ab", big}), "[ab XXXX"},
+		// An integer padded with zeros, too wide for the printer's own array: one append.
+		{"pieces: text, %0Nd", nil, pieces("ab%02000d", 7), "abXXXXXX"},
+		{"pieces: %0Nd", nil, pieces("%02000d", 7), "XXXXXXXX"},
+		{"pieces: %0Nx", nil, pieces("%02000x", 7), "XXXXXXXX"},
+		// Not formatted by the model: its arbitrary strings, appended in any pieces.
+		{"pieces: %.Nd", nil, pieces("ab%.2000d", 7), "abXXXXXX"},
+		{"pieces: %Nd, padding does not fit", nil, pieces("ab%2000d", 7), "abXXXXXX"},
+		{"pieces: %-5s, string", append(chooseStringScript("ab   "), 0), pieces("%-5s%s", "ab", big), "ab   XXX"},
+		{"pieces: %5s, string", append(chooseStringScript("   ab"), 0), pieces("%5s%s", "ab", big), "   abXXX"},
+		{"pieces: %5d, string", append(chooseStringScript("   -7"), 0), pieces("%5d%s", -7, big), "   -7XXX"},
+		{"pieces: %-5d, then padding that does not fit", append(chooseStringScript("7"), 0), pieces("%-2000d", 7), "7XXXXXXX"},
 	}
 	for _, c := range cases {
 		// The pool may (rarely) hand out another printer, if the goroutine moved to another P:

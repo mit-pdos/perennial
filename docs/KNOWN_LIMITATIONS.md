@@ -655,13 +655,25 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   (`TrustedCode/log.lean`, `Printf.impl`, `Print.impl`, `Println.impl`) are
   `λ: "format" "vs", #()` and `λ: "vs", #()` (the last two), so a proof over them needs no ownership of the printed values and never runs
   those methods. A data race between a print and a write to a printed value, or a `String`
-  method that blocks or has an effect, can verify while Go races, blocks or does the effect
-  (a panic in such a method `fmt` recovers and prints as `%!v(PANIC=...)`):
+  method that blocks or has an effect, can verify while Go races, blocks or does the effect:
   ```go
   type T struct{}
   func (T) String() string { select {} }
   func main() { log.Printf("%v", T{}); println("done") } // Go: never prints (fatal error: all goroutines are asleep - deadlock!, tested go1.27.3); the model: prints "done"
   ```
+  So can a program that **crashes** in Go. `fmt` recovers a panic of an operand's `String` or
+  `Error` and prints it as `%!v(PANIC=String method: ...)`, but if printing the panic's value
+  panics too, `fmt` panics with that value (`catchPanic`, `fmt/print.go`). A caller can recover
+  that panic; if none does, the program dies:
+  ```go
+  type T struct{}
+  func (T) String() string { panic(T{}) }
+  func main() { log.Println(T{}); println("done") } // Go: fatal error: panic while printing panic value: type main.T (exit status 2); the model: prints "done"
+  ```
+  The same with `log.Print` and `log.Printf`, and with an `Error` method (`Println` and `Printf`
+  tested on go1.26.11 and go1.27.3). (Not so for `fmt` itself: its model printer, of `Fprintf`
+  and `Errorf`, is stuck when an operand's method panics, `TestMethodPanicNested` in
+  `goose/model/fmt`, and `Sprintf` is Go's own printer, translated, `catchPanic` included.)
   Tolerated as a known limitation (2026-11-30): proofs about printing and logging are low
   priority. A proof does rely on it: etcd-grove's dsverify craq challenge run `craq-s5-2`
   proves `craq_remote_robust` through these models (etcd-grove issues 71 and 56). Proofs that

@@ -23,6 +23,7 @@ theorem fmt.Errorf.wp_proof
     (wp_IndexByte : internal.stringslite.IndexByte.spec (GF := GF) (hG := hG))
     (wp_newPrinter : fmt.newPrinter.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
     (wp_free : fmt.pp.free.spec (GF := GF) (hG := hG))
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
@@ -30,7 +31,7 @@ theorem fmt.Errorf.wp_proof
   intro format args_sl xs dq
   iintro %Φ ⟨#Hpkg, Hsl, Hok⟩ HΦ
   ihave Hown := fmt.bytesOwn_none (GF := GF) (DFrac.own 1) xs
-  iapply (fmt.Errorf.wp_proof_bytes wp_IndexByte wp_newPrinter wp_writeString wp_free wp_Choose
+  iapply (fmt.Errorf.wp_proof_bytes wp_IndexByte wp_newPrinter wp_writeString wp_writeByte wp_free wp_Choose
     wp_ChooseUint64 (fun _ => none) (DFrac.own 1) format args_sl xs dq) $$ [Hsl Hown Hok]
   · isplitr
     · iexact Hpkg

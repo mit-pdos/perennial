@@ -383,6 +383,7 @@ theorem fmt.Errorf.wp_proof_bytes
     (wp_IndexByte : internal.stringslite.IndexByte.spec (GF := GF) (hG := hG))
     (wp_newPrinter : fmt.newPrinter.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
     (wp_free : fmt.pp.free.spec (GF := GF) (hG := hG))
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
@@ -439,7 +440,7 @@ theorem fmt.Errorf.wp_proof_bytes
       wp_apply wp_newPrinter as %p Hp
       unfold fmt.isPrinterAny fmt.isPrinter fmt.isPrinterA
       icases Hp with ⟨%hnn, %F, %wid, %prec, %x', Hb, Hrest⟩
-      have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
+      have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString wp_writeByte (p.[fmt.pp, go!"buf"]) []
         B dqb format args_sl xs dq true
       rw [fmt.modeVerbs_true] at hdo
       wp_apply hdo $$ [$Hb $Hsl $Hown $Hok] as %wsl %unk ⟨%s, Hb, Hsl, Hown, %Hs, %ws, Hws, %Hwr⟩
@@ -468,7 +469,7 @@ theorem fmt.Errorf.wp_proof_bytes
     wp_apply wp_newPrinter as %p Hp
     unfold fmt.isPrinterAny fmt.isPrinter fmt.isPrinterA
     icases Hp with ⟨%hnn, %F, %wid, %prec, %x', Hb, Hrest⟩
-    have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString (p.[fmt.pp, go!"buf"]) []
+    have hdo := fmt.wp_doPrintfB wp_Choose wp_ChooseUint64 wp_writeString wp_writeByte (p.[fmt.pp, go!"buf"]) []
       B dqb format args_sl xs dq true
     rw [fmt.modeVerbs_true] at hdo
     wp_apply hdo $$ [$Hb $Hsl $Hown $Hok] as %wsl %unk ⟨%s, Hb, Hsl, Hown, %Hs, %ws, Hws, %Hwr⟩

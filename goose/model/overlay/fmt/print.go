@@ -18,7 +18,9 @@
 // fmt: Fprintf and Fprint hand p.buf to w.Write, and a writer that keeps the slice aliases the
 // buffer of a printer the pool (ppFree) hands out again, to a later errorf, Fprintf or Fprint, or
 // to a method that the same call calls; so the model appends to p.buf what Go has appended by each
-// method call (an arbitrary string covers it), and errorf reads its message back from p.buf. it is stuck (notModelled)
+// method call (an arbitrary string covers it), in the pieces Go appends (an append that does not
+// fit leaves the pieces before it in the array the writer kept), and errorf reads its message back
+// from p.buf. It is stuck (notModelled)
 // where it does not follow Go: a Format or GoString method Go would call, a reflect.Value,
 // reflection into a struct, pointer, map or other slice, an argument index or a '*' width with an
 // argument that is not inert, a method that panics (Go's catchPanic recovers it). Its output is

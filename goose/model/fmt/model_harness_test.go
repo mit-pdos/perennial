@@ -31,10 +31,12 @@ func arbitrary() uint64 { return arbitraryChoice }
 // arbitrary string (one arbitraryMark, which stands for any string, so for any number of them).
 func arbitraryBool() bool { return false }
 
-// buffer is fmt's printer buffer (print.go), with the method the model printer calls.
+// buffer is fmt's printer buffer (print.go), with the methods the model printer calls.
 type buffer []byte
 
 func (b *buffer) writeString(s string) { *b = append(*b, s...) }
+
+func (b *buffer) writeByte(c byte) { *b = append(*b, c) }
 
 // squash merges adjacent arbitraryMarks (the model's arbitrary strings appended one after
 // another, which stand for any string together).
