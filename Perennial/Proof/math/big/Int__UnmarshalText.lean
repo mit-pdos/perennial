@@ -28,12 +28,14 @@ theorem math.big.Int.UnmarshalText.wp_proof
     (wp_IndexByte : internal.stringslite.IndexByte.spec (GF := GF) (hG := hG))
     (wp_newPrinter : fmt.newPrinter.spec (GF := GF) (hG := hG))
     (wp_writeString : fmt.buffer.writeString.spec (GF := GF) (hG := hG))
+    (wp_writeByte : fmt.buffer.writeByte.spec (GF := GF) (hG := hG))
     (wp_free : fmt.pp.free.spec (GF := GF) (hG := hG))
     (wp_Choose : internal.gomodel.Choose.spec (GF := GF) (hG := hG))
     (wp_ChooseUint64 : internal.gomodel.ChooseUint64.spec (GF := GF) (hG := hG)) :
     math.big.Int.UnmarshalText.spec (GF := GF) (hG := hG) :=
   math.big.wp_unmarshalText wp_setFromScanner wp_NewReader wp_ReadByte wp_UnreadByte
-    (fmt.Errorf.wp_proof_bytes wp_IndexByte wp_newPrinter wp_writeString wp_free wp_Choose wp_ChooseUint64)
+    (fmt.Errorf.wp_proof_bytes wp_IndexByte wp_newPrinter wp_writeString wp_writeByte wp_free wp_Choose
+      wp_ChooseUint64)
 
 end proof
 

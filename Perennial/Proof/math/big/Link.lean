@@ -697,7 +697,7 @@ theorem math.big.Int.wp_Uint64 : math.big.Int.Uint64.spec (GF := GF) (hG := hG) 
   math.big.Int.Uint64.wp_proof math.big.wp_low64
 
 theorem math.big.Int.wp_UnmarshalText : math.big.Int.UnmarshalText.spec (GF := GF) (hG := hG) :=
-  math.big.Int.UnmarshalText.wp_proof math.big.Int.wp_setFromScanner bytes.wp_NewReader bytes.Reader.wp_ReadByte bytes.Reader.wp_UnreadByte internal.stringslite.wp_IndexByte fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
+  math.big.Int.UnmarshalText.wp_proof math.big.Int.wp_setFromScanner bytes.wp_NewReader bytes.Reader.wp_ReadByte bytes.Reader.wp_UnreadByte internal.stringslite.wp_IndexByte fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
 
 theorem math.big.Int.wp_UnmarshalJSON : math.big.Int.UnmarshalJSON.spec (GF := GF) (hG := hG) :=
   math.big.Int.UnmarshalJSON.wp_proof math.big.Int.wp_UnmarshalText
