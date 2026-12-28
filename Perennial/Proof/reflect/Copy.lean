@@ -51,36 +51,46 @@ theorem reflect.Copy.wp_proof
     (wp_MakeSliceAt : internal.reflectcore.MakeSliceAt.spec (GF := GF) (hG := hG)) :
     reflect.Copy.spec (GF := GF) (hG := hG) := by
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
-  intro V _ _ S E uE _ _ _ _ _ qd qs dqd dqs dq sd ss xd xs hEi hEn
-  have hU : _root_.Perennial.underlying S = go.SliceType E := go.is_underlying
+  intro V _ _ Sd Ss E uE _ _ _ _ _ _ _ vd vs qd qs dqd dqs dq sd ss xd xs htd hpd hkd hrod hts hps
+    hks hros hEi hEn
+  obtain ⟨td, pd, fd⟩ := vd
+  obtain ⟨ts, ps, fs⟩ := vs
+  simp only at htd hpd hkd hrod hts hps hks hros
+  subst htd hpd hts hps
+  have hUd : _root_.Perennial.underlying Sd = go.SliceType E := go.is_underlying
+  have hUs : _root_.Perennial.underlying Ss = go.SliceType E := go.is_underlying
   wp_start as ⟨Hqd, Hqs, Hd, Hs⟩
   ihave %Hdl := ownSlice_len $$ Hd
   ihave %Hsl := ownSlice_len $$ Hs
   try wp_auto
-  have hk23 : (W64 23 ||| W64 128) &&& W64 31 = W64 23 := by decide
-  have hro : (W64 23 ||| W64 128) &&& W64 96 = W64 0 := by decide
-  have hnz : (W64 23 ||| W64 128) ≠ W64 0 := by decide
-  iterate 12 ((try wp_meth1); (try wp_apply wp_flag_kind); (try simp only [hk23, hro, hnz, decide_true, decide_false, Bool.not_true, Bool.not_false, Bool.false_or, Bool.or_false]); (try wp_auto))
-  have he : go.typeQuery .elem S 0 = some #(go.tok E) := by
+  have hz : ∀ f : w64, f &&& W64 31 = W64 23 → f ≠ W64 0 := by
+    rintro f h rfl
+    exact absurd h (by decide)
+  have hnd := hz fd hkd
+  have hns := hz fs hks
+  iterate 12 ((try wp_meth1); (try wp_apply wp_flag_kind); (try simp only [hkd, hrod, hnd, hks, hros, hns, decide_true, decide_false, Bool.not_true, Bool.not_false, Bool.false_or, Bool.or_false]); (try wp_auto))
+  have hed : go.typeQuery .elem Sd 0 = some #(go.tok E) := by
     simp [go.typeQuery, go.is_underlying, go.NotLayoutModelled.not_layout_modelled]
-  unfold go.tok at he ⊢
-  wp_apply wp_TypeElem S null _ he
+  have hes : go.typeQuery .elem Ss 0 = some #(go.tok E) := by
+    simp [go.typeQuery, go.is_underlying, go.NotLayoutModelled.not_layout_modelled]
+  unfold go.tok at hed hes ⊢
+  wp_apply wp_TypeElem Sd null _ hed
   try wp_auto
   wp_meths
   try wp_auto
-  wp_apply wp_TypeElem S null _ he
+  wp_apply wp_TypeElem Ss null _ hes
   try wp_auto
   wp_meth1
   try wp_auto
   wp_meths
   try wp_auto
-  wp_apply wp_TypeUnderlying S null
-  rw [hU]
+  wp_apply wp_TypeUnderlying Sd null
+  rw [hUd]
   unfold go.tok
   wp_apply wp_PtrTok
   try unfold go.tok
-  wp_apply wp_ConvertAt.1 (t := go.PointerType S) (u := go.PointerType (go.SliceType E)) qd qd null
-    rfl rfl (go.convertExposed_pointer S) (go.convertExposed_pointer (go.SliceType E))
+  wp_apply wp_ConvertAt.1 (t := go.PointerType Sd) (u := go.PointerType (go.SliceType E)) qd qd null
+    rfl rfl (go.convertExposed_pointer Sd) (go.convertExposed_pointer (go.SliceType E))
   try wp_auto
   wp_apply wp_Load.1 (T := go.SliceType E) (Tu := go.SliceType E) qd dqd sd rfl rfl $$ [$Hqd] as Hqd
   wp_apply wp_Box (T := go.SliceType E) (Tu := go.SliceType E) sd rfl as %bd Hbd
@@ -89,13 +99,13 @@ theorem reflect.Copy.wp_proof
   try wp_auto
   wp_meths
   try wp_auto
-  wp_apply wp_TypeUnderlying S null
-  rw [hU]
+  wp_apply wp_TypeUnderlying Ss null
+  rw [hUs]
   unfold go.tok
   wp_apply wp_PtrTok
   try unfold go.tok
-  wp_apply wp_ConvertAt.1 (t := go.PointerType S) (u := go.PointerType (go.SliceType E)) qs qs null
-    rfl rfl (go.convertExposed_pointer S) (go.convertExposed_pointer (go.SliceType E))
+  wp_apply wp_ConvertAt.1 (t := go.PointerType Ss) (u := go.PointerType (go.SliceType E)) qs qs null
+    rfl rfl (go.convertExposed_pointer Ss) (go.convertExposed_pointer (go.SliceType E))
   try wp_auto
   wp_apply wp_Load.1 (T := go.SliceType E) (Tu := go.SliceType E) qs dqs ss rfl rfl $$ [$Hqs] as Hqs
   wp_apply wp_Box (T := go.SliceType E) (Tu := go.SliceType E) ss rfl as %bs Hbs

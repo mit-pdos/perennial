@@ -25,7 +25,7 @@ theorem internal.reflectcore.makeSlice.wp_proof :
   intro V _ _ T _ n c hn hc
   wp_start
   wp_auto
-  wp_apply wp_slice_make3 (V := V) n c ⟨hn, hc⟩ as %sl ⟨Hsl, Hcap, %hcap⟩
+  wp_apply wp_slice_make3_nn (V := V) n c ⟨hn, hc⟩ as %sl ⟨Hsl, Hcap, %hcap⟩
   try wp_auto
   iapply HΦ
   iframe
