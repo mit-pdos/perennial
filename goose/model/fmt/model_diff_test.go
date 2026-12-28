@@ -80,6 +80,20 @@ type goName string
 
 func (goName) GoString() string { calls = append(calls, "goName"); return "GN" }
 
+// Named unsigned integers without methods, and a named integer and string whose String and Error
+// are on the pointer: a value of them has no method for printArg to call.
+type plainU8 uint8
+
+type plainU64 uint64
+
+type ptrErrInt int
+
+func (*ptrErrInt) Error() string { calls = append(calls, "ptrErrInt"); return "PE" }
+
+type ptrStrName string
+
+func (*ptrStrName) String() string { calls = append(calls, "ptrStrName"); return "PS" }
+
 // A pointer to a struct without methods.
 type plainStruct struct{ a []int }
 
@@ -755,7 +769,10 @@ func printCases() []struct {
 		{uint(0), true}, {uint(math.MaxUint), true}, {uint8(0), true}, {uint8(math.MaxUint8), true},
 		{uint16(0), true}, {uint16(math.MaxUint16), true}, {uint32(0), true},
 		{uint32(math.MaxUint32), true}, {uint64(0), true}, {uint64(math.MaxUint64), true},
-		{plainInt(-12), true}, {plainInt(math.MinInt64), true},
+		{plainInt(-12), true}, {plainInt(math.MinInt64), true}, {plainInt(math.MaxInt64), true},
+		{plainU8(math.MaxUint8), true}, {plainU64(math.MaxUint64), true}, {plainName("\xff\xfe"), true},
+		{ptrErrInt(-7), true}, {ptrStrName("v"), true},
+		{new(ptrErrInt), false}, {new(ptrStrName), false},
 		{uintptr(0), false}, {uintptr(math.MaxUint), false},
 		{&goStr{"g"}, false}, {goInt(5), false}, {goName("gn"), false},
 		{nil, false}, {true, false}, {false, false}, {2.5, false}, {uintptr(9), false},
