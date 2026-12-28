@@ -34,17 +34,17 @@ theorem context.timerCtx.cancel.wp_proof
     (wp_Stop : time.Timer.Stop.spec (GF := GF) (hG := hG))
     (wp_cancelCtx_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG))
     (wp_removeChild : context.removeChild.spec (GF := GF) (hG := hG)) :
-    context.timerCtx.cancel.spec (GF := GF) (hG := hG) := fun c γ rm err cause herr => by
+    context.timerCtx.cancel.spec (GF := GF) (hG := hG) := fun c γ X rm err cause herr => by
   have wp_Stop_func := wp_Timer_Stop_func_of wp_Stop
-  wp_start as ⟨#Hc, #Hce, Hrm⟩
-  ihave #Hc' := isCancelCtxOfR_A _ _ _ _ $$ Hc
+  wp_start as ⟨#Hc, #Hce, #Hca, Hrm⟩
+  ihave #Hc' := isCancelCtxOfRX_X _ _ _ _ _ $$ Hc
   wp_auto
-  wp_apply wp_cancelCtx_cancel (tcc c) γ iprop(True) (fun _ => True) false err cause herr trivial
-    $$ [$Hc' $Hce] as #Hclosed
+  wp_apply wp_cancelCtx_cancel (tcc c) γ iprop(True) X false err cause herr
+    $$ [$Hc' $Hce $Hca] as #Hclosed
   · isplitl []
     · imodintro; itrivial
     · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
-  iunfold isCancelCtxOfR at Hc
+  iunfold isCancelCtxOfRX at Hc
   iNamed Hc
   cases rm
   all_goals simp only [Bool.false_eq_true, ↓reduceIte]
@@ -58,7 +58,7 @@ theorem context.timerCtx.cancel.wp_proof
     icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     iunfold cancelCtxLockInv at Hlk
-    icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
+    icases Hlk with ⟨%children, %cause0, %od, %closed, Hchildren, Hcause, #Hcau, Hcl, Hod, HR⟩
     iunfold timerR at HR
     icases HR with ⟨%tm, Htm, Htmr⟩
     wp_auto
@@ -66,7 +66,7 @@ theorem context.timerCtx.cancel.wp_proof
     · subst htm
       wp_auto
       wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm]
-      · inext; unfold cancelCtxLockInv; iexists children, cause0, od, closed; iframe
+      · inext; unfold cancelCtxLockInv; iexists children, cause0, od, closed; iframe; iframe #
         unfold timerR; iexists Loc.null; iframe; ileft; ipureintro; rfl
       iapply HΦ $$ Hclosed
     · icases Htmr with (%h | #Htf)
@@ -75,7 +75,7 @@ theorem context.timerCtx.cancel.wp_proof
       wp_auto
       wp_apply wp_Stop_func tm $$ [$Htf] as %b -
       wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod Htm]
-      · inext; unfold cancelCtxLockInv; iexists children, cause0, od, closed; iframe
+      · inext; unfold cancelCtxLockInv; iexists children, cause0, od, closed; iframe; iframe #
         unfold timerR; iexists Loc.null; iframe; ileft; ipureintro; rfl
       iapply HΦ $$ Hclosed
 

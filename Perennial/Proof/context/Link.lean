@@ -70,7 +70,7 @@ theorem context.cancelCtx.wp_cancel : context.cancelCtx.cancel.spec (GF := GF) (
   context.cancelCtx.cancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load sync.atomic.Value.wp_Store context.wp_removeChild
 
 theorem context.cancelCtx.wp_propagateCancel : context.cancelCtx.propagateCancel.spec (GF := GF) (hG := hG) :=
-  context.cancelCtx.propagateCancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load context.cancelCtx.wp_Done context.cancelCtx.wp_Err context.cancelCtx.wp_Value context.cancelCtx.wp_cancel context.wp_Cause
+  context.cancelCtx.propagateCancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load
 
 theorem context.wp_withCancel : context.withCancel.spec (GF := GF) (hG := hG) :=
   context.withCancel.wp_proof
@@ -82,7 +82,7 @@ theorem context.timerCtx.wp_cancel : context.timerCtx.cancel.spec (GF := GF) (hG
   context.timerCtx.cancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock time.Timer.wp_Stop context.cancelCtx.wp_cancel context.wp_removeChild
 
 theorem context.wp_WithDeadlineCause [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : context.WithDeadlineCause.spec (GF := GF) (hG := hG) :=
-  context.WithDeadlineCause.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc context.cancelCtx.wp_Done context.cancelCtx.wp_Err context.cancelCtx.wp_Value context.cancelCtx.wp_cancel context.cancelCtx.wp_propagateCancel context.wp_withCancel context.timerCtx.wp_cancel
+  context.WithDeadlineCause.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc context.cancelCtx.wp_Done context.cancelCtx.wp_Err context.cancelCtx.wp_cancel context.cancelCtx.wp_propagateCancel context.timerCtx.wp_cancel
 
 theorem context.wp_WithDeadline [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] : context.WithDeadline.spec (GF := GF) (hG := hG) :=
   context.WithDeadline.wp_proof context.wp_WithDeadlineCause

@@ -1,9 +1,10 @@
 /-
-The proof of `context.withCancel`.
+The proof of `context.withCancel`: `wp_withCancelX_of` (`WithCancelX.lean`) at the context errors.
 -/
 module
 
 public import Perennial.Spec.context.withCancel_
+public import Perennial.Proof.context.WithCancelX
 
 @[expose] public section
 
@@ -24,17 +25,16 @@ variable [package_sem : context.Assumptions]
 
 theorem context.withCancel.wp_proof :
     context.withCancel.spec (GF := GF) (hG := hG) := fun parent P Pre A Hprop => by
-  wp_start as ⟨#Hcci, Hpre⟩
-  wp_auto
-  imod cancelCtx_allocA «$r0_ptr» P iprop(True) A $$ Hcci «$r0» [] with ⟨%γ, #Hc, FContext⟩
-  · itrivial
-  ihave #Hc' := isCancelCtxOfRA_A _ _ _ _ _ $$ Hc
-  iapply wp_fupd
-  wp_apply Hprop «$r0_ptr» γ $$ [$Hc' FContext Hpre] as HC
-  · iframe
-  dsimp only [ctxField]
-  ipersist HC
-  imodintro
+  iintro %Φ ⟨#Hpkg, #Hcci, Hpre⟩ HΦ
+  iapply wp_withCancelX_of parent P Pre iprop(True) (CtxErrs.std A) (fun c γ => by
+    iintro %Φ H HΦ
+    iapply Hprop c γ $$ H
+    inext
+    iintro Hf
+    iapply HΦ
+    iframe Hf) $$ [$Hpkg $Hcci $Hpre]
+  inext
+  iintro %c %γ ⟨#Hc, #Hf, -⟩
   iapply HΦ
   iframe #
 

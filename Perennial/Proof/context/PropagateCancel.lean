@@ -1,6 +1,7 @@
 /-
-The three cases of `context.cancelCtx.propagateCancel.spec` (which were its three triples), from
-the spec (a hypothesis; `Results.lean` has them under their old names, without it).
+The triples of `(*cancelCtx).propagateCancel` for the kinds of parents the constructors have, from
+`context.cancelCtx.propagateCancel.spec` (a hypothesis; `Results.lean` has them under their old
+names, without it).
 -/
 module
 
@@ -43,13 +44,18 @@ theorem wp_propagateCancel_nilDone_of
         (Val #k))
     {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} := by
   iintro %Φ ⟨#Hpkg, Hf, #Hnd⟩ HΦ
-  iapply wp_propagateCancel c parent k $$ [Hf] HΦ
-  isplitl []
-  · iexact Hpkg
-  isplitl [Hf]
-  · iexact Hf
-  ileft
-  iexact Hnd
+  iapply wp_propagateCancel c parent k iprop(True) $$ [Hf]
+  · isplitl []
+    · iexact Hpkg
+    isplitl [Hf]
+    · iexact Hf
+    isplitl []
+    · itrivial
+    ileft
+    iexact Hnd
+  inext
+  iintro ⟨Hf, -⟩
+  iapply HΦ $$ Hf
 
 /-- `c.propagateCancel(Background(), child)` for any `child`: the parent is never canceled
 (`Done()` is `nil`), and the child is not looked at (a `*timerCtx` registers itself as the child
@@ -107,34 +113,6 @@ theorem wp_propagateCancel_background_of
     {{ RET #(); ctxField c ↦ (interface.ok backgroundCtxVal : GoInterface) }} :=
   wp_propagateCancel_background_any_of wp_propagateCancel c _
 
-/-- `c.propagateCancel(parent, c)` for a parent that is a `*cancelCtx` described by `s` whose
-Done proposition implies `c`'s: either the parent is already done (then `c` is canceled at once),
-or `c` is added to the parent's `children` (with its `childCancelSpec`). -/
-theorem wp_propagateCancel_cancelCtx_of
-    (wp_propagateCancel : context.cancelCtx.propagateCancel.spec (GF := GF) (hG := hG))
-    (c : Loc) (γ : ContextNames) (P : IProp GF)
-    (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
-    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P (fun _ => True) ∗
-        ctxField c ↦ (interface.nil : GoInterface) ∗
-        (isContext parent s ∗ isCancelCtxCtx parent s ∗ □ (s.PDone -∗ P)) }}
-      (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
-        (Val #(interface.ok parent)))
-        (Val #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c)))
-    {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} := by
-  iintro %Φ ⟨#Hpkg, #Hc, Hf, #Hctx, #Hcc, #HPP⟩ HΦ
-  iapply wp_propagateCancel c parent
-    (interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) $$ [Hf] HΦ
-  isplitl []
-  · iexact Hpkg
-  isplitl [Hf]
-  · iexact Hf
-  iright
-  ileft
-  iexists γ, P, s
-  isplitl []
-  · ipureintro; rfl
-  iframe #
-
 /-- `c.propagateCancel(parent, child)` for any context `parent` (`isContext`, described by `s`)
 and a child whose `cancel(false, err, cause)` needs a typed error and `□ s.PDone`
 (`childCancelSpec s.PDone`): the child is canceled at once if the parent is done, and is
@@ -153,15 +131,23 @@ theorem wp_propagateCancel_ctx_of
         (Val #k))
     {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} := by
   iintro %Φ ⟨#Hpkg, Hf, #Hctx, #Hk⟩ HΦ
-  iapply wp_propagateCancel c parent k $$ [Hf] HΦ
-  isplitl []
-  · iexact Hpkg
-  isplitl [Hf]
-  · iexact Hf
-  iright
-  iright
-  iexists s
-  iframe #
+  ihave #HX := isContextX_isContext _ _ $$ Hctx
+  ihave #Hpar := isContextX_isParentX _ iprop(True) _ _ $$ HX
+  ihave #Hk' := childCancelSpec_X (CtxErrs.std (fun _ => True)) s.PDone k $$ [] Hk
+  · iapply CtxErrs.sub_refl
+  iapply wp_propagateCancel c parent k iprop(True) $$ [Hf]
+  · isplitl []
+    · iexact Hpkg
+    isplitl [Hf]
+    · iexact Hf
+    isplitl []
+    · itrivial
+    iright
+    iexists CtxErrs.std (fun _ => True), s
+    iframe #
+  inext
+  iintro ⟨Hf, -⟩
+  iapply HΦ $$ Hf
 
 /-- `wp_propagateCancel_ctx_of` for a child whose `cancel(false, err, cause)` needs nothing but a
 typed error (`childCancelSpec True`). -/

@@ -184,6 +184,25 @@ structure ContextDesc [GooseExts] (PROP : Type) where
   Done_gn : ContextNames
   PDone : PROP
 
+/-- The errors a `*cancelCtx` may store: `err e` for its `err` field, `cause e` for its `cause` field
+(persistent). A `*cancelCtx` stores its own cancellations' errors and its parent's (`propagateCancel`,
+`cancel`), and a parent of another type may return an error of its own from `Err()`; so the error set
+of a context is a parameter. -/
+structure CtxErrs [GooseExts] (GF : BundledGFunctors) where
+  mk ::
+  err : GoInterface → IProp GF
+  cause : GoInterface → IProp GF
+  err_persistent : ∀ e, Persistent (err e)
+  cause_persistent : ∀ e, Persistent (cause e)
+
+attribute [instance] CtxErrs.err_persistent CtxErrs.cause_persistent
+
+/-- The cause `c.cancel(_, err, cause)` stores: `cause`, or `err` if it is `nil`. -/
+def causeOf [GooseExts] (err cause : GoInterface) : GoInterface :=
+  match cause with
+  | .nil => err
+  | .ok _ => cause
+
 section init
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
@@ -237,6 +256,87 @@ def isCtxErr (e : GoInterface) : IProp GF :=
 
 instance isCtxErr_pers (e : GoInterface) : Persistent (isCtxErr (GF := GF) e) := by
   unfold isCtxErr; infer_instance
+
+/-- The errors `Canceled` and `DeadlineExceeded` (those `A` allows), with nothing said of the causes:
+the error set of `isContext`. -/
+def CtxErrs.std (A : GoInterface → Prop) : CtxErrs GF where
+  err e := iprop(isCtxErr e ∗ ⌜A e⌝)
+  cause _ := iprop(True)
+  err_persistent _ := inferInstance
+  cause_persistent _ := inferInstance
+
+theorem CtxErrs.std_err (A : GoInterface → Prop) (e : GoInterface) :
+    (CtxErrs.std (GF := GF) A).err e = iprop(isCtxErr e ∗ ⌜A e⌝) := rfl
+
+theorem CtxErrs.std_cause (A : GoInterface → Prop) (e : GoInterface) :
+    (CtxErrs.std (GF := GF) A).cause e = iprop(True) := rfl
+
+/-- The errors and causes of `X` are among `Y`'s (persistent). -/
+def CtxErrs.sub (X Y : CtxErrs GF) : IProp GF :=
+  iprop(□ (∀ e : GoInterface, X.err e -∗ Y.err e) ∗ □ (∀ e : GoInterface, X.cause e -∗ Y.cause e))
+
+instance CtxErrs.sub_persistent (X Y : CtxErrs GF) : Persistent (CtxErrs.sub X Y) := by
+  unfold CtxErrs.sub; infer_instance
+
+theorem CtxErrs.sub_err (X Y : CtxErrs GF) (e : GoInterface) :
+    ⊢ CtxErrs.sub X Y -∗ X.err e -∗ Y.err e := by
+  unfold CtxErrs.sub
+  iintro ⟨#H, -⟩ He
+  iapply H $$ He
+
+theorem CtxErrs.sub_cause (X Y : CtxErrs GF) (e : GoInterface) :
+    ⊢ CtxErrs.sub X Y -∗ X.cause e -∗ Y.cause e := by
+  unfold CtxErrs.sub
+  iintro ⟨-, #H⟩ He
+  iapply H $$ He
+
+theorem CtxErrs.sub_std (X : CtxErrs GF) (A : GoInterface → Prop) (e : GoInterface) :
+    ⊢ CtxErrs.sub X (CtxErrs.std A) -∗ X.err e -∗ isCtxErr e ∗ ⌜A e⌝ :=
+  CtxErrs.sub_err X (CtxErrs.std A) e
+
+theorem CtxErrs.sub_refl (X : CtxErrs GF) : ⊢ CtxErrs.sub X X := by
+  unfold CtxErrs.sub
+  isplitl []
+  · imodintro; iintro %e H; iexact H
+  · imodintro; iintro %e H; iexact H
+
+theorem CtxErrs.sub_trans (X Y Z : CtxErrs GF) :
+    ⊢ CtxErrs.sub X Y -∗ CtxErrs.sub Y Z -∗ CtxErrs.sub X Z := by
+  unfold CtxErrs.sub
+  iintro ⟨#H1, #H2⟩ ⟨#H3, #H4⟩
+  isplitl []
+  · imodintro; iintro %e H; iapply H3; iapply H1 $$ H
+  · imodintro; iintro %e H; iapply H4; iapply H2 $$ H
+
+theorem CtxErrs.std_sub (A : GoInterface → Prop) :
+    ⊢ CtxErrs.sub (CtxErrs.std (GF := GF) A) (CtxErrs.std (fun _ => True)) := by
+  unfold CtxErrs.sub
+  simp only [CtxErrs.std_err, CtxErrs.std_cause]
+  isplitl []
+  · imodintro
+    iintro %e ⟨#H, -⟩
+    isplitl []
+    · iexact H
+    · ipureintro; trivial
+  · imodintro; iintro %e -; itrivial
+
+/-- `Y` has what a cancel function stores: `Canceled`'s value, as the error and as the cause
+(persistent). -/
+def CtxErrs.hasCanceled (Y : CtxErrs GF) : IProp GF :=
+  iprop(□ ∀ e : GoInterface, globalAddr context.Canceled ↦□ e -∗ Y.err e ∗ Y.cause e)
+
+instance CtxErrs.hasCanceled_persistent (Y : CtxErrs GF) : Persistent (CtxErrs.hasCanceled Y) := by
+  unfold CtxErrs.hasCanceled; infer_instance
+
+/-- `Y` has what a timer made with the cause `cause` stores: `DeadlineExceeded`'s value, and `cause`
+or, if it is `nil`, that value (persistent). -/
+def CtxErrs.hasDeadline (Y : CtxErrs GF) (cause : GoInterface) : IProp GF :=
+  iprop(□ ∀ e : GoInterface, globalAddr context.DeadlineExceeded ↦□ e -∗
+    Y.err e ∗ Y.cause (causeOf e cause))
+
+instance CtxErrs.hasDeadline_persistent (Y : CtxErrs GF) (cause : GoInterface) :
+    Persistent (CtxErrs.hasDeadline Y cause) := by
+  unfold CtxErrs.hasDeadline; infer_instance
 
 /-- The package invariant:
 * `"Hgoroutines"`: the `goroutines` counter;
@@ -447,14 +547,12 @@ instance doneFreshT_timeless (γ : ContextNames) (ch : GoChan) :
   half is in the lock invariant); once `od = some ch`, `isContextDone` for `ch` and
   `doneFresh` (`ch` is not `closedchan`, or the context is done).
 * `err` holds `e`; while `e = nil`, half of the closed flag `γ.closedGn` (the other half is
-  in the lock invariant); once set, `e` is a typed error, `Canceled`'s or `DeadlineExceeded`'s
-  value (`isCtxErr`), `□ P`, `ContextClosed γ` and one of the errors `A` allows (`A` is fixed when
-  `c` is made: `fun _ => True` for a context that any cancellation may cancel with any context
-  error, `(· = Canceled's value)` for a `WithCancel(Background())` child, which only its own
-  `cancel` function cancels). `err` is written once (under `c.mu`, while it is `nil`), so a
-  stored error stays. -/
-def cancelCtxInv (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) :
-    IProp GF :=
+  in the lock invariant); once set, `e` is a typed error, one of `X`'s, with `□ P` and
+  `ContextClosed γ` (`X` is fixed when `c` is made: `CtxErrs.std (fun _ => True)` for a context that
+  any context error may cancel, `CtxErrs.std (· = Canceled's value)` for a `WithCancel(Background())`
+  child, which only its own `cancel` function cancels). `err` is written once (under `c.mu`, while it
+  is `nil`), so a stored error stays. -/
+def cancelCtxInv (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF) : IProp GF :=
   iprop(∃ (od : Option GoChan) (e : GoInterface),
     "Hdone" ∷ sync.atomic.ownValue (structFieldRef context.cancelCtx go!"done" c) (DFrac.own 1)
       (doneAny od) ∗
@@ -463,7 +561,7 @@ def cancelCtxInv (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface �
       | some ch => ∃ γch, isContextDone (cdesc γ P) ch γch ∗ doneFresh γ P ch) ∗
     "Herr" ∷ sync.atomic.ownValue (structFieldRef context.cancelCtx go!"err" c) (DFrac.own 1) e ∗
     "Hcg" ∷ (if e = interface.nil then dghostVar γ.closedGn (.own (1 : Qp).half) false
-      else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ ∗ ⌜A e⌝)))
+      else iprop(⌜isTypedErr e⌝ ∗ X.err e ∗ □ P ∗ ContextClosed γ)))
 
 /-- The spec a parent `*cancelCtx` (with Done proposition `P`) keeps for each child `k` in its
 `children` map: `k` is a `*cancelCtx`, a `*timerCtx` or an `*afterFuncCtx` (the only `canceler`s
@@ -487,25 +585,87 @@ instance childCancelSpec_pers (P : IProp GF) (k : GoInterface) :
     Persistent (childCancelSpec P k) := by
   unfold childCancelSpec; split <;> infer_instance
 
-/-- The `children` map of a `*cancelCtx` that is not canceled: `nil`, or a map whose keys all
-satisfy `childCancelSpec`. -/
-def childrenInv (m : GoMap) (P : IProp GF) : IProp GF :=
+/-- `childCancelSpec` with the errors and causes the child accepts a parameter `X`: what a parent whose
+errors are `X` keeps for each child. The cause is the one the child stores (`causeOf`). -/
+def childCancelSpecX (X : CtxErrs GF) (P : IProp GF) (k : GoInterface) : IProp GF :=
+  match k with
+  | .ok ki => iprop(⌜ki.ty = go.GoType.PointerType context.cancelCtx.ty ∨
+      ki.ty = go.GoType.PointerType context.timerCtx.ty ∨
+      ki.ty = go.GoType.PointerType context.afterFuncCtx.ty⌝ ∗
+    □ (∀ (err cause : GoInterface) (Φ : val → IProp GF),
+      ⌜isTypedErr err⌝ -∗ X.err err -∗ X.cause (causeOf err cause) -∗ □ P -∗ ▷ Φ #() -∗
+      WP (App (App (App (Val #(methods ki.ty go!"cancel" ki.v)) (Val #false)) (Val #err))
+        (Val #cause)) {{ Φ }}))
+  | .nil => iprop(False)
+
+instance childCancelSpecX_pers (X : CtxErrs GF) (P : IProp GF) (k : GoInterface) :
+    Persistent (childCancelSpecX X P k) := by
+  unfold childCancelSpecX; split <;> infer_instance
+
+/-- `childCancelSpec`, whose child accepts any context error and any cause, is a `childCancelSpecX`
+for a parent whose errors are context errors. -/
+theorem childCancelSpec_X (X : CtxErrs GF) (P : IProp GF) (k : GoInterface) :
+    ⊢ CtxErrs.sub X (CtxErrs.std (fun _ => True)) -∗ childCancelSpec P k -∗ childCancelSpecX X P k := by
+  cases k with
+  | nil => simp only [childCancelSpec, childCancelSpecX]; iintro - H; iexact H
+  | ok ki =>
+    simp only [childCancelSpec, childCancelSpecX]
+    iintro #Hsub ⟨%hty, #H⟩
+    isplitl []
+    · ipureintro; exact hty
+    imodintro
+    iintro %err %cause %Φ %herr #He - #Hp HΦ
+    ihave #He' := CtxErrs.sub_std _ _ _ $$ Hsub He
+    icases He' with ⟨#Hce, -⟩
+    iapply H $$ %err %cause %Φ %herr Hce Hp HΦ
+
+/-- `childCancelSpecX` is antitone in the errors and in the proposition its `cancel` needs. -/
+theorem childCancelSpecX_mono (X X' : CtxErrs GF) (P Q : IProp GF) (k : GoInterface) :
+    ⊢ CtxErrs.sub X' X -∗ □ (□ Q -∗ P) -∗ childCancelSpecX X P k -∗ childCancelSpecX X' Q k := by
+  cases k with
+  | nil => simp only [childCancelSpecX]; iintro - - H; iexact H
+  | ok ki =>
+    simp only [childCancelSpecX]
+    iintro #Hsub #HQP ⟨%hty, #H⟩
+    isplitl []
+    · ipureintro; exact hty
+    imodintro
+    iintro %err %cause %Φ %herr #He #Hca #Hq HΦ
+    ihave #He' := CtxErrs.sub_err _ _ _ $$ Hsub He
+    ihave #Hca' := CtxErrs.sub_cause _ _ _ $$ Hsub Hca
+    iapply H $$ %err %cause %Φ %herr He' Hca' [] HΦ
+    imodintro; iapply HQP $$ Hq
+
+/-- The `children` map of a `*cancelCtx` with the errors `X` that is not canceled: `nil`, or a map
+whose keys all satisfy `childCancelSpecX X`. -/
+def childrenInv (m : GoMap) (X : CtxErrs GF) (P : IProp GF) : IProp GF :=
   iprop(⌜m = map.nil⌝ ∨ ∃ M : GMap GoInterface Unit, ownMap m (DFrac.own 1) M ∗
-    □ (∀ (k : GoInterface) (u : Unit), ⌜M !! k = some u⌝ -∗ childCancelSpec P k))
+    □ (∀ (k : GoInterface) (u : Unit), ⌜M !! k = some u⌝ -∗ childCancelSpecX X P k))
+
+/-- The `cause` field of a `*cancelCtx` with the errors `X`: `nil` until the context is canceled, then
+one of `X`'s causes (persistent). -/
+def causeInv (X : CtxErrs GF) (closed : Bool) (cause : GoError) : IProp GF :=
+  if closed then iprop(⌜cause ≠ interface.nil⌝ ∗ X.cause cause) else iprop(⌜cause = interface.nil⌝)
+
+instance causeInv_persistent (X : CtxErrs GF) (closed : Bool) (cause : GoError) :
+    Persistent (causeInv X closed cause) := by
+  unfold causeInv; split <;> infer_instance
 
 /-- Lock invariant of `c.mu` for a `*cancelCtx` `c`: the fields only accessed with `c.mu` held
 (`children`, `cause`), and the other halves of the ghost cells of `cancelCtxInv`: `closed` is
-whether `c` is canceled; until then, the children (`childrenInv`) and, once the Done channel
+whether `c` is canceled (then `cause` is set, to one of `X`'s causes; until then it is `nil`); until
+then, the children (`childrenInv`) and, once the Done channel
 `ch` is made (by `Done()`), the right to close it (`ownBroadcastChan .. .Pending`). A canceled
 `c` has a Done channel (`cancel` stores `closedchan` if there is none). `R`: the fields of an
 enclosing struct that `c.mu` also protects (a `*timerCtx`'s `timer`; `True` for a plain
 `*cancelCtx`). -/
-def cancelCtxLockInv (c : Loc) (γ : ContextNames) (P R : IProp GF) : IProp GF :=
+def cancelCtxLockInv (c : Loc) (γ : ContextNames) (P R : IProp GF) (X : CtxErrs GF) : IProp GF :=
   iprop(∃ (children : GoMap) (cause : GoError) (od : Option GoChan) (closed : Bool),
     "children" ∷ structFieldRef context.cancelCtx go!"children" c ↦ children ∗
     "cause" ∷ structFieldRef context.cancelCtx go!"cause" c ↦ cause ∗
+    "#Hcau" ∷ causeInv X closed cause ∗
     "Hcl" ∷ (if closed then iprop(ContextClosed γ ∗ ⌜children = map.nil⌝)
-      else iprop(dghostVar γ.closedGn (.own (1 : Qp).half) false ∗ childrenInv children P)) ∗
+      else iprop(dghostVar γ.closedGn (.own (1 : Qp).half) false ∗ childrenInv children X P)) ∗
     "Hod" ∷ (match od with
       | none => iprop(dghostVar γ.doneGn (.own (1 : Qp).half) (none : Option GoChan) ∗
           ⌜closed = false⌝)
@@ -515,91 +675,83 @@ def cancelCtxLockInv (c : Loc) (γ : ContextNames) (P R : IProp GF) : IProp GF :
     "HR" ∷ R)
 
 /-- `c` is a (shared) `*cancelCtx` with ghost names `γ`, Done proposition `P`, extra lock
-resource `R` (`cancelCtxLockInv`) and allowed errors `A` (`cancelCtxInv`); it carries `context`'s
+resource `R` (`cancelCtxLockInv`) and errors `X` (`cancelCtxInv`); it carries `context`'s
 `isClosedchanInit` (`"#Hcci"`), which its methods need. -/
-def isCancelCtxOfRA (c : Loc) (γ : ContextNames) (P R : IProp GF) (A : GoInterface → Prop) :
-    IProp GF :=
+def isCancelCtxOfRX (c : Loc) (γ : ContextNames) (P R : IProp GF) (X : CtxErrs GF) : IProp GF :=
   iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R)) ∗
-    "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
+      (cancelCtxLockInv c γ P R X)) ∗
+    "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P X) ∗
     "#Hcci" ∷ isClosedchanInit)
 
-instance isCancelCtxOfRA_pers (c : Loc) (γ : ContextNames) (P R : IProp GF)
-    (A : GoInterface → Prop) : Persistent (isCancelCtxOfRA c γ P R A) := by
-  unfold isCancelCtxOfRA; infer_instance
+instance isCancelCtxOfRX_pers (c : Loc) (γ : ContextNames) (P R : IProp GF)
+    (X : CtxErrs GF) : Persistent (isCancelCtxOfRX c γ P R X) := by
+  unfold isCancelCtxOfRX; infer_instance
 
-/-- `isCancelCtxOfRA` for a `*cancelCtx` that may be cancelled with any context error (`A` is
-`fun _ => True`): a `*timerCtx`'s embedded `cancelCtx` (`R` is its `timer`, `timerR`). -/
-def isCancelCtxOfR (c : Loc) (γ : ContextNames) (P R : IProp GF) : IProp GF :=
-  iprop("#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R)) ∗
-    "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P (fun _ => True)) ∗
-    "#Hcci" ∷ isClosedchanInit)
-
-instance isCancelCtxOfR_pers (c : Loc) (γ : ContextNames) (P R : IProp GF) :
-    Persistent (isCancelCtxOfR c γ P R) := by
-  unfold isCancelCtxOfR; infer_instance
-
-/-- `c` is a (shared) `*cancelCtx` with ghost names `γ`, Done proposition `P` and allowed errors
-`A` (for some extra lock resource, `isCancelCtxOfRA`): what its `cancel` needs
-(`context.cancelCtx.cancel.spec`, for an error `A` allows), and its `Err()` returns an error `A`
-allows. -/
-def isCancelCtxOfA (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) :
+/-- `isCancelCtxOfRX` for the context errors `A` allows. -/
+abbrev isCancelCtxOfRA (c : Loc) (γ : ContextNames) (P R : IProp GF) (A : GoInterface → Prop) :
     IProp GF :=
-  iprop(∃ R : IProp GF,
-    "#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R)) ∗
-    "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
-    "#Hcci" ∷ isClosedchanInit)
+  isCancelCtxOfRX c γ P R (CtxErrs.std A)
 
-instance isCancelCtxOfA_pers (c : Loc) (γ : ContextNames) (P : IProp GF)
-    (A : GoInterface → Prop) : Persistent (isCancelCtxOfA c γ P A) := by
-  unfold isCancelCtxOfA; infer_instance
+/-- `isCancelCtxOfRX` for a `*cancelCtx` that may be cancelled with any context error: a
+`*timerCtx`'s embedded `cancelCtx` (`R` is its `timer`, `timerR`). -/
+abbrev isCancelCtxOfR (c : Loc) (γ : ContextNames) (P R : IProp GF) : IProp GF :=
+  isCancelCtxOfRA c γ P R (fun _ => True)
+
+/-- `c` is a (shared) `*cancelCtx` with ghost names `γ`, Done proposition `P` and errors `X` (for some
+extra lock resource, `isCancelCtxOfRX`): what its `cancel` needs (`context.cancelCtx.cancel.spec`, for
+an error and a cause of `X`), and its `Err()` returns an error of `X`. -/
+def isCancelCtxOfX (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF) : IProp GF :=
+  iprop(∃ R : IProp GF, isCancelCtxOfRX c γ P R X)
+
+instance isCancelCtxOfX_pers (c : Loc) (γ : ContextNames) (P : IProp GF)
+    (X : CtxErrs GF) : Persistent (isCancelCtxOfX c γ P X) := by
+  unfold isCancelCtxOfX; infer_instance
+
+/-- `isCancelCtxOfX` for the context errors `A` allows. -/
+abbrev isCancelCtxOfA (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) :
+    IProp GF :=
+  isCancelCtxOfX c γ P (CtxErrs.std A)
 
 /-- `c` is a (shared) `*cancelCtx` with ghost names `γ` and Done proposition `P` (for some extra
-lock resource and some allowed errors, `isCancelCtxOfA`): what its methods other than `cancel`
+lock resource and some errors that are context errors): what its methods other than `cancel`
 need, and what a context's `Value(&cancelCtxKey)` and `parentCancelCtx` find. It gives no right to
-call `c.cancel`: the cancellations of `c` get theirs (`isCancelCtxOfA`) when `c` is made. -/
+call `c.cancel`: the cancellations of `c` get theirs (`isCancelCtxOfX`) when `c` is made. -/
 def isCancelCtxOf (c : Loc) (γ : ContextNames) (P : IProp GF) : IProp GF :=
-  iprop(∃ (A : GoInterface → Prop) (R : IProp GF),
-    "#Hmu" ∷ (∃ γm, sync.isMutex γm (structFieldRef context.cancelCtx go!"mu" c)
-      (cancelCtxLockInv c γ P R)) ∗
-    "#Hinv" ∷ inv cancelCtxN (cancelCtxInv c γ P A) ∗
-    "#Hcci" ∷ isClosedchanInit)
+  iprop(∃ X : CtxErrs GF, isCancelCtxOfX c γ P X ∗ CtxErrs.sub X (CtxErrs.std (fun _ => True)))
 
 instance isCancelCtxOf_pers (c : Loc) (γ : ContextNames) (P : IProp GF) :
     Persistent (isCancelCtxOf c γ P) := by
   unfold isCancelCtxOf; infer_instance
 
-theorem isCancelCtxOfRA_A (c : Loc) (γ : ContextNames) (P R : IProp GF)
-    (A : GoInterface → Prop) :
-    isCancelCtxOfRA c γ P R A ⊢ isCancelCtxOfA c γ P A := by
-  unfold isCancelCtxOfRA isCancelCtxOfA
+theorem isCancelCtxOfRX_X (c : Loc) (γ : ContextNames) (P R : IProp GF) (X : CtxErrs GF) :
+    isCancelCtxOfRX c γ P R X ⊢ isCancelCtxOfX c γ P X := by
+  unfold isCancelCtxOfX
   iintro H
   iexists R
   iexact H
 
+theorem isCancelCtxOfRA_A (c : Loc) (γ : ContextNames) (P R : IProp GF)
+    (A : GoInterface → Prop) :
+    isCancelCtxOfRA c γ P R A ⊢ isCancelCtxOfA c γ P A :=
+  isCancelCtxOfRX_X c γ P R _
+
 theorem isCancelCtxOfR_A (c : Loc) (γ : ContextNames) (P R : IProp GF) :
-    isCancelCtxOfR c γ P R ⊢ isCancelCtxOfA c γ P (fun _ => True) := by
-  unfold isCancelCtxOfR isCancelCtxOfA
-  iintro H
-  iexists R
-  iexact H
+    isCancelCtxOfR c γ P R ⊢ isCancelCtxOfA c γ P (fun _ => True) :=
+  isCancelCtxOfRX_X c γ P R _
+
+theorem isCancelCtxOfX_of (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF) :
+    ⊢ CtxErrs.sub X (CtxErrs.std (fun _ => True)) -∗ isCancelCtxOfX c γ P X -∗
+      isCancelCtxOf c γ P := by
+  unfold isCancelCtxOf
+  iintro #Hs #H
+  iexists X
+  iframe #
 
 theorem isCancelCtxOfA_of (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) :
     isCancelCtxOfA c γ P A ⊢ isCancelCtxOf c γ P := by
-  unfold isCancelCtxOfA isCancelCtxOf
-  iintro ⟨%R, H⟩
-  iexists A, R
-  iexact H
-
-theorem isCancelCtxOf_A (c : Loc) (γ : ContextNames) (P : IProp GF) :
-    isCancelCtxOf c γ P ⊢ ∃ A : GoInterface → Prop, isCancelCtxOfA c γ P A := by
-  unfold isCancelCtxOf isCancelCtxOfA
-  iintro ⟨%A, %R, H⟩
-  iexists A
-  iexists R
-  iexact H
+  iintro #H
+  iapply isCancelCtxOfX_of $$ [] H
+  iapply CtxErrs.std_sub
 
 theorem isCancelCtxOfR_of (c : Loc) (γ : ContextNames) (P R : IProp GF) :
     isCancelCtxOfR c γ P R ⊢ isCancelCtxOf c γ P := by
@@ -607,12 +759,21 @@ theorem isCancelCtxOfR_of (c : Loc) (γ : ContextNames) (P R : IProp GF) :
   iapply isCancelCtxOfA_of c γ P (fun _ => True)
   iapply isCancelCtxOfR_A $$ H
 
+theorem isCancelCtxOfX_closedchan (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF) :
+    isCancelCtxOfX c γ P X ⊢ isClosedchanInit := by
+  iintro #Hc
+  iunfold isCancelCtxOfX at Hc
+  icases Hc with ⟨%R, #Hc⟩
+  iunfold isCancelCtxOfRX at Hc
+  icases Hc with ⟨-, -, #Hcci⟩
+  iexact Hcci
+
 theorem isCancelCtxOf_closedchan (c : Loc) (γ : ContextNames) (P : IProp GF) :
     isCancelCtxOf c γ P ⊢ isClosedchanInit := by
   iintro #Hc
   iunfold isCancelCtxOf at Hc
-  icases Hc with ⟨%A, %R, -, -, #Hcci⟩
-  iexact Hcci
+  icases Hc with ⟨%X, #Hc, -⟩
+  iapply isCancelCtxOfX_closedchan $$ Hc
 
 /-- `c` is a (shared) `*cancelCtx`. -/
 def isCancelCtx (c : Loc) : IProp GF :=
@@ -1239,39 +1400,19 @@ def nilDoneCtx (parent : GoInterfaceOk) : IProp GF :=
 instance nilDoneCtx_pers (parent : GoInterfaceOk) : Persistent (nilDoneCtx (GF := GF) parent) := by
   unfold nilDoneCtx; infer_instance
 
-/-- A parent context in the scope of these specs: a context that is never done (`nilDoneCtx`:
-`Background()`, `TODO()`, a `*valueCtx` chain over one; Go's `parentCancelCtx` returns `false` on
-their `nil` `Done()`, so `removeChild` and `propagateCancel` return at once for them), or a context
-(`isContext`). Introduced by `isParentCtx_background`, `isParentCtx_todo` (`BackgroundCtx.lean`),
-`isParentCtx_nilDone`, `isParentCtx_ctx`. -/
-def isParentCtx (parent : GoInterfaceOk) : IProp GF :=
-  iprop(nilDoneCtx parent ∨ ∃ s, isContext parent s)
-
-instance isParentCtx_pers (parent : GoInterfaceOk) : Persistent (isParentCtx (GF := GF) parent) := by
-  unfold isParentCtx; infer_instance
-
-theorem isParentCtx_nilDone (parent : GoInterfaceOk) :
-    nilDoneCtx (GF := GF) parent ⊢ isParentCtx parent := by
-  iintro #H
-  unfold isParentCtx; ileft; iexact H
-
-theorem isParentCtx_ctx (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
-    isContext (GF := GF) parent s ⊢ isParentCtx parent := by
-  iintro #H
-  unfold isParentCtx; iright; iexists s; iexact H
-
-theorem cancelCtxLockInv_closed (c : Loc) (γ : ContextNames) (P R : IProp GF) (x : GoChan)
-    (cause : GoError) :
-    ⊢ ContextClosed γ -∗ dghostVar γ.doneGn .discard (some x) -∗
+theorem cancelCtxLockInv_closed (c : Loc) (γ : ContextNames) (P R : IProp GF) (X : CtxErrs GF)
+    (x : GoChan) (cause : GoError) (hcause : cause ≠ interface.nil) :
+    ⊢ ContextClosed γ -∗ dghostVar γ.doneGn .discard (some x) -∗ X.cause cause -∗
       structFieldRef context.cancelCtx go!"children" c ↦ map.nil -∗
       structFieldRef context.cancelCtx go!"cause" c ↦ cause -∗ R -∗
-      cancelCtxLockInv c γ P R := by
-  iintro #Hcl #Hd Hch Hca HR
+      cancelCtxLockInv c γ P R X := by
+  iintro #Hcl #Hd #Hcau Hch Hca HR
   unfold cancelCtxLockInv
   iexists map.nil, cause, some x, true
-  simp only [↓reduceIte, named]
+  simp only [causeInv, ↓reduceIte, named]
   iframe
   iframe #
+  ipureintro; exact hcause
 
 theorem isContextDone_doneGn (s : ContextDesc (IProp GF)) (ch : GoChan) (γch : ChanNames) :
     isContextDone s ch γch ⊢ dghostVar s.Done_gn.doneGn .discard (some ch) := by
@@ -1280,14 +1421,17 @@ theorem isContextDone_doneGn (s : ContextDesc (IProp GF)) (ch : GoChan) (γch : 
 
 /-- Once the Done channel `ch` of a `*cancelCtx` is determined, it is not `closedchan` or the
 context is done (`doneFresh`, from the invariant). -/
-theorem cancelCtx_doneFresh (c : Loc) (γ : ContextNames) (P : IProp GF) (ch : GoChan) :
-    ⊢ isCancelCtxOf c γ P -∗ dghostVar γ.doneGn .discard (some ch) -∗ |={⊤}=>
+theorem cancelCtx_doneFresh (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF)
+    (ch : GoChan) :
+    ⊢ isCancelCtxOfX c γ P X -∗ dghostVar γ.doneGn .discard (some ch) -∗ |={⊤}=>
       doneFreshT γ ch := by
   iintro #Hc #Hd
-  iunfold isCancelCtxOf at Hc
-  icases Hc with ⟨%A, %R, -, #Hinv, -⟩
+  iunfold isCancelCtxOfX at Hc
+  icases Hc with ⟨%R, #Hc⟩
+  iunfold isCancelCtxOfRX at Hc
+  icases Hc with ⟨-, #Hinv, -⟩
   imod inv_acc (E := ⊤) (fun _ _ => CoPset.mem_full) $$ Hinv with ⟨Hi, Hclose⟩
-  ihave Hx : ▷ (cancelCtxInv c γ P A ∗ doneFreshT γ ch) $$ [Hi]
+  ihave Hx : ▷ (cancelCtxInv c γ P X ∗ doneFreshT γ ch) $$ [Hi]
   · inext
     unfold cancelCtxInv
     icases Hi with ⟨%od, %e, Hdone, Hdg, Herr, Hcg⟩
@@ -1311,6 +1455,40 @@ theorem cancelCtx_doneFresh (c : Loc) (γ : ContextNames) (P : IProp GF) (ch : G
   imod Hclose $$ Hi with -
   imodintro
   iexact Hfr
+
+/-- Once a `*cancelCtx` is done, its Done proposition holds (from the invariant). -/
+theorem cancelCtx_closed_PDone (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF) :
+    ⊢ isCancelCtxOfX c γ P X -∗ ContextClosed γ -∗ |={⊤}=> ▷ □ P := by
+  iintro #Hc #Hcl
+  iunfold isCancelCtxOfX at Hc
+  icases Hc with ⟨%R, #Hc⟩
+  iunfold isCancelCtxOfRX at Hc
+  icases Hc with ⟨-, #Hinv, -⟩
+  imod inv_acc (E := ⊤) (fun _ _ => CoPset.mem_full) $$ Hinv with ⟨Hi, Hclose⟩
+  ihave Hx : ▷ (cancelCtxInv c γ P X ∗ □ P) $$ [Hi]
+  · inext
+    unfold cancelCtxInv
+    icases Hi with ⟨%od, %e, Hdone, Hdg, Herr, Hcg⟩
+    by_cases he : e = interface.nil
+    · subst he
+      rw [ite_eq_left rfl] at *
+      iunfold ContextClosed at Hcl
+      ihave %h := dghostVar_agree _ _ _ _ _ $$ Hcl Hcg
+      cases h
+    · rw [ite_eq_right he] at *
+      icases Hcg with ⟨%ht, #Hce, #Hp, #Hc'⟩
+      isplitl
+      · iexists od, e; iframe Hdone Hdg Herr
+        simp only [he, ↓reduceIte, named]
+        iframe #
+        ipureintro; exact ht
+      · imodintro; iexact Hp
+  icases Hx with ⟨Hi, #Hp⟩
+  imod Hclose $$ Hi with -
+  imodintro
+  inext
+  imodintro
+  iexact Hp
 
 theorem ownMap_not_nil_dup (mref : Loc) (m : GMap GoInterface Unit) :
     (ownMap mref (DFrac.own 1) m : IProp GF) ⊢ ownMap mref (DFrac.own 1) m ∗ ⌜mref ≠ map.nil⌝ := by
@@ -1357,11 +1535,11 @@ theorem childCancelSpec_mono (P Q : IProp GF) (k : GoInterface) :
     imodintro; iapply HQP $$ Hq
 
 /-- A new `*cancelCtx` (all fields zero) with Done proposition `P`, extra lock resource `R` and
-allowed errors `A`: fresh ghost names `γ`, its invariant and the lock invariant of `c.mu`; the
+errors `X`: fresh ghost names `γ`, its invariant and the lock invariant of `c.mu`; the
 `Context` field is left out, for `propagateCancel` to set. -/
-theorem cancelCtx_allocA (c : Loc) (P R : IProp GF) (A : GoInterface → Prop) :
+theorem cancelCtx_allocX (c : Loc) (P R : IProp GF) (X : CtxErrs GF) :
     ⊢ isClosedchanInit -∗ c ↦ (zero_val context.cancelCtx) -∗ R -∗ |={⊤}=>
-      ∃ γ : ContextNames, isCancelCtxOfRA c γ P R A ∗
+      ∃ γ : ContextNames, isCancelCtxOfRX c γ P R X ∗
         ctxField c ↦ (interface.nil : GoInterface) := by
   iintro #Hcci Hc HRes
   iStructNamedPrefix Hc "F"
@@ -1371,7 +1549,7 @@ theorem cancelCtx_allocA (c : Loc) (P R : IProp GF) (A : GoInterface → Prop) :
   imod dghostVar_alloc (GF := GF) false with ⟨%gc, Hgc⟩
   icases dghostVar_split _ _ (.own (1 : Qp).half) (.own (1 : Qp).half) $$ [Hgc] with ⟨Hgc1, Hgc2⟩
   · rw [DFrac.op_own, Qp.half_add_half]; iexact Hgc
-  imod inv_alloc cancelCtxN ⊤ (cancelCtxInv c ⟨gd, gc⟩ P A) $$ [Fdone Ferr Hgd1 Hgc1]
+  imod inv_alloc cancelCtxN ⊤ (cancelCtxInv c ⟨gd, gc⟩ P X) $$ [Fdone Ferr Hgd1 Hgc1]
     with #Hinv
   · inext
     unfold cancelCtxInv
@@ -1382,18 +1560,27 @@ theorem cancelCtx_allocA (c : Loc) (P R : IProp GF) (A : GoInterface → Prop) :
     isplitl [Fdone]
     · iapply (sync.atomic.ownValue_zero _ _).1; iexact Fdone
     · iapply (sync.atomic.ownValue_zero _ _).1; iexact Ferr
-  ihave HL : cancelCtxLockInv c ⟨gd, gc⟩ P R $$ [Fchildren Fcause Hgd2 Hgc2 HRes]
+  ihave HL : cancelCtxLockInv c ⟨gd, gc⟩ P R X $$ [Fchildren Fcause Hgd2 Hgc2 HRes]
   · unfold cancelCtxLockInv
     iexists (zero_val context.cancelCtx).children', (zero_val context.cancelCtx).cause', none,
       false
     simp only [Bool.false_eq_true, ↓reduceIte, named]
     iframe
+    isplitl []
+    · simp only [causeInv, Bool.false_eq_true, ↓reduceIte]; ipureintro; rfl
     simp only [childrenInv]
     ileft; ipureintro; rfl
-  imod sync.init_Mutex (cancelCtxLockInv c ⟨gd, gc⟩ P R) ⊤ _ $$ Fmu HL with #Hmu
+  imod sync.init_Mutex (cancelCtxLockInv c ⟨gd, gc⟩ P R X) ⊤ _ $$ Fmu HL with #Hmu
   iexists ⟨gd, gc⟩
   iframe FContext
-  unfold isCancelCtxOfRA; iframe #
+  unfold isCancelCtxOfRX; iframe #
+
+/-- `cancelCtx_allocX` for the context errors `A` allows. -/
+theorem cancelCtx_allocA (c : Loc) (P R : IProp GF) (A : GoInterface → Prop) :
+    ⊢ isClosedchanInit -∗ c ↦ (zero_val context.cancelCtx) -∗ R -∗ |={⊤}=>
+      ∃ γ : ContextNames, isCancelCtxOfRA c γ P R A ∗
+        ctxField c ↦ (interface.nil : GoInterface) :=
+  cancelCtx_allocX c P R (CtxErrs.std A)
 
 /-- `cancelCtx_allocA` for a `*cancelCtx` that may be cancelled with any context error. -/
 theorem cancelCtx_alloc (c : Loc) (P R : IProp GF) :
@@ -1473,6 +1660,305 @@ theorem timerCtx_ne_stopCtx :
     go.GoType.PointerType context.timerCtx.ty ≠ context.stopCtx.ty := by
   unfold context.stopCtx.ty
   intro h; cases h
+
+/-! ### Contexts and parents with any errors
+
+`isContext` fixes the errors of a context to `Canceled` and `DeadlineExceeded`. `isParentX` and
+`isContextX` take them as a parameter `X`. `isParentX` is what a child needs of its parent; it leaves
+out `Err()` before the context is done, and lets `Err()` borrow a resource `T` from its caller. -/
+
+/-- `innerCancelCtx` for a `*cancelCtx` whose errors are among `X`'s: `value(x, &cancelCtxKey)` and
+`x.Value(&cancelCtxKey)` return the `*cancelCtx` `pc`, with `s`'s ghost names, whose Done proposition
+gives `s`'s. Persistent. -/
+def innerCancelCtxX (X : CtxErrs GF) (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
+  iprop(∃ (pc : Loc) (Pp : IProp GF) (Xp : CtxErrs GF),
+    ctxValue x cancelCtxKeyAny (· = interface.mkOk (go.GoType.PointerType cancelCtx.ty) #pc) ∗
+    isCancelCtxOfX pc s.Done_gn Pp Xp ∗ CtxErrs.sub Xp X ∗ □ (□ Pp -∗ s.PDone))
+
+instance innerCancelCtxX_persistent (X : CtxErrs GF) (x : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : Persistent (innerCancelCtxX X x s) := by
+  unfold innerCancelCtxX; infer_instance
+
+/-- `c.Done()` returns the Done channel of `s` (persistent). -/
+def doneSpec (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
+  iprop(□ (∀ Φ : val → IProp GF, True -∗
+      ▷ (∀ (ch : GoChan) (γch : ChanNames), isContextDone s ch γch -∗ Φ #ch) -∗
+      WP (App (Val #(methods c.ty go!"Done" c.v)) (Val #())) {{ Φ }}))
+
+instance doneSpec_persistent (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    Persistent (doneSpec c s) := by
+  unfold doneSpec; infer_instance
+
+/-- **`c` may be the parent of a context**, described by `s`, with the errors `X` (persistent):
+* `Deadline()` and `Done()` as `s` says;
+* once `c` is done, `Err()` returns a typed error of `X`, given the resource `T`, which it returns
+  (`T` is `True` for a context of this package; a context of another type may need something of its
+  caller, e.g. to take a lock);
+* `c` is not a `stopCtx`;
+* `c`'s innermost `*cancelCtx` has `s`'s ghost names (so `c`'s Done channel is its) and errors among
+  `X`'s. So `parentCancelCtx(c)` finds it, `Cause(c)` reads its cause, and a child of `c` is
+  registered with it.
+It says nothing of `Err()` before `c` is done. -/
+def isParentX (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    IProp GF :=
+  iprop("#HDeadline" ∷ deadlineSpec c s.Deadline ∗
+    "#HDone" ∷ doneSpec c s ∗
+    "#HErrDone" ∷ □ (∀ Φ : val → IProp GF, ContextClosed s.Done_gn -∗ T -∗
+      ▷ (∀ err : GoInterface, ⌜isTypedErr err⌝ -∗ X.err err -∗ T -∗ Φ #err) -∗
+      WP (App (Val #(methods c.ty go!"Err" c.v)) (Val #())) {{ Φ }}) ∗
+    "%Hstop" ∷ ⌜c.ty ≠ context.stopCtx.ty⌝ ∗
+    "#HInner" ∷ innerCancelCtxX X c s)
+
+instance isParentX_persistent (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : Persistent (isParentX X T c s) := by
+  unfold isParentX; infer_instance
+
+/-- **`c` is a context described by `s` with the errors `X`** (persistent): a parent (`isParentX`)
+whose `Err()` may be called at any time, with nothing: it returns `nil`, or a typed error of `X`, and
+then `c` is done. `isContext` is the instance at `Canceled` and `DeadlineExceeded`
+(`isContextX_isContext`, `isContext_isContextX_of`). -/
+def isContextX (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
+  iprop("#HErr" ∷ □ (∀ Φ : val → IProp GF, True -∗
+      ▷ (∀ err : GoInterface, (if err = interface.nil then iprop(True)
+          else iprop(⌜isTypedErr err⌝ ∗ X.err err ∗ □ s.PDone ∗ ContextClosed s.Done_gn)) -∗ Φ #err) -∗
+      WP (App (Val #(methods c.ty go!"Err" c.v)) (Val #())) {{ Φ }}) ∗
+    "#HPar" ∷ isParentX X iprop(True) c s)
+
+instance isContextX_persistent (X : CtxErrs GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : Persistent (isContextX X c s) := by
+  unfold isContextX; infer_instance
+
+/-- `c.Err()`, given `T`, returns `nil` or an error of `X` (persistent), whether or not `c` is done:
+what `Cause(c)` needs of it (`wp_CauseX_of`). A context of another type may return its error before it
+is done, which `isContextX` rules out. -/
+def errSpecX (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk) : IProp GF :=
+  iprop(□ (∀ Φ : val → IProp GF, T -∗
+      ▷ (∀ err : GoInterface, (⌜err = interface.nil⌝ ∨ X.err err) -∗ T -∗ Φ #err) -∗
+      WP (App (Val #(methods c.ty go!"Err" c.v)) (Val #())) {{ Φ }}))
+
+instance errSpecX_persistent (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk) :
+    Persistent (errSpecX X T c) := by
+  unfold errSpecX; infer_instance
+
+theorem isContextX_errSpecX (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : isContextX X c s ⊢ errSpecX X T c := by
+  unfold isContextX errSpecX
+  iintro ⟨#HErr, -⟩
+  imodintro
+  iintro %Φ HT HΦ
+  iapply HErr
+  · itrivial
+  inext
+  iintro %err Herr
+  iapply HΦ $$ [Herr] HT
+  by_cases he : err = interface.nil
+  · ileft; ipureintro; exact he
+  · simp only [he, ↓reduceIte]
+    icases Herr with ⟨-, #He, -⟩
+    iright; iexact He
+
+/-- `innerCancelCtxX` is monotone in the errors and in the Done proposition. -/
+theorem innerCancelCtxX_mono (X Y : CtxErrs GF) (x : GoInterfaceOk) (s : ContextDesc (IProp GF))
+    (P' : IProp GF) :
+    ⊢ CtxErrs.sub X Y -∗ □ (s.PDone -∗ P') -∗ innerCancelCtxX X x s -∗
+      innerCancelCtxX Y x { s with PDone := P' } := by
+  iintro #Hs #HP #Hi
+  unfold innerCancelCtxX
+  icases Hi with ⟨%pc, %Pp, %Xp, #Hv, #Hc, #Hsp, #Hw⟩
+  iexists pc, Pp, Xp
+  iframe #
+  isplitl []
+  · iapply CtxErrs.sub_trans $$ Hsp Hs
+  imodintro
+  iintro #Hp
+  iapply HP
+  iapply Hw $$ Hp
+
+/-- `doneSpec` is monotone in the Done proposition. -/
+theorem doneSpec_mono (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) (P' : IProp GF) :
+    ⊢ □ (s.PDone -∗ P') -∗ doneSpec c s -∗ doneSpec c { s with PDone := P' } := by
+  unfold doneSpec
+  iintro #HP #HDone
+  imodintro
+  iintro %Φ - HΦ
+  iapply HDone
+  · itrivial
+  inext
+  iintro %ch %γch #Hch
+  iapply HΦ
+  iapply isContextDone_weaken $$ HP Hch
+
+/-- `isParentX` is monotone in the errors and in the Done proposition. -/
+theorem isParentX_mono (X Y : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) (P' : IProp GF) :
+    ⊢ CtxErrs.sub X Y -∗ □ (s.PDone -∗ P') -∗ isParentX X T c s -∗
+      isParentX Y T c { s with PDone := P' } := by
+  unfold isParentX
+  iintro #Hs #HP ⟨#HDeadline, #HDone, #HErrDone, %Hstop, #HInner⟩
+  isplitl []
+  · iexact HDeadline
+  isplitl []
+  · iapply doneSpec_mono $$ HP HDone
+  isplitl []
+  · imodintro
+    iintro %Φ #Hcl HT HΦ
+    iapply HErrDone $$ Hcl HT
+    inext
+    iintro %err %ht #He HT
+    iapply HΦ $$ %err %ht [] HT
+    iapply CtxErrs.sub_err $$ Hs He
+  isplitl []
+  · ipureintro; exact Hstop
+  iapply innerCancelCtxX_mono $$ Hs HP HInner
+
+/-- `isContextX` is monotone in the errors and in the Done proposition. -/
+theorem isContextX_mono (X Y : CtxErrs GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) (P' : IProp GF) :
+    ⊢ CtxErrs.sub X Y -∗ □ (s.PDone -∗ P') -∗ isContextX X c s -∗
+      isContextX Y c { s with PDone := P' } := by
+  unfold isContextX
+  iintro #Hs #HP ⟨#HErr, #HPar⟩
+  isplitl []
+  · imodintro
+    iintro %Φ - HΦ
+    iapply HErr
+    · itrivial
+    inext
+    iintro %err Herr
+    iapply HΦ
+    by_cases he : err = interface.nil
+    · simp only [he, ↓reduceIte]; itrivial
+    · simp only [he, ↓reduceIte]
+      icases Herr with ⟨%ht, #He, #Hp, #Hcl⟩
+      isplitl []
+      · ipureintro; exact ht
+      isplitl []
+      · iapply CtxErrs.sub_err $$ Hs He
+      isplitl []
+      · imodintro; iapply HP $$ Hp
+      · iexact Hcl
+  iapply isParentX_mono $$ Hs HP HPar
+
+/-- A context is a parent, whatever its caller lends. -/
+theorem isContextX_isParentX (X : CtxErrs GF) (T : IProp GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : isContextX X c s ⊢ isParentX X T c s := by
+  unfold isContextX isParentX
+  iintro ⟨-, #HDeadline, #HDone, #HErrDone, %Hstop, #HInner⟩
+  isplitl []; · iexact HDeadline
+  isplitl []; · iexact HDone
+  isplitl []
+  · imodintro
+    iintro %Φ #Hcl HT HΦ
+    iapply HErrDone $$ Hcl []
+    · itrivial
+    inext
+    iintro %err %ht #He -
+    iapply HΦ $$ %err %ht He HT
+  isplitl []; · ipureintro; exact Hstop
+  iexact HInner
+
+/-- `innerCancelCtx` is `innerCancelCtxX` at the context errors. -/
+theorem innerCancelCtx_X (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    innerCancelCtx x s ⊢ innerCancelCtxX (CtxErrs.std (fun _ => True)) x s := by
+  unfold innerCancelCtx innerCancelCtxX
+  iintro ⟨%pc, %Pp, #Hv, #Hc, #Hw⟩
+  iunfold isCancelCtxOf at Hc
+  icases Hc with ⟨%Xp, #Hc, #Hs⟩
+  iexists pc, Pp, Xp
+  iframe #
+
+/-- The other direction, for errors that are context errors. -/
+theorem innerCancelCtxX_of (X : CtxErrs GF) (x : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    ⊢ CtxErrs.sub X (CtxErrs.std (fun _ => True)) -∗ innerCancelCtxX X x s -∗ innerCancelCtx x s := by
+  unfold innerCancelCtx innerCancelCtxX
+  iintro #Hs ⟨%pc, %Pp, %Xp, #Hv, #Hc, #Hsp, #Hw⟩
+  iexists pc, Pp
+  iframe #
+  iapply isCancelCtxOfX_of $$ [] Hc
+  iapply CtxErrs.sub_trans $$ Hsp Hs
+
+/-- **A context (`isContext`) is an `isContextX` at the context errors.** -/
+theorem isContextX_isContext (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    isContext c s ⊢ isContextX (CtxErrs.std (fun _ => True)) c s := by
+  unfold isContext isContextDef isContextX isParentX
+  iintro ⟨#HDeadline, #HDone, #HErr, -, #HErrDone, -, ⟨%Hstop, -⟩, -, #HInner⟩
+  isplitl []
+  · imodintro
+    iintro %Φ - HΦ
+    ihave #HErr' := HErr $$ %Broadcast.Unknown
+    iapply HErr'
+    · itrivial
+    inext
+    iintro %err H1 H2
+    iapply HΦ
+    by_cases he : err = interface.nil
+    · simp only [he, ↓reduceIte]; itrivial
+    · simp only [he, ↓reduceIte]
+      icases H1 with ⟨#Hp, #Hcl⟩
+      icases H2 with #Hce
+      ihave %ht := isCtxErr_typed _ $$ Hce
+      simp only [CtxErrs.std_err]
+      iframe #
+      ipureintro; exact ht
+  isplitl []
+  · unfold deadlineSpec; iexact HDeadline
+  isplitl []
+  · unfold doneSpec; iexact HDone
+  isplitl []
+  · imodintro
+    iintro %Φ #Hcl - HΦ
+    iapply HErrDone $$ Hcl
+    inext
+    iintro %err %ht #Hce -
+    iapply HΦ $$ %err %ht [] []
+    · simp only [CtxErrs.std_err]
+      isplitl []
+      · iexact Hce
+      · ipureintro; trivial
+    · itrivial
+  isplitl []; · ipureintro; exact Hstop
+  iapply innerCancelCtx_X $$ HInner
+
+/-- Once a parent is done, its Done proposition holds. -/
+theorem innerCancelCtxX_PDone (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    ⊢ innerCancelCtxX X c s -∗ ContextClosed s.Done_gn -∗ |={⊤}=> ▷ □ s.PDone := by
+  iintro #Hi #Hcl
+  iunfold innerCancelCtxX at Hi
+  icases Hi with ⟨%pc, %Pp, %Xp, -, #Hc, -, #Hw⟩
+  imod cancelCtx_closed_PDone $$ Hc Hcl with #Hp
+  imodintro
+  inext
+  imodintro
+  iapply Hw $$ Hp
+
+/-- A parent context in the scope of these specs: a context that is never done (`nilDoneCtx`:
+`Background()`, `TODO()`, a `*valueCtx` chain over one; Go's `parentCancelCtx` returns `false` on
+their `nil` `Done()`, so `removeChild` and `propagateCancel` return at once for them), or a parent
+with some errors (`isParentX`). Introduced by `isParentCtx_background`, `isParentCtx_todo`
+(`BackgroundCtx.lean`), `isParentCtx_nilDone`, `isParentCtx_ctx`, `isParentCtx_X`. -/
+def isParentCtx (parent : GoInterfaceOk) : IProp GF :=
+  iprop(nilDoneCtx parent ∨ ∃ (X : CtxErrs GF) (T : IProp GF) (s : ContextDesc (IProp GF)),
+    isParentX X T parent s)
+
+instance isParentCtx_pers (parent : GoInterfaceOk) : Persistent (isParentCtx (GF := GF) parent) := by
+  unfold isParentCtx; infer_instance
+
+theorem isParentCtx_nilDone (parent : GoInterfaceOk) :
+    nilDoneCtx (GF := GF) parent ⊢ isParentCtx parent := by
+  iintro #H
+  unfold isParentCtx; ileft; iexact H
+
+theorem isParentCtx_X (X : CtxErrs GF) (T : IProp GF) (parent : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : isParentX X T parent s ⊢ isParentCtx parent := by
+  iintro #H
+  unfold isParentCtx; iright; iexists X, T, s; iexact H
+
+theorem isParentCtx_ctx (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    isContext (GF := GF) parent s ⊢ isParentCtx parent := by
+  iintro #H
+  iapply isParentCtx_X (CtxErrs.std (fun _ => True)) iprop(True) parent s
+  iapply isContextX_isParentX
+  iapply isContextX_isContext $$ H
 
 end wps
 
