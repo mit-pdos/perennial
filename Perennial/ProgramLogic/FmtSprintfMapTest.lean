@@ -47,11 +47,6 @@ theorem sprintf_map (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
     (<[go!"b" := false]> (<[go!"a" := true]> (∅ : GMap GoString Bool)))
     [(go!"a", true), (go!"b", false)]
     (by
-      rw [GMap.map_size_insert_None _ _ _ (by
-          rw [GMap.lookup_insert_ne _ _ (by decide)]; exact GMap.lookup_empty _),
-        GMap.map_size_insert_None _ _ _ (GMap.lookup_empty _), GMap.map_size_empty]
-      decide)
-    (by
       intro k v
       rw [GMap.lookup_insert_Some, GMap.lookup_insert_Some, GMap.lookup_empty]
       simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil]
@@ -96,7 +91,7 @@ theorem sprintf_empty (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk (stored F m))] ∗
         reflect.ownMapOrNil m dqm (∅ : GMap GoString Bool) }} := by
   obtain ⟨R, hR, h⟩ := holds_stored (GF := GF) (F := F) m dqm ∅ []
-    (by rw [GMap.map_size_empty]; decide) (by intro k v; rw [GMap.lookup_empty]; simp) .nil
+    (by intro k v; rw [GMap.lookup_empty]; simp) .nil
   iintro %Φ ⟨#Hpkg, Hsl, Hm⟩ HΦ
   iapply (fmt.wp_Sprintf_atomicValue go!"feature gates: " _ (by decide) (by decide) _ _ R sl dq h) $$ [Hsl Hm]
   · iframe Hsl

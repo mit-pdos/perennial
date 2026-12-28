@@ -49,11 +49,6 @@ theorem sprintf_md (plus : Bool) (m : Loc) (dq dqm dqs : DFrac) (sl s : GoSlice)
     (<[go!"b" := slice.nil]> (<[go!"a" := s]> (∅ : GMap GoString GoSlice)))
     [(go!"a", s, [go!"x", go!"y"]), (go!"b", slice.nil, [])]
     (by
-      rw [GMap.map_size_insert_None _ _ _ (by
-          rw [GMap.lookup_insert_ne _ _ (by decide)]; exact GMap.lookup_empty _),
-        GMap.map_size_insert_None _ _ _ (GMap.lookup_empty _), GMap.map_size_empty]
-      decide)
-    (by
       intro k v
       rw [GMap.lookup_insert_Some, GMap.lookup_insert_Some, GMap.lookup_empty]
       simp only [List.mem_cons, List.not_mem_nil, or_false, exists_eq_or_imp, exists_eq_left]

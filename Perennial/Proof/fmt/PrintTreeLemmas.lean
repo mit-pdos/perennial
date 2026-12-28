@@ -783,7 +783,7 @@ theorem fmt.printTree
       ileft
       ipureintro
       exact hd
-  | @map _ K V _ _ _ _ _ _ _ _ Kt Vt _ _ _ _ lt kv nv dv m dqm E l _ hord hkv hnv hsz hl hpair hkeys
+  | @map _ K V _ _ _ _ _ _ _ _ Kt Vt _ _ _ _ lt kv nv dv m dqm E l _ hord hkv hnv hl hpair hkeys
       helems =>
     haveI : slices.StrictWeakOrder lt := hord.strictWeakOrder
     obtain ⟨hnlK, kk, dk, hkk, hdk⟩ := hord.kind
@@ -799,7 +799,7 @@ theorem fmt.printTree
     wp_apply (wp_writeString _ bs go!"map[") $$ [Hbuf] as Hbuf
     · iexact Hbuf
     wp_apply (wp_Sort (M := T) (Kt := Kt) (Vt := Vt) lt hord.strictWeakOrder kk kv 1 nv dk dv v m dq dqm
-      E (hord.comparesKeys wp_compare) hkk hkv hdk hnv hsz) $$ [$Hv $Hm]
+      E (hord.comparesKeys wp_compare) hkk hkv hdk hnv) $$ [$Hv $Hm]
       as %sl %es ⟨Hv, Hm, %hes, %hsorted, Hsl, Hes⟩
     have hEq := sorted_entries_eq hord.total hes hsorted hl hpair
     have hel : es.length = l.length := by simpa using congrArg List.length hEq

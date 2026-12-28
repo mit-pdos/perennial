@@ -105,11 +105,11 @@ theorem own_cells_addrs (f : Nat → Loc) (vs : List V) (cell : Nat → V → va
       | zero => exact ⟨Hp, Hm⟩
       | succ i => exact Hb i (by simp at hi; omega)
 
-/-- A fully owned slice whose elements are heap cells (`hcell`: each element's points-to is a
-fully owned heap points-to) has fewer than `maxAddr` elements. -/
-theorem ownSlice_length_lt_maxAddr_of_cells
+/-- A fully owned slice whose elements each hold a fully owned heap cell (`hcell`: the element at
+`l` holds the cell at `h l`, with the value `g v`) has fewer than `maxAddr` elements. -/
+theorem ownSlice_length_lt_maxAddr_of_fields (h : Loc → Loc) (g : V → val)
     (hcell : ∀ (l : Loc) (v : V), typedPointsto (GF := GF) l v (DFrac.own 1) ⊢
-      (heapPointsto l (DFrac.own 1) (#v) : IProp GF))
+      (heapPointsto (h l) (DFrac.own 1) (g v) : IProp GF))
     (s : GoSlice) (vs : List V) :
     (s ↦* vs : IProp GF) ⊢ ⌜(vs.length : Int) < maxAddr⌝ := by
   rw [ownSlice_unseal]; unfold ownSliceDef
@@ -120,26 +120,35 @@ theorem ownSlice_length_lt_maxAddr_of_cells
     ipureintro; simp [maxAddr]
   · icases (bigSepL_mono_of_forall (PROP := IProp GF) (l := vs)
         (Φ := fun i ve => typedPointsto (arrayIndexRef V (i : Int) s.ptr) ve (DFrac.own 1))
-        (Ψ := fun i ve => heapPointsto (arrayIndexRef V (i : Int) s.ptr)
-          (DFrac.own 1) (#ve))
+        (Ψ := fun i ve => heapPointsto (h (arrayIndexRef V (i : Int) s.ptr))
+          (DFrac.own 1) (g ve))
         (fun {_ x} => hcell _ x)) $$ He with He
-    icases own_cells_addrs (fun i => arrayIndexRef V (i : Int) s.ptr) vs (fun _ v => #v)
+    icases own_cells_addrs (fun i => h (arrayIndexRef V (i : Int) s.ptr)) vs (fun _ v => g v)
       $$ He with %Hih
     obtain ⟨Hnd, Hb⟩ := Hih
     ipureintro
     have hm0 : (0 : Int) ≤ maxAddr := by simp [maxAddr]
     have em : ((maxAddr.toNat : Nat) : Int) = maxAddr := Int.toNat_of_nonneg hm0
     have hlt := nodup_length_lt_of_bounded
-      ((List.range vs.length).map (fun (i : Nat) => (arrayIndexRef V (i : Int) s.ptr).addr.toNat))
+      ((List.range vs.length).map (fun (i : Nat) => (h (arrayIndexRef V (i : Int) s.ptr)).addr.toNat))
       maxAddr.toNat (by simp [maxAddr]) Hnd (by
         intro x hx
         obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
         have := Hb i (List.mem_range.1 hi)
-        have e : (((arrayIndexRef V (i : Int) s.ptr).addr.toNat : Nat) : Int) =
-            (arrayIndexRef V (i : Int) s.ptr).addr := Int.toNat_of_nonneg (by omega)
+        have e : (((h (arrayIndexRef V (i : Int) s.ptr)).addr.toNat : Nat) : Int) =
+            (h (arrayIndexRef V (i : Int) s.ptr)).addr := Int.toNat_of_nonneg (by omega)
         omega)
     simp only [List.length_map, List.length_range] at hlt
     omega
+
+/-- A fully owned slice whose elements are heap cells (`hcell`: each element's points-to is a
+fully owned heap points-to) has fewer than `maxAddr` elements. -/
+theorem ownSlice_length_lt_maxAddr_of_cells
+    (hcell : ∀ (l : Loc) (v : V), typedPointsto (GF := GF) l v (DFrac.own 1) ⊢
+      (heapPointsto l (DFrac.own 1) (#v) : IProp GF))
+    (s : GoSlice) (vs : List V) :
+    (s ↦* vs : IProp GF) ⊢ ⌜(vs.length : Int) < maxAddr⌝ :=
+  ownSlice_length_lt_maxAddr_of_fields (fun l => l) (fun v => #v) hcell s vs
 
 /-- A fully owned slice of strings has fewer than `maxAddr` elements. -/
 theorem ownSlice_string_length_lt_maxAddr (s : GoSlice) (xs : List GoString) :

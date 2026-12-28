@@ -126,7 +126,7 @@ variable {F : go.GoType} [F ↓u go.string] [go.NotLayoutModelled F]
 
 /-- A `map[F]bool` that is `E` is printed as its entries `l`, listed in the order of the keys. -/
 theorem holds_stored (m : Loc) (dq : DFrac) (E : GMap GoString Bool) (l : List (GoString × Bool))
-    (hsz : GMap.size E ≤ 2 ^ 62) (hl : ∀ k v, (k, v) ∈ l ↔ E !! k = some v)
+    (hl : ∀ k v, (k, v) ∈ l ↔ E !! k = some v)
     (hp : l.Pairwise fun a b => go.GoStringLt a.1 b.1) :
     ∃ R, (R ⊣⊢ reflect.ownMapOrNil m dq E) ∧ HoldsTree (GF := GF) (W64 32) go.any
       ⟨GoInterface, stored F m⟩ (.iface (.map (l.map fun e => (.str e.1, .bool e.2)))) R := by
@@ -141,14 +141,14 @@ theorem holds_stored (m : Loc) (dq : DFrac) (E : GMap GoString Bool) (l : List (
   let l' : List (EntryTree (GF := GF) GoString Bool) :=
     l.map fun e => ⟨e.1, e.2, .str e.1, .bool e.2, iprop(emp)⟩
   have hR : (iprop([∗list] e ∈ l', e.R) : IProp GF) ⊣⊢ emp := by
-    clear hsz hl hp
+    clear hl hp
     induction l with
     | nil => exact BigSepL.bigSepL_nil
     | cons e l ih => exact BigSepL.bigSepL_cons.trans (emp_sep.trans ih)
   have hM := HoldsTree.map (GF := GF) (ro := reflect.flagRo (W64 32)) (M := go.MapType F go.bool)
     (Kt := F) (Vt := go.bool) go.GoStringLt 1 1 false m dq E l' (hro' _) KeyOrder.str
     (by rw [hub]; exact kindOf_bool)
-    (reflect.directIfaceN_of_kind (u := go.bool) 0 kindOf_bool (by omega) (by omega)) hsz
+    (reflect.directIfaceN_of_kind (u := go.bool) 0 kindOf_bool (by omega) (by omega))
     (by
       intro k v
       rw [← hl k v]

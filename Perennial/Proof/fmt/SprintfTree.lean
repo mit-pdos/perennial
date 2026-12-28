@@ -79,7 +79,6 @@ of the keys. The printing reads the map and the slices (at any fraction). -/
 theorem holds_mapStringSlice {M : go.GoType} [M ↓u go.MapType go.string (go.SliceType go.string)]
     [go.NotLayoutModelled M] (hM : NoFormatMethods M) (m : Loc) (dq dqs : DFrac)
     (E : GMap GoString GoSlice) (l : List (GoString × GoSlice × List GoString))
-    (hsz : GMap.size E ≤ 2 ^ 62)
     (hl : ∀ k s, (∃ e ∈ l, e.1 = k ∧ e.2.1 = s) ↔ E !! k = some s)
     (hp : l.Pairwise fun a b => go.GoStringLt a.1 b.1) :
     ∃ R, (R ⊣⊢ reflect.ownMapOrNil m dq E ∗ [∗list] e ∈ l, e.2.1 ↦*{dqs} e.2.2) ∧
@@ -117,7 +116,7 @@ theorem holds_mapStringSlice {M : go.GoType} [M ↓u go.MapType go.string (go.Sl
   let l' : List (EntryTree (GF := GF) GoString GoSlice) := l.map fun e =>
     ⟨e.1, e.2.1, .str e.1, .slice (e.2.2.map .str), iprop(e.2.1 ↦*{dqs} e.2.2 ∗ [∗list] x ∈ es e.2.2, x.R)⟩
   have hR : (iprop([∗list] e ∈ l', e.R) : IProp GF) ⊣⊢ [∗list] e ∈ l, e.2.1 ↦*{dqs} e.2.2 := by
-    clear hsz hl hp
+    clear hl hp
     induction l with
     | nil => exact BigSepL.bigSepL_nil.trans BigSepL.bigSepL_nil.symm
     | cons e l ih =>
@@ -128,7 +127,6 @@ theorem holds_mapStringSlice {M : go.GoType} [M ↓u go.MapType go.string (go.Sl
     (Vt := go.SliceType go.string) go.GoStringLt 23 1 false m dq E l' (fun _ => hM) KeyOrder.str
     (by rw [hus]; rfl)
     (reflect.directIfaceN_of_kind (u := go.SliceType go.string) 0 (k := 23) rfl (by omega) (by omega))
-    hsz
     (by
       intro k v
       rw [← hl k v]

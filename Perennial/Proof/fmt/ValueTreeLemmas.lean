@@ -297,7 +297,7 @@ theorem HoldsTree.at_of_ro (h : HoldsTree ro T X t R) (hr : ro &&& W64 32 ≠ W6
     simp only [Tree.At, Tree.AtFields_iff, List.mem_map]
     rintro _ ⟨f, hf, rfl⟩
     exact ih f hf (fieldRo_sticky hr _ _) _
-  | map _ _ _ _ _ _ _ l _ _ _ _ _ _ _ _ _ ih1 ih2 =>
+  | map _ _ _ _ _ _ _ l _ _ _ _ _ _ _ _ ih1 ih2 =>
     intro n
     simp only [Tree.At, Tree.AtEntries_iff, List.mem_map]
     rintro _ ⟨e, he, rfl⟩

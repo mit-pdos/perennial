@@ -294,8 +294,8 @@ and slices in `X`, and what a pointer points to, at any fractions, and the specs
   and with ASCII field names, all exported unless the type is one of `go.privateFieldsSeen`: the points-to of the struct is that of its fields;
 * a slice, possibly nil, that is not under an unexported field, element by element;
 * a pointer to a struct, a slice or a map (`Tree.At`: printed so at the top only), not nil;
-* a map, possibly nil, of at most `2^62` entries, with keys as in `KeyOrder`: the tree lists its
-  entries in the order of the keys. -/
+* a map, possibly nil, with keys as in `KeyOrder`: the tree lists its entries in the order of the
+  keys. -/
 inductive HoldsTree : w64 → (T : go.GoType) → GoVal (GF := GF) T → Tree → IProp GF → Prop
   | bool {ro : w64} {T : go.GoType} [T ↓u go.bool] [go.NotLayoutModelled T] (b : Bool) :
       Quiet ro T → HoldsTree ro T ⟨Bool, b⟩ (.bool b) iprop(emp)
@@ -358,7 +358,6 @@ inductive HoldsTree : w64 → (T : go.GoType) → GoVal (GF := GF) T → Tree �
       (l : List (EntryTree (GF := GF) K V)) :
       Quiet ro M → KeyOrder (GF := GF) Kt lt →
       go.kindOf (_root_.Perennial.underlying Vt) = some kv → reflect.directIfaceN nv Vt = some dv →
-      GMap.size E ≤ 2 ^ 62 →
       (∀ k v, (∃ e ∈ l, e.key = k ∧ e.elem = v) ↔ E !! k = some v) →
       l.Pairwise (fun a b => lt a.key b.key) →
       (∀ e ∈ l, HoldsTree (reflect.flagRo ro) Kt ⟨K, e.key⟩ e.keyTree iprop(emp)) →
