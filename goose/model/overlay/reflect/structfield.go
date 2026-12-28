@@ -32,10 +32,24 @@ type StructField struct {
 // A StructTag is the tag string in a struct field.
 type StructTag string
 
+// staticInts is the model of the runtime's staticuint64s, a read-only table of 0, 1, ..., 255:
+// Field points Index into it, so two fields with the same index share &Index[0].
+var staticInts = newStaticInts()
+
+func newStaticInts() []int {
+	s := make([]int, 256)
+	for i := 0; i < len(s); i++ {
+		s[i] = i
+	}
+	return s
+}
+
 // MODEL: structType.Field, inlined. The field's tag, its offset and the package
 // path of an unexported name are arbitrary: reflectcore has no primitive for
-// them. (stringFor is names-only, so the first panic is not reached.) Index is
-// read-only: for i < 256, Go's is in read-only data.
+// them. (stringFor is names-only, so the first panic is not reached.) For i < 256
+// Index is a slice of staticInts, and read-only from here on (StartRead): a write
+// to it is stuck here, and a fatal fault in Go. For other i it is a new slice, which the
+// caller may write, as in Go.
 func (t rtype) Field(i int) StructField {
 	if t.Kind() != Struct {
 		panic("reflect: Field of non-struct type " + stringFor(t.t))
@@ -52,7 +66,11 @@ func (t rtype) Field(i int) StructField {
 	}
 	f.Tag = StructTag(gomodel.ChooseString())
 	f.Offset = uintptr(gomodel.ChooseUint64())
-	f.Index = []int{i}
-	gomodel.StartRead(&f.Index[0])
+	if i < 256 {
+		f.Index = staticInts[i : i+1 : i+1]
+		gomodel.StartRead(&f.Index[0])
+	} else {
+		f.Index = []int{i}
+	}
 	return f
 }

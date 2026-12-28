@@ -21,9 +21,10 @@ variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
 /-- `t.Field(i)` of the `rtype` of a token of `*S`, for a struct type `S` and `i` in range: the name,
-the type and whether it is embedded of the field `fd`, `[]int{i}` as its index (read-only, as Go's),
-and an empty package path if the field is exported. Nothing is said of the package path of another
-field, the tag and the offset. Not for a name on which `go.exportedName` is none (the model is stuck). -/
+the type and whether it is embedded of the field `fd`, `[]int{i}` as its index, and an empty package
+path if the field is exported. The index is read-only for `i < 256` (Go's is in read-only data) and the
+caller's to write for other `i`. Nothing is said of the package path of another field, the tag and the
+offset, nor of which results share their index (those of one `i < 256` do, in the model as in Go). Not for a name on which `go.exportedName` is none (the model is stuck). -/
 abbrev reflect.rtype.Field.spec : Prop :=
   ∀ {S : go.GoType} {fs : List go.field_decl} [S ↓u go.StructType fs] [go.NotLayoutModelled S]
     (fd : go.field_decl) (ex : Bool) (l : Loc) (i : w64),
@@ -36,7 +37,7 @@ abbrev reflect.rtype.Field.spec : Prop :=
         ⌜f.Name' = go.fieldNameOf fd ∧
           f.Type' = interface.mkOk rtype.ty #(rtype.mk (go.tok (go.fieldDeclType fd))) ∧
           f.Anonymous' = go.isEmbeddedField fd ∧ (ex = true → f.PkgPath' = go!"")⌝ ∗
-        f.Index' ↦*□ [i] }}
+        if sint.Z i < 256 then f.Index' ↦*□ [i] else f.Index' ↦* [i] }}
 
 end spec
 

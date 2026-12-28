@@ -26,7 +26,7 @@ theorem reflect.Kind.String.wp_proof :
     have := (List.getElem?_eq_some_iff.mp hk).1
     simpa [reflect.kindNamesVal] using this
   wp_start
-  ihave ⟨%sl, #Hg, #Hsl⟩ := reflect.isInit_access $$ Hpkg
+  ihave ⟨⟨%sl, #Hg, #Hsl⟩, -⟩ := reflect.isInit_access $$ Hpkg
   ihave %Hlen := ownSlice_len _ _ _ $$ Hsl
   have h27 : (reflect.kindNamesVal).length = 27 := rfl
   have hc : uint.Z k < uint.Z sl.len := by

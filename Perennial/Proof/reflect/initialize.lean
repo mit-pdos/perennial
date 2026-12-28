@@ -4,6 +4,7 @@ The proof of `reflect.initialize'`.
 module
 
 public import Perennial.Spec.reflect.initialize
+public import Perennial.Spec.reflect.newStaticInts
 public import Perennial.Spec.internal.gomodel.initialize
 public import Perennial.Spec.internal.reflectcore.initialize
 public import Perennial.Spec.iter.initialize
@@ -26,6 +27,7 @@ variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
 theorem reflect.initialize'.wp_proof
+    (wp_newStaticInts : reflect.newStaticInts.spec (GF := GF) (hG := hG))
     (wp_gomodel_initialize : internal.gomodel.initialize'.spec (GF := GF) (hG := hG))
     (wp_reflectcore_initialize : internal.reflectcore.initialize'.spec (GF := GF) (hG := hG))
     (wp_iter_initialize : iter.initialize'.spec (GF := GF) (hG := hG))
@@ -39,11 +41,14 @@ theorem reflect.initialize'.wp_proof
   iintro Hown
   wp_auto
   wp_apply wp_GlobalAlloc (V := GoSlice) kindNames (go.GoType.SliceType go.string) as Hk
+  wp_apply wp_GlobalAlloc (V := GoSlice) staticInts (go.GoType.SliceType go.int) as Hi
   wp_apply wp_strconv_initialize _ Hinit.2.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_iter_initialize _ Hinit.2.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_unsafe_initialize _ Hinit.2.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_reflectcore_initialize _ Hinit.2.2.1 $$ Hown as ⟨Hown, #_⟩
   wp_apply wp_gomodel_initialize _ Hinit.2.1 $$ Hown as ⟨Hown, #_⟩
+  -- staticInts
+  wp_apply wp_newStaticInts as %si Hsi
   -- kindNames
   wp_apply wp_slice_literal (V := GoString) (t := go.string) _
   isplitr
@@ -53,6 +58,8 @@ theorem reflect.initialize'.wp_proof
   wp_auto
   ipersist Hk
   ipersist Hsl
+  ipersist Hi
+  ipersist Hsi
   iframe Hown
   is_pkg_init_finish
   isplitr
@@ -60,6 +67,10 @@ theorem reflect.initialize'.wp_proof
   imodintro
   imodintro
   unfold reflect.isInit
+  isplitr
+  rotate_left
+  · iexists si
+    iframe Hi Hsi
   iexists _
   iframe Hk
   have key : ∀ (L : List GoString) (s : GoSlice), L = reflect.kindNamesVal →

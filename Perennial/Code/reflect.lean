@@ -246,6 +246,9 @@ opaque SelectCase.underlying [GooseExts] [GoGlobalContext] : go.GoType
 @[reducible] noncomputable def flagRO [GooseExts] [GoGlobalContext] : val :=
   #(W64 96)
 
+noncomputable def staticInts [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.staticInts"
+
 noncomputable def kindNames [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.kindNames"
 
@@ -263,6 +266,9 @@ noncomputable def MapEntries [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def copyVal [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.copyVal"
+
+noncomputable def newStaticInts [GooseExts] [GoGlobalContext] : GoString :=
+  go!"reflect.newStaticInts"
 
 noncomputable def toRType [GooseExts] [GoGlobalContext] : GoString :=
   go!"reflect.toRType"
@@ -1412,12 +1418,47 @@ noncomputable def copyVal.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))))
   (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0")))))))
 
+/-- go: structfield.go:39:6 -/
+noncomputable def newStaticInts.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.int)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.int)))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve go.make2 [(go.GoType.SliceType go.int)]))) (Val #())) (Val #(W64 256)))
+  (Let "s" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.int)))) (App (Val (GoInstruction (GoZeroVal (go.GoType.SliceType go.int)))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "s"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "s"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.int)]))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "s")) (App (Val (GoInstruction (GoLoad go.int))) (Var "i")))) (Var "$r0")))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0"))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (Var "s") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "$res0")))))
+
 /-- MODEL: structType.Field, inlined. The field's tag, its offset and the package
     path of an unexported name are arbitrary: reflectcore has no primitive for
-    them. (stringFor is names-only, so the first panic is not reached.) Index is
-    read-only: for i < 256, Go's is in read-only data.
+    them. (stringFor is names-only, so the first panic is not reached.) For i < 256
+    Index is a slice of staticInts, and read-only from here on (StartRead): a write
+    to it is stuck here, and a fatal fault in Go. For other i it is a new slice, which the
+    caller may write, as in Go.
 
-    go: structfield.go:39:16 -/
+    go: structfield.go:53:16 -/
 noncomputable def rtype.Field.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "t"
   (Lam "i"
@@ -1446,9 +1487,6 @@ noncomputable def rtype.Field.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (Convert go.uint64 go.uintptr))) (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.ChooseUint64 []))) (Val #())) (Val #())))
   (App (App (Val exceptionSeq) (Lam BAnon
-  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
-  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.int)))) (LiteralValue [(KeyedElement none (ElementExpression go.int (Var "$v0")))])))
-  (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (App (Val (GoInstruction (GoLoad StructField.ty))) (Var "f"))
   (App (App (Val exceptionSeq) (Lam BAnon
@@ -1456,11 +1494,19 @@ noncomputable def rtype.Field.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore StructField.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 256)))))
+  (Let "$r0" (Let "$s" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (App (Val (GoInstruction (GlobalVarAddr staticInts))) (Val #())))
+  (App (Val (GoInstruction (FullSlice (go.GoType.SliceType go.int)))) (Pair (Pair (Pair (Var "$s") (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1))))) (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))
+  (App (App (Val exceptionSeq) (Lam BAnon
   (App (Val doExecute)
   (Let "$a0" (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Index"))) (Var "f"))) (Val #(W64 0))))
-  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.StartRead [go.int]))) (Val #())) (Var "$a0")))))))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.StartRead [go.int]))) (Val #())) (Var "$a0"))))))
   (App (Val doExecute)
-  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Index"))) (Var "f")) (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Index"))) (Var "f")) (Var "$r0"))))))
+  (Let "$r0" (Let "$v0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (Val (GoInstruction (CompositeLiteral (go.GoType.SliceType go.int)))) (LiteralValue [(KeyedElement none (ElementExpression go.int (Var "$v0")))])))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Index"))) (Var "f")) (Var "$r0")))))))))
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uintptr))) (Pair (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Offset"))) (Var "f")) (Var "$r0"))))))))
   (App (Val doExecute)
@@ -3987,6 +4033,9 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
   (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (FuncResolve newStaticInts []))) (Val #())) (Val #()))
+  (App (App (Val exceptionSeq) (Lam BAnon
   (Let "$r0" (Let "$v0" (Val #(go!"invalid"))
   (Let "$v1" (Val #(go!"bool"))
   (Let "$v2" (Val #(go!"int"))
@@ -4018,6 +4067,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.string)))) (Pair (App (Val (GoInstruction (GlobalVarAddr kindNames))) (Val #())) (Var "$r0")))))))
   (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (GlobalVarAddr staticInts))) (Val #())) (Var "$r0"))))))))
+  (App (Val doExecute)
   (App (Val _root_.Perennial.internal.gomodel.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.internal.reflectcore.initialize') (Val #()))))))
@@ -4027,6 +4078,8 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
   (App (Val _root_.Perennial.iter.initialize') (Val #()))))))
   (App (Val doExecute)
   (App (Val _root_.Perennial.strconv.initialize') (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (go.GlobalAlloc staticInts (go.GoType.SliceType go.int))) (Val #()))))))
   (App (Val doExecute)
   (App (Val (go.GlobalAlloc kindNames (go.GoType.SliceType go.string))) (Val #()))))))))
 
@@ -4759,6 +4812,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   makeMethodValue_unfold : FuncUnfold makeMethodValue [] makeMethodValue.impl
   MapEntries_unfold : FuncUnfold MapEntries [] MapEntries.impl
   copyVal_unfold : FuncUnfold copyVal [] copyVal.impl
+  newStaticInts_unfold : FuncUnfold newStaticInts [] newStaticInts.impl
   toRType_unfold : FuncUnfold toRType [] toRType.impl
   elem_unfold : FuncUnfold elem [] elem.impl
   TypeOf_unfold : FuncUnfold TypeOf [] TypeOf.impl
@@ -4812,6 +4866,7 @@ attribute [instance] Assumptions.StructField_instance
   Assumptions.makeMethodValue_unfold
   Assumptions.MapEntries_unfold
   Assumptions.copyVal_unfold
+  Assumptions.newStaticInts_unfold
   Assumptions.toRType_unfold
   Assumptions.elem_unfold
   Assumptions.TypeOf_unfold

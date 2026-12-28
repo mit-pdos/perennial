@@ -54,6 +54,7 @@ public import Perennial.Proof.reflect.initialize
 public import Perennial.Proof.reflect.isDirectIface
 public import Perennial.Proof.reflect.isExportedField
 public import Perennial.Proof.reflect.isZeroSize
+public import Perennial.Proof.reflect.newStaticInts
 public import Perennial.Proof.reflect.rtype__Elem
 public import Perennial.Proof.reflect.rtype__Field
 public import Perennial.Proof.reflect.rtype__Kind
@@ -228,8 +229,11 @@ theorem reflect.wp_Zero [HasExt reflectExt] : reflect.Zero.spec (GF := GF) (hG :
 theorem reflect.wp_elem [HasExt reflectExt] : reflect.elem.spec (GF := GF) (hG := hG) :=
   reflect.elem.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem
 
+theorem reflect.wp_newStaticInts : reflect.newStaticInts.spec (GF := GF) (hG := hG) :=
+  reflect.newStaticInts.wp_proof
+
 theorem reflect.wp_initialize' [HasExt reflectExt] : reflect.initialize'.spec (GF := GF) (hG := hG) :=
-  reflect.initialize'.wp_proof internal.gomodel.wp_initialize' internal.reflectcore.wp_initialize' iter.wp_initialize' strconv.wp_initialize' «unsafe».wp_initialize'
+  reflect.initialize'.wp_proof reflect.wp_newStaticInts internal.gomodel.wp_initialize' internal.reflectcore.wp_initialize' iter.wp_initialize' strconv.wp_initialize' «unsafe».wp_initialize'
 
 theorem reflect.wp_toType : reflect.toType.spec (GF := GF) (hG := hG) :=
   reflect.toType.wp_proof reflect.wp_toRType

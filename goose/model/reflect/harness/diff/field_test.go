@@ -230,3 +230,39 @@ func TestTypeField(t *testing.T) {
 	check("TypeOf(nonASCII)", reflect.TypeOf(nonASCII{}), rm.TypeOf(nonASCII{}), odd)
 	r.finish()
 }
+
+// manyFields is a struct type of n exported int fields F0, F1, ....
+func manyFields(n int) reflect.Type {
+	fs := make([]reflect.StructField, n)
+	for i := range fs {
+		fs[i] = reflect.StructField{Name: fmt.Sprintf("F%d", i), Type: reflect.TypeFor[int]()}
+	}
+	return reflect.StructOf(fs)
+}
+
+// TestTypeFieldIndex: which Index slices of Type.Field share memory, as in Go: those of the same
+// index below 256, of one type or of two (read-only memory: not written here), and none at 256 or
+// above, where a write to one does not reach the next. Length and capacity are 1.
+func TestTypeFieldIndex(t *testing.T) {
+	r := newReport(t)
+	big := reflect.Zero(manyFields(300)).Interface()
+	g1, g2 := reflect.TypeOf(big), reflect.TypeOf(withBlank{})
+	m1, m2 := rm.TypeOf(big), rm.TypeOf(withBlank{})
+	val := func(v any) outcome { return outcome{val: v} }
+	for _, i := range []int{0, 1, 2, 254, 255, 256, 257, 299} {
+		name := fmt.Sprintf("Field(%d).Index", i)
+		ga, gb := g1.Field(i).Index, g1.Field(i).Index
+		ma, mb := m1.Field(i).Index, m1.Field(i).Index
+		r.cmp(name+" cap", val(cap(ga)), val(cap(ma)))
+		r.cmp(name+" shared", val(&ga[0] == &gb[0]), val(&ma[0] == &mb[0]))
+		if i < g2.NumField() {
+			r.cmp(name+" shared by two types", val(&ga[0] == &g2.Field(i).Index[0]),
+				val(&ma[0] == &m2.Field(i).Index[0]))
+		}
+		if i >= 256 {
+			ga[0], ma[0] = -1, -1
+			r.cmp(name+" after a write", val(g1.Field(i).Index[0]), val(m1.Field(i).Index[0]))
+		}
+	}
+	r.finish()
+}
