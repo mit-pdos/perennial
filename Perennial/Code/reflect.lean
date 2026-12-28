@@ -734,6 +734,128 @@ noncomputable def Value.NumField.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (MethodResolve flag.ty go!"mustBe"))) (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v")))) (Var "$a0")))))))
   (App (Val (GoInstruction (GoLoad go.int))) (Var "$res0"))))))
 
+/-- FieldByIndex returns the nested field corresponding to index.
+    It panics if evaluation requires stepping through a nil
+    pointer or a field that is not a struct.
+
+    go: format_struct.go:69:16 -/
+noncomputable def Value.FieldByIndex.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "index"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "index" (App (Val (GoInstruction (GoAlloc (go.GoType.SliceType go.int)))) (Var "index"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "$range" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "index"))
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val (slice.forRange go.int)) (Var "$range"))
+  (Lam "$key"
+  (Lam "$value"
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "x"))
+  (App (App (Val (GoInstruction (MethodResolve Value.ty go!"Field"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Var "$a0")))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "v") (Var "$r0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoGt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 0)))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve Value.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Val #())) (Val Pointer))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (Val (GoInstruction (Convert go.int Kind.ty))) (Let "$a0" (Let "$a0" (App (App (Val (GoInstruction (MethodResolve Value.ty go!"typ"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeElem []))) (Val #())) (Var "$a0")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeKind []))) (Val #())) (Var "$a0")))) (Val Struct))) (Val #false)))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (App (Val (GoInstruction (MethodResolve Value.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Val #()))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "v") (Var "$r0")))))))
+  (If (App (App (Val (GoInstruction (MethodResolve Value.ty go!"IsNil"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Val #()))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"reflect: indirection through nil pointer to embedded struct")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #())))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$key")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "x") (Var "$value"))))))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Struct)
+  (App (App (Val (GoInstruction (MethodResolve flag.ty go!"mustBe"))) (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v")))) (Var "$a0")))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.int))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "index"))
+  (App (App (Val (GoInstruction (FuncResolve go.len [(go.GoType.SliceType go.int)]))) (Val #())) (Var "$a0"))) (Val #(W64 1)))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (App (Val (GoInstruction (IndexRef (go.GoType.SliceType go.int)))) (Pair (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (Var "index")) (Val #(W64 0)))))
+  (App (App (Val (GoInstruction (MethodResolve Value.ty go!"Field"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))
+
+/-- FieldByName returns the struct field with the given name.
+    It returns the zero Value if no field was found.
+    It panics if v's Kind is not [Struct].
+
+    go: format_struct.go:91:16 -/
+noncomputable def Value.FieldByName.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "v"
+  (Lam "name"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Value.ty))) (App (Val (GoInstruction (GoZeroVal Value.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "v" (App (Val (GoInstruction (GoAlloc Value.ty))) (Var "v"))
+  (Let "name" (App (Val (GoInstruction (GoAlloc go.string))) (Var "name"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (CompositeLiteral Value.ty))) (LiteralValue []))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (Let "__p" (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "name"))
+  (App (App (Val (GoInstruction (MethodResolve rtype.ty go!"FieldByName"))) (Let "$a0" (App (App (Val (GoInstruction (MethodResolve Value.ty go!"typ"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Val #()))
+  (App (App (Val (GoInstruction (FuncResolve toRType []))) (Val #())) (Var "$a0")))) (Var "$a0")))
+  (Let "$ret0" (Fst (Var "__p"))
+  (Let "$ret1" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "f" (App (Val (GoInstruction (GoAlloc StructField.ty))) (App (Val (GoInstruction (GoZeroVal StructField.ty))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.SliceType go.int)))) (App (Val (GoInstruction (StructFieldRef StructField.ty go!"Index"))) (Var "f")))
+  (App (App (Val (GoInstruction (MethodResolve Value.ty go!"FieldByIndex"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "v"))) (Var "$a0")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Value.ty))) (Pair (Var "$res0") (Var "$r0"))))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore StructField.ty))) (Pair (Var "f") (Var "$r0")))))))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (Val Struct)
+  (App (App (Val (GoInstruction (MethodResolve flag.ty go!"mustBe"))) (App (Val (GoInstruction (GoLoad flag.ty))) (App (Val (GoInstruction (StructFieldRef Value.ty go!"flag"))) (Var "v")))) (Var "$a0"))))))))
+  (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$res0"))))))
+
 /-- MODEL: Bytes compares against the token (*[]byte)(nil). Slices are indirect,
     so Load reads the slice header, preserving the backing array.
 
@@ -1539,6 +1661,90 @@ noncomputable def rtype.Field.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (Val #())))))))
   (App (Val (GoInstruction (GoLoad StructField.ty))) (Var "$res0"))))))
+
+/-- FieldByName returns the struct field with the given name
+    and a boolean to indicate if the field was found.
+
+    MODEL: structType.FieldByName, inlined. The search of the embedded structs, FieldByNameFunc,
+    is not modelled: it decides both which promoted field is found and that none is.
+
+    go: structfield.go:83:16 -/
+noncomputable def rtype.FieldByName.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "t"
+  (Lam "name"
+  (Let "f" (App (Val (GoInstruction (GoAlloc StructField.ty))) (App (Val (GoInstruction (GoZeroVal StructField.ty))) (Val #())))
+  (Let "$res0" (Var "f")
+  (Let "present" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "$res1" (Var "present")
+  (Seq (App (Val exceptionDo)
+  (Let "t" (App (Val (GoInstruction (GoAlloc rtype.ty))) (Var "t"))
+  (Let "name" (App (Val (GoInstruction (GoAlloc go.string))) (Var "name"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Val #false)
+  (Let "hasEmbeds" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"unreachable")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.gomodel.Stuck []))) (Val #())) (Val #()))))))
+  (If (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoLoad go.bool))) (Var "hasEmbeds")))
+  (App (Val doReturn)
+  (Val #()))
+  (App (Val doExecute)
+  (Val #()))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (App (Val (GoInstruction (GoLoad go.string))) (Var "name")) (Val #(go!""))))))
+  (Let "$r0" (Val #(W64 0))
+  (Let "i" (App (Val (GoInstruction (GoAlloc go.int))) (App (Val (GoInstruction (GoZeroVal go.int))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (App (Val doFor) (Lam BAnon
+  (App (Val (GoInstruction (GoOp GoLt go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef rtype.ty go!"t"))) (Var "t")))
+  (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeNumField []))) (Val #())) (Var "$a0"))))))) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef rtype.ty go!"t"))) (Var "t")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeFieldEmbedded []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (Let "$r0" (Val #true)
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "hasEmbeds") (Var "$r0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoEquals go.string))) (Pair (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef rtype.ty go!"t"))) (Var "t")))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (App (Val (GoInstruction (FuncResolve _root_.Perennial.internal.reflectcore.TypeFieldName []))) (Val #())) (Var "$a0")) (Var "$a1")))) (App (Val (GoInstruction (GoLoad go.string))) (Var "name")))))
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (GoLoad go.int))) (Var "i"))
+  (App (App (Val (GoInstruction (MethodResolve rtype.ty go!"Field"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "t"))) (Var "$a0")))
+  (Let "$r1" (Val #true)
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "$res1") (Var "$r1")))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore StructField.ty))) (Pair (Var "$res0") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (Lam BAnon
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (App (Val (GoInstruction (GoOp GoPlus go.int))) (Pair (App (Val (GoInstruction (GoLoad go.int))) (Var "i")) (Val #(W64 1)))))))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.int))) (Pair (Var "i") (Var "$r0")))))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "hasEmbeds") (Var "$r0")))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoUnOp GoNot go.bool))) (App (Val (GoInstruction (GoOp GoEquals Kind.ty))) (Pair (App (App (Val (GoInstruction (MethodResolve rtype.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "t"))) (Val #())) (Val Struct)))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (App (Val (GoInstruction (GoOp GoPlus go.string))) (Pair (Val #(go!"reflect: FieldByName of non-struct type ")) (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (App (Val (GoInstruction (StructFieldRef rtype.ty go!"t"))) (Var "t")))
+  (App (App (Val (GoInstruction (FuncResolve stringFor []))) (Val #())) (Var "$a0"))))))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0"))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Pair (App (Val (GoInstruction (GoLoad StructField.ty))) (Var "$res0")) (App (Val (GoInstruction (GoLoad go.bool))) (Var "$res1"))))))))))
 
 /-- go: type.go:343:16 -/
 noncomputable def rtype.tok.impl [GooseExts] [GoGlobalContext] : val :=
@@ -4230,6 +4436,7 @@ class rtype.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   ptr_method_set : go.MethodSetIs (go.GoType.PointerType rtype.ty) [(go!"Align", (some (go.signature.Signature [] false [go.int]))), (go!"AssignableTo", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"Bits", (some (go.signature.Signature [] false [go.int]))), (go!"CanSeq", (some (go.signature.Signature [] false [go.bool]))), (go!"CanSeq2", (some (go.signature.Signature [] false [go.bool]))), (go!"ChanDir", (some (go.signature.Signature [] false [ChanDir.ty]))), (go!"Comparable", (some (go.signature.Signature [] false [go.bool]))), (go!"ConvertibleTo", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"Elem", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Field", (some (go.signature.Signature [go.int] false [StructField.ty]))), (go!"FieldAlign", (some (go.signature.Signature [] false [go.int]))), (go!"FieldByIndex", (some (go.signature.Signature [(go.GoType.SliceType go.int)] false [StructField.ty]))), (go!"FieldByName", (some (go.signature.Signature [go.string] false [StructField.ty, go.bool]))), (go!"FieldByNameFunc", (some (go.signature.Signature [(go.GoType.FunctionType (go.signature.Signature [go.string] false [go.bool]))] false [StructField.ty, go.bool]))), (go!"Fields", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty StructField.ty)]))), (go!"Implements", (some (go.signature.Signature [Type'.ty] false [go.bool]))), (go!"In", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"Ins", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Type'.ty)]))), (go!"IsVariadic", (some (go.signature.Signature [] false [go.bool]))), (go!"Key", (some (go.signature.Signature [] false [Type'.ty]))), (go!"Kind", (some (go.signature.Signature [] false [Kind.ty]))), (go!"Len", (some (go.signature.Signature [] false [go.int]))), (go!"Method", (some (go.signature.Signature [go.int] false [Method.ty]))), (go!"MethodByName", (some (go.signature.Signature [go.string] false [Method.ty, go.bool]))), (go!"Methods", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Method.ty)]))), (go!"Name", (some (go.signature.Signature [] false [go.string]))), (go!"NumField", (some (go.signature.Signature [] false [go.int]))), (go!"NumIn", (some (go.signature.Signature [] false [go.int]))), (go!"NumMethod", (some (go.signature.Signature [] false [go.int]))), (go!"NumOut", (some (go.signature.Signature [] false [go.int]))), (go!"Out", (some (go.signature.Signature [go.int] false [Type'.ty]))), (go!"Outs", (some (go.signature.Signature [] false [(_root_.Perennial.iter.Seq'.ty Type'.ty)]))), (go!"OverflowComplex", (some (go.signature.Signature [go.complex128] false [go.bool]))), (go!"OverflowFloat", (some (go.signature.Signature [go.float64] false [go.bool]))), (go!"OverflowInt", (some (go.signature.Signature [go.int64] false [go.bool]))), (go!"OverflowUint", (some (go.signature.Signature [go.uint64] false [go.bool]))), (go!"PkgPath", (some (go.signature.Signature [] false [go.string]))), (go!"Size", (some (go.signature.Signature [] false [go.uintptr]))), (go!"String", (some (go.signature.Signature [] false [go.string]))), (go!"reflect.tok", (some (go.signature.Signature [] false [go.any])))]
   Elem_unfold : MethodUnfold rtype.ty go!"Elem" rtype.Elem.impl
   Field_unfold : MethodUnfold rtype.ty go!"Field" rtype.Field.impl
+  FieldByName_unfold : MethodUnfold rtype.ty go!"FieldByName" rtype.FieldByName.impl
   Kind_unfold : MethodUnfold rtype.ty go!"Kind" rtype.Kind.impl
   String_unfold : MethodUnfold rtype.ty go!"String" rtype.String.impl
   tok_unfold : MethodUnfold rtype.ty go!"tok" rtype.tok.impl
@@ -4237,6 +4444,8 @@ class rtype.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_Field_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Field" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Field"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
+  ptr_FieldByName_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"FieldByName" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve rtype.ty go!"FieldByName"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_Kind_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"Kind" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve rtype.ty go!"Kind"))) (App (Val (GoInstruction (GoLoad rtype.ty))) (Var "$r"))))
   ptr_String_unfold : MethodUnfold (go.GoType.PointerType rtype.ty) go!"String" (LamV "$r"
@@ -4252,11 +4461,13 @@ attribute [instance] rtype.TypeAssumptions.type_repr
   rtype.TypeAssumptions.ptr_method_set
   rtype.TypeAssumptions.Elem_unfold
   rtype.TypeAssumptions.Field_unfold
+  rtype.TypeAssumptions.FieldByName_unfold
   rtype.TypeAssumptions.Kind_unfold
   rtype.TypeAssumptions.String_unfold
   rtype.TypeAssumptions.tok_unfold
   rtype.TypeAssumptions.ptr_Elem_unfold
   rtype.TypeAssumptions.ptr_Field_unfold
+  rtype.TypeAssumptions.ptr_FieldByName_unfold
   rtype.TypeAssumptions.ptr_Kind_unfold
   rtype.TypeAssumptions.ptr_String_unfold
   rtype.TypeAssumptions.ptr_tok_unfold
@@ -4495,6 +4706,8 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
   Complex_unfold : MethodUnfold Value.ty go!"Complex" Value.Complex.impl
   Elem_unfold : MethodUnfold Value.ty go!"Elem" Value.Elem.impl
   Field_unfold : MethodUnfold Value.ty go!"Field" Value.Field.impl
+  FieldByIndex_unfold : MethodUnfold Value.ty go!"FieldByIndex" Value.FieldByIndex.impl
+  FieldByName_unfold : MethodUnfold Value.ty go!"FieldByName" Value.FieldByName.impl
   Float_unfold : MethodUnfold Value.ty go!"Float" Value.Float.impl
   Grow_unfold : MethodUnfold Value.ty go!"Grow" Value.Grow.impl
   Index_unfold : MethodUnfold Value.ty go!"Index" Value.Index.impl
@@ -4564,6 +4777,10 @@ class Value.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSe
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Elem"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Field_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Field" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Field"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_FieldByIndex_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"FieldByIndex" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"FieldByIndex"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
+  ptr_FieldByName_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"FieldByName" (LamV "$r"
+(App (Val (GoInstruction (MethodResolve Value.ty go!"FieldByName"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Float_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Float" (LamV "$r"
 (App (Val (GoInstruction (MethodResolve Value.ty go!"Float"))) (App (Val (GoInstruction (GoLoad Value.ty))) (Var "$r"))))
   ptr_Grow_unfold : MethodUnfold (go.GoType.PointerType Value.ty) go!"Grow" (LamV "$r"
@@ -4661,6 +4878,8 @@ attribute [instance] Value.TypeAssumptions.type_repr
   Value.TypeAssumptions.Complex_unfold
   Value.TypeAssumptions.Elem_unfold
   Value.TypeAssumptions.Field_unfold
+  Value.TypeAssumptions.FieldByIndex_unfold
+  Value.TypeAssumptions.FieldByName_unfold
   Value.TypeAssumptions.Float_unfold
   Value.TypeAssumptions.Grow_unfold
   Value.TypeAssumptions.Index_unfold
@@ -4710,6 +4929,8 @@ attribute [instance] Value.TypeAssumptions.type_repr
   Value.TypeAssumptions.ptr_Complex_unfold
   Value.TypeAssumptions.ptr_Elem_unfold
   Value.TypeAssumptions.ptr_Field_unfold
+  Value.TypeAssumptions.ptr_FieldByIndex_unfold
+  Value.TypeAssumptions.ptr_FieldByName_unfold
   Value.TypeAssumptions.ptr_Float_unfold
   Value.TypeAssumptions.ptr_Grow_unfold
   Value.TypeAssumptions.ptr_Index_unfold

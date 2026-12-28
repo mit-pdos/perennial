@@ -192,11 +192,6 @@ func (t rtype) FieldByIndex(index []int) StructField {
 	panic("unreachable")
 }
 
-func (t rtype) FieldByName(name string) (StructField, bool) {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) FieldByNameFunc(match func(string) bool) (StructField, bool) {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -373,17 +368,7 @@ func (v Value) CanComplex() bool {
 	panic("unreachable")
 }
 
-func (v Value) FieldByIndex(index []int) Value {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (v Value) FieldByIndexErr(index []int) (Value, error) {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
-func (v Value) FieldByName(name string) Value {
 	gomodel.Stuck()
 	panic("unreachable")
 }

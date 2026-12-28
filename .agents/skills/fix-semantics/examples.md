@@ -2346,3 +2346,22 @@ not change.
 **Not taken.** Documenting the gap for arrays as it was for structs (`docs/KNOWN_LIMITATIONS.md`). coordinator-E: "fix
 the key check, don't document the gap". A branch for blank fields, which gc skips: they always hold their zero value
 (Case 14), which passes.
+
+## Case 74 — PROPOSED — reflect: a struct's own field by name (branch `reflect-fieldbyname`)
+
+**Symptom.** Incomplete. `Value.FieldByName`, `Value.FieldByIndex` and `rtype.FieldByName` were unmodelled (stuck).
+
+**Witness.** `reflect.ValueOf(&list).Elem().FieldByName("Items")` returns the field in Go; the model was stuck.
+
+**Taken.** Go's code, over the model's `Field`: `FieldByName` returns the struct's first own field of that name, and
+"not found" for `""` or if the struct has no embedded field. Go then searches the embedded structs
+(`FieldByNameFunc`); the model is stuck there, also where Go would answer "not found". `FieldByIndex` is Go's body.
+A field promoted from an embedded struct never hides one of the struct's own, so the first loop's answer is final.
+Cost: 3 methods of the Go model, 0 primitives, 0 goose changes, 0 semantics rules.
+
+**Tests.** `fieldbyname_test.go`, against the real `reflect`: every field name of a corpus of structs, `""`, `"_"`,
+missing names; shadowed, promoted (by value, by pointer, through a nil pointer), ambiguous and unexported fields; other
+kinds of values. The model agrees or is stuck.
+
+**Not taken.** The search through embedded structs (`FieldByNameFunc`: a breadth-first search with counts of
+ambiguous names).
