@@ -67,6 +67,24 @@ attribute [instance] anonStructHolder.TypeAssumptions.type_repr
   anonStructHolder.TypeAssumptions.method_set
   anonStructHolder.TypeAssumptions.ptr_method_set
 
+class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
+  method_set : go.MethodSetIs cmpId.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
+
+attribute [instance] cmpId.TypeAssumptions.underlying
+  cmpId.TypeAssumptions.method_set
+  cmpId.TypeAssumptions.ptr_method_set
+
+class cmpIds.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq cmpIds.ty cmpIds.underlying
+  method_set : go.MethodSetIs cmpIds.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpIds.ty) []
+
+attribute [instance] cmpIds.TypeAssumptions.underlying
+  cmpIds.TypeAssumptions.method_set
+  cmpIds.TypeAssumptions.ptr_method_set
+
 class localPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying localPair.underlying localPair
   underlying : go.UnderlyingDirectedEq localPair.ty localPair.underlying
@@ -493,15 +511,6 @@ class Uint32.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoS
 attribute [instance] Uint32.TypeAssumptions.underlying
   Uint32.TypeAssumptions.method_set
   Uint32.TypeAssumptions.ptr_method_set
-
-class cmpId.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
-  underlying : go.UnderlyingDirectedEq cmpId.ty cmpId.underlying
-  method_set : go.MethodSetIs cmpId.ty []
-  ptr_method_set : go.MethodSetIs (go.GoType.PointerType cmpId.ty) []
-
-attribute [instance] cmpId.TypeAssumptions.underlying
-  cmpId.TypeAssumptions.method_set
-  cmpId.TypeAssumptions.ptr_method_set
 
 class cmpPair.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   type_repr : go.TypeReprUnderlying cmpPair.underlying cmpPair
@@ -1931,6 +1940,7 @@ attribute [instance] «struct#568e4f73».TypeAssumptions.type_repr
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   unit_instance : unit.TypeAssumptions
   anonStructHolder_instance : anonStructHolder.TypeAssumptions
+  cmpIds_instance : cmpIds.TypeAssumptions
   localPair_instance : localPair.TypeAssumptions
   pair_instance : pair.TypeAssumptions
   pairs_instance : pairs.TypeAssumptions
@@ -2059,6 +2069,14 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   testAnonStructArray_unfold : FuncUnfold testAnonStructArray [] testAnonStructArray.impl
   testAnonStructTagged_unfold : FuncUnfold testAnonStructTagged [] testAnonStructTagged.impl
   testAnonStructTagTypesEqual_unfold : FuncUnfold testAnonStructTagTypesEqual [] testAnonStructTagTypesEqual.impl
+  testArrayCompare_unfold : FuncUnfold testArrayCompare [] testArrayCompare.impl
+  testArrayCompareElems_unfold : FuncUnfold testArrayCompareElems [] testArrayCompareElems.impl
+  testArrayCompareEmpty_unfold : FuncUnfold testArrayCompareEmpty [] testArrayCompareEmpty.impl
+  testArrayCompareInterfaceElems_unfold : FuncUnfold testArrayCompareInterfaceElems [] testArrayCompareInterfaceElems.impl
+  testArrayCompareStops_unfold : FuncUnfold testArrayCompareStops [] testArrayCompareStops.impl
+  testInterfaceCompareArray_unfold : FuncUnfold testInterfaceCompareArray [] testInterfaceCompareArray.impl
+  arrayCompareUncomparableElem_unfold : FuncUnfold arrayCompareUncomparableElem [] arrayCompareUncomparableElem.impl
+  interfaceCompareUncomparableArray_unfold : FuncUnfold interfaceCompareUncomparableArray [] interfaceCompareUncomparableArray.impl
   testRangeArray_unfold : FuncUnfold testRangeArray [] testRangeArray.impl
   testRangeArrayCopy_unfold : FuncUnfold testRangeArrayCopy [] testRangeArrayCopy.impl
   testRangeArrayPtr_unfold : FuncUnfold testRangeArrayPtr [] testRangeArrayPtr.impl
@@ -2534,6 +2552,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
 
 attribute [instance] Assumptions.unit_instance
   Assumptions.anonStructHolder_instance
+  Assumptions.cmpIds_instance
   Assumptions.localPair_instance
   Assumptions.pair_instance
   Assumptions.pairs_instance
@@ -2662,6 +2681,14 @@ attribute [instance] Assumptions.unit_instance
   Assumptions.testAnonStructArray_unfold
   Assumptions.testAnonStructTagged_unfold
   Assumptions.testAnonStructTagTypesEqual_unfold
+  Assumptions.testArrayCompare_unfold
+  Assumptions.testArrayCompareElems_unfold
+  Assumptions.testArrayCompareEmpty_unfold
+  Assumptions.testArrayCompareInterfaceElems_unfold
+  Assumptions.testArrayCompareStops_unfold
+  Assumptions.testInterfaceCompareArray_unfold
+  Assumptions.arrayCompareUncomparableElem_unfold
+  Assumptions.interfaceCompareUncomparableArray_unfold
   Assumptions.testRangeArray_unfold
   Assumptions.testRangeArrayCopy_unfold
   Assumptions.testRangeArrayPtr_unfold

@@ -34,6 +34,11 @@ noncomputable def anonStructHolder.ty [GooseExts] [GoGlobalContext] : go.GoType 
 
 attribute [irreducible] anonStructHolder.ty
 
+noncomputable def cmpIds.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.cmpIds" [])
+
+attribute [irreducible] cmpIds.ty
+
 noncomputable def localPair.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.localPair" [])
 
@@ -791,6 +796,30 @@ noncomputable def testAnonStructTagged [GooseExts] [GoGlobalContext] : GoString 
 
 noncomputable def testAnonStructTagTypesEqual [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testAnonStructTagTypesEqual"
+
+noncomputable def testArrayCompare [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompare"
+
+noncomputable def testArrayCompareElems [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareElems"
+
+noncomputable def testArrayCompareEmpty [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareEmpty"
+
+noncomputable def testArrayCompareInterfaceElems [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareInterfaceElems"
+
+noncomputable def testArrayCompareStops [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testArrayCompareStops"
+
+noncomputable def testInterfaceCompareArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testInterfaceCompareArray"
+
+noncomputable def arrayCompareUncomparableElem [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.arrayCompareUncomparableElem"
+
+noncomputable def interfaceCompareUncomparableArray [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.interfaceCompareUncomparableArray"
 
 noncomputable def testRangeArray [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/semantics.testRangeArray"
@@ -2287,6 +2316,16 @@ noncomputable instance equals_unfold_anonStructHolder [GooseExts] [GoGlobalConte
 @[reducible] noncomputable def anonStructHolder.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.StructType anonStructHolder.fields)
 
+abbrev cmpId [GooseExts] : Type := w64
+
+@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  go.uint64
+
+abbrev cmpIds [GooseExts] : Type := (GoArray cmpId 2)
+
+@[reducible] noncomputable def cmpIds.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.ArrayType 2 cmpId.ty)
+
 structure localPair [GooseExts] where
   mk ::
   a' : w64
@@ -2685,11 +2724,6 @@ abbrev Uint32 [GooseExts] : Type := w32
 
 @[reducible] noncomputable def Uint32.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
   go.uint32
-
-abbrev cmpId [GooseExts] : Type := w64
-
-@[reducible] noncomputable def cmpId.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
-  go.uint64
 
 structure cmpPair [GooseExts] where
   mk ::

@@ -51,6 +51,30 @@ func (suite *GoTestSuite) TestAnonStructTagTypesEqual() {
 	suite.Equal(true, testAnonStructTagTypesEqual())
 }
 
+func (suite *GoTestSuite) TestArrayCompare() {
+	suite.Equal(true, testArrayCompare())
+}
+
+func (suite *GoTestSuite) TestArrayCompareElems() {
+	suite.Equal(true, testArrayCompareElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareEmpty() {
+	suite.Equal(true, testArrayCompareEmpty())
+}
+
+func (suite *GoTestSuite) TestArrayCompareInterfaceElems() {
+	suite.Equal(true, testArrayCompareInterfaceElems())
+}
+
+func (suite *GoTestSuite) TestArrayCompareStops() {
+	suite.Equal(true, testArrayCompareStops())
+}
+
+func (suite *GoTestSuite) TestInterfaceCompareArray() {
+	suite.Equal(true, testInterfaceCompareArray())
+}
+
 func (suite *GoTestSuite) TestRangeArray() {
 	suite.Equal(true, testRangeArray())
 }

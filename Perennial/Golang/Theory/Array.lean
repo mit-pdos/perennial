@@ -340,6 +340,75 @@ theorem wp_store_array_loop (t : go.GoType) [IntoValTyped (GF := GF) V t] (n : I
     iapply HΦ
     iexact Hl
 
+/-- One step of the loop of `go.go_eq_array`. -/
+abbrev eqArrayStep (n : Int) (elem_type : go.GoType) (v1 v2 : val) (cmp_so_far : Expr) (j : Nat) :
+    Expr :=
+  gl(if: cmp_so_far then
+      (Index (go.ArrayType n elem_type) (v1, #(W64 (j : Int)))) =⟨elem_type⟩
+      (Index (go.ArrayType n elem_type) (v2, #(W64 (j : Int))))
+    else #false)
+
+theorem wp_eq_array_loop {V : Type} [DecidableEq V] (t : go.GoType)
+    [∀ x y : V, ⟦GoOp GoEquals t, (#x, #y)⟧ ⤳ #(decide (x = y))] (n : Int) {s : Stuckness} {E : CoPset} (a b : GoArray V n)
+    (ha : (a.arr.length : Int) = n) (hb : (b.arr.length : Int) = n) (hn : n < 2^63)
+    (k : Nat) (hk : (k : Int) ≤ n) (Φ : val → IProp GF) :
+    Φ #(decide (a.arr.take k = b.arr.take k)) ⊢
+      WP (List.foldl (eqArrayStep n t #a #b) (#true : Expr) (List.range k)) @ s; E {{ Φ }} := by
+  induction k generalizing Φ with
+  | zero =>
+    iintro HΦ
+    simp only [List.range_zero, List.foldl_nil, List.take_zero, _root_.decide_true]
+    wp_pures
+    iapply HΦ
+  | succ k ih =>
+    iintro HΦ
+    simp only [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    wp_bind (List.foldl _ _ _)
+    iapply ih (by omega)
+    obtain ⟨x, hx⟩ : ∃ x, a.arr[k]? = some x :=
+      ⟨a.arr[k]'(by omega), List.getElem?_eq_getElem (by omega)⟩
+    obtain ⟨y, hy⟩ : ∃ y, b.arr[k]? = some y :=
+      ⟨b.arr[k]'(by omega), List.getElem?_eq_getElem (by omega)⟩
+    have hiff : (a.arr.take (k + 1) = b.arr.take (k + 1)) ↔
+        (a.arr.take k = b.arr.take k ∧ x = y) := by
+      rw [List.take_add_one, List.take_add_one, hx, hy]
+      simp only [Option.toList_some]
+      constructor
+      · intro h
+        have h' := List.append_inj h (by simp only [List.length_take]; omega)
+        exact ⟨h'.1, by simpa using h'.2⟩
+      · rintro ⟨h1, h2⟩; rw [h1, h2]
+    by_cases h : a.arr.take k = b.arr.take k
+    · simp only [hiff, h, _root_.true_and, _root_.decide_true]
+      have hk' : sint.Z (W64 (k : Int)) = (k : Int) := by word
+      have hk'' : sint.nat (W64 (k : Int)) = k := by word
+      have hk0 : (0 ≤ (k : Int)) = True := eq_true (by omega)
+      wp_pures
+      simp only [hk', hk0, hk'', hx, ↓reduceIte]
+      wp_pures
+      simp only [hk', hk0, hk'', hy, ↓reduceIte]
+      wp_pures
+      iapply HΦ
+    · simp only [hiff, h, _root_.false_and, _root_.decide_false]
+      wp_pures
+      iapply HΦ
+
+/-- `==` of arrays whose elements' `==` is equality of values is equality of values. The lengths
+are those of the values at an array type (`array_len`); `GoArray V n` does not enforce them. -/
+theorem wp_go_eq_array {V : Type} [DecidableEq V] (t' t : go.GoType) (n : Int)
+    [t' ↓u go.ArrayType n t] [⟦CheckComparable t, #()⟧ ⤳ #()]
+    [∀ x y : V, ⟦GoOp GoEquals t, (#x, #y)⟧ ⤳ #(decide (x = y))]
+    {s : Stuckness} {E : CoPset} (a b : GoArray V n)
+    (ha : (a.arr.length : Int) = n) (hb : (b.arr.length : Int) = n) (hn : n < 2^63)
+    (Φ : val → IProp GF) :
+    Φ #(decide (a.arr = b.arr)) ⊢
+      WP (App (Val (GoInstruction (GoOp GoEquals t'))) (Val (PairV #a #b))) @ s; E {{ Φ }} := by
+  iintro HΦ
+  wp_pure
+  iapply wp_eq_array_loop t n a b ha hb hn n.toNat (by omega)
+  rw [List.take_of_length_le (by omega), List.take_of_length_le (by omega)]
+  iapply HΦ
+
 /-- One step of the loop of `go.alloc_array`, with the array's address `l`. -/
 abbrev allocArrayStep (n : Int) (elem_type : go.GoType) (l v : Expr) (so_far : Expr) (j : Nat) :
     Expr :=

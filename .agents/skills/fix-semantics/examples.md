@@ -2127,7 +2127,7 @@ with a general `==` and no `CheckComparable` rule, gets one. Cost: 3 rules chang
 
 **Not taken.** The first line alone: sound, but `==` gets stuck on interfaces that hold any generated struct.
 
-**Left out.** `==` of arrays has no rule (incomplete); a map key's check, `k == k`, can still miss an
+**Left out.** `==` of arrays has no rule (incomplete; Case 72); a map key's check, `k == k`, can still miss an
 uncomparable component behind a NaN field (Case 73).
 
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
@@ -2300,6 +2300,25 @@ does not translate or the semantics has no rule for; they stay.
 
 **Why.** Closest cases: 54 (translate the real code) and 70 (`ToLower`, the same outdated overflow). The specs' pure
 functions are compared with Go's in `docs/design/strings-split`, also `Split` with `SplitN` at `-1`.
+
+## Case 72 — PROPOSED — `==` of arrays compares their elements in index order (branch `go-eq-array`)
+
+**Symptom.** Incomplete. `==` of two arrays was stuck: `ArraySemantics` had the rule for whether an array type is
+comparable (`equals_array`) and none for the comparison (left out in Case 65).
+
+**Witness.** `[16]byte{} == [16]byte{}` is `true` in Go; the model was stuck, and with it otel's `SpanContext.Equal`,
+whose `TraceID` is a `[16]byte`.
+
+**Taken.** One rule, `go_eq_array`, the sibling of `go_eq_struct`: a fold over the indices that compares the elements
+with their type's `==` and stops at the first two that differ. The Go spec: "The elements are compared in ascending
+index order, and comparison stops as soon as two element values differ (or all elements have been compared)." The
+element type must be comparable, the premise of `equals_array`: Go does not compile the others, and `==` of
+`[0][]int` would otherwise be `true`. Cost: 1 semantics rule, 0 goose changes, 1 negative test file. Two interface
+elements of the same uncomparable type are the run-time panic (stuck), after a difference they are not reached, as in
+gc (`array_compare.go`). `wp_go_eq_array` (proved) gives equality of Lean values where the elements' `==` is.
+
+**Not taken.** A rule for element types whose `==` is equality of values: a pure result, but no `==` of arrays of
+interfaces, structs or floats.
 
 ## Case 73 — ACCEPTED (plan, etcd-grove#102) — a map key's check visits every part of the key (branch `go-map-key-check`)
 
