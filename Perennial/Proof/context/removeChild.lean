@@ -7,7 +7,9 @@ public import Perennial.Spec.context.removeChild
 public import Perennial.Spec.sync.Mutex__Lock
 public import Perennial.Spec.sync.Mutex__Unlock
 public import Perennial.Spec.context.parentCancelCtx
+public import Perennial.Spec.sync.atomic.Value__Load
 public import Perennial.Proof.context.BackgroundCtx
+public import Perennial.Proof.context.ForeignParent
 
 @[expose] public section
 
@@ -29,12 +31,50 @@ variable [package_sem : context.Assumptions]
 theorem context.removeChild.wp_proof
     (wp_Lock : sync.Mutex.Lock.spec (GF := GF) (hG := hG))
     (wp_Unlock : sync.Mutex.Unlock.spec (GF := GF) (hG := hG))
+    (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
     (wp_parentCancelCtx : context.parentCancelCtx.spec (GF := GF) (hG := hG)) :
     context.removeChild.spec (GF := GF) (hG := hG) :=
   fun parent child [SafeMapKey (GF := GF) context.canceler.ty child] => by
   wp_start as #Hpar
   unfold isParentCtx
-  icases Hpar with (#Hnd | ⟨%X, %T, %s, #Hctx⟩)
+  ihave #Hpkg : isPkgInit (PROP := IProp GF) pkg_id.context $$ []
+  · iPkgInit
+  -- what `parentCancelCtx` returns, for a parent of either other kind
+  ihave #Hpar' : (nilDoneCtx parent ∨ ∃ (X : CtxErrs GF) (P : IProp GF),
+      ⌜parent.ty ≠ context.stopCtx.ty⌝ ∗
+      □ (∀ Φ : val → IProp GF, ▷ (∀ (p : Loc) (ok : Bool), parentFoundX X P p ok -∗ Φ (PairV #p #ok)) -∗
+        WP (App (Val (@! context.parentCancelCtx)) (Val #(interface.ok parent))) {{ Φ }})) $$ []
+  · icases Hpar with (#Hnd | ⟨%X, %T, %s, #Hctx⟩ | ⟨%X, %s, #Hctx⟩)
+    · ileft; iexact Hnd
+    · iright
+      iexists X, s.PDone
+      isplitl []
+      · iunfold isParentX at Hctx
+        icases Hctx with ⟨-, -, -, %h, -⟩
+        ipureintro; exact h
+      imodintro
+      iintro %Φ HΦ
+      iapply wp_parentCancelCtx X T parent s $$ [$Hpkg $Hctx]
+      inext
+      iintro %p %ok Hp
+      iapply HΦ
+      cases ok
+      · simp only [parentFoundX, Bool.false_eq_true, ↓reduceIte]; itrivial
+      · simp only [parentFoundX, ↓reduceIte]
+        icases Hp with ⟨%Pp, %Xp, #Hp⟩
+        iexists s.Done_gn, Pp, Xp
+        iexact Hp
+    · iright
+      iexists X, s.PDone
+      isplitl []
+      · iunfold isForeignParentX at Hctx
+        icases Hctx with ⟨-, -, -, -, %h, -⟩
+        ipureintro; exact h.1
+      imodintro
+      iintro %Φ HΦ
+      iapply wp_parentCancelCtx_foreign_of wp_VLoad X parent s $$ [$Hpkg $Hctx] HΦ
+  iclear Hpar
+  icases Hpar' with (#Hnd | ⟨%X, %P, %hne, #Hpcc⟩)
   · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hnd]
     · unfold nilDoneCtx
       icases Hnd with ⟨%h, -⟩
@@ -44,19 +84,16 @@ theorem context.removeChild.wp_proof
     wp_auto
     wp_apply wp_parentCancelCtx_nilDone parent $$ [$Hnd]
     iapply HΦ; itrivial
-  · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hctx]
-    · unfold isParentX
-      icases Hctx with ⟨-, -, -, %h, -⟩
-      ipureintro; exact h
-    wp_auto
+  · wp_auto
     simp only [hne, ↓reduceIte, _root_.decide_false]
     wp_auto
-    wp_apply wp_parentCancelCtx X T parent s $$ [$Hctx] as %p %ok Hp
+    wp_apply Hpcc as %p %ok Hp
+    unfold parentFoundX
     cases ok
     · wp_auto
       iapply HΦ; itrivial
     · simp only [↓reduceIte]
-      icases Hp with ⟨%Pp, %Xp, #Hp, -, -⟩
+      icases Hp with ⟨%γp, %Pp, %Xp, #Hp, -, -⟩
       iunfold isCancelCtxOfX at Hp
       icases Hp with ⟨%R, #Hp⟩
       iunfold isCancelCtxOfRX at Hp

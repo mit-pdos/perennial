@@ -64,13 +64,13 @@ theorem context.wp_parentCancelCtx : context.parentCancelCtx.spec (GF := GF) (hG
   context.parentCancelCtx.wp_proof sync.atomic.Value.wp_Load
 
 theorem context.wp_removeChild : context.removeChild.spec (GF := GF) (hG := hG) :=
-  context.removeChild.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock context.wp_parentCancelCtx
+  context.removeChild.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load context.wp_parentCancelCtx
 
 theorem context.cancelCtx.wp_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG) :=
   context.cancelCtx.cancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load sync.atomic.Value.wp_Store context.wp_removeChild
 
 theorem context.cancelCtx.wp_propagateCancel : context.cancelCtx.propagateCancel.spec (GF := GF) (hG := hG) :=
-  context.cancelCtx.propagateCancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load
+  context.cancelCtx.propagateCancel.wp_proof sync.Mutex.wp_Lock sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load sync.atomic.Int32.wp_Add
 
 theorem context.wp_withCancel : context.withCancel.spec (GF := GF) (hG := hG) :=
   context.withCancel.wp_proof

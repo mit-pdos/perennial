@@ -142,7 +142,7 @@ theorem wp_propagateCancel_ctx_of
     · iexact Hf
     isplitl []
     · itrivial
-    iright
+    iright; ileft
     iexists CtxErrs.std (fun _ => True), s
     iframe #
   inext

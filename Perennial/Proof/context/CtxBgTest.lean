@@ -78,3 +78,9 @@ info: 'Perennial.context.ctxBg_two_values' depends on axioms: [propext, Classica
 -/
 #guard_msgs in
 #print axioms Perennial.context.ctxBg_two_values
+
+/--
+info: 'Perennial.context.wp_WithCancel_foreign' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Perennial.context.wp_WithCancel_foreign

@@ -165,7 +165,7 @@ theorem wp_WithCancelX_of
         iapply wp_propagateCancel c parent _ T $$ [Hf HT] HΦ
         iframe Hf HT
         isplitl []; · iexact Hpkg
-        iright
+        iright; ileft
         iexists X, s
         iframe #) $$ [HT]
   · iframe HT
@@ -180,6 +180,54 @@ theorem wp_WithCancelX_of
   · iapply cancelSpec_weaken cancel γ _ PDone' $$ [] Hcancel
     imodintro; iintro H; iright; iexact H
   iunfold isParentX at Hpar
+  icases Hpar with ⟨#Hdl, -⟩
+  iapply isContextX_cancelCtx_of wp_cancelCtx_Done wp_cancelCtx_Err Y c γ _ parent _ rfl rfl
+  iframe #
+
+/-- **`WithCancel(parent)` for a parent of unknown type with the errors `X`** (`isForeignParentX`): the
+new context is the same as `wp_WithCancelX_of`'s. -/
+theorem wp_WithCancel_foreign_of
+    (wp_cancelCtx_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG))
+    (wp_propagateCancel : context.cancelCtx.propagateCancel.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Err : context.cancelCtx.Err.spec (GF := GF) (hG := hG))
+    (X Y : CtxErrs GF) (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) (PDone' : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isForeignParentX X parent s ∗ CtxErrs.sub X Y ∗
+        CtxErrs.hasCanceled Y }}
+      (App (Val (@! context.WithCancel)) (Val #(interface.ok parent)))
+    {{ (c : Loc) (γ' : ContextNames) (cancel : GoFunc),
+        RET (PairV #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) #cancel);
+        cancelSpec cancel γ' PDone' ∗ isCancelCtxOfX c γ' iprop(s.PDone ∨ PDone') Y ∗
+        ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        isContextX Y (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c)
+          { s with PDone := iprop(s.PDone ∨ PDone'), Done_gn := γ' } }} := by
+  iintro %Φ ⟨#Hpkg, #Hpar, #Hs, #HY⟩ HΦ
+  iapply wp_WithCancel_genX_of wp_cancelCtx_cancel parent iprop(s.PDone ∨ PDone')
+      iprop(isForeignParentX X parent s ∗ CtxErrs.sub X Y) iprop(True) Y
+      (fun c γ => by
+        iintro %Φ ⟨#Hpkg, #Hc, Hf, #Hpar, #Hs⟩ HΦ
+        ihave #Hl : □ (s.PDone -∗ iprop(s.PDone ∨ PDone')) $$ []
+        · imodintro; iintro Hp; ileft; iexact Hp
+        ihave #Hk := childCancelSpecX_cancelCtx_of wp_cancelCtx_cancel X Y c γ
+          iprop(s.PDone ∨ PDone') s.PDone $$ [$Hpkg $Hc $Hs $Hl]
+        ihave #Hkd := childDoneSpec_cancelCtx_of wp_cancelCtx_Done Y c γ _ $$ [$Hpkg $Hc]
+        iapply wp_propagateCancel c parent _ iprop(True) $$ [Hf] HΦ
+        iframe Hf
+        isplitl []; · iexact Hpkg
+        isplitl []; · itrivial
+        iright; iright
+        iexists X, s
+        iframe #) $$ []
+  · iframe #
+    iapply isParentCtx_foreign X parent s $$ Hpar
+  inext
+  iintro %c %γ %cancel ⟨#Hcancel, #Hc, #Hf, -⟩
+  iapply HΦ
+  iframe #
+  isplitl []
+  · iapply cancelSpec_weaken cancel γ _ PDone' $$ [] Hcancel
+    imodintro; iintro H; iright; iexact H
+  iunfold isForeignParentX at Hpar
   icases Hpar with ⟨#Hdl, -⟩
   iapply isContextX_cancelCtx_of wp_cancelCtx_Done wp_cancelCtx_Err Y c γ _ parent _ rfl rfl
   iframe #

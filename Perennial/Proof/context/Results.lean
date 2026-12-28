@@ -11,7 +11,7 @@ three cases of `propagateCancel`'s spec (`wp_propagateCancel_nilDone`, `_backgro
 ...) and the `isContext`s of `*cancelCtx`, `*timerCtx` and `*valueCtx` (`isContext_valueCtx`,
 `isContext_valueCtx_notIntPtr`, and `WithValue`'s corollary `wp_WithValue_ctx`): each the shared
 `_of` lemma applied to the linked results. The constructors and `Cause` for parents with any errors
-(`isParentX`) are at the end: `wp_WithCancelX`, `wp_WithDeadlineCauseX`, `wp_WithDeadlineX`,
+(`isParentX`) are at the end: `wp_WithCancelX` (`wp_WithCancel_foreign`: a parent of unknown type), `wp_WithDeadlineCauseX`, `wp_WithDeadlineX`,
 `wp_WithTimeoutX`, `wp_CauseX`, `wp_Cause_closed`.
 -/
 module
@@ -640,6 +640,23 @@ theorem wp_WithCancelX
           { s with PDone := iprop(s.PDone ∨ PDone'), Done_gn := γ' } ∗ T }} :=
   wp_WithCancelX_of cancelCtx.wp_cancel cancelCtx.wp_propagateCancel cancelCtx.wp_Done
     cancelCtx.wp_Err X Y T parent s PDone'
+
+/-- **`WithCancel(parent)` for a parent of unknown type with the errors `X`** (`isForeignParentX`), any
+proposition `PDone'` and errors `Y` for the new context, which have the parent's and `Canceled`: the
+same new context as `wp_WithCancelX`'s. -/
+theorem wp_WithCancel_foreign
+    (X Y : CtxErrs GF) (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) (PDone' : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isForeignParentX X parent s ∗ CtxErrs.sub X Y ∗
+        CtxErrs.hasCanceled Y }}
+      (App (Val (@! context.WithCancel)) (Val #(interface.ok parent)))
+    {{ (c : Loc) (γ' : ContextNames) (cancel : GoFunc),
+        RET (PairV #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) #cancel);
+        cancelSpec cancel γ' PDone' ∗ isCancelCtxOfX c γ' iprop(s.PDone ∨ PDone') Y ∗
+        ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        isContextX Y (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c)
+          { s with PDone := iprop(s.PDone ∨ PDone'), Done_gn := γ' } }} :=
+  wp_WithCancel_foreign_of cancelCtx.wp_cancel cancelCtx.wp_propagateCancel cancelCtx.wp_Done
+    cancelCtx.wp_Err X Y parent s PDone'
 
 /-- **`WithDeadlineCause(parent, d, cause)`** for a parent with any errors or one that is never done
 (`deadlineParent`), and errors `Y` for the new context, which have the parent's, `Canceled`, and what

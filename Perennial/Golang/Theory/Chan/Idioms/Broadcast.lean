@@ -29,7 +29,7 @@ inductive Broadcast where
 section proof
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
-variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 
 /-- The broadcast invariant. -/
@@ -70,33 +70,6 @@ instance ownBroadcastChan_Unknown_pers (ch : GoChan) γ (Q : IProp GF) :
 instance ownBroadcastChan_Done_pers (ch : GoChan) γ (Q : IProp GF) :
     Persistent (ownBroadcastChan ch γ Q .Done) := by
   rw [ownBroadcastChan_unseal]; unfold ownBroadcastChanDef; infer_instance
-
-theorem broadcast_chan_done (ch : GoChan) (γ : ChanNames) (Q : IProp GF) :
-    ⊢ £ 1 -∗ ownBroadcastChan ch γ Q .Done ={⊤}=∗ Q := by
-  rw [ownBroadcastChan_unseal]; unfold ownBroadcastChanDef isBroadcastChanInternal
-  iintro Hlc ⟨%γch, ⟨#His_ch, #Hinv⟩, #Hown⟩
-  iinv Hinv with Hi Hclose
-  imod lc_fupd_elim_later (E := ⊤ \ ↑nroot) $$ Hlc Hi with Hi
-  unfold broadcastInv
-  icases Hi with ⟨%st, Hch, Hs⟩
-  rcases st with _ | _ | _ | _ | _ | _ | (_ | ⟨_, _⟩)
-  all_goals dsimp only
-  case Idle =>
-    ihave %Hbad := dghostVar_agree _ _ _ _ _ $$ Hown Hs
-    cases Hbad
-  case RcvPending =>
-    ihave %Hbad := dghostVar_agree _ _ _ _ _ $$ Hown Hs
-    cases Hbad
-  case Closed.nil =>
-    icases Hs with ⟨#HQ, #Hs⟩
-    imod Hclose $$ [Hch] with -
-    · inext; iexists .Closed []; dsimp only; iframe Hch
-      isplitl []
-      · imodintro; iexact HQ
-      · iexact Hs
-    imodintro
-    iexact HQ
-  all_goals (iexfalso; iexact Hs)
 
 theorem broadcast_chan_receive (ch : GoChan) (γ : ChanNames) (Q : IProp GF)
     (Φ : Unit → Bool → IProp GF) (cl : Broadcast) :
@@ -336,17 +309,6 @@ theorem ownBroadcastChan_Unknown (ch : GoChan) (γ : ChanNames) (Q : IProp GF)
   iapply ownBroadcastChan_close _ _ _ _ γch
   iframe #
 
-theorem wp_broadcast_chan_close {ty : go.GoType} {dir : go.ChanDir}
-    [ty ↓u go.ChannelType dir (go.StructType [])] (ch : GoChan) (γch : ChanNames) (Q : IProp GF) :
-    {{ ownBroadcastChan ch γch Q .Pending ∗ □ Q }}
-      (App (Val #(functions go.close [ty])) (Val #ch))
-    {{ RET #(); ownBroadcastChan ch γch Q .Done }} := by
-  iintro %Φ ⟨Hown, #HQ⟩ HΦ
-  ihave #His := ownBroadcastChan_is_chan _ _ _ _ $$ Hown
-  iapply chan.wp_close (ct := ty) (V := Unit) ch γch $$ His
-  iintro _
-  iapply broadcast_close_au _ _ _ _ $$ Hown HQ HΦ
-
 theorem alloc_broadcast_chan {E : CoPset} (Q : IProp GF) (γ : ChanNames) (ch : GoChan) :
     ⊢ isChan ch γ Unit -∗ ownChan γ Unit .Idle ={E}=∗ ownBroadcastChan ch γ Q .Pending := by
   iintro #Hch Hoc
@@ -363,5 +325,51 @@ theorem alloc_broadcast_chan {E : CoPset} (Q : IProp GF) (γ : ChanNames) (ch : 
   iframe #
 
 end proof
+
+section proof_lc
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+
+theorem broadcast_chan_done (ch : GoChan) (γ : ChanNames) (Q : IProp GF) :
+    ⊢ £ 1 -∗ ownBroadcastChan ch γ Q .Done ={⊤}=∗ Q := by
+  rw [ownBroadcastChan_unseal]; unfold ownBroadcastChanDef isBroadcastChanInternal
+  iintro Hlc ⟨%γch, ⟨#His_ch, #Hinv⟩, #Hown⟩
+  iinv Hinv with Hi Hclose
+  imod lc_fupd_elim_later (E := ⊤ \ ↑nroot) $$ Hlc Hi with Hi
+  unfold broadcastInv
+  icases Hi with ⟨%st, Hch, Hs⟩
+  rcases st with _ | _ | _ | _ | _ | _ | (_ | ⟨_, _⟩)
+  all_goals dsimp only
+  case Idle =>
+    ihave %Hbad := dghostVar_agree _ _ _ _ _ $$ Hown Hs
+    cases Hbad
+  case RcvPending =>
+    ihave %Hbad := dghostVar_agree _ _ _ _ _ $$ Hown Hs
+    cases Hbad
+  case Closed.nil =>
+    icases Hs with ⟨#HQ, #Hs⟩
+    imod Hclose $$ [Hch] with -
+    · inext; iexists .Closed []; dsimp only; iframe Hch
+      isplitl []
+      · imodintro; iexact HQ
+      · iexact Hs
+    imodintro
+    iexact HQ
+  all_goals (iexfalso; iexact Hs)
+
+theorem wp_broadcast_chan_close {ty : go.GoType} {dir : go.ChanDir}
+    [ty ↓u go.ChannelType dir (go.StructType [])] (ch : GoChan) (γch : ChanNames) (Q : IProp GF) :
+    {{ ownBroadcastChan ch γch Q .Pending ∗ □ Q }}
+      (App (Val #(functions go.close [ty])) (Val #ch))
+    {{ RET #(); ownBroadcastChan ch γch Q .Done }} := by
+  iintro %Φ ⟨Hown, #HQ⟩ HΦ
+  ihave #His := ownBroadcastChan_is_chan _ _ _ _ $$ Hown
+  iapply chan.wp_close (ct := ty) (V := Unit) ch γch $$ His
+  iintro _
+  iapply broadcast_close_au _ _ _ _ $$ Hown HQ HΦ
+
+end proof_lc
 
 end Perennial

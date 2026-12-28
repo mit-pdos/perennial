@@ -461,6 +461,19 @@ innermost enclosing `*cancelCtx`. -/
 abbrev cancelCtxKeyAny [GoSemanticsFunctions] : GoInterface :=
   interface.mkOk (go.GoType.PointerType go.int) #(globalAddr context.cancelCtxKey)
 
+end wps
+
+/-! Being done, for programs with or without later credits: a package fact may use these. -/
+
+section done
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem : context.Assumptions]
+
+open ContextDesc
+
 /-- The context with ghost names `γ` is done (canceled or past its deadline). Persistent. -/
 def ContextClosed (γ : ContextNames) : IProp GF :=
   dghostVar γ.closedGn .discard true
@@ -517,6 +530,36 @@ def doneAny (od : Option GoChan) : GoInterface :=
 reads these two). -/
 abbrev cdesc (γ : ContextNames) (P : IProp GF) : ContextDesc (IProp GF) :=
   ⟨∅, none, γ, P⟩
+
+theorem isContextDone_of_broadcast (γ : ContextNames) (P : IProp GF) (ch : GoChan)
+    (γch : ChanNames) :
+    ⊢ dghostVar γ.doneGn .discard (some ch) -∗
+      ownBroadcastChan ch γch iprop(P ∗ ContextClosed γ) .Unknown -∗
+      isContextDone (cdesc γ P) ch γch := by
+  rw [isContextDone_unseal]; unfold isContextDoneDef cdesc
+  iintro #Hd #Hbc
+  isplitl []
+  · iexact Hd
+  ileft
+  iexists iprop(P ∗ ContextClosed γ)
+  isplitl []
+  · iexact Hbc
+  imodintro
+  iintro #⟨Hp, Hc⟩
+  isplitl []
+  · imodintro; iexact Hp
+  · iexact Hc
+
+end done
+
+section wps
+variable [GooseExts] [GooseSemantics] [GooseInterp]
+variable [go_gctx : GoGlobalContext]
+variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
+variable [sem : go.Semantics]
+variable [package_sem : context.Assumptions]
+
+open ContextDesc
 
 /-- The Done channel `ch` of a `*cancelCtx` is not the shared `closedchan`, or the context is
 done (`cancel` stores `closedchan` only once it is canceled). Persistent. -/
@@ -1345,25 +1388,6 @@ def doneFrag (γ : ContextNames) (od : Option GoChan) : IProp GF :=
 def closedFrag (γ : ContextNames) (closed : Bool) : IProp GF :=
   if closed then ContextClosed γ else dghostVar γ.closedGn (.own (1 : Qp).half) false
 
-theorem isContextDone_of_broadcast (γ : ContextNames) (P : IProp GF) (ch : GoChan)
-    (γch : ChanNames) :
-    ⊢ dghostVar γ.doneGn .discard (some ch) -∗
-      ownBroadcastChan ch γch iprop(P ∗ ContextClosed γ) .Unknown -∗
-      isContextDone (cdesc γ P) ch γch := by
-  rw [isContextDone_unseal]; unfold isContextDoneDef cdesc
-  iintro #Hd #Hbc
-  isplitl []
-  · iexact Hd
-  ileft
-  iexists iprop(P ∗ ContextClosed γ)
-  isplitl []
-  · iexact Hbc
-  imodintro
-  iintro #⟨Hp, Hc⟩
-  isplitl []
-  · imodintro; iexact Hp
-  · iexact Hc
-
 theorem isChan_ne_nil (ch : GoChan) (γ : ChanNames) :
     isChan (GF := GF) ch γ Unit ⊢ ⌜ch ≠ chan.nil⌝ := by
   rw [isChan_unseal]
@@ -1942,14 +1966,82 @@ theorem innerCancelCtxX_PDone (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextD
   imodintro
   iapply Hw $$ Hp
 
+/-- The result of `Value(&cancelCtxKey)` of a parent of any type, with the errors `X` and the Done
+proposition `P`: if it is a `*cancelCtx`, it is a valid one, whose errors are among `X`'s and whose Done
+proposition gives `P`; anything else is allowed. Persistent. -/
+def foundCancelCtxX (X : CtxErrs GF) (P : IProp GF) (v : GoInterface) : IProp GF :=
+  match v with
+  | interface.ok ii =>
+    if ii.ty = go.GoType.PointerType context.cancelCtx.ty then
+      iprop(∃ (p : Loc) (γp : ContextNames) (Pp : IProp GF) (Xp : CtxErrs GF),
+        ⌜ii.v = #p⌝ ∗ isCancelCtxOfX p γp Pp Xp ∗ CtxErrs.sub Xp X ∗ □ (□ Pp -∗ P))
+    else iprop(True)
+  | interface.nil => iprop(True)
+
+instance foundCancelCtxX_persistent (X : CtxErrs GF) (P : IProp GF) (v : GoInterface) :
+    Persistent (foundCancelCtxX X P v) := by
+  unfold foundCancelCtxX
+  split
+  · split <;> infer_instance
+  · infer_instance
+
+/-- `c.Err()`, once `c` (described by `s`) is done, returns a typed error of `X` (persistent). -/
+def errDoneSpec (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
+  iprop(□ (∀ Φ : val → IProp GF, ContextClosed s.Done_gn -∗
+      ▷ (∀ err : GoInterface, ⌜isTypedErr err⌝ -∗ X.err err -∗ Φ #err) -∗
+      WP (App (Val #(methods c.ty go!"Err" c.v)) (Val #())) {{ Φ }}))
+
+instance errDoneSpec_persistent (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
+    Persistent (errDoneSpec X c s) := by
+  unfold errDoneSpec; infer_instance
+
+/-- **`c` may be the parent of a context, and its type is unknown** (persistent): a context of another
+package, with a Done channel of its own. In place of `isParentX`'s innermost `*cancelCtx`, which `c`'s
+Done channel belongs to, it has what Go's `propagateCancel` uses of any parent:
+* `Deadline()` and `Done()` as `s` says, and once `c` is done, `Err()` returns a typed error of `X`. The
+  goroutine `propagateCancel` starts calls them too, so they borrow nothing from the caller;
+* `Value(&cancelCtxKey)` returns, and a `*cancelCtx` it returns is a valid one (`foundCancelCtxX`), of any
+  Done channel: if it is `c`'s, the child is registered with it;
+* `c`'s type is not `stopCtx` and has no `AfterFunc(func()) func() bool` method, with which Go would
+  register the child instead of starting a goroutine (not covered);
+* an error of `X` is also a cause of `X`: `Cause(c)` is `c.Err()` if `Value(&cancelCtxKey)` finds no
+  cancelled `*cancelCtx`. -/
+def isForeignParentX (X : CtxErrs GF) (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
+  iprop("#HDeadline" ∷ deadlineSpec c s.Deadline ∗
+    "#HDone" ∷ doneSpec c s ∗
+    "#HErrDone" ∷ errDoneSpec X c s ∗
+    "#HValue" ∷ □ (∀ Φ : val → IProp GF, True -∗
+      ▷ (∀ v : GoInterface, foundCancelCtxX X s.PDone v -∗ Φ #v) -∗
+      WP (App (Val #(methods c.ty go!"Value" c.v)) (Val #cancelCtxKeyAny)) {{ Φ }}) ∗
+    "%Hty" ∷ ⌜c.ty ≠ context.stopCtx.ty ∧
+      go.typeSetContains c.ty context.afterFuncer.ty = false⌝ ∗
+    "#HErrCause" ∷ □ (∀ e : GoInterface, X.err e -∗ X.cause e))
+
+instance isForeignParentX_persistent (X : CtxErrs GF) (c : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : Persistent (isForeignParentX X c s) := by
+  unfold isForeignParentX; infer_instance
+
+/-- `k.Done()` returns the Done channel of some context (persistent): what the goroutine
+`propagateCancel` starts for a parent of unknown type (`isForeignParentX`) needs of the child `k`, to end
+once `k` is done. -/
+def childDoneSpec (k : GoInterface) : IProp GF :=
+  match k with
+  | interface.ok ki => iprop(∃ s : ContextDesc (IProp GF), doneSpec ki s)
+  | interface.nil => iprop(False)
+
+instance childDoneSpec_persistent (k : GoInterface) : Persistent (childDoneSpec (GF := GF) k) := by
+  unfold childDoneSpec; split <;> infer_instance
+
 /-- A parent context in the scope of these specs: a context that is never done (`nilDoneCtx`:
 `Background()`, `TODO()`, a `*valueCtx` chain over one; Go's `parentCancelCtx` returns `false` on
-their `nil` `Done()`, so `removeChild` and `propagateCancel` return at once for them), or a parent
-with some errors (`isParentX`). Introduced by `isParentCtx_background`, `isParentCtx_todo`
-(`BackgroundCtx.lean`), `isParentCtx_nilDone`, `isParentCtx_ctx`, `isParentCtx_X`. -/
+their `nil` `Done()`, so `removeChild` and `propagateCancel` return at once for them), a parent
+with some errors (`isParentX`), or one of unknown type (`isForeignParentX`). Introduced by `isParentCtx_background`, `isParentCtx_todo`
+(`BackgroundCtx.lean`), `isParentCtx_nilDone`, `isParentCtx_ctx`, `isParentCtx_X`,
+`isParentCtx_foreign`. -/
 def isParentCtx (parent : GoInterfaceOk) : IProp GF :=
-  iprop(nilDoneCtx parent ∨ ∃ (X : CtxErrs GF) (T : IProp GF) (s : ContextDesc (IProp GF)),
-    isParentX X T parent s)
+  iprop(nilDoneCtx parent ∨ (∃ (X : CtxErrs GF) (T : IProp GF) (s : ContextDesc (IProp GF)),
+    isParentX X T parent s) ∨
+    ∃ (X : CtxErrs GF) (s : ContextDesc (IProp GF)), isForeignParentX X parent s)
 
 instance isParentCtx_pers (parent : GoInterfaceOk) : Persistent (isParentCtx (GF := GF) parent) := by
   unfold isParentCtx; infer_instance
@@ -1962,7 +2054,12 @@ theorem isParentCtx_nilDone (parent : GoInterfaceOk) :
 theorem isParentCtx_X (X : CtxErrs GF) (T : IProp GF) (parent : GoInterfaceOk)
     (s : ContextDesc (IProp GF)) : isParentX X T parent s ⊢ isParentCtx parent := by
   iintro #H
-  unfold isParentCtx; iright; iexists X, T, s; iexact H
+  unfold isParentCtx; iright; ileft; iexists X, T, s; iexact H
+
+theorem isParentCtx_foreign (X : CtxErrs GF) (parent : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) : isForeignParentX X parent s ⊢ isParentCtx parent := by
+  iintro #H
+  unfold isParentCtx; iright; iright; iexists X, s; iexact H
 
 theorem isParentCtx_ctx (parent : GoInterfaceOk) (s : ContextDesc (IProp GF)) :
     isContext (GF := GF) parent s ⊢ isParentCtx parent := by

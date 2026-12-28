@@ -213,6 +213,23 @@ theorem childCancelSpecX_cancelCtx_of
     · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
   inext; iintro -; iexact HΦ
 
+/-- A `*cancelCtx`'s `Done()` returns the Done channel of a context. -/
+theorem childDoneSpec_cancelCtx_of
+    (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
+    (X : CtxErrs GF) (c : Loc) (γ : ContextNames) (P : IProp GF) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfX c γ P X ⊢
+      childDoneSpec (interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) := by
+  iintro ⟨#Hpkg, #Hc⟩
+  simp only [childDoneSpec]
+  iexists cdesc γ P
+  unfold doneSpec
+  imodintro
+  iintro %Φ - HΦ
+  iapply wp_cancelCtx_Done $$ [$Hpkg $Hc]
+  inext
+  iintro %ch %γch ⟨#Hd, -⟩
+  iapply HΦ $$ Hd
+
 /-- **A `*cancelCtx` `c` with the errors `X`** (names `γ`, Done proposition `P`) whose parent has the
 deadline `s.Deadline` is a context described by `s` with these errors. -/
 theorem isContextX_cancelCtx_of

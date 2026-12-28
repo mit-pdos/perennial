@@ -223,7 +223,7 @@ theorem wp_WithDeadlineCauseX_of
     · iframe Hf HT
       icases Hcase with (⟨#Hnd, -⟩ | ⟨%s, -, #Hp, #Hs⟩)
       · ileft; iexact Hnd
-      · iright
+      · iright; ileft
         iexists X, s
         isplitl []; · iexact Hp
         iapply childCancelSpecX_timerCtx_of wp_timerCtx_cancel X Y «$r0_ptr» γ s.PDone
