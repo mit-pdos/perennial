@@ -106,18 +106,20 @@ func (p *pp) doPrint(a []any) {
 	writeArbitrary(&p.buf)
 }
 
-// MODEL: pp.doPrintln is doPrint's model (see there): Go's doPrintln, for each operand, appends a
-// space if it is not the first and prints it with p.printArg(arg, 'v'), then appends '\n'; the
-// model calls of each operand what printArg calls under %v (visitArg), after arbitrary strings
-// (writeArbitrary), which cover Go's space and what printArg appended before, and ends with
-// arbitrary strings, which cover the rest and the newline (TestModelFprintln checks the calls).
-// Fprintln and Sprintln, Go's own, print with it.
+// MODEL: pp.doPrintln is Go's, but for one line: Go's p.printArg(arg, 'v') is the model printer's
+// printOperand(&p.buf, arg) (printmodel.go), which appends what Go appends for an operand the model
+// printer formats exactly, and calls what printArg calls, among arbitrary strings, for any other
+// operand visitArg follows (stuck where visitArg is). So the spaces and the newline are always
+// exact (TestModelFprintln checks the calls and the output, TestModelFprintlnExact which operands
+// are exact, TestModelAlias the buffer). Fprintln and Sprintln, Go's own, print with it.
 func (p *pp) doPrintln(a []any) {
-	for _, x := range a {
-		writeArbitrary(&p.buf)
-		visitArg(x, 'v', false, false)
+	for argNum, arg := range a {
+		if argNum > 0 {
+			p.buf.writeByte(' ')
+		}
+		printOperand(&p.buf, arg)
 	}
-	writeArbitrary(&p.buf)
+	p.buf.writeByte('\n')
 }
 
 // chooseString is an arbitrary string, the model printer's output from where it stops following

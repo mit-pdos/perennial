@@ -35,8 +35,7 @@ func arbitraryBool() bool { return false }
 type buffer []byte
 
 func (b *buffer) writeString(s string) { *b = append(*b, s...) }
-
-func (b *buffer) writeByte(c byte) { *b = append(*b, c) }
+func (b *buffer) writeByte(c byte)     { *b = append(*b, c) }
 
 // squash merges adjacent arbitraryMarks (the model's arbitrary strings appended one after
 // another, which stand for any string together).
@@ -121,11 +120,13 @@ func modelFprint(w io.Writer, a ...any) (int, error) {
 // modelFprintln is Go's Fprintln over the model's pp.doPrintln.
 func modelFprintln(w io.Writer, a ...any) (int, error) {
 	var b buffer
-	for _, x := range a {
-		writeArbitrary(&b)
-		visitArg(x, 'v', false, false)
+	for argNum, arg := range a {
+		if argNum > 0 {
+			b.writeByte(' ')
+		}
+		printOperand(&b, arg)
 	}
-	writeArbitrary(&b)
+	b.writeByte('\n')
 	return w.Write([]byte(squash(string(b))))
 }
 

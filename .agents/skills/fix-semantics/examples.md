@@ -2434,3 +2434,21 @@ The triples of `Fprintf`, `Errorf`, `Printf` and `Sprintf` do not change. Cost: 
 
 **Not taken.** Arbitrary pieces everywhere: also a superset, and simpler to argue, but `Fprintf`'s exact output would then need a
 model that chooses how to split a known string, where Go's code already says how.
+
+## Case 77 — PROPOSED — `Fprintln`'s output is exact for strings and integers (branch `fmt-doprintln-pieces`)
+
+**Symptom.** Incomplete. The model of `pp.doPrintln` appended arbitrary strings for the whole output, so no proof could say
+what `Fprintln` writes, not even that a line ends with a newline.
+
+**Witness.** `goose/testdata/examples/fmtprintln`: `fmt.Fprintln(r, "a", 12, "b c")` writes `a 12 b c` and a newline, and
+the program panics otherwise; its proof needs the exact bytes. The real use is `net/http.Error`, which writes its
+message with `Fprintln(w, error)`.
+
+**Taken.** `doPrintln` is Go's, but for the printer of one operand (`printOperand`): an operand the model printer
+formats exactly under `%v` (`formatArg`: the integers and strings, named types without methods included) is
+appended as Go appends it, with one append; for any other operand the model calls what Go calls (`visitArg`) among
+arbitrary strings, in any pieces. The spaces and the newline are Go's. The change makes the model claim more: it
+excludes outputs Go does not give. No second formatter: `formatArg` is `Fprintf`'s. Cost: 0 semantics rules, 0
+goose changes.
+
+**Not taken.** The exact output of a `[]byte` or `[]string` operand: `Fprintln`'s spec does not say what they hold.

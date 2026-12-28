@@ -96,7 +96,7 @@ theorem fmt.wp_Fprintf : fmt.Fprintf.spec (GF := GF) (hG := hG) :=
   fmt.Fprintf.wp_proof fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
 
 theorem fmt.wp_Fprintln : fmt.Fprintln.spec (GF := GF) (hG := hG) :=
-  fmt.Fprintln.wp_proof fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
+  fmt.Fprintln.wp_proof fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64
 
 theorem fmt.wp_Printf : fmt.Printf.spec (GF := GF) (hG := hG) :=
   fmt.Printf.wp_proof fmt.wp_newPrinter fmt.buffer.wp_writeString fmt.buffer.wp_writeByte fmt.pp.wp_free internal.gomodel.wp_Choose internal.gomodel.wp_ChooseUint64

@@ -584,6 +584,25 @@ func visitArg(x any, verb byte, sharpV bool, wrapErrs bool) {
 	visitKind(x)
 }
 
+// printOperand prints x as Go's p.printArg(x, 'v') does on a printer without flags, width or
+// precision, as newPrinter leaves it and as doPrintf does before a bare %v (clearflags): it formats
+// x as doPrintf formats an inert argument of %v (formatArg: the integers and strings, named types
+// without methods included), with one append, as Go does. For any other x it calls what printArg
+// calls of x (visitArg) and appends arbitrary strings, in any pieces. A []byte or []string, which
+// doPrintf formats (writeSlice), is among those: Fprintln's spec does not say what they hold.
+func printOperand(b *buffer, x any) {
+	if inert(x) {
+		s, _, ok := formatArg("%v", 0, x)
+		if ok {
+			b.writeString(s)
+			return
+		}
+	}
+	writeArbitrary(b)
+	visitArg(x, 'v', false, false)
+	writeArbitrary(b)
+}
+
 // visitRest goes through the directives of format from index i, the arguments from argNum,
 // calling what Go calls of each argument (visitArg), and then of each argument left over (Go's
 // %!(EXTRA ...), under %v). Before each argument it appends arbitrary strings to b

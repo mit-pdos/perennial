@@ -361,7 +361,7 @@ theorem wp_intVerb (format : GoString) (i : w64)
     {{ (w next : w64) (ok : Bool), RET (PairV (PairV #w #next) #ok);
         ⌜ok = true → parseIntVerb (format.drop (sint.nat i + 1)) =
             some (sint.nat w, format.drop (sint.nat next)) ∧
-          0 ≤ sint.Z w ∧ sint.Z w ≤ 1000000 ∧ sint.Z i < sint.Z next ∧
+          0 ≤ sint.Z w ∧ sint.Z w ≤ 1000000 ∧ sint.Z i + 1 < sint.Z next ∧
           sint.Z next ≤ (format.length : Int)⌝ ∗
         ⌜ok = false → parseIntVerb (format.drop (sint.nat i + 1)) = none⌝ }} := by
   wp_start
@@ -581,7 +581,7 @@ theorem wp_hexVerb (format : GoString) (i : w64)
         RET (PairV (PairV (PairV #w #upper) #next) #ok);
         ⌜ok = true → parseHexVerb (format.drop (sint.nat i + 1)) =
             some (upper, sint.nat w, format.drop (sint.nat next)) ∧
-          0 ≤ sint.Z w ∧ sint.Z w ≤ 1000000 ∧ sint.Z i < sint.Z next ∧
+          0 ≤ sint.Z w ∧ sint.Z w ≤ 1000000 ∧ sint.Z i + 1 < sint.Z next ∧
           sint.Z next ≤ (format.length : Int)⌝ ∗
         ⌜ok = false → parseHexVerb (format.drop (sint.nat i + 1)) = none⌝ }} := by
   wp_start
@@ -1495,7 +1495,7 @@ theorem wp_formatArg (B : GoInterface → Option Lent) (format : GoString) (i : 
     {{ (True : IProp GF) }}
       (App (App (App (Val (@! formatArg)) (Val #format)) (Val #i)) (Val #x))
     {{ (s : GoString) (next : w64) (ok : Bool), RET (PairV (PairV #s #next) #ok);
-        ⌜ok = true → sint.Z i < sint.Z next ∧ sint.Z next ≤ (format.length : Int) ∧
+        ⌜ok = true → sint.Z i + 1 < sint.Z next ∧ sint.Z next ≤ (format.length : Int) ∧
           (∀ args r, SprintfOutB B (format.drop (sint.nat next)) args r →
             SprintfOutB B (W8 37 :: format.drop (sint.nat i + 1)) (x :: args) (s ++ r)) ∧
           AuxStep format (sint.nat i) (sint.nat next)⌝ ∗

@@ -12,6 +12,7 @@ package fmt_test
 import (
 	"errors"
 	"fmt"
+	"math"
 	"reflect"
 	"strings"
 	"testing"
@@ -597,8 +598,9 @@ func TestModelFprint(t *testing.T) {
 }
 
 // Fprintln, as Fprint (over pp.doPrintln): the calls Go's printArg makes of each operand under %v,
-// in order, then one Write, returning what Write returns; the output is arbitrary. Admitted (the
-// spec's fmt.printArgOk): each operand as argOkAt admits it under %v.
+// in order, then one Write, returning what Write returns; the output is one the model allows (which
+// operands are exact: TestModelFprintlnExact). Admitted (the spec's fmt.printArgOk): each operand
+// as argOkAt admits it under %v.
 func TestModelFprintln(t *testing.T) {
 	werr := errors.New("w")
 	admitted := 0
@@ -709,6 +711,70 @@ func TestModelErrorf(t *testing.T) {
 			if !found {
 				t.Errorf("Errorf(%s): Go's error is of kind %d wrapping %v, no choice of the "+
 					"model's is", describe(format, a), gk, gw)
+			}
+		}
+	}
+}
+
+// printCases are operands for the exact output of pp.doPrintln, with whether the model
+// formats the operand exactly.
+func printCases() []struct {
+	x     any
+	exact bool
+} {
+	return []struct {
+		x     any
+		exact bool
+	}{
+		{"", true}, {"msg", true}, {"a\nb\n", true}, {"%d %s %%", true}, {"\xff\x80a", true},
+		{"\u00e9\x00", true}, {plainName("pn"), true}, {plainName(""), true},
+		{0, true}, {-3, true}, {int8(-128), true}, {int64(math.MinInt64), true},
+		{uint8(255), true}, {uint64(math.MaxUint64), true}, {plainInt(-12), true},
+		{nil, false}, {true, false}, {false, false}, {2.5, false}, {uintptr(9), false},
+		{&recErr{"e"}, false}, {valErr{"v"}, false}, {&recStr{"s"}, false}, {decision(2), false},
+		{errCode(3), false}, {stringerName("sn"), false}, {errorName("en"), false},
+		{[]byte("by"), false}, {[]byte(nil), false}, {[]string{"a", "b c"}, false},
+	}
+}
+
+// TestModelFprintlnExact: the model's output is Go's for operands it formats exactly, and for the
+// others the arbitrary string stands for that operand alone: the other operands, the spaces and
+// the newline are exact.
+func TestModelFprintlnExact(t *testing.T) {
+	cases := printCases()
+	check := func(a []any, exact []bool) {
+		want := ""
+		for k, x := range a {
+			if k > 0 {
+				want += " "
+			}
+			if exact[k] {
+				want += fmt.Sprint(x)
+			} else {
+				want += arbitraryMark
+			}
+		}
+		want += "\n"
+		var g, m strings.Builder
+		fmt.Fprintln(&g, a...)
+		if runModel(func() { modelFprintln(&m, a...) }) {
+			t.Errorf("Fprintln(%s): the model is stuck", describe("", a))
+			return
+		}
+		if m.String() != want {
+			t.Errorf("Fprintln(%s): the model writes %q, want %q", describe("", a), m.String(), want)
+		}
+		if !matches(m.String(), g.String()) {
+			t.Errorf("Fprintln(%s) writes %q, the model %q", describe("", a), g.String(), m.String())
+		}
+	}
+	check(nil, nil)
+	for _, x := range cases {
+		check([]any{x.x}, []bool{x.exact})
+		for _, y := range cases {
+			check([]any{x.x, y.x}, []bool{x.exact, y.exact})
+			for _, z := range cases {
+				check([]any{x.x, y.x, z.x}, []bool{x.exact, y.exact, z.exact})
 			}
 		}
 	}

@@ -547,6 +547,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   callError_unfold : FuncUnfold callError [] callError.impl
   callString_unfold : FuncUnfold callString [] callString.impl
   visitArg_unfold : FuncUnfold visitArg [] visitArg.impl
+  printOperand_unfold : FuncUnfold printOperand [] printOperand.impl
   visitRest_unfold : FuncUnfold visitRest [] visitRest.impl
   writeArbitrary_unfold : FuncUnfold writeArbitrary [] writeArbitrary.impl
   doPrintf_unfold : FuncUnfold doPrintf [] doPrintf.impl
@@ -632,6 +633,7 @@ attribute [instance] Assumptions.wrapError_instance
   Assumptions.callError_unfold
   Assumptions.callString_unfold
   Assumptions.visitArg_unfold
+  Assumptions.printOperand_unfold
   Assumptions.visitRest_unfold
   Assumptions.writeArbitrary_unfold
   Assumptions.doPrintf_unfold

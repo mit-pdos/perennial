@@ -1206,6 +1206,71 @@ noncomputable def visitArg.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #())))))))))
   (Val #()))))))
 
+/-- printOperand prints x as Go's p.printArg(x, 'v') does on a printer without flags, width or
+    precision, as newPrinter leaves it and as doPrintf does before a bare %v (clearflags): it formats
+    x as doPrintf formats an inert argument of %v (formatArg: the integers and strings, named types
+    without methods included), with one append, as Go does. For any other x it calls what printArg
+    calls of x (visitArg) and appends arbitrary strings, in any pieces. A []byte or []string, which
+    doPrintf formats (writeSlice), is among those: Fprintln's spec does not say what they hold.
+
+    go: printmodel.go:592:6 -/
+noncomputable def printOperand.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "b"
+  (Lam "x"
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc go.any))) (Var "x"))
+  (Let "b" (App (Val (GoInstruction (GoAlloc (go.GoType.PointerType buffer.ty)))) (Var "b"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType buffer.ty)))) (Var "b"))
+  (App (App (Val (GoInstruction (FuncResolve writeArbitrary []))) (Val #())) (Var "$a0"))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (Let "$a1" (Val #(W8 118))
+  (Let "$a2" (Val #false)
+  (Let "$a3" (Val #false)
+  (App (App (App (App (App (Val (GoInstruction (FuncResolve visitArg []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")) (Var "$a3"))))))))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad (go.GoType.PointerType buffer.ty)))) (Var "b"))
+  (App (App (Val (GoInstruction (FuncResolve writeArbitrary []))) (Val #())) (Var "$a0")))))))
+  (If (Let "$a0" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (App (Val (GoInstruction (FuncResolve inert []))) (Val #())) (Var "$a0")))
+  (Let "__p" (Let "$a0" (Val #(go!"%v"))
+  (Let "$a1" (Val #(W64 0))
+  (Let "$a2" (App (Val (GoInstruction (GoLoad go.any))) (Var "x"))
+  (App (App (App (App (Val (GoInstruction (FuncResolve formatArg []))) (Val #())) (Var "$a0")) (Var "$a1")) (Var "$a2")))))
+  (Let "$ret0" (Fst (Fst (Var "__p")))
+  (Let "$ret1" (Snd (Fst (Var "__p")))
+  (Let "$ret2" (Snd (Var "__p"))
+  (Let "$r0" (Var "$ret0")
+  (Let "$r1" (Var "$ret1")
+  (Let "$r2" (Var "$ret2")
+  (Let "ok" (App (Val (GoInstruction (GoAlloc go.bool))) (App (Val (GoInstruction (GoZeroVal go.bool))) (Val #())))
+  (Let "s" (App (Val (GoInstruction (GoAlloc go.string))) (App (Val (GoInstruction (GoZeroVal go.string))) (Val #())))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (If (App (Val (GoInstruction (GoLoad go.bool))) (Var "ok"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (GoLoad go.string))) (Var "s"))
+  (App (App (Val (GoInstruction (MethodResolve (go.GoType.PointerType buffer.ty) go!"writeString"))) (App (Val (GoInstruction (GoLoad (go.GoType.PointerType buffer.ty)))) (Var "b"))) (Var "$a0")))))
+  (App (Val doExecute)
+  (Val #())))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.bool))) (Pair (Var "ok") (Var "$r2")))))))
+  (App (Val doExecute)
+  (Var "$r1")))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.string))) (Pair (Var "s") (Var "$r0"))))))))))))))
+  (App (Val doExecute)
+  (Val #())))))))
+  (Val #()))))
+
 /-- visitRest goes through the directives of format from index i, the arguments from argNum,
     calling what Go calls of each argument (visitArg), and then of each argument left over (Go's
     %!(EXTRA ...), under %v). Before each argument it appends arbitrary strings to b
@@ -1215,7 +1280,7 @@ noncomputable def visitArg.impl [GooseExts] [GoGlobalContext] : val :=
     the %w directives, and whether it gave up at a directive the model does not follow, every
     argument being inert.
 
-    go: printmodel.go:594:6 -/
+    go: printmodel.go:613:6 -/
 noncomputable def visitRest.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Lam "format"
@@ -1369,7 +1434,7 @@ noncomputable def visitRest.impl [GooseExts] [GoGlobalContext] : val :=
     a new capacity freely when it reallocates, these appends can leave b as Go's leaves its buffer,
     in content, backing array and capacity.
 
-    go: printmodel.go:634:6 -/
+    go: printmodel.go:653:6 -/
 noncomputable def writeArbitrary.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Seq (App (Val exceptionDo)
@@ -1397,7 +1462,7 @@ noncomputable def writeArbitrary.impl [GooseExts] [GoGlobalContext] : val :=
     (TestModelAlias). From that directive on, visitRest makes the calls Go makes, with arbitrary
     strings appended before each, and arbitrary strings end the output (writeArbitrary: any pieces).
 
-    go: printmodel.go:650:6 -/
+    go: printmodel.go:669:6 -/
 noncomputable def doPrintf.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "b"
   (Lam "format"
@@ -1621,7 +1686,7 @@ noncomputable def doPrintf.impl [GooseExts] [GoGlobalContext] : val :=
     follow: parseDirective refuses '['). Where doPrintf gave up on a directive it does not follow,
     every argument being inert (none is an error), the error is any of the three, holding no error.
 
-    go: printmodel.go:703:6 -/
+    go: printmodel.go:722:6 -/
 noncomputable def errorfResult.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "s"
   (Lam "wrapped"

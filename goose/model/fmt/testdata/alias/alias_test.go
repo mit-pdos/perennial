@@ -14,6 +14,7 @@ package fmt_test
 
 import (
 	"fmt"
+	"io"
 	"runtime/debug"
 	"strings"
 	"testing"
@@ -96,6 +97,20 @@ func TestModelAlias(t *testing.T) {
 			fmt.Fprint(keep{}, "XYZW", peek{})
 			return seen
 		}, "XYZW"},
+		// The model: "ab" and the space are exact; nothing arbitrary before the operand.
+		{"Fprintln: a String method reads the buffer", nil, func() string {
+			fmt.Fprintf(keep{}, "hello world")
+			fmt.Fprintln(keep{}, "XYZ", peek{})
+			return seen
+		}, "XYZ "},
+		// Go appends operand by operand: the kept buffer has the first when the second makes it
+		// grow.
+		{"Fprintln: the kept buffer after a reallocation", nil, func() string {
+			fmt.Fprintf(keep{}, "hello world")
+			old := saved
+			fmt.Fprintln(io.Discard, "ab", strings.Repeat("s", 1<<20))
+			return string(old)
+		}, "ab lo world"},
 		{"Fprintf: a String method writes the buffer", nil, func() string {
 			fmt.Fprintf(keep{}, "hello world")
 			var r rec

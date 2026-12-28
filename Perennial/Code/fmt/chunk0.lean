@@ -430,6 +430,9 @@ noncomputable def callString [GooseExts] [GoGlobalContext] : GoString :=
 noncomputable def visitArg [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.visitArg"
 
+noncomputable def printOperand [GooseExts] [GoGlobalContext] : GoString :=
+  go!"fmt.printOperand"
+
 noncomputable def visitRest [GooseExts] [GoGlobalContext] : GoString :=
   go!"fmt.visitRest"
 

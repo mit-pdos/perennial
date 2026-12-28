@@ -323,6 +323,7 @@ def main():
             path.join(goose_dir, "testdata/examples"),
             "./cryptorand",
             "./fmtpieces",
+            "./fmtprintln",
             "./filteredimport",
             "./skipvars",
             "./semantics",
