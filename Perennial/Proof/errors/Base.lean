@@ -56,8 +56,9 @@ def undecidedKind : go.GoType → Bool
 /-- The model of `As` (`reflectlite`'s `AssignableTo`, `goose/model/overlay/internal/reflectlite`)
 decides whether `ii` is assignable to `T`, and Go agrees with `asAssignable`: `T` is an interface
 type; or `ii`'s dynamic type is `T` and `T` a defined type without type arguments or a pointer to
-one (`go.identByName`); or `ii`'s dynamic type has another underlying type than `T` and either another
-kind, or a kind other than struct, channel and function (`undecidedKind`). (Go also assigns a type to
+one (`go.identByName`); or `ii`'s dynamic type is another than `T` and both are defined types without
+type arguments (`internal.reflectlite.isDefinedT`); or `ii`'s dynamic type has another underlying type
+than `T` and either another kind, or a kind other than struct, channel and function (`undecidedKind`). (Go also assigns a type to
 a non-interface type of the same underlying type when one of the two is unnamed, which the model
 does not decide; `go.identByName` keeps the model from equating struct types Go tells apart by
 their unexported fields' packages; and `undecidedKind` excludes the kinds where Go's identity of
@@ -67,8 +68,11 @@ def AsDecidedTy [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunct
     (ii : GoInterfaceOk) : Prop :=
   go.isInterfaceType (underlying T) = false →
     (ii.ty = T → go.identByName T = true) ∧
-    (ii.ty ≠ T → underlying ii.ty ≠ underlying T ∧
-      (undecidedKind (underlying T) = false ∨ go.kindOf (underlying ii.ty) ≠ go.kindOf (underlying T)))
+    (ii.ty ≠ T →
+      (internal.reflectlite.isDefinedT T && internal.reflectlite.isDefinedT ii.ty) = true ∨
+      (underlying ii.ty ≠ underlying T ∧
+        (undecidedKind (underlying T) = false ∨
+          go.kindOf (underlying ii.ty) ≠ go.kindOf (underlying T))))
 
 /-- The model's reflection on an error of dynamic type `t` (`reflectlite.TypeOf`/`ValueOf`,
 `goose/model/overlay/internal/reflectlite`) is defined: `t` is not an interface type (Go's
@@ -114,8 +118,8 @@ theorem asDecided_da [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemantics
   constructor
   · intro he; exact (h hI).1 he.symm
   · intro hne
-    obtain ⟨hu, hk⟩ := (h hI).2 (Ne.symm hne)
-    rcases hk with hk | hk
+    rcases (h hI).2 (Ne.symm hne) with hd | ⟨hu, hk | hk⟩
+    · left; exact hd
     · right; right; exact ⟨Ne.symm hu, kindOf_decided hkT hk hI⟩
     · right; left; intro he; subst he; exact hk (by rw [hki, hkT])
 
