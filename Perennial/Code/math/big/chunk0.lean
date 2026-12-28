@@ -855,8 +855,8 @@ noncomputable instance equals_unfold_divisor [GooseExts] [GoGlobalContext] :
 
 structure Rat [GooseExts] where
   mk ::
-  a' : Int'
-  b' : Int'
+  a' : _root_.Perennial.math.big.Int'
+  b' : _root_.Perennial.math.big.Int'
 
 noncomputable instance Rat.zero_val [GooseExts] : ZeroVal Rat :=
   ⟨Rat.mk zeroValDef zeroValDef⟩

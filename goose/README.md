@@ -43,6 +43,10 @@ An unnamed struct type with fields is translated the same way, without the
 translation writes for it) and its `TypeAssumptions` class, once per package
 (`anon_structs.go`).
 
+A type of the package whose name goose changes by adding a `'` (`Type`, `Int`:
+Lean keywords and framework names) is referred to with its package
+(`reflect.Type'`), so that a projection of the same name does not capture it.
+
 A type parameter `T` of a generic declaration becomes two Lean binders,
 `«T#tp» : go.GoType` (its type descriptor) and `«T#tp'» : Type` (its value
 type); a blank parameter at position `i` becomes `«_#tp<i>»` and `«_#tp<i>'»`

@@ -2222,3 +2222,30 @@ overwritten tree for the next one.
 
 **Why.** The user asked for the fix and its pull request after seeing the plan: a copy instead of overwriting,
 nothing else.
+
+## Case 69 — ACCEPTED (plan, by etcd-grove's coordinator; for the user's look with the pull request) — goose: a package type goose renames is printed rooted (branch `goose-rooted-renamed-type`)
+
+**Symptom.** Translation wrong (refused by Lean, so incomplete, never unsound). A field `f`'s projection is
+`f'`, and a type goose renames (`Type`, `Int`, `Val`) is printed with a `'` too. In a structure with a field
+named like such a type of its own package, the projection captures the type in its own and every later field.
+
+**Witness.**
+
+```go
+type Type interface{ M() }
+type S struct { Type Type; Next Type } // structure S.t ... Type' : Type' ...: refused
+```
+
+`reflect.StructField` is such a struct.
+
+**Taken.** `toLeanTypeP` prints a type of the package being translated whose Lean name ends in `'` as
+`<package>.Type'`, as it prints another package's types. Cost: 1 goose branch, on the type's own name; 0
+semantics rules, 0 negative tests; `unittest/data_structures.go` has the witness. The only other translation
+that changes is `math/big`'s (`Int'`, 4 lines), which means the same.
+
+**Not taken.** Rooting only inside a structure, or only when a field has the name: branches on context. Rooting
+every type of the package: no branch, but it changes nearly every translation.
+
+**Siblings.** None: a type goose does not rename has no `'`, and another package's type is rooted already.
+
+**Why.** The type's name alone decides how it is printed, and a projection cannot capture a rooted name.

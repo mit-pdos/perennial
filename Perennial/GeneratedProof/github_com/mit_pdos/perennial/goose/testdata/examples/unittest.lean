@@ -183,6 +183,63 @@ noncomputable instance withInterface_access_store_a (l : Loc) (v : github_com.mi
 end def_
 end withInterface
 
+namespace fieldNamedAsRenamedType
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Assumptions]
+
+noncomputable instance fieldNamedAsRenamedType_typed_pointsto :
+    TypedPointsto (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType where
+  typedPointstoDef l v dq := iprop(
+    "Type'" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Type" l) v.Type' dq ∗
+    "Next" ∷ typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Next" l) v.Next' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance fieldNamedAsRenamedType_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance fieldNamedAsRenamedType_access_load_Type (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Type" l) v.Type' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Type" l) v.Type' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance fieldNamedAsRenamedType_access_store_Type (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (Type' : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Type" l) v.Type' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Type" l) Type' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Type' := Type' } : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance fieldNamedAsRenamedType_access_load_Next (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Next" l) v.Next' dq)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Next" l) v.Next' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance fieldNamedAsRenamedType_access_store_Next (l : Loc) (v : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (Next' : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Next" l) v.Next' (DFrac.own 1))
+      (typedPointsto (structFieldRef github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType go!"Next" l) Next' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Next' := Next' } : github_com.mit_pdos.perennial.goose.testdata.examples.unittest.fieldNamedAsRenamedType) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end fieldNamedAsRenamedType
+
 namespace embedA
 section def_
 

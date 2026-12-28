@@ -587,6 +587,10 @@ func (ctx *Ctx) toLeanTypeP(l locatable, t types.Type, primed bool) string {
 			baseName = glang.LeanQuote(ctx.pkgRef(pkg)) + "." + glang.LeanIdent(t.Obj().Name())
 		} else {
 			baseName = glang.LeanIdent(t.Obj().Name())
+			if strings.HasSuffix(baseName, "'") {
+				// a field's projection may have this name (recordProjection)
+				baseName = glang.LeanQuote(ctx.pkgRef(pkg)) + "." + baseName
+			}
 		}
 		if t.TypeParams() != nil {
 			var params []string

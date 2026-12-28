@@ -63,3 +63,16 @@ func getRandom() uint64 {
 	r := primitive.RandomUint64()
 	return r
 }
+
+// Type is a Lean keyword, so goose renames it to Type', which is also the name
+// of the projection of a field Type.
+type Type interface{ M() }
+
+type fieldNamedAsRenamedType struct {
+	Type Type
+	Next Type
+}
+
+func readRenamedType(x fieldNamedAsRenamedType) Type {
+	return x.Type
+}

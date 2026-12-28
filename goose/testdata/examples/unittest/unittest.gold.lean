@@ -77,6 +77,16 @@ noncomputable def withInterface.ty [GooseExts] [GoGlobalContext] : go.GoType :=
 
 attribute [irreducible] withInterface.ty
 
+noncomputable def Type'.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.Type" [])
+
+attribute [irreducible] Type'.ty
+
+noncomputable def fieldNamedAsRenamedType.ty [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.fieldNamedAsRenamedType" [])
+
+attribute [irreducible] fieldNamedAsRenamedType.ty
+
 noncomputable def embedA.ty [GooseExts] [GoGlobalContext] : go.GoType :=
   (go.GoType.Named go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.embedA" [])
 
@@ -690,6 +700,9 @@ noncomputable def iterMapKeys [GooseExts] [GoGlobalContext] : GoString :=
 
 noncomputable def getRandom [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.getRandom"
+
+noncomputable def readRenamedType [GooseExts] [GoGlobalContext] : GoString :=
+  go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.readRenamedType"
 
 noncomputable def returnEmbedVal [GooseExts] [GoGlobalContext] : GoString :=
   go!"github.com/mit-pdos/perennial/goose/testdata/examples/unittest.returnEmbedVal"
@@ -3135,6 +3148,20 @@ noncomputable def getRandom.impl [GooseExts] [GoGlobalContext] : val :=
   (App (Val doExecute)
   (App (Val (GoInstruction (GoStore go.uint64))) (Pair (Var "r") (Var "$r0"))))))))
   (App (Val (GoInstruction (GoLoad go.uint64))) (Var "$res0")))))
+
+/-- go: data_structures.go:76:6 -/
+noncomputable def readRenamedType.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "x"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc Type'.ty))) (App (Val (GoInstruction (GoZeroVal Type'.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "x" (App (Val (GoInstruction (GoAlloc fieldNamedAsRenamedType.ty))) (Var "x"))
+  (Let "$r0" (App (Val (GoInstruction (GoLoad Type'.ty))) (App (Val (GoInstruction (StructFieldRef fieldNamedAsRenamedType.ty go!"Type"))) (Var "x")))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore Type'.ty))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (App (Val (GoInstruction (GoLoad Type'.ty))) (Var "$res0")))))
 
 /-- go: embedded.go:19:17 -/
 noncomputable def embedA.Foo.impl [GooseExts] [GoGlobalContext] : val :=
@@ -7751,6 +7778,61 @@ attribute [instance] withInterface.TypeAssumptions.type_repr
   withInterface.TypeAssumptions.method_set
   withInterface.TypeAssumptions.ptr_method_set
 
+abbrev Type' [GooseExts] : Type := GoInterface
+
+@[reducible] noncomputable def Type'.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.InterfaceType [(go.InterfaceElem.MethodElem go!"M" (go.signature.Signature [] false []))])
+
+class «Type».TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  underlying : go.UnderlyingDirectedEq Type'.ty Type'.underlying
+  method_set : go.MethodSetIs Type'.ty [(go!"M", (some (go.signature.Signature [] false [])))]
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType Type'.ty) []
+
+attribute [instance] «Type».TypeAssumptions.underlying
+  «Type».TypeAssumptions.method_set
+  «Type».TypeAssumptions.ptr_method_set
+
+structure fieldNamedAsRenamedType [GooseExts] where
+  mk ::
+  Type' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type'
+  Next' : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type'
+
+noncomputable instance fieldNamedAsRenamedType.zero_val [GooseExts] : ZeroVal fieldNamedAsRenamedType :=
+  ⟨fieldNamedAsRenamedType.mk zeroValDef zeroValDef⟩
+
+@[reducible] noncomputable def fieldNamedAsRenamedType.fieldsUnsealed [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  [(go.field_decl.FieldDecl go!"Type" Type'.ty),
+(go.field_decl.FieldDecl go!"Next" Type'.ty)]
+
+@[irreducible] noncomputable def fieldNamedAsRenamedType.fields [GooseExts] [GoGlobalContext] : List go.field_decl :=
+  fieldNamedAsRenamedType.fieldsUnsealed
+
+noncomputable instance equals_unfold_fieldNamedAsRenamedType [GooseExts] [GoGlobalContext] :
+    EqualsUnfold fieldNamedAsRenamedType.fields fieldNamedAsRenamedType.fieldsUnsealed :=
+  ⟨by unfold fieldNamedAsRenamedType.fields; rfl⟩
+
+@[reducible] noncomputable def fieldNamedAsRenamedType.underlying [GooseExts] [GoGlobalContext] : go.GoType :=
+  (go.GoType.StructType fieldNamedAsRenamedType.fields)
+
+class fieldNamedAsRenamedType.TypeAssumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
+  type_repr : go.TypeReprUnderlying fieldNamedAsRenamedType.underlying fieldNamedAsRenamedType
+  underlying : go.UnderlyingDirectedEq fieldNamedAsRenamedType.ty fieldNamedAsRenamedType.underlying
+  get_Type : ∀ (x : fieldNamedAsRenamedType), go.IsGoStepPureDetTagged under (StructFieldGet fieldNamedAsRenamedType.underlying go!"Type") #x (Val #(x.Type'))
+  set_Type : ∀ (x : fieldNamedAsRenamedType) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type'), go.IsGoStepPureDetTagged under (StructFieldSet fieldNamedAsRenamedType.underlying go!"Type") (PairV #x #y) (Val #(({ x with Type' := y } : fieldNamedAsRenamedType)))
+  get_Next : ∀ (x : fieldNamedAsRenamedType), go.IsGoStepPureDetTagged under (StructFieldGet fieldNamedAsRenamedType.underlying go!"Next") #x (Val #(x.Next'))
+  set_Next : ∀ (x : fieldNamedAsRenamedType) (y : _root_.Perennial.github_com.mit_pdos.perennial.goose.testdata.examples.unittest.Type'), go.IsGoStepPureDetTagged under (StructFieldSet fieldNamedAsRenamedType.underlying go!"Next") (PairV #x #y) (Val #(({ x with Next' := y } : fieldNamedAsRenamedType)))
+  method_set : go.MethodSetIs fieldNamedAsRenamedType.ty []
+  ptr_method_set : go.MethodSetIs (go.GoType.PointerType fieldNamedAsRenamedType.ty) []
+
+attribute [instance] fieldNamedAsRenamedType.TypeAssumptions.type_repr
+  fieldNamedAsRenamedType.TypeAssumptions.underlying
+  fieldNamedAsRenamedType.TypeAssumptions.get_Type
+  fieldNamedAsRenamedType.TypeAssumptions.set_Type
+  fieldNamedAsRenamedType.TypeAssumptions.get_Next
+  fieldNamedAsRenamedType.TypeAssumptions.set_Next
+  fieldNamedAsRenamedType.TypeAssumptions.method_set
+  fieldNamedAsRenamedType.TypeAssumptions.ptr_method_set
+
 structure embedA [GooseExts] where
   mk ::
   a' : GoString
@@ -9424,6 +9506,8 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   Uint32_instance : Uint32.TypeAssumptions
   numWrapper_instance : numWrapper.TypeAssumptions
   withInterface_instance : withInterface.TypeAssumptions
+  Type_instance : «Type».TypeAssumptions
+  fieldNamedAsRenamedType_instance : fieldNamedAsRenamedType.TypeAssumptions
   embedA_instance : embedA.TypeAssumptions
   embedB_instance : embedB.TypeAssumptions
   embedC_instance : embedC.TypeAssumptions
@@ -9542,6 +9626,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   iterMapKeysAndValues_unfold : FuncUnfold iterMapKeysAndValues [] iterMapKeysAndValues.impl
   iterMapKeys_unfold : FuncUnfold iterMapKeys [] iterMapKeys.impl
   getRandom_unfold : FuncUnfold getRandom [] getRandom.impl
+  readRenamedType_unfold : FuncUnfold readRenamedType [] readRenamedType.impl
   returnEmbedVal_unfold : FuncUnfold returnEmbedVal [] returnEmbedVal.impl
   returnEmbedValWithPointer_unfold : FuncUnfold returnEmbedValWithPointer [] returnEmbedValWithPointer.impl
   useEmbeddedField_unfold : FuncUnfold useEmbeddedField [] useEmbeddedField.impl
@@ -9746,6 +9831,8 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.Uint32_instance
   Assumptions.numWrapper_instance
   Assumptions.withInterface_instance
+  Assumptions.Type_instance
+  Assumptions.fieldNamedAsRenamedType_instance
   Assumptions.embedA_instance
   Assumptions.embedB_instance
   Assumptions.embedC_instance
@@ -9864,6 +9951,7 @@ attribute [instance] Assumptions.Foo_instance
   Assumptions.iterMapKeysAndValues_unfold
   Assumptions.iterMapKeys_unfold
   Assumptions.getRandom_unfold
+  Assumptions.readRenamedType_unfold
   Assumptions.returnEmbedVal_unfold
   Assumptions.returnEmbedValWithPointer_unfold
   Assumptions.useEmbeddedField_unfold
