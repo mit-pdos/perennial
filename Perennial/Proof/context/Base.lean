@@ -981,12 +981,20 @@ theorem innerCancelCtx_weaken (x : GoInterfaceOk) (s : ContextDesc (IProp GF))
   iapply HP
   iapply Hw $$ Hp
 
+/-- The time `t` that `Deadline()` returns, for a context with the deadline `dl`: the deadline. Without one
+(`none`) it is any time: `Deadline()` returns `ok = false`, and Go promises nothing of the time then
+(`context.Background()` returns the zero time, but a context type of another package may not). -/
+def deadlineTime (dl : Option time.Time) (t : time.Time) : Prop :=
+  match dl with
+  | none => True
+  | some d => t = d
+
 def isContextDef (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
   iprop(
   "#HDeadline" ∷
     □ (∀ Φ : val → IProp GF, True -∗
-      ▷ (True -∗ Φ (PairV #(s.Deadline.getD (zero_val time.Time))
-                          #(match s.Deadline with | none => false | some _ => true))) -∗
+      ▷ (∀ t : time.Time, ⌜deadlineTime s.Deadline t⌝ -∗
+          Φ (PairV #t #(match s.Deadline with | none => false | some _ => true))) -∗
       WP (App (Val #(methods c.ty go!"Deadline" c.v)) (Val #())) {{ Φ }}) ∗
   "#HDone" ∷
     □ (∀ Φ : val → IProp GF, True -∗
@@ -1027,6 +1035,8 @@ def isContextDef (c : GoInterfaceOk) (s : ContextDesc (IProp GF)) : IProp GF :=
   "#HInner" ∷ innerCancelCtx c s)
 
 /-- `c` is a valid context described by `s` (not sealed). See the file header:
+* `"#HDeadline"`: `Deadline()` returns the deadline of `s` and `true`, or some time and `false`
+  (`deadlineTime`).
 * `"#HDone"` returns some channel `ch` with `isContextDone s ch γch`, which carries the
   broadcast-channel knowledge about the Done channel.
 * `"#HErr"` is Go's contract of `Err()`: it takes `ContextClosed s.Done_gn` (precondition,
@@ -1588,11 +1598,12 @@ theorem cancelCtx_alloc (c : Loc) (P R : IProp GF) :
       ∃ γ : ContextNames, isCancelCtxOfR c γ P R ∗ ctxField c ↦ (interface.nil : GoInterface) :=
   cancelCtx_allocA c P R (fun _ => True)
 
-/-- The spec of `parent.Deadline()`, returning the deadline `dl`. -/
+/-- The spec of `parent.Deadline()`, returning the deadline `dl` (`deadlineTime`; `ok = false` if there is
+none). -/
 def deadlineSpec (parent : GoInterfaceOk) (dl : Option time.Time) : IProp GF :=
   iprop(□ (∀ Φ : val → IProp GF, True -∗
-      ▷ (True -∗ Φ (PairV #(dl.getD (zero_val time.Time))
-                          #(match dl with | none => false | some _ => true))) -∗
+      ▷ (∀ t : time.Time, ⌜deadlineTime dl t⌝ -∗
+          Φ (PairV #t #(match dl with | none => false | some _ => true))) -∗
       WP (App (Val #(methods parent.ty go!"Deadline" parent.v)) (Val #())) {{ Φ }}))
 
 instance deadlineSpec_pers (parent : GoInterfaceOk) (dl : Option time.Time) :

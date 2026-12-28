@@ -75,14 +75,13 @@ theorem wp_parentCancelCtx_background :
 
 theorem deadlineSpec_background : ⊢ deadlineSpec (GF := GF) backgroundCtxVal none := by
   unfold deadlineSpec
-  simp only [Option.getD]
   imodintro
   iintro %Φ - HΦ
   iapply wp_background_Deadline
   · itrivial
   inext; iintro -
-  iapply HΦ $$ []
-  itrivial
+  iapply HΦ
+  ipureintro; trivial
 
 /-! ### `TODO()` -/
 
@@ -126,14 +125,13 @@ theorem wp_parentCancelCtx_todo :
 
 theorem deadlineSpec_todo : ⊢ deadlineSpec (GF := GF) todoCtxVal none := by
   unfold deadlineSpec
-  simp only [Option.getD]
   imodintro
   iintro %Φ - HΦ
   iapply wp_todo_Deadline
   · itrivial
   inext; iintro -
-  iapply HΦ $$ []
-  itrivial
+  iapply HΦ
+  ipureintro; trivial
 
 /-! ### Contexts that are never done (`nilDoneCtx`) -/
 

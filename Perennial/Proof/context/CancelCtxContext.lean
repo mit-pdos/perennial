@@ -242,7 +242,7 @@ theorem isContextX_cancelCtx_of
     wp_auto
     iapply Hdl
     · itrivial
-    iexact HΦ
+    inext; iexact HΦ
   isplitl []
   · unfold doneSpec
     imodintro

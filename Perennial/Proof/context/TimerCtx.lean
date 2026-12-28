@@ -224,9 +224,8 @@ theorem isContextX_timerCtx_of
     wp_method_call
     wp_auto
     rw [hd]
-    dsimp only [Option.getD]
-    iapply HΦ $$ []
-    itrivial
+    iapply HΦ
+    ipureintro; rfl
   isplitl []
   · unfold doneSpec
     imodintro

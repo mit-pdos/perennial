@@ -169,10 +169,11 @@ theorem wp_WithDeadlineCauseX_of
   iunfold deadlineSpec at HDeadline
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
-  wp_apply HDeadline
+  wp_apply HDeadline as %tdl %htdl
   cases dl
   case' some cur =>
-    dsimp only [Option.getD]
+    have htdl : tdl = cur := htdl
+    subst tdl
     wp_auto
     wp_apply wp_Before
     generalize time.Time.before _ _ = b
@@ -207,7 +208,7 @@ theorem wp_WithDeadlineCauseX_of
       · iapply CtxErrs.sub_refl
       · imodintro; iintro -; itrivial
   case' none =>
-    dsimp only [Option.getD]
+    clear htdl
   all_goals
     wp_auto
     iStructNamedPrefix «$r0» "T"
