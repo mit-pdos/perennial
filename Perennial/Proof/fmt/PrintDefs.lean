@@ -50,6 +50,8 @@ inductive Piece where
   /-- `%` and the verb `verb`, or, with `zw = some N`, `%0N` and the verb: zero padding to the
   width `N` (written in decimal, `1 ≤ N ≤ 10^6`, `Fits`). -/
   | dir (zw : Option Nat) (verb : w8)
+  /-- `%+v`: as `%v`, with the names of the fields of structs. -/
+  | plusv
   /-- `%.P` and the verb: the precision `P` (written in decimal, `P ≤ 10^6`, `Fits`). -/
   | prec (p : Nat) (verb : w8)
 
@@ -59,6 +61,7 @@ def Piece.encode : Piece → GoString
   | .percent => [W8 37, W8 37]
   | .dir none v => [W8 37, v]
   | .dir (some n) v => W8 37 :: W8 48 :: (decimalNat n ++ [v])
+  | .plusv => [W8 37, W8 43, verb_v]
   | .prec p v => W8 37 :: W8 46 :: (decimalNat p ++ [v])
 
 /-- The format string made of the pieces `ps`. -/
@@ -80,9 +83,10 @@ inductive Arg where
   /-- A value whose `Error()` (or, if it is not an `error`, whose `String()`) Go calls, which
   returns some string `s` with `P s`. -/
   | method (P : GoString → Prop)
-  /-- A value `fmt` prints by reflection, of a type without formatting methods: a struct or a map
-  of printable values (`HoldsTree`), or a named boolean, integer or string. `lent` is the assertion
-  that holds what the printing reads, the contents of the maps in it, lent as a `[]byte`'s contents
+  /-- A value `fmt` prints by reflection, of a type without formatting methods: a struct, a slice or a
+  map of printable values (`HoldsTree`), a pointer to one, or a named boolean, integer or string.
+  `lent` is the assertion that holds what the printing reads, the contents of the maps and slices in
+  it, lent as a `[]byte`'s contents
   are (with the ghost functors it is over, which an `Arg` does not otherwise mention). -/
   | tree (t : Tree) (lent : Σ GF : BundledGFunctors, IProp GF)
 
@@ -106,6 +110,12 @@ def DirOk : Option Nat → w8 → Arg → Prop
   | none, v, .tree _ _ => v = verb_v
   | some _, _, _ => False
 
+/-- The directive `%+v` (`v = verb_v`) of the argument `a` is in the verified subset: not of a
+`[]byte`. -/
+def PlusOk (v : w8) : Arg → Prop
+  | .bytes _ _ => False
+  | _ => v = verb_v
+
 /-- The directive `%.Pverb` of the argument `a` is in the verified subset: an integer under `d`,
 `v`, `x` or `X`, the precision at most `10^6` (Go's `parsenum` gives up on more digits). -/
 def PrecOk (p : Nat) (v : w8) : Arg → Prop
@@ -113,7 +123,7 @@ def PrecOk (p : Nat) (v : w8) : Arg → Prop
   | _ => False
 
 /-- The pieces `ps` and the arguments `as` are in the verified subset: no literal contains a `%`,
-each directive takes the next argument and is `DirOk` of it, and every argument is used. -/
+each directive takes the next argument and is `DirOk` (`PlusOk`, `PrecOk`) of it, and every argument is used. -/
 inductive Fits : List Piece → List Arg → Prop
   | nil : Fits [] []
   | lit (s : GoString) (ps : List Piece) (args : List Arg) :
@@ -121,6 +131,8 @@ inductive Fits : List Piece → List Arg → Prop
   | percent (ps : List Piece) (args : List Arg) : Fits ps args → Fits (.percent :: ps) args
   | dir (zw : Option Nat) (v : w8) (a : Arg) (ps : List Piece) (args : List Arg) :
       DirOk zw v a → Fits ps args → Fits (.dir zw v :: ps) (a :: args)
+  | plusv (a : Arg) (ps : List Piece) (args : List Arg) :
+      PlusOk verb_v a → Fits ps args → Fits (.plusv :: ps) (a :: args)
   | prec (p : Nat) (v : w8) (a : Arg) (ps : List Piece) (args : List Arg) :
       PrecOk p v a → Fits ps args → Fits (.prec p v :: ps) (a :: args)
 
@@ -188,6 +200,18 @@ string `s`: `s` itself (`s`, `v`), its hexadecimal (`x`), or, for `q`, any strin
 def StrOut (verb : w8) (s o : GoString) : Prop :=
   verb = verb_q ∨ o = if verb = verb_x then bytesHex false s else s
 
+/-- `PlusOut verb a out`: Go writes `out` for the directive `%+v` (`verb = verb_v`) of the argument
+`a`: what it does for `%v`, but for the names of a struct's fields (`Tree.textV true`). (Go turns the
+`+` of `%+v` into `plusV`: an integer gets no `+`.) -/
+inductive PlusOut : w8 → Arg → GoString → Prop
+  | nil : PlusOut verb_v .nil nilAngle
+  | bool (b : Bool) : PlusOut verb_v (.bool b) (if b then go!"true" else go!"false")
+  | int (z : Int) : PlusOut verb_v (.int z) (decimalPad 0 z)
+  | str (s : GoString) : PlusOut verb_v (.str s) s
+  | method (P : GoString → Prop) (s : GoString) : P s → PlusOut verb_v (.method P) s
+  | tree (t : Tree) (lent : Σ GF : BundledGFunctors, IProp GF) :
+      PlusOut verb_v (.tree t lent) (t.textV true)
+
 /-- `PrecOut p verb a out`: Go writes `out` for the directive `%.Pverb` of the argument `a`. -/
 inductive PrecOut : Nat → w8 → Arg → GoString → Prop
   | int (p : Nat) (v : w8) (z : Int) :
@@ -204,6 +228,8 @@ inductive Out : List Piece → List Arg → GoString → Prop
   | dir (zw : Option Nat) (v : w8) (a : Arg) (o : GoString) (ps : List Piece) (args : List Arg)
       (out : GoString) :
       DirOut zw v a o → Out ps args out → Out (.dir zw v :: ps) (a :: args) (o ++ out)
+  | plusv (a : Arg) (o : GoString) (ps : List Piece) (args : List Arg) (out : GoString) :
+      PlusOut verb_v a o → Out ps args out → Out (.plusv :: ps) (a :: args) (o ++ out)
   | prec (p : Nat) (v : w8) (a : Arg) (o : GoString) (ps : List Piece) (args : List Arg)
       (out : GoString) :
       PrecOut p v a o → Out ps args out → Out (.prec p v :: ps) (a :: args) (o ++ out)
@@ -234,13 +260,6 @@ def parsenumSpec (s : GoString) (start e : Nat) : Nat × Bool × Nat :=
 
 section args
 variable [GooseExts] [GoLocalContext] [GoGlobalContext] [GoSemanticsFunctions]
-
-/-- The types `printArg`'s type switch formats itself (before trying methods or reflection). -/
-def SwitchType (t : go.GoType) : Prop :=
-  t = go.bool ∨ t = go.float32 ∨ t = go.float64 ∨ t = go.complex64 ∨ t = go.complex128 ∨
-  t = go.int ∨ t = go.int8 ∨ t = go.int16 ∨ t = go.int32 ∨ t = go.int64 ∨
-  t = go.uint ∨ t = go.uint8 ∨ t = go.uint16 ∨ t = go.uint32 ∨ t = go.uint64 ∨ t = go.uintptr ∨
-  t = go.string ∨ t = go.GoType.SliceType go.byte ∨ t = reflect.Value.ty
 
 /-- `NoMethodType t`: `t` is not in `printArg`'s type switch, is not `layoutModelled`, and
 implements none of `Formatter`, `error` or `Stringer`, so `handleMethods` returns `false` (for
@@ -300,15 +319,6 @@ inductive IntArg : GoInterface → Int → Prop
   | named_uintptr (t : go.GoType) [t ↓u go.uintptr] (n : w64) :
       NoMethodType t → IntArg (interface.mkOk t #n) (uint.Z n)
 
-/-- `MethodArg ii m`: Go formats `ii` under `%s`, `%v` or `%x` by calling its method `m`
-(`handleMethods`): its type is not one the type switch formats itself, it is not a `Formatter`,
-and `m` is `Error` if it is an `error`, otherwise `String`, of a `Stringer`. -/
-def MethodArg (ii : GoInterfaceOk) (m : GoString) : Prop :=
-  ¬ SwitchType ii.ty ∧ go.typeSetContains ii.ty Formatter.ty = false ∧
-  ((m = go!"Error" ∧ go.typeSetContains ii.ty go.error = true) ∨
-   (m = go!"String" ∧ go.typeSetContains ii.ty go.error = false ∧
-     go.typeSetContains ii.ty Stringer.ty = true))
-
 end args
 
 section iprops
@@ -316,16 +326,6 @@ variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
-
-/-- The method `m` of `ii`, called with no arguments, returns some string `s` with `P s`, needing
-nothing (persistently). -/
-def methodSpec (ii : GoInterfaceOk) (m : GoString) (P : GoString → Prop) : IProp GF :=
-  iprop(□ ∀ Φ : val → IProp GF, ▷ (∀ s : GoString, ⌜P s⌝ -∗ Φ #s) -∗
-    WP (App (Val #(methods ii.ty m ii.v)) (Val #())) {{ Φ }})
-
-instance methodSpec_persistent (ii : GoInterfaceOk) (m : GoString) (P : GoString → Prop) :
-    Persistent (methodSpec (GF := GF) ii m P) := by
-  unfold methodSpec; infer_instance
 
 /-- The Go value `x` is the argument `a`: what `Sprintf` needs of it (a `[]byte`'s contents, the
 spec of a method it calls, the contents of the maps in a value it prints by reflection). -/
@@ -340,7 +340,7 @@ def isArg (x : GoInterface) : Arg → IProp GF
       ⌜x = interface.ok ii ∧ MethodArg ii m⌝ ∗ methodSpec ii m P)
   | .tree t lent => iprop(∃ (T : go.GoType) (X : GoVal (GF := GF) T) (R : IProp GF),
       ⌜x = interface.mkOk T #X.x ∧ NoMethodType T ∧
-        go.isInterfaceType (_root_.Perennial.underlying T) = false ∧
+        go.isInterfaceType (_root_.Perennial.underlying T) = false ∧ t.At 0 ∧
         HoldsTree (W64 0) T X t R ∧ lent = ⟨GF, R⟩⌝ ∗ R)
 
 /-! ## The printer -/
@@ -361,8 +361,14 @@ def fmtOwn (f b : Loc) (F : fmtFlags) (wid prec : w64) : IProp GF :=
 def intbufOwn (f : Loc) : IProp GF :=
   iprop(∃ ib : GoArray w8 68, f.[fmt.fmt, go!"intbuf"] ↦ ib)
 
+/-- The flags `doPrintf` sets for `%v` (none) or, if `plus`, for `%+v` (`plusV`: `printValue` writes
+the names of a struct's fields). -/
+abbrev vFlags (plus : Bool) : fmtFlags :=
+  { widPresent' := false, precPresent' := false, minus' := false, plus' := false, sharp' := false,
+    space' := false, zero' := false, plusV' := plus, sharpV' := false }
+
 /-- No flag set (`clearflags`). -/
-def noFlags : fmtFlags := ⟨false, false, false, false, false, false, false, false, false⟩
+abbrev noFlags : fmtFlags := vFlags false
 
 /-- The flags of the directive `%verb` (`zw = none`) or `%0Nverb` (`zw = some N`) when `doPrintf`
 calls `printArg`: `zero` and `widPresent` for `%0N`; `sharpV` and `plusV` (set for `%v` from
@@ -375,47 +381,54 @@ def dirFlags : Option Nat → fmtFlags
 def dirWid (zw : Option Nat) : w64 := W64 (zw.getD 0)
 
 /-- What a directive of the verified subset puts between the `%` and the verb: nothing or a zero
-width (`width zw`: `%verb`, `%0Nverb`, `Piece.dir`), or a precision (`prec p`: `%.Pverb`,
+width (`width zw`: `%verb`, `%0Nverb`, `Piece.dir`), the `+` of `%+v` (`plusV`, `Piece.plusv`), or a precision (`prec p`: `%.Pverb`,
 `Piece.prec`). -/
 inductive Mod where
   | width (zw : Option Nat)
+  | plusV
   | prec (p : Nat)
 
 /-- The flags `doPrintf` sets for the directive when it calls `printArg`: `dirFlags` for a width,
+`plusV` alone for `%+v`,
 `precPresent` alone for a precision. -/
 def Mod.flags : Mod → fmtFlags
   | .width zw => dirFlags zw
+  | .plusV => vFlags true
   | .prec _ => { noFlags with precPresent' := true }
 
 /-- The width `doPrintf` sets for the directive (`parsenum` gives 0 when there is none). -/
 def Mod.wid : Mod → w64
   | .width zw => dirWid zw
-  | .prec _ => W64 0
+  | .plusV | .prec _ => W64 0
 
 /-- The precision `doPrintf` sets for the directive (0 when there is none). -/
 def Mod.precW : Mod → w64
-  | .width _ => W64 0
+  | .width _ | .plusV => W64 0
   | .prec p => W64 p
 
-/-- The directive is in the verified subset (`DirOk`, `PrecOk`). -/
+/-- The directive is in the verified subset (`DirOk`, `PlusOk`, `PrecOk`). -/
 def Mod.Ok : Mod → w8 → Arg → Prop
   | .width zw => DirOk zw
+  | .plusV => PlusOk
   | .prec p => PrecOk p
 
-/-- What Go writes for the directive (`DirOut`, `PrecOut`). -/
+/-- What Go writes for the directive (`DirOut`, `PlusOut`, `PrecOut`). -/
 def Mod.Out : Mod → w8 → Arg → GoString → Prop
   | .width zw => DirOut zw
+  | .plusV => PlusOut
   | .prec p => PrecOut p
 
 /-- The integer directives of the verified subset: `%d %v %x`, zero-padded to a width of at most
 `10^6`, or `%d %v %x %X` with a precision of at most `10^6`. -/
 def Mod.IntOk : Mod → w8 → Prop
   | .width zw, v => (v = verb_d ∨ v = verb_v ∨ v = verb_x) ∧ ZeroWidthOk zw
+  | .plusV, v => v = verb_v
   | .prec p, v => (v = verb_d ∨ v = verb_v ∨ v = verb_x ∨ v = verb_X) ∧ p ≤ 1000000
 
 /-- What Go writes for the integer directive of `z` (`Mod.IntOk`). -/
 def Mod.intOut : Mod → w8 → Int → GoString
   | .width zw, v, z => widthPad (verbBase v) (decide (v = verb_X)) (zw.getD 0) z
+  | .plusV, _, z => decimalPad 0 z
   | .prec p, v, z => precPad (verbBase v) (decide (v = verb_X)) p z
 
 /-- The printer at `p` (a `*pp` that `newPrinter` returned), its field `arg` holding `x`, its

@@ -154,14 +154,16 @@ theorem encode_leadLits (ps : List Piece) :
     | lit s => rw [leadLits_lit, encode_cons, ih]; simp [Piece.encode]
     | percent => rfl
     | dir zw v => rfl
+    | plusv => rfl
     | prec p v => rfl
 
-/-- What comes after the leading literals: nothing, `%%`, a directive or a directive with a
-precision. -/
+/-- What comes after the leading literals: nothing, `%%`, a directive, a directive with a
+precision, or `%+v`. -/
 theorem leadLits_rest (ps : List Piece) :
     (leadLits ps).2 = [] ∨ (∃ ps', (leadLits ps).2 = .percent :: ps') ∨
       (∃ zw v ps', (leadLits ps).2 = .dir zw v :: ps') ∨
-      (∃ q v ps', (leadLits ps).2 = .prec q v :: ps') := by
+      (∃ q v ps', (leadLits ps).2 = .prec q v :: ps') ∨
+      (∃ ps', (leadLits ps).2 = .plusv :: ps') := by
   induction ps with
   | nil => exact Or.inl rfl
   | cons p ps ih =>
@@ -169,7 +171,8 @@ theorem leadLits_rest (ps : List Piece) :
     | lit s => rw [leadLits_lit]; exact ih
     | percent => exact Or.inr (Or.inl ⟨ps, rfl⟩)
     | dir zw v => exact Or.inr (Or.inr (Or.inl ⟨zw, v, ps, rfl⟩))
-    | prec q v => exact Or.inr (Or.inr (Or.inr ⟨q, v, ps, rfl⟩))
+    | prec q v => exact Or.inr (Or.inr (Or.inr (Or.inl ⟨q, v, ps, rfl⟩)))
+    | plusv => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨ps, rfl⟩)))
 
 theorem Fits_leadLits {ps : List Piece} {args : List Arg} (h : Fits ps args) :
     W8 37 ∉ (leadLits ps).1 ∧ Fits (leadLits ps).2 args := by
@@ -183,6 +186,7 @@ theorem Fits_leadLits {ps : List Piece} {args : List Arg} (h : Fits ps args) :
   | percent ps args hf => exact ⟨by simp [leadLits], Fits.percent ps args hf⟩
   | dir zw v a ps args hd hf => exact ⟨by simp [leadLits], Fits.dir zw v a ps args hd hf⟩
   | prec q v a ps args hd hf => exact ⟨by simp [leadLits], Fits.prec q v a ps args hd hf⟩
+  | plusv a ps args hd hf => exact ⟨by simp [leadLits], Fits.plusv a ps args hd hf⟩
 
 theorem Out_leadLits {ps : List Piece} {args : List Arg} {o : GoString}
     (h : Out (leadLits ps).2 args o) : Out ps args ((leadLits ps).1 ++ o) := by
@@ -197,6 +201,7 @@ theorem Out_leadLits {ps : List Piece} {args : List Arg} {o : GoString}
     | percent => exact h
     | dir zw v => exact h
     | prec q v => exact h
+    | plusv => exact h
 
 /-- A format with no bytes left: only empty literals, no argument, no output. -/
 theorem Fits_encode_nil {ps : List Piece} {args : List Arg} (h : Fits ps args)
@@ -213,6 +218,7 @@ theorem Fits_encode_nil {ps : List Piece} {args : List Arg} (h : Fits ps args)
   | dir zw v a ps args _ _ _ =>
     cases zw <;> simp [encode_cons, Piece.encode] at he
   | prec q v a ps args _ _ _ => simp [encode_cons, Piece.encode] at he
+  | plusv a ps args _ _ _ => simp [encode_cons, Piece.encode] at he
 
 /-- The `k`-th byte of `L` where `format.drop i = L ++ R`. -/
 theorem getElem?_of_drop_append {format L R : GoString} {i k : Nat}
@@ -249,6 +255,11 @@ theorem Fits_prec_inv {q : Nat} {v : w8} {ps : List Piece} {args : List Arg}
     ∃ a args', args = a :: args' ∧ PrecOk q v a ∧ Fits ps args' := by
   cases h with
   | prec _ _ a _ args' hd hf => exact ⟨a, args', rfl, hd, hf⟩
+
+theorem Fits_plusv_inv {ps : List Piece} {args : List Arg} (h : Fits (.plusv :: ps) args) :
+    ∃ a args', args = a :: args' ∧ PlusOk verb_v a ∧ Fits ps args' := by
+  cases h with
+  | plusv a _ args' hd hf => exact ⟨a, args', rfl, hd, hf⟩
 
 /-- The verbs of `Piece.dir` in the verified subset (lowercase letters). -/
 def DirVerb (v : w8) : Prop :=

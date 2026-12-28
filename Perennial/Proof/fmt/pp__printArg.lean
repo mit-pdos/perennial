@@ -39,6 +39,9 @@ theorem Mod.Out_int {md : Mod} {v : w8} (z : Int) (h : md.IntOk v) :
     md.Out v (.int z) (md.intOut v z) := by
   cases md with
   | prec p => exact PrecOut.int p v z
+  | plusV =>
+    obtain rfl : v = verb_v := h
+    exact PlusOut.int z
   | width zw =>
     obtain ⟨hv, -⟩ := h
     simp only [Mod.Out, Mod.intOut]
@@ -52,6 +55,37 @@ theorem Mod.Out_int {md : Mod} {v : w8} (z : Int) (h : md.IntOk v) :
     · rw [show verbBase verb_x = 16 by decide, show decide (verb_x = verb_X) = false by decide,
         widthPad_false _ _ _ (Or.inr rfl)]
       exact DirOut.int_x _ _
+
+/-- A directive of the verified subset of an argument that is not an integer has no width and no
+precision: it is `%verb` or `%+v`, which write the same but for a tree. -/
+theorem Mod.ok_simple [GooseExts] {md : Mod} {v : w8} {a : Arg} (h : md.Ok v a) (hi : ∀ z, a ≠ .int z) :
+    ∃ plus : Bool, md.flags = vFlags plus ∧ md.wid = W64 0 ∧ md.precW = W64 0 ∧ DirOk none v a ∧
+      (∀ bs dq, a = .bytes bs dq → plus = false) ∧
+      (∀ o, (∀ t l, a ≠ .tree t l) → DirOut none v a o → md.Out v a o) ∧
+      ∀ t l, a = .tree t l → md.Out v a (t.textV plus) := by
+  rcases md with (_ | N) | _ | pr
+  · refine ⟨false, rfl, rfl, rfl, h, fun _ _ _ => rfl, fun _ _ h => h, ?_⟩
+    rintro t l rfl
+    obtain rfl : v = verb_v := h
+    exact DirOut.tree_v t l
+  · cases a <;> first | exact absurd rfl (hi _) | exact h.elim
+  · refine ⟨true, rfl, rfl, rfl, ?_, ?_, ?_, ?_⟩
+    · cases a <;> first | exact h.elim | exact h | exact Or.inl h | exact Or.inr (Or.inl h) |
+        exact absurd rfl (hi _)
+    · rintro bs dq rfl; exact h.elim
+    · intro o ht hd
+      cases a with
+      | nil => cases hd; exact .nil
+      | bool b => obtain rfl : v = verb_v := h; cases hd; exact .bool b
+      | int z => exact absurd rfl (hi z)
+      | str s => obtain rfl : v = verb_v := h; cases hd; exact .str _
+      | bytes => exact h.elim
+      | method P => obtain rfl : v = verb_v := h; cases hd with | method_v _ _ hs => exact .method _ _ hs
+      | tree t l => exact absurd rfl (ht t l)
+    · rintro t l rfl
+      obtain rfl : v = verb_v := h
+      exact .tree t l
+  · cases a <;> first | exact absurd rfl (hi _) | exact h.elim
 
 theorem StrOut.dirOut_str {v : w8} {s o : GoString} (h : StrOut v s o)
     (hv : v = verb_s ∨ v = verb_v ∨ v = verb_x ∨ v = verb_q) : DirOut none v (.str s) o := by
@@ -85,7 +119,7 @@ theorem StrOut.dirOut_method {v : w8} {P : GoString → Prop} {s o : GoString} (
 theorem Mod.flags_sharpV [GooseExts] (md : Mod) : md.flags.sharpV' = false := by
   cases md with
   | width zw => cases zw <;> rfl
-  | prec _ => rfl
+  | plusV | prec _ => rfl
 
 end fmt
 
@@ -127,6 +161,7 @@ private theorem wp_printArg_named_signed
     have hv4 : verb = fmt.verb_d ∨ verb = fmt.verb_v ∨ verb = fmt.verb_x ∨ verb = fmt.verb_X := by
       cases md with
       | width zw => rcases hio.1 with h | h | h <;> simp [h]
+      | plusV => exact Or.inr (Or.inl hio)
       | prec pr => exact hio.1
     rcases hv4 with rfl | rfl | rfl | rfl <;> decide
   have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hverb.1; word
@@ -191,6 +226,7 @@ private theorem wp_printArg_named_unsigned
     have hv4 : verb = fmt.verb_d ∨ verb = fmt.verb_v ∨ verb = fmt.verb_x ∨ verb = fmt.verb_X := by
       cases md with
       | width zw => rcases hio.1 with h | h | h <;> simp [h]
+      | plusV => exact Or.inr (Or.inl hio)
       | prec pr => exact hio.1
     rcases hv4 with rfl | rfl | rfl | rfl <;> decide
   have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hverb.1; word
@@ -225,7 +261,7 @@ private theorem wp_printArg_named_unsigned
   unfold fmt.isPrinter; iexists _; iexact Hp
 
 set_option maxHeartbeats 4000000 in
-/-- An argument that `fmt` prints by reflection (`HoldsTree`), under `%v`: `handleMethods = false` ->
+/-- An argument that `fmt` prints by reflection (`HoldsTree`), under `%v` or `%+v`: `handleMethods = false` ->
 `reflect.ValueOf` -> `printValue`. -/
 private theorem wp_printArg_tree
     [go.IsUnderlying go.complex64 go.complex64] [go.IsUnderlying go.complex128 go.complex128]
@@ -238,13 +274,13 @@ private theorem wp_printArg_tree
     {T : go.GoType} (X : fmt.GoVal (GF := GF) T) (t : fmt.Tree) (R : IProp GF)
     (hnm : fmt.NoMethodType T)
     (hni : go.isInterfaceType (_root_.Perennial.underlying T) = false)
-    (h : fmt.HoldsTree (W64 0) T X t R) (p : Loc) (bs : GoString)
+    (hat : t.At 0) (h : fmt.HoldsTree (W64 0) T X t R) (p : Loc) (bs : GoString) (plus : Bool)
     (verb : w8) (hverb : verb = fmt.verb_v) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
-        fmt.isPrinter p bs fmt.noFlags (W64 0) (W64 0) ∗ R }}
+        fmt.isPrinter p bs (fmt.vFlags plus) (W64 0) (W64 0) ∗ R }}
       (App (App (Val (p @!! go.GoType.PointerType fmt.pp.ty @!! go!"printArg"))
         (Val #(interface.mkOk T #X.x))) (Val #(W32 (uint.nat verb))))
-    {{ RET #(); fmt.isPrinter p (bs ++ t.text) fmt.noFlags (W64 0) (W64 0) ∗ R }} := by
+    {{ RET #(); fmt.isPrinter p (bs ++ t.textV plus) (fmt.vFlags plus) (W64 0) (W64 0) ∗ R }} := by
   have hne : verb ≠ W8 112 ∧ verb ≠ W8 84 ∧ verb ≠ W8 119 := by rw [hverb]; decide
   have hne112 : W32 (uint.nat verb : Int) ≠ W32 112 := by intro h; apply hne.1; word
   have hne84 : W32 (uint.nat verb : Int) ≠ W32 84 := by intro h; apply hne.2.1; word
@@ -270,7 +306,7 @@ private theorem wp_printArg_tree
   rw [decide_eq_false hne112]
   repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
     h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-  wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #X.x) ⟨T, #X.x⟩ bs fmt.noFlags (W64 0) (W64 0)
+  wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #X.x) ⟨T, #X.x⟩ bs (fmt.vFlags plus) (W64 0) (W64 0)
     verb rfl hnm.2.2 rfl hne.2.2) $$
     [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
   · unfold fmt.isPrinterA; iframe
@@ -284,14 +320,22 @@ private theorem wp_printArg_tree
     ihave ⟨Hv, -⟩ := reflect.Value.holds_var (v := reflect.Value.mk (go.tok T)
       (interface.mkOk (go.PointerType T) #q) (W64 k ||| W64 128)) rfl hkind b5 b6 b7 rfl $$ Hq
     try wp_auto
-    wp_apply (wp_pv _ (DFrac.own 1) bs (W64 0) (by rw [b8]; exact h)) $$
+    have hnp : t.isPtr = true → (W64 k ||| W64 128 : w64) &&& W64 128 = W64 0 := by
+      intro hp
+      have h22 : k = 22 := h.ptr_kind hp hkind
+      subst h22
+      haveI : T ↓u _root_.Perennial.underlying T := ⟨rfl⟩
+      exact absurd (reflect.directIfaceN_det hd
+        (reflect.directIfaceN_of_kind (t := T) (u := _root_.Perennial.underlying T) 0 hkind
+          (by omega) (by omega))) (by decide)
+    wp_apply (wp_pv _ (DFrac.own 1) bs plus 0 (by rw [b8]; exact h) hat hnp) $$
       [Hp Hv HR] as ⟨Hp, -, HR⟩
     · iframe Hv HR; unfold fmt.isPrinter; iexists _; iexact Hp
     iapply HΦ
     iframe
   · wp_apply (wp_ValueOf.1 (t := T) k n (#X.x) hkind hd)
     try wp_auto
-    wp_apply (wp_pv _ (DFrac.own 1) bs (W64 0) (by rw [b4]; exact h)) $$
+    wp_apply (wp_pv _ (DFrac.own 1) bs plus 0 (by rw [b4]; exact h) hat (fun _ => b3)) $$
       [Hp HR] as ⟨Hp, -, HR⟩
     · iframe HR
       isplitl
@@ -329,35 +373,30 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     fun p arg a bs md verb hok => by
   cases a with
   | tree t lent =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
     subst hok
     iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
     iunfold isArg at Ha
     icases Ha with ⟨%T, %X, %R, %Ha, HR⟩
-    obtain ⟨rfl, hnm, hni, h, rfl⟩ := Ha
-    rw [show dirFlags none = noFlags from rfl, show dirWid none = W64 0 from rfl]
-    wp_apply (wp_printArg_tree hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue X t R hnm hni h
-      p bs verb_v rfl) $$ [$Hp $HR] as ⟨Hp, HR⟩
+    obtain ⟨rfl, hnm, hni, hat, h, rfl⟩ := Ha
+    wp_apply (wp_printArg_tree hz64 hz128 wp_handleMethods wp_ValueOf wp_printValue X t R hnm hni hat h
+      p bs plus verb_v rfl) $$ [$Hp $HR] as ⟨Hp, HR⟩
     iapply HΦ
-    iexists t.text
+    iexists t.textV plus
     isplitr
-    · ipureintro; exact DirOut.tree_v t _
+    · ipureintro; exact htree _ _ rfl
     iframe Hp
     unfold isArg
     iexists T, X, R
     iframe HR
     ipureintro
-    exact ⟨rfl, hnm, hni, h, rfl⟩
+    exact ⟨rfl, hnm, hni, hat, h, rfl⟩
   | nil =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
     subst hok
     wp_start as ⟨Hp, Ha⟩
     iunfold isArg at Ha
@@ -369,33 +408,30 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     icases Hp with ⟨Hbuf, Hfmt, Hib, Harg, ⟨%v0, Hval⟩, Hreo, Hgood, Hpan, Herr, Hwrap, Hwe⟩
     wp_auto
     rw [show (nilAngleString : val) = #nilAngle from rfl]
-    wp_apply (wp_padString _ _ (dirFlags none) (dirWid none) (W64 0) _ nilAngle (Or.inr rfl)) $$ [$Hfmt $Hbuf] as ⟨Hfmt, Hbuf⟩
+    wp_apply (wp_padString _ _ (vFlags plus) (W64 0) (W64 0) _ nilAngle (Or.inr rfl)) $$ [$Hfmt $Hbuf] as ⟨Hfmt, Hbuf⟩
     iapply HΦ
     iexists nilAngle
     isplitr
-    · ipureintro; exact DirOut.nil_v
+    · ipureintro; exact hout _ (by simp) DirOut.nil_v
     isplitl
     · unfold isPrinter isPrinterA; iexists _; iframe
     simp only [isArg]
     itrivial
   | bool b =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
     iintro %Φ ⟨#Hpkg, Hp, Ha⟩ HΦ
     iunfold isArg at Ha
     icases Ha with %Ha
     cases Ha with
     | bool =>
-      have hfb := wp_fmtBool p (interface.mkOk go.bool #b) bs (dirWid none) (W64 0) b verb hok
+      have hfb := wp_fmtBool p (interface.mkOk go.bool #b) bs plus (W64 0) (W64 0) b verb hok
       rcases hok with rfl | rfl
       all_goals
         first
           | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfb ⊢
           | rw [show (W32 (uint.nat verb_t : Int) : w32) = W32 116 from rfl] at hfb ⊢
-        rw [show dirFlags none = noFlags from rfl]
         wp_method_call; wp_call
         iunfold isPrinter at Hp
         icases Hp with ⟨%x0, Hp⟩
@@ -408,7 +444,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         iapply HΦ
         iexists _
         isplitr
-        · ipureintro; first | exact DirOut.bool_v b | exact DirOut.bool_t b
+        · ipureintro; first | exact hout _ (by simp) (DirOut.bool_v b) | exact hout _ (by simp) (DirOut.bool_t b)
         isplitl [Hp]
         · unfold isPrinter; iexists _; iexact Hp
         simp only [isArg]; ipureintro; exact BoolArg.bool b
@@ -421,7 +457,6 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       have hsw := hnm.1
       simp only [SwitchType, not_or] at hsw
       obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
-      rw [show dirFlags none = noFlags from rfl]
       wp_method_call; wp_call
       iunfold isPrinter at Hp
       icases Hp with ⟨%x0, Hp⟩
@@ -433,7 +468,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       rw [decide_eq_false hne112]
       repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
         h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #b) ⟨T, #b⟩ bs noFlags (dirWid none)
+      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #b) ⟨T, #b⟩ bs (vFlags plus) (W64 0)
         (W64 0) verb rfl hnm.2.2 rfl hne.2.2) $$
         [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
@@ -442,13 +477,13 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         reflect.directIfaceN_of_kind (t := T) (u := go.bool) 0 hkb (by omega) (by omega)
       wp_apply (wp_ValueOf.2.1 (V := Bool) (t := T) (u := go.bool) 1 1 b hkb hdi rfl) as %q Hq
       try wp_auto
-      wp_apply (wp_printValue.1 (T := T) p q (DFrac.own 1) b _ bs (dirWid none) (W64 0) verb
+      wp_apply (wp_printValue.1 (T := T) p q (DFrac.own 1) b _ bs plus (W64 0) (W64 0) verb
         ⟨rfl, by dsimp only; exact (by decide : (W64 (1 : Nat) ||| W64 128) &&& W64 31 = W64 1)⟩ hok) $$ [Hp Hq] as ⟨Hp, -⟩
       · iframe Hq; unfold isPrinter; iexists _; iexact Hp
       iapply HΦ
       iexists _
       isplitr
-      · ipureintro; rcases hok with rfl | rfl; exact DirOut.bool_v b; exact DirOut.bool_t b
+      · ipureintro; rcases hok with rfl | rfl; exact hout _ (by simp) (DirOut.bool_v b); exact hout _ (by simp) (DirOut.bool_t b)
       isplitl [Hp]
       · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]; ipureintro; exact BoolArg.named T b hnm
@@ -464,6 +499,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       have hv4 : verb = verb_d ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_X := by
         cases md with
         | width zw => rcases hio.1 with h | h | h <;> simp [h]
+        | plusV => exact Or.inr (Or.inl hio)
         | prec pr => exact hio.1
       rcases hv4 with rfl | rfl | rfl | rfl <;>
       · first
@@ -645,11 +681,9 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · ipureintro; exact fmt.Mod.Out_int _ hio
       iframe; simp only [isArg]; ipureintro; exact IntArg.named_uintptr T n hnm
   | str t =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
     have hverb : verb = verb_s ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_q := by
       rcases hok with h | h | ⟨h, _⟩ | h <;> simp [h]
     have hlen : verb = verb_x → t.length < 2 ^ 62 := by
@@ -665,14 +699,13 @@ theorem fmt.pp.printArg.wp_proof_of_complex
     icases Ha with %Ha
     cases Ha with
     | str =>
-      have hfs := wp_fmtString p (interface.mkOk go.string #t) bs (dirWid none) (W64 0) t verb hverb hlen
+      have hfs := wp_fmtString p (interface.mkOk go.string #t) bs plus (W64 0) (W64 0) t verb hverb hlen
       rcases hverb with rfl | rfl | rfl | rfl <;>
       · first
           | rw [show (W32 (uint.nat verb_s : Int) : w32) = W32 115 from rfl] at hfs ⊢
           | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfs ⊢
           | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfs ⊢
           | rw [show (W32 (uint.nat verb_q : Int) : w32) = W32 113 from rfl] at hfs ⊢
-        rw [show dirFlags none = noFlags from rfl]
         wp_method_call; wp_call
         iunfold isPrinter at Hp
         icases Hp with ⟨%x0, Hp⟩
@@ -684,7 +717,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         iapply HΦ
         iexists o
         isplitr
-        · ipureintro; exact Ho.dirOut_str hverb'
+        · ipureintro; exact hout _ (by simp) (Ho.dirOut_str hverb')
         isplitl [Hp]
         · unfold isPrinter; iexists _; iexact Hp
         simp only [isArg]; ipureintro; exact StrArg.str t
@@ -697,7 +730,6 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       have hsw := hnm.1
       simp only [SwitchType, not_or] at hsw
       obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19⟩ := hsw
-      rw [show dirFlags none = noFlags from rfl]
       wp_method_call; wp_call
       iunfold isPrinter at Hp
       icases Hp with ⟨%x0, Hp⟩
@@ -709,7 +741,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       rw [decide_eq_false hne112]
       repeat' (first | wp_auto | simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14,
         h15, h16, h17, h18, h19, ↓reduceIte, decide_false])
-      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #t) ⟨T, #t⟩ bs noFlags (dirWid none)
+      wp_apply (wp_handleMethods.2.1 p (interface.mkOk T #t) ⟨T, #t⟩ bs (vFlags plus) (W64 0)
         (W64 0) verb rfl hnm.2.2 rfl hne.2.2) $$
         [Hbuf Hfmt Hib Harg Hval Hreo Hgood Hpan Herr Hwrap Hwe] as Hp
       · unfold isPrinterA; iframe
@@ -721,22 +753,21 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         reflect.directIfaceN_of_kind (t := T) (u := go.string) 0 hks (by omega) (by omega)
       wp_apply (wp_ValueOf.2.1 (V := GoString) (t := T) (u := go.string) 24 1 t hks hdi rfl) as %q Hq
       try wp_auto
-      wp_apply (wp_printValue.2.2.2.1 (T := T) p q (DFrac.own 1) t _ bs (dirWid none) (W64 0) verb
+      wp_apply (wp_printValue.2.2.2.1 (T := T) p q (DFrac.own 1) t _ bs plus (W64 0) (W64 0) verb
         ⟨rfl, by dsimp only; exact (by decide : (W64 (24 : Nat) ||| W64 128) &&& W64 31 = W64 24)⟩ hverb hlen) $$ [Hp Hq] as ⟨%o, %Ho, Hp, -⟩
       · iframe Hq; unfold isPrinter; iexists _; iexact Hp
       iapply HΦ
       iexists o
       isplitr
-      · ipureintro; exact Ho.dirOut_str hverb'
+      · ipureintro; exact hout _ (by simp) (Ho.dirOut_str hverb')
       isplitl [Hp]
       · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]; ipureintro; exact StrArg.named T t hnm
   | bytes ys dq =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
+    obtain rfl := hplus _ _ rfl
     have hverb : verb = verb_s ∨ verb = verb_v ∨ verb = verb_d ∨ verb = verb_x := by
       rcases hok with h | h | h | ⟨h, _⟩ <;> simp [h]
     have hlen : verb = verb_x → ys.length < 2 ^ 62 := by
@@ -746,14 +777,13 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · exact absurd h (by decide)
       · exact absurd h (by decide)
       · exact hl
-    have hfb := fun sl => wp_fmtBytes p arg bs (dirWid none) (W64 0) sl ys dq verb go!"[]byte" hverb hlen
+    have hfb := fun sl => wp_fmtBytes p arg bs (W64 0) (W64 0) sl ys dq verb go!"[]byte" hverb hlen
     rcases hverb with rfl | rfl | rfl | rfl <;>
     · first
         | rw [show (W32 (uint.nat verb_s : Int) : w32) = W32 115 from rfl] at hfb ⊢
         | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hfb ⊢
         | rw [show (W32 (uint.nat verb_d : Int) : w32) = W32 100 from rfl] at hfb ⊢
         | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hfb ⊢
-      rw [show dirFlags none = noFlags from rfl]
       wp_start as ⟨Hp, Ha⟩
       iunfold isArg at Ha
       icases Ha with ⟨%sl, %Ha, Hsl⟩
@@ -770,10 +800,10 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       isplitr
       · ipureintro
         first
-          | exact DirOut.bytes_s _ _
-          | exact DirOut.bytes_v _ _
-          | exact DirOut.bytes_d _ _
-          | exact DirOut.bytes_x _ _
+          | exact hout _ (by simp) (DirOut.bytes_s _ _)
+          | exact hout _ (by simp) (DirOut.bytes_v _ _)
+          | exact hout _ (by simp) (DirOut.bytes_d _ _)
+          | exact hout _ (by simp) (DirOut.bytes_x _ _)
       isplitl [Hp]
       · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]
@@ -781,11 +811,9 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       iframe
       itrivial
   | method P =>
-    rcases md with (_ | N) | pr
-    rotate_left
-    · simp [Mod.Ok, DirOk] at hok
-    · simp [Mod.Ok, PrecOk] at hok
-    simp only [Mod.flags, Mod.wid, Mod.precW, Mod.Ok, Mod.Out, DirOk] at hok ⊢
+    obtain ⟨plus, hmf, hmw, hmp, hok, hplus, hout, htree⟩ := Mod.ok_simple hok (by simp)
+    simp only [DirOk] at hok
+    rw [hmf, hmw, hmp]
     have hverb : verb = verb_s ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_q := by
       rcases hok with h | h | ⟨h, _⟩ | h <;> simp [h]
     have hlen : verb = verb_x → ∀ s, P s → s.length < 2 ^ 62 := by
@@ -796,7 +824,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       · exact hl
       · exact absurd h (by decide)
     have hhm := fun ii m hx hm =>
-      wp_handleMethods.1 p arg ii m P bs (dirWid none) (W64 0) verb hx hm hverb hlen
+      wp_handleMethods.1 p arg ii m P bs plus (W64 0) (W64 0) verb hx hm hverb hlen
     have hverb' := hverb
     rcases hverb with rfl | rfl | rfl | rfl <;>
     · first
@@ -804,7 +832,6 @@ theorem fmt.pp.printArg.wp_proof_of_complex
         | rw [show (W32 (uint.nat verb_v : Int) : w32) = W32 118 from rfl] at hhm ⊢
         | rw [show (W32 (uint.nat verb_x : Int) : w32) = W32 120 from rfl] at hhm ⊢
         | rw [show (W32 (uint.nat verb_q : Int) : w32) = W32 113 from rfl] at hhm ⊢
-      rw [show dirFlags none = noFlags from rfl]
       wp_start as ⟨Hp, Ha⟩
       iunfold isArg at Ha
       icases Ha with ⟨%ii, %m, ⟨%hx, %hm⟩, #Hm⟩
@@ -824,7 +851,7 @@ theorem fmt.pp.printArg.wp_proof_of_complex
       iexists o
       isplitr
       · ipureintro
-        exact Ho.dirOut_method Hs hverb'
+        exact hout _ (by simp) (Ho.dirOut_method Hs hverb')
       isplitl [Hp]
       · unfold isPrinter; iexists _; iexact Hp
       simp only [isArg]

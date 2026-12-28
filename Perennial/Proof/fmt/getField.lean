@@ -58,7 +58,7 @@ theorem fmt.getField.wp_proof
         $$ [$Hq] as Hq
       iapply HΦ
       isplitr
-      · ipureintro; exact ⟨by rw [b4]; exact h, rfl, Nat.le_refl _⟩
+      · ipureintro; exact ⟨by rw [b4]; exact h, Or.inl rfl⟩
       iapply reflect.Value.holds_var rfl hkind b1 b2 b5 rfl $$ Hq
     · wp_apply (wp_IsNil.2.2.2.2 _ (T := go.fieldDeclType fd) _ dq X.x _ hx rfl b1)
         $$ [$Hq] as Hq
@@ -68,7 +68,7 @@ theorem fmt.getField.wp_proof
       iframe Hw
       isplitr
       · ipureintro
-        refine ⟨?_, by simp only [Tree.text], by simp⟩
+        refine ⟨?_, Or.inr rfl⟩
         rw [hw.1, ← reflect.flagRo_bits, b4]
         exact h'
       iintro -
@@ -80,7 +80,7 @@ theorem fmt.getField.wp_proof
     wp_auto
     iapply HΦ
     isplitr
-    · ipureintro; exact ⟨by rw [b4]; exact h, rfl, Nat.le_refl _⟩
+    · ipureintro; exact ⟨by rw [b4]; exact h, Or.inl rfl⟩
     iapply reflect.Value.holds_var rfl hkind b1 b2 b5 rfl $$ Hq
 
 end proof

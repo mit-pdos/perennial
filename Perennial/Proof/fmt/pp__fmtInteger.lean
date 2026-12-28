@@ -36,15 +36,19 @@ theorem fmt.Mod_intOk [GooseExts] (md : fmt.Mod) (verb : w8) (h : md.IntOk verb)
     obtain ⟨-, hzw⟩ := h
     cases zw with
     | none =>
-      simp [fmt.Mod.flags, fmt.dirFlags, fmt.noFlags, fmt.Mod.intOut, fmt.Mod.wid, fmt.Mod.precW]
+      simp [fmt.Mod.flags, fmt.dirFlags, fmt.Mod.intOut, fmt.Mod.wid, fmt.Mod.precW]
     | some n =>
       obtain ⟨h1, h2⟩ := hzw
       have h : sint.Z (W64 (n : Int)) = n := by word
       have h' : sint.nat (W64 (n : Int)) = n := by word
       simp only [fmt.Mod.flags, fmt.Mod.wid, fmt.Mod.precW, fmt.Mod.intOut, fmt.dirFlags,
-        fmt.noFlags, fmt.dirWid, Option.getD_some, ↓reduceIte, true_implies, true_and, and_true,
+        fmt.dirWid, Option.getD_some, ↓reduceIte, true_implies, true_and, and_true,
         h, h', Bool.false_eq_true, false_implies, implies_true]
       omega
+  | plusV =>
+    obtain rfl : verb = fmt.verb_v := h
+    simp [fmt.Mod.flags, fmt.Mod.intOut, fmt.Mod.wid, fmt.Mod.precW, fmt.verbBase, fmt.widthPad,
+      fmt.decimalPad, fmt.digitsIn]
   | prec p =>
     obtain ⟨-, hp⟩ := h
     have h : sint.Z (W64 (p : Int)) = p := by word
@@ -71,6 +75,7 @@ theorem fmt.pp.fmtInteger.wp_proof
   have hv : verb = fmt.verb_d ∨ verb = fmt.verb_v ∨ verb = fmt.verb_x ∨ verb = fmt.verb_X := by
     cases md with
     | width zw => rcases hok.1 with h | h | h <;> simp [h]
+    | plusV => exact Or.inr (Or.inl hok)
     | prec p => exact hok.1
   rcases hv with rfl | rfl | rfl | rfl
   all_goals

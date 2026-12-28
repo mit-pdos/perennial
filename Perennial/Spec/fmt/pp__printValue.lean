@@ -25,19 +25,21 @@ variable [package_sem : fmt.Assumptions]
   integers, and `String`, including named types): reads the underlying value via `reflect.Value`'s
   getter and delegates to `fmtBool` / `fmtInteger` / `fmtString`, setting `p.arg = nil` and returning
   the value's points-to;
-* at any depth, for `%v` without flags of a `Value` that holds a printable value `t` (`HoldsTree`: a
-  scalar, an interface, a struct or a map, nested in any way), by the `Value`'s read-only bits:
-  appends `t.text`, and gives back what it read. -/
+* for `%v`, or `%+v` if `plus`, of a `Value` that holds a printable value `t` (`HoldsTree`: a scalar,
+  a value with a `String` or `Error` method, an interface, a struct, a slice or a map, nested in any
+  way, by the `Value`'s read-only bits) at a depth `n` at which it is printed as `t.textV` says
+  (`Tree.At`: a value with a method below the top, a pointer at the top, held as `ValueOf` holds it,
+  without `flagIndir`): appends `t.textV plus`, and gives back what it read. -/
 abbrev fmt.pp.printValue.spec : Prop :=
   (∀ {T : go.GoType} [T ↓u go.bool] [go.NotLayoutModelled T]
     (p q : Loc) (dq : DFrac) (b : Bool) (v : reflect.Value) (bs : GoString)
-    (wid prec : w64) (verb : w8),
+    (plus : Bool) (wid prec : w64) (verb : w8),
     reflect.Value.isIndirect v (W64 1) T q →
     (verb = verb_v ∨ verb = verb_t) →
-    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs noFlags wid prec ∗ q ↦{dq} b }}
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs (vFlags plus) wid prec ∗ q ↦{dq} b }}
       (App (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printValue")) (Val #v))
         (Val #(W32 (uint.nat verb)))) (Val #(W64 0)))
-    {{ RET #(); isPrinterA p interface.nil (bs ++ if b then go!"true" else go!"false") noFlags wid prec ∗
+    {{ RET #(); isPrinterA p interface.nil (bs ++ if b then go!"true" else go!"false") (vFlags plus) wid prec ∗
         q ↦{dq} b }}) ∧
   (∀ {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {T u : go.GoType} [T ↓u u]
     [IntoValTyped (GF := GF) V T] (p q : Loc) (dq : DFrac) (x : V) (y : w64)
@@ -69,23 +71,25 @@ abbrev fmt.pp.printValue.spec : Prop :=
         q ↦{dq} x }}) ∧
   (∀ {T : go.GoType} [T ↓u go.string] [go.NotLayoutModelled T]
     (p q : Loc) (dq : DFrac) (s : GoString) (v : reflect.Value) (bs : GoString)
-    (wid prec : w64) (verb : w8),
+    (plus : Bool) (wid prec : w64) (verb : w8),
     reflect.Value.isIndirect v (W64 24) T q →
     (verb = verb_s ∨ verb = verb_v ∨ verb = verb_x ∨ verb = verb_q) →
     (verb = verb_x → s.length < 2 ^ 62) →
-    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs noFlags wid prec ∗ q ↦{dq} s }}
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs (vFlags plus) wid prec ∗ q ↦{dq} s }}
       (App (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printValue")) (Val #v))
         (Val #(W32 (uint.nat verb)))) (Val #(W64 0)))
     {{ RET #(); ∃ o : GoString, ⌜StrOut verb s o⌝ ∗
-        isPrinterA p interface.nil (bs ++ o) noFlags wid prec ∗ q ↦{dq} s }}) ∧
+        isPrinterA p interface.nil (bs ++ o) (vFlags plus) wid prec ∗ q ↦{dq} s }}) ∧
   (∀ {T : go.GoType} (X : GoVal (GF := GF) T) (t : Tree) (R : IProp GF) (p : Loc)
-    (v : reflect.Value) (dq : DFrac) (bs : GoString) (depth : w64),
-    HoldsTree (v.flag' &&& W64 96) T X t R →
-    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs noFlags (W64 0) (W64 0) ∗
+    (v : reflect.Value) (dq : DFrac) (bs : GoString) (plus : Bool) (n : Nat),
+    HoldsTree (v.flag' &&& W64 96) T X t R → t.At n →
+    (t.isPtr = true → v.flag' &&& W64 128 = W64 0) →
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ isPrinter p bs (vFlags plus) (W64 0) (W64 0) ∗
         v.holds T dq X.x ∗ R }}
       (App (App (App (Val (p @!! go.GoType.PointerType pp.ty @!! go!"printValue")) (Val #v))
-        (Val #(W32 (uint.nat verb_v)))) (Val #depth))
-    {{ RET #(); isPrinter p (bs ++ t.text) noFlags (W64 0) (W64 0) ∗ v.holds T dq X.x ∗ R }})
+        (Val #(W32 (uint.nat verb_v)))) (Val #(W64 n)))
+    {{ RET #(); isPrinter p (bs ++ t.textV plus) (vFlags plus) (W64 0) (W64 0) ∗ v.holds T dq X.x ∗
+        R }})
 
 end spec
 

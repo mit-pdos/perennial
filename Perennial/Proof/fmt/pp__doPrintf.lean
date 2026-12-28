@@ -81,10 +81,11 @@ theorem fmt.pp.doPrintf.wp_proof
       rw [hdrop, fmt.encode_leadLits rest]
     have hhead : ∀ c, (encode (fmt.leadLits rest).2).head? = some c → c = W8 37 := by
       intro c hc
-      rcases fmt.leadLits_rest rest with h | ⟨R', h⟩ | ⟨zw, v, R', h⟩ | ⟨q, v, R', h⟩ <;> rw [h] at hc
+      rcases fmt.leadLits_rest rest with h | ⟨R', h⟩ | ⟨zw, v, R', h⟩ | ⟨q, v, R', h⟩ | ⟨R', h⟩ <;> rw [h] at hc
       · simp [encode] at hc
       · simp [fmt.encode_cons, Piece.encode] at hc; exact hc.symm
       · cases zw <;> simp [fmt.encode_cons, Piece.encode] at hc <;> exact hc.symm
+      · simp [fmt.encode_cons, Piece.encode] at hc; exact hc.symm
       · simp [fmt.encode_cons, Piece.encode] at hc; exact hc.symm
     have hin : sint.nat i ≤ format.length := by word
     have hLlen : sint.nat i + (fmt.leadLits rest).1.length ≤ format.length := by
@@ -169,7 +170,7 @@ theorem fmt.pp.doPrintf.wp_proof
       rw [hjL, ← List.drop_drop, hsplit, List.drop_left]
     have hjlt : sint.nat j < format.length := by word
     wp_apply wp_clearflags $$ Hfmt as Hfmt
-    rcases fmt.leadLits_rest rest with hR | ⟨R', hR⟩ | ⟨zw, v, R', hR⟩ | ⟨q, v, R', hR⟩
+    rcases fmt.leadLits_rest rest with hR | ⟨R', hR⟩ | ⟨zw, v, R', hR⟩ | ⟨q, v, R', hR⟩ | ⟨R', hR⟩
     · exfalso; rw [hR] at hdropj
       have := congrArg List.length hdropj
       simp [encode] at this; omega
@@ -657,7 +658,7 @@ theorem fmt.pp.doPrintf.wp_proof
           wp_auto
       all_goals
         ihave Hflags : p.[pp, go!"fmt"].[fmt.fmt, go!"fmtFlags"] ↦ (Mod.prec q).flags $$ [Hflags]
-        · iExactEq Hflags; simp [Mod.flags, noFlags]
+        · iExactEq Hflags; simp [Mod.flags]
         ihave Hwid : p.[pp, go!"fmt"].[fmt.fmt, go!"wid"] ↦ (Mod.prec q).wid $$ [Hwid]
         · iExactEq Hwid; rfl
         ihave Hprec : p.[pp, go!"fmt"].[fmt.fmt, go!"prec"] ↦ (Mod.prec q).precW $$ [Hprec]
@@ -695,6 +696,97 @@ theorem fmt.pp.doPrintf.wp_proof
         · rw [show sint.nat (argNum + W64 1) = sint.nat argNum + 1 by word, ← List.drop_drop, hargs]; rfl
         · intro out hout'
           have := hout _ (fmt.Out_leadLits (by rw [hR]; exact Out.prec q v a o R' ar' out ho hout'))
+          simpa [List.append_assoc] using this
+    · -- `%+v`
+      rw [hR] at hdropj hfl
+      obtain ⟨a, ar', rfl, hpok, hfR⟩ := fmt.Fits_plusv_inv hfl.2
+      have hj1 : sint.nat (j + W64 1) = sint.nat j + 1 := by word
+      have hj1z : 0 ≤ sint.Z (j + W64 1) := by word
+      have hargs' : args[sint.nat argNum]? = some a := by
+        rw [← Nat.add_zero (sint.nat argNum), ← List.getElem?_drop, hargs]; rfl
+      have hanlt : sint.nat argNum < args.length := (List.getElem?_eq_some_iff.mp hargs').1
+      have hanz : sint.Z argNum < sint.Z args_sl.len := by word
+      list_elem xs (sint.nat argNum) as xa
+      simp only [fmt.encode_cons, Piece.encode, List.cons_append, List.nil_append] at hdropj
+      have hf1 : format[sint.nat j + 1]? = some (W8 43) := by
+        rw [← List.getElem?_drop, hdropj]; rfl
+      have hf2 : format[sint.nat j + 2]? = some verb_v := by
+        rw [← List.getElem?_drop, hdropj]; rfl
+      have hlen3 : sint.nat j + 3 ≤ format.length := by
+        have := congrArg List.length hdropj
+        simp only [List.length_drop, List.length_cons] at this; omega
+      unfold fmtOwn
+      icases Hfmt with ⟨Hfbuf, Hflags, Hwid, Hprec⟩
+      ihave HK : (∃ (k : w64) (F : fmtFlags), "i" ∷ i_ptr ↦ (j + W64 1 + k) ∗
+          "Hflags" ∷ p.[pp, go!"fmt"].[fmt.fmt, go!"fmtFlags"] ↦ F ∗
+          "%Hk" ∷ ⌜(k = W64 0 ∧ F = noFlags) ∨ (k = W64 1 ∧ F = { noFlags with plus' := true })⌝ :
+          IProp GF) $$ [i Hflags]
+      · iexists W64 0, noFlags
+        rw [show j + W64 1 + W64 0 = j + W64 1 by word]
+        iframe
+        ipureintro; exact Or.inl ⟨rfl, rfl⟩
+      wp_for HK
+      rcases Hk with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · -- the `+` flag
+        wp_if_destruct; rotate_left
+        · exfalso; word
+        have e1 : sint.nat (j + W64 1 + W64 0) = sint.nat j + 1 := by word
+        have e1z : 0 ≤ sint.Z (j + W64 1 + W64 0) := by word
+        rw [e1]
+        simp only [e1z, ite_true, hf1]
+        wp_auto
+        wp_for_post
+        iframe
+        iexists W64 1, _
+        rw [show j + W64 1 + W64 0 + W64 1 = j + W64 1 + W64 1 by word]
+        iframe
+        ipureintro; exact Or.inr ⟨rfl, rfl⟩
+      · -- the `v`
+        wp_if_destruct; rotate_left
+        · exfalso; word
+        have e2 : sint.nat (j + W64 1 + W64 1) = sint.nat j + 2 := by word
+        have e2z : 0 ≤ sint.Z (j + W64 1 + W64 1) := by word
+        rw [e2]
+        simp only [e2z, ite_true, hf2]
+        wp_auto
+        rw [decide_eq_true hanz]; wp_auto
+        simp only [show 0 ≤ sint.Z argNum ∧ sint.Z argNum < sint.Z args_sl.len from ⟨ha0, hanz⟩]
+        wp_apply (wp_load_slice_index args_sl (sint.Z argNum) xs dq xa ha0) $$ [Hargs] as Hargs
+        · iframe; ipureintro; exact Hxa_lookup
+        ihave Hflags : p.[pp, go!"fmt"].[fmt.fmt, go!"fmtFlags"] ↦ Mod.plusV.flags $$ [Hflags]
+        · iExactEq Hflags; simp [Mod.flags]
+        icases (BigSepL2.bigSepL2_lookup_acc Hxa_lookup hargs') $$ Hxs with ⟨Hxa, Hxs⟩
+        ihave Hpr : isPrinter p (bs ++ (od ++ (fmt.leadLits rest).1)) Mod.plusV.flags Mod.plusV.wid
+            Mod.plusV.precW $$ [Hbuf Hfbuf Hflags Hwid Hprec Hib Harg Hval Hreord Hgood Hpanicking Herroring Hwrap Hwe]
+        · unfold isPrinter isPrinterA fmtOwn
+          iexists x
+          simp only [Mod.wid, Mod.precW]
+          iframe
+        wp_apply (wp_printArg p xa a (bs ++ (od ++ (fmt.leadLits rest).1)) .plusV verb_v hpok) $$ [Hpr Hxa]
+          as ⟨%o, %ho, Hp, Hxa⟩
+        · iframe
+        iunfold isPrinter at Hp
+        icases Hp with ⟨%x', Hp⟩
+        ihave Hxs : ([∗list] x;a ∈ xs;args, isArg (GF := GF) x a) $$ [Hxs Hxa]
+        · iapply Hxs; iexact Hxa
+        wp_for_post
+        wp_for_post
+        ihave Hp : isPrinterA p x' (bs ++ (od ++ (fmt.leadLits rest).1 ++ o)) Mod.plusV.flags
+            Mod.plusV.wid Mod.plusV.precW $$ [Hp]
+        · iExactEq Hp; simp
+        iframe
+        iexists (j + W64 1 + W64 1 + W64 1), (argNum + W64 1), R', ar', od ++ (fmt.leadLits rest).1 ++ o
+        iexists _, _, _, _
+        iframe
+        isplitl [Hp]
+        · iExactEq Hp; rfl
+        ipureintro
+        refine ⟨by word, by word, ?_, hfR, ?_, by word, by word, ?_⟩
+        · rw [show sint.nat (j + W64 1 + W64 1 + W64 1) = sint.nat j + 3 by word, ← List.drop_drop,
+            hdropj]; rfl
+        · rw [show sint.nat (argNum + W64 1) = sint.nat argNum + 1 by word, ← List.drop_drop, hargs]; rfl
+        · intro out hout'
+          have := hout _ (fmt.Out_leadLits (by rw [hR]; exact Out.plusv a o R' ar' out ho hout'))
           simpa [List.append_assoc] using this
   · -- the end of the format
     have hie : sint.nat i = format.length := by word
