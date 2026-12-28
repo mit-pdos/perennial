@@ -8,11 +8,12 @@ The verified subset: literal text, `%%`, and `%d %v %x` of an integer (also `%0N
 with an `Error()` or `String()` method, `%s %v %d %x` of a `[]byte`, with exactly one argument per
 directive; named types whose underlying type is `bool`, an integer type or `string` (without
 `Formatter`, `error` or `Stringer`) are also supported through `printValue`, and so is `%v` of a
-struct or a map made of such values (`Tree`, `HoldsTree`). Everything else (other
-verbs or flags, a width with a precision, a precision of anything but an integer, argument indices,
-`%T`, `%p`, floats, extra or missing arguments, and `%v` of pointers, arrays, slices other than
-`[]byte`, channels and functions) is outside the precondition: the translated code is stuck there or
-not verified.
+struct, a slice or a map made of such values (or of values with an `Error()` or `String()` method,
+below the top), and of a non-nil pointer to one at the top (`Tree`, `HoldsTree`); `%+v` is
+supported wherever `%v` is but for a `[]byte`. Everything else (other verbs or flags, a width with a
+precision, a precision of anything but an integer, argument indices, `%T`, `%p`, floats, extra or
+missing arguments, and `%v` of nil or nested pointers, arrays, channels and functions) is outside
+the precondition: the translated code is stuck there or not verified.
 -/
 module
 
