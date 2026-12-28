@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// Struct access in reflect/value.go, go1.26.11 lines 1262-1311 and 1953-1959.
+// Struct access in reflect/value.go, go1.26.11 lines 1262-1326, 1351-1360 and 1953-1959.
 
 package reflect
 
