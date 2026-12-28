@@ -30,7 +30,7 @@ theorem wp_Sort_string {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {M Kt
     [go.NotLayoutModelled Vt] [IntoValTyped (GF := GF) GoString Kt] [IntoValTyped (GF := GF) V Vt]
     (kv nv : Nat) (dv : Bool) (mapValue : reflect.Value) (m : Loc) (dq dqm : DFrac)
     (E : GMap GoString V) (hkv : go.kindOf (_root_.Perennial.underlying Vt) = some kv)
-    (hdv : reflect.directIfaceN nv Vt = some dv) (hsize : GMap.size E ≤ 2 ^ 62) :
+    (hdv : reflect.directIfaceN nv Vt = some dv) :
     {{ isPkgInit (PROP := IProp GF) pkg_id.internal.fmtsort ∗ mapValue.holds M dq m ∗
         reflect.ownMapOrNil m dqm E }}
       (App (Val (@! «Sort»)) (Val #mapValue))
@@ -48,7 +48,7 @@ theorem wp_Sort_string {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V] {M Kt
   exact internal.fmtsort.wp_Sort (GF := GF) (hG := hG) (Kt := Kt) (Vt := Vt) go.GoStringLt
     slices.StrictWeakOrder_goStringLt 24 kv 1 nv false dv mapValue m dq dqm E
     (internal.fmtsort.wp_compare.1 (T := Kt)) (by rw [go.is_underlying (t := Kt)]; exact hk) hkv
-    (reflect.directIfaceN_of_kind (u := go.string) 0 hk (by decide) (by decide)) hdv hsize
+    (reflect.directIfaceN_of_kind (u := go.string) 0 hk (by decide) (by decide)) hdv
 
 end results
 

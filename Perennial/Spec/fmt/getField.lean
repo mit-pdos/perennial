@@ -22,9 +22,8 @@ variable [package_sem : fmt.Assumptions]
 
 /-- `getField(v, i)` of a `Value` holding a struct of type `S` in the variable `q`, for the field
 `fd` at the index `i` (`reflect.Value.Field.spec` says more on the conditions), which holds the
-printable value `t` (`HoldsTree`): a `Value` that holds a printable value `t'` with the same text:
-the field itself, or, if it is an interface that is not nil, what that holds. The tree `t'` is not
-larger than `t`. Everything lent comes back from what the result holds. -/
+printable value `t` (`HoldsTree`): a `Value` that holds a printable value `t'`: the field itself, or,
+if it is an interface that is not nil, what that holds. Everything lent comes back from what the result holds. -/
 abbrev fmt.getField.spec : Prop :=
   ∀ {S : go.GoType} {fs : List go.field_decl} [S ↓u go.StructType fs] [go.NotLayoutModelled S]
     {V : Type} [ZeroVal V] [TypeRepr (go.StructType fs) V] (fd : go.field_decl) (ex : Bool)
@@ -41,7 +40,7 @@ abbrev fmt.getField.spec : Prop :=
       (App (App (Val (@! getField)) (Val #v)) (Val #i))
     {{ (w : reflect.Value) (T' : go.GoType) (X' : GoVal (GF := GF) T') (t' : Tree) (dq' : DFrac),
         RET #w;
-        ⌜HoldsTree (w.flag' &&& W64 96) T' X' t' R ∧ t'.text = t.text ∧ sizeOf t' ≤ sizeOf t⌝ ∗
+        ⌜HoldsTree (w.flag' &&& W64 96) T' X' t' R ∧ (t' = t ∨ t = .iface t')⌝ ∗
         w.holds T' dq' X'.x ∗
         (w.holds T' dq' X'.x -∗ structFieldRef V (go.fieldDeclName fd) q ↦{dq} X.x) }}
 

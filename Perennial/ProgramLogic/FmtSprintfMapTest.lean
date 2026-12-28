@@ -47,11 +47,6 @@ theorem sprintf_map (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
     (<[go!"b" := false]> (<[go!"a" := true]> (∅ : GMap GoString Bool)))
     [(go!"a", true), (go!"b", false)]
     (by
-      rw [GMap.map_size_insert_None _ _ _ (by
-          rw [GMap.lookup_insert_ne _ _ (by decide)]; exact GMap.lookup_empty _),
-        GMap.map_size_insert_None _ _ _ (GMap.lookup_empty _), GMap.map_size_empty]
-      decide)
-    (by
       intro k v
       rw [GMap.lookup_insert_Some, GMap.lookup_insert_Some, GMap.lookup_empty]
       simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil]
@@ -79,9 +74,9 @@ theorem sprintf_map (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
     iexact Hm
   inext
   iintro ⟨Hsl, HR⟩
-  rw [show go!"feature gates: " ++ (Tree.struct [.iface (.map ([(go!"a", true), (go!"b", false)].map
-    fun e => (.str e.1, .bool e.2)))]).text = go!"feature gates: {map[a:true b:false]}" by
-      simp [Tree.text, Tree.texts, Tree.entryTexts, spaced]]
+  rw [show go!"feature gates: " ++ (Tree.struct [(go!"v", .iface (.map ([(go!"a", true), (go!"b", false)].map
+    fun e => (.str e.1, .bool e.2))))]).text = go!"feature gates: {map[a:true b:false]}" by
+      simp [Tree.textV, Tree.fieldTexts, Tree.entryTexts, spaced]]
   iapply HΦ
   iframe Hsl
   iapply hR.1 $$ HR
@@ -96,7 +91,7 @@ theorem sprintf_empty (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk (stored F m))] ∗
         reflect.ownMapOrNil m dqm (∅ : GMap GoString Bool) }} := by
   obtain ⟨R, hR, h⟩ := holds_stored (GF := GF) (F := F) m dqm ∅ []
-    (by rw [GMap.map_size_empty]; decide) (by intro k v; rw [GMap.lookup_empty]; simp) .nil
+    (by intro k v; rw [GMap.lookup_empty]; simp) .nil
   iintro %Φ ⟨#Hpkg, Hsl, Hm⟩ HΦ
   iapply (fmt.wp_Sprintf_atomicValue go!"feature gates: " _ (by decide) (by decide) _ _ R sl dq h) $$ [Hsl Hm]
   · iframe Hsl
@@ -105,9 +100,9 @@ theorem sprintf_empty (m : Loc) (dq dqm : DFrac) (sl : GoSlice) :
     iapply hR.2 $$ Hm
   inext
   iintro ⟨Hsl, HR⟩
-  rw [show go!"feature gates: " ++ (Tree.struct [.iface (.map (([] : List (GoString × Bool)).map
-    fun e => (.str e.1, .bool e.2)))]).text = go!"feature gates: {map[]}" by
-      simp [Tree.text, Tree.texts, Tree.entryTexts, spaced]]
+  rw [show go!"feature gates: " ++ (Tree.struct [(go!"v", .iface (.map (([] : List (GoString × Bool)).map
+    fun e => (.str e.1, .bool e.2))))]).text = go!"feature gates: {map[]}" by
+      simp [Tree.textV, Tree.fieldTexts, Tree.entryTexts, spaced]]
   iapply HΦ
   iframe Hsl
   iapply hR.1 $$ HR
@@ -128,8 +123,8 @@ theorem sprintf_nil (dq : DFrac) (sl : GoSlice) :
     iexact Hpkg
   inext
   iintro ⟨Hsl, -⟩
-  rw [show go!"feature gates: " ++ (Tree.struct [Tree.nil]).text = go!"feature gates: {<nil>}" by
-    simp [Tree.text, Tree.texts, spaced]]
+  rw [show go!"feature gates: " ++ (Tree.struct [(go!"v", Tree.nil)]).text = go!"feature gates: {<nil>}" by
+    simp [Tree.textV, Tree.fieldTexts, spaced]]
   iapply HΦ
   iexact Hsl
 

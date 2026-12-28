@@ -138,7 +138,7 @@ theorem kindOf_bool : go.kindOf go.bool = some 1 := by
 variable {ro : w64} {T : go.GoType} {X : GoVal (GF := GF) T} {t : Tree} {R : IProp GF}
 
 theorem HoldsTree.notLayoutModelled (h : HoldsTree ro T X t R) : go.NotLayoutModelled T := by
-  cases h <;> first | infer_instance | exact ⟨reflect.notLayoutModelled_of_directIfaceN ‹_›⟩
+  cases h <;> first | infer_instance | exact ⟨rfl⟩ | exact ⟨reflect.notLayoutModelled_of_directIfaceN ‹_›⟩
 
 theorem HoldsTree.kind (h : HoldsTree ro T X t R) :
     ∃ k, go.kindOf (_root_.Perennial.underlying T) = some k := by
@@ -147,14 +147,41 @@ theorem HoldsTree.kind (h : HoldsTree ro T X t R) :
   | bool => exact ⟨_, by rw [hu]; exact kindOf_bool⟩
   | str => exact ⟨_, by rw [hu]; exact kindOf_string⟩
   | int k _ _ hk | uint k _ _ hk => exact ⟨k, by rw [hu]; exact hk⟩
-  | nil | iface | struct | map => exact ⟨_, by rw [hu]; rfl⟩
+  | meth _ _ _ k _ _ hk => exact ⟨k, hk⟩
+  | nil | iface | struct | slice | ptr | map => exact ⟨_, by rw [hu]; rfl⟩
 
-/-- `fmt` calls no method of a value that is not an interface. -/
+/-- `t` is a value printed by its own method, or an interface that holds one: `printValue` calls the
+method where the value may be read out (below the top). -/
+def Tree.isMeth : Tree → Bool
+  | .meth _ => true
+  | .iface t => t.isMeth
+  | _ => false
+
+theorem flagRo_eq_zero {f : w64} (h : reflect.flagRo f = W64 0) : f &&& W64 96 = W64 0 := by
+  unfold reflect.flagRo at h
+  split at h
+  · assumption
+  · exact absurd h (by decide)
+
+theorem HoldsTree.meth_inv {s : GoString} (h : HoldsTree ro T X (.meth s) R) :
+    ro = W64 0 ∧ ∃ (m : GoString) (n : Nat) (d : Bool),
+      go.isInterfaceType (_root_.Perennial.underlying T) = false ∧
+      reflect.directIfaceN n T = some d ∧ MethodArg ⟨T, #X.x⟩ m ∧
+      R = methodSpec ⟨T, #X.x⟩ m (· = s) := by
+  cases h with
+  | meth _ m _ k n d hk h20 hd hm =>
+    haveI : T ↓u _root_.Perennial.underlying T := ⟨rfl⟩
+    exact ⟨rfl, m, n, d, (reflect.not_interface_of_kind hk h20).1, hd, hm, rfl⟩
+
+/-- `fmt` calls no method of a value that is not an interface and not printed by its method. -/
 theorem HoldsTree.quiet (h : HoldsTree ro T X t R)
-    (hi : go.isInterfaceType (_root_.Perennial.underlying T) = false) : Quiet ro T := by
+    (hi : go.isInterfaceType (_root_.Perennial.underlying T) = false) (hm : t.isMeth = false) :
+    Quiet ro T := by
   have hu : ∀ {u : go.GoType} [T ↓u u], _root_.Perennial.underlying T = u := go.is_underlying
   cases h with
   | nil | iface => rw [hu] at hi; cases hi
+  | meth => cases hm
+  | slice | ptr => exact fun _ => by assumption
   | _ => assumption
 
 /-- Whether an interface stores a value that is not an interface in its data word is known. -/
@@ -169,6 +196,11 @@ theorem HoldsTree.direct (h : HoldsTree ro T X t R)
   | int k _ _ hk | uint k _ _ hk =>
     exact ⟨1, _, reflect.directIfaceN_of_kind 0 hk (by omega) (by omega)⟩
   | struct _ n _ _ _ _ hd => exact ⟨n, _, hd⟩
+  | meth _ _ _ _ n d _ _ hd => exact ⟨n, d, hd⟩
+  | slice => exact ⟨1, _, reflect.directIfaceN_of_kind (k := 23) 0 rfl (by omega) (by omega)⟩
+  | ptr =>
+    exact ⟨1, _, reflect.directIfaceN_of_kind (u := go.PointerType _) (k := 22) 0 rfl (by omega)
+      (by omega)⟩
   | map => exact ⟨1, _, reflect.directIfaceN_of_kind (k := 21) 0 rfl (by omega) (by omega)⟩
 
 /-- An interface that is a printable value is nil or holds one. -/
@@ -194,7 +226,130 @@ theorem HoldsTree.iface_cases (h : HoldsTree ro T X t R)
   | str => exact (hk kindOf_string (by omega)).elim
   | int k _ _ h1 | uint k _ _ h1 => exact (hk h1 (by omega)).elim
   | struct => exact (hk (k := 25) rfl (by omega)).elim
+  | meth _ _ _ _ _ _ h1 h2 =>
+    haveI : T ↓u _root_.Perennial.underlying T := ⟨rfl⟩
+    exact (hk h1 h2).elim
+  | slice => exact (hk (k := 23) rfl (by omega)).elim
+  | ptr => exact (hk (u := go.PointerType _) (k := 22) rfl (by omega)).elim
   | map => exact (hk (k := 21) rfl (by omega)).elim
+
+theorem HoldsTree.iface_type {t : Tree} (h : HoldsTree ro T X (.iface t) R) :
+    go.isInterfaceType (_root_.Perennial.underlying T) = true := by
+  cases h with
+  | @iface _ _ _ _ _ elems =>
+    rw [show _root_.Perennial.underlying T = go.InterfaceType elems from go.is_underlying]; rfl
+
+/-- A tree that is printed by a method: the value has the method, or is an interface holding a value
+that has it. Either may be read out. -/
+theorem HoldsTree.meth_cases (h : HoldsTree ro T X t R) (hm : t.isMeth = true) :
+    ro &&& W64 96 = W64 0 ∧ ∃ m s : GoString,
+      ((∃ (n : Nat) (d : Bool), go.isInterfaceType (_root_.Perennial.underlying T) = false ∧
+          reflect.directIfaceN n T = some d ∧ MethodArg ⟨T, #X.x⟩ m ∧ t = .meth s ∧
+          R = methodSpec ⟨T, #X.x⟩ m (· = s)) ∨
+        ∃ (elems : List go.InterfaceElem) (T' : go.GoType) (X' : GoVal (GF := GF) T'),
+          _root_.Perennial.underlying T = go.InterfaceType elems ∧
+          (#X.x : val) = #(interface.mkOk T' #X'.x) ∧ MethodArg ⟨T', #X'.x⟩ m ∧
+          t = .iface (.meth s) ∧ R = methodSpec ⟨T', #X'.x⟩ m (· = s)) := by
+  cases t with
+  | meth s =>
+    obtain ⟨rfl, m, n, d, h1, h2, h3, h4⟩ := h.meth_inv
+    exact ⟨by decide, m, s, Or.inl ⟨n, d, h1, h2, h3, rfl, h4⟩⟩
+  | iface t =>
+    obtain ⟨⟨elems, hu⟩, ⟨h0, -⟩ | ⟨T', X', n, d, t', he, hx, hni, -, h'⟩⟩ :=
+      h.iface_cases h.iface_type
+    · cases h0
+    cases he
+    cases t with
+    | meth s =>
+      obtain ⟨hr, m, _, _, -, -, h3, h4⟩ := h'.meth_inv
+      exact ⟨flagRo_eq_zero hr, m, s, Or.inr ⟨elems, T', X', hu, hx, h3, rfl, h4⟩⟩
+    | iface t => rw [h'.iface_type] at hni; cases hni
+    | _ => cases hm
+  | _ => cases hm
+
+theorem fieldRo_sticky {f : w64} (h : f &&& W64 32 ≠ W64 0) (fd : go.field_decl) (ex : Bool) :
+    fieldRo f fd ex &&& W64 32 ≠ W64 0 := by
+  unfold fieldRo
+  intro h'
+  rw [BitVec.and_or_distrib_right, BitVec.and_assoc,
+    show (W64 32 &&& W64 32 : w64) = W64 32 by decide] at h'
+  exact h (BitVec.or_eq_zero_iff.1 h').1
+
+/-- A value under an unexported field (`flagStickyRO`, 32) has no part printed by a method and no
+pointer that is followed: any depth will do. -/
+theorem HoldsTree.at_of_ro (h : HoldsTree ro T X t R) (hr : ro &&& W64 32 ≠ W64 0) :
+    ∀ n, t.At n := by
+  have hf : ∀ {f : w64}, f &&& W64 32 ≠ W64 0 → reflect.flagRo f &&& W64 32 ≠ W64 0 := by
+    intro f h h'
+    unfold reflect.flagRo at h'
+    split at h'
+    · rename_i h0
+      apply h
+      rw [show (W64 32 : w64) = W64 96 &&& W64 32 by decide, ← BitVec.and_assoc, h0]
+      decide
+    · exact absurd h' (by decide)
+  induction h with
+  | bool | int | uint | str | nil => intro n; simp only [Tree.At]
+  | meth | slice | ptr => exact absurd (by decide) hr
+  | iface _ _ _ _ _ _ _ ih => intro n; simp only [Tree.At]; exact ih (hf hr) _
+  | struct _ _ l _ _ _ _ _ _ _ ih =>
+    intro n
+    simp only [Tree.At, Tree.AtFields_iff, List.mem_map]
+    rintro _ ⟨f, hf, rfl⟩
+    exact ih f hf (fieldRo_sticky hr _ _) _
+  | map _ _ _ _ _ _ _ l _ _ _ _ _ _ _ _ ih1 ih2 =>
+    intro n
+    simp only [Tree.At, Tree.AtEntries_iff, List.mem_map]
+    rintro _ ⟨e, he, rfl⟩
+    exact ⟨ih1 e he (hf hr) _, ih2 e he (hf hr) _⟩
+
+theorem Tree.not_ptr_of_at {t : Tree} {n : Nat} {p : Prop} (h : t.At (n + 1)) (h' : t.isPtr = true) :
+    p := by
+  cases t with
+  | ptr t => simp only [Tree.At] at h; omega
+  | _ => cases h'
+
+/-- A pointer is of kind `Pointer`. -/
+theorem HoldsTree.ptr_kind {k : Nat} (h : HoldsTree ro T X t R) (hp : t.isPtr = true)
+    (hk : go.kindOf (_root_.Perennial.underlying T) = some k) : k = 22 := by
+  have hu : ∀ {u : go.GoType} [T ↓u u], _root_.Perennial.underlying T = u := go.is_underlying
+  cases h with
+  | ptr => rw [hu (u := go.PointerType _)] at hk; cases hk; rfl
+  | _ => cases hp
+
+/-- What `printValue` follows a pointer to is a slice, a struct or a map. -/
+theorem HoldsTree.composite_kind {k : Nat} (h : HoldsTree ro T X t R) (hc : t.isComposite = true)
+    (hk : go.kindOf (_root_.Perennial.underlying T) = some k) : k = 21 ∨ k = 23 ∨ k = 25 := by
+  have hu : ∀ {u : go.GoType} [T ↓u u], _root_.Perennial.underlying T = u := go.is_underlying
+  cases h with
+  | struct | slice | map => rw [hu] at hk; cases hk; simp
+  | _ => cases hc
+
+/-- What prints a tree at depth `n + 2` prints it at depth `n + 1`. -/
+theorem Tree.at_pred : ∀ (t : Tree) (n : Nat), t.At (n + 2) → t.At (n + 1)
+  | .meth _, n, h => by simp only [Tree.At] at h ⊢; omega
+  | .ptr _, n, h => by simp only [Tree.At] at h; omega
+  | .iface t, n, h => by simp only [Tree.At] at h ⊢; exact Tree.at_pred t (n + 1) h
+  | .struct fs, n, h => by
+    simp only [Tree.At, Tree.AtFields_iff] at h ⊢
+    exact fun f hf => Tree.at_pred f.2 (n + 1) (h f hf)
+  | .slice ts, n, h => by
+    simp only [Tree.At, Tree.AtAll_iff] at h ⊢
+    exact fun t ht => Tree.at_pred t (n + 1) (h t ht)
+  | .map es, n, h => by
+    simp only [Tree.At, Tree.AtEntries_iff] at h ⊢
+    exact fun e he => ⟨Tree.at_pred e.1 (n + 1) (h e he).1, Tree.at_pred e.2 (n + 1) (h e he).2⟩
+  | .bool _, _, _ | .int _, _, _ | .str _, _, _ | .nil, _, _ => by simp only [Tree.At]
+termination_by t => sizeOf t
+decreasing_by
+  all_goals simp_wf
+  · have h1 := List.sizeOf_lt_of_mem hf; have : sizeOf f.2 < sizeOf f := by cases f; simp; omega
+    omega
+  · have h1 := List.sizeOf_lt_of_mem ht; omega
+  · have h1 := List.sizeOf_lt_of_mem he; have : sizeOf e.1 < sizeOf e := by cases e; simp; omega
+    omega
+  · have h1 := List.sizeOf_lt_of_mem he; have : sizeOf e.2 < sizeOf e := by cases e; simp; omega
+    omega
 
 /-! ## The order of the keys -/
 

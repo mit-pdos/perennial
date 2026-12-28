@@ -39,7 +39,6 @@ abbrev internal.fmtsort.Sort.spec : Prop :=
   go.kindOf (_root_.Perennial.underlying Kt) = some kk →
   go.kindOf (_root_.Perennial.underlying Vt) = some kv →
   reflect.directIfaceN nk Kt = some dk → reflect.directIfaceN nv Vt = some dv →
-  GMap.size E ≤ 2 ^ 62 →
     {{ isPkgInit (PROP := IProp GF) pkg_id.internal.fmtsort ∗ mapValue.holds M dq m ∗
         reflect.ownMapOrNil m dqm E }}
       (App (Val (@! «Sort»)) (Val #mapValue))

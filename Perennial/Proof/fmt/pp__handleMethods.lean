@@ -27,7 +27,7 @@ theorem fmt.pp.handleMethods.wp_proof
     (wp_catchPanic : fmt.pp.catchPanic'deferred.spec (GF := GF) (hG := hG)) :
     fmt.pp.handleMethods.spec (GF := GF) (hG := hG) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro p x ii m P bs wid prec verb hx hm hverb hlen
+  · intro p x ii m P bs plus wid prec verb hx hm hverb hlen
     subst hx
     obtain ⟨hsw, hF, hm⟩ := hm
     wp_start as ⟨Hp, #Hm⟩
@@ -36,7 +36,7 @@ theorem fmt.pp.handleMethods.wp_proof
     iunfold fmtOwn at Hfmt
     icases Hfmt with ⟨Hfbuf, Hflags, Hwid, Hprec⟩
     have hfs := fun s (hs : verb = verb_x → s.length < 2 ^ 62) =>
-      wp_fmtString p (GoInterface.ok ii) bs wid prec s verb hverb hs
+      wp_fmtString p (GoInterface.ok ii) bs plus wid prec s verb hverb hs
     iunfold methodSpec at Hm
     rcases hverb with rfl | rfl | rfl | rfl <;>
     rcases hm with ⟨rfl, hE⟩ | ⟨rfl, hE, hS⟩ <;>

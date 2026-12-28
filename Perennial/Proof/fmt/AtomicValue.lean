@@ -6,8 +6,7 @@ is a printable value (`HoldsTree`), and `Sprintf_atomicValue_of`, what `Sprintf`
 -/
 module
 
-public import Perennial.Spec.fmt.Sprintf
-public import Perennial.Proof.fmt.ValueTreeLemmas
+public import Perennial.Proof.fmt.SprintfTree
 public import Perennial.Proof.sync.atomic.Base
 
 @[expose] public section
@@ -40,11 +39,11 @@ abbrev stored (F : go.GoType) (m : Loc) : GoInterface :=
   interface.mkOk (go.MapType F go.bool) #m
 
 /-- An `atomic.Value` whose field is the interface `i`, a printable value `t` when it is read below
-an unexported field, is the printable value `{t}`. -/
+an unexported field, is the printable value `{t}` (`{v:t}` under `%+v`). -/
 theorem holds_atomicValue (i : GoInterface) (t : Tree) (R : IProp GF)
     (h : HoldsTree (W64 32) go.any ⟨GoInterface, i⟩ t R) :
     ∃ R', (R' ⊣⊢ R) ∧ HoldsTree (GF := GF) (W64 0) sync.atomic.Value.ty
-      ⟨sync.atomic.Value, sync.atomic.Value.mk i⟩ (.struct [t]) R' := by
+      ⟨sync.atomic.Value, sync.atomic.Value.mk i⟩ (.struct [(go!"v", t)]) R' := by
   haveI : go.NotLayoutModelled sync.atomic.Value.ty := ⟨(noMethodType_atomicValue (GF := GF)).2.1⟩
   have hseen : go.fieldSeen sync.atomic.Value.ty (go.field_decl.FieldDecl go!"v" go.any) = true := by
     unfold sync.atomic.Value.ty; decide
@@ -102,47 +101,32 @@ theorem Sprintf_atomicValue_of (wp_Sprintf : fmt.Sprintf.spec (GF := GF) (hG := 
     {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }}
       (App (App (Val (@! fmt.Sprintf)) (Val #format)) (Val #sl))
-    {{ RET #(p ++ (Tree.struct [t]).text);
+    {{ RET #(p ++ (Tree.struct [(go!"v", t)]).text);
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }} := by
   obtain ⟨R', hR, h'⟩ := holds_atomicValue i t R h
   iintro %Φ ⟨#Hpkg, Hsl, HR⟩ HΦ
-  iapply (wp_Sprintf format [.lit p, .dir none verb_v] sl
-    [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] [.tree (.struct [t]) ⟨GF, R'⟩] dq
-    (by rw [hf]; simp only [encode, List.flatMap_cons, List.flatMap_nil, List.append_nil,
-      Piece.encode]; rfl) (.lit _ _ _ hp (.dir _ _ _ _ _ rfl .nil))) $$ [Hsl HR]
+  iapply (Sprintf_tree_of wp_Sprintf false p format hp hf (T := sync.atomic.Value.ty)
+    ⟨sync.atomic.Value, sync.atomic.Value.mk i⟩ _ R' sl dq (noMethodType_atomicValue (GF := GF))
+    (by
+      rw [show _root_.Perennial.underlying sync.atomic.Value.ty =
+        go.StructType sync.atomic.Value.fields from go.is_underlying]
+      rfl)
+    (by simp only [Tree.At, Tree.AtFields, and_true]; exact h.at_of_ro (by decide) 1) h') $$ [Hsl HR]
   · iframe Hsl
     isplitr
     · iexact Hpkg
-    iapply BigSepL2.bigSepL2_singleton.2
-    unfold isArg
-    iexists sync.atomic.Value.ty, ⟨sync.atomic.Value, sync.atomic.Value.mk i⟩, R'
-    isplitr
-    · ipureintro
-      refine ⟨rfl, (noMethodType_atomicValue (GF := GF)), ?_, h', rfl⟩
-      rw [show _root_.Perennial.underlying sync.atomic.Value.ty =
-        go.StructType sync.atomic.Value.fields from go.is_underlying]
-      rfl
     iapply hR.2 $$ HR
   inext
-  iintro %s ⟨Hsl, Ha, %hout⟩
-  have hs : s = p ++ (Tree.struct [t]).text := by
-    cases hout with | lit _ _ _ _ h1 => cases h1 with | dir _ _ _ _ _ _ _ h2 h3 =>
-    cases h2; cases h3
-    simp
-  subst hs
+  iintro ⟨Hsl, HR⟩
   iapply HΦ
   iframe Hsl
-  ihave Ha := BigSepL2.bigSepL2_singleton.1 $$ Ha
-  iunfold isArg at Ha
-  icases Ha with ⟨%T, %X, %R'', %Ha, HR⟩
-  obtain rfl : R' = R'' := by have := Ha.2.2.2.2; cases this; rfl
   iapply hR.1 $$ HR
 
 variable {F : go.GoType} [F ↓u go.string] [go.NotLayoutModelled F]
 
 /-- A `map[F]bool` that is `E` is printed as its entries `l`, listed in the order of the keys. -/
 theorem holds_stored (m : Loc) (dq : DFrac) (E : GMap GoString Bool) (l : List (GoString × Bool))
-    (hsz : GMap.size E ≤ 2 ^ 62) (hl : ∀ k v, (k, v) ∈ l ↔ E !! k = some v)
+    (hl : ∀ k v, (k, v) ∈ l ↔ E !! k = some v)
     (hp : l.Pairwise fun a b => go.GoStringLt a.1 b.1) :
     ∃ R, (R ⊣⊢ reflect.ownMapOrNil m dq E) ∧ HoldsTree (GF := GF) (W64 32) go.any
       ⟨GoInterface, stored F m⟩ (.iface (.map (l.map fun e => (.str e.1, .bool e.2)))) R := by
@@ -157,14 +141,14 @@ theorem holds_stored (m : Loc) (dq : DFrac) (E : GMap GoString Bool) (l : List (
   let l' : List (EntryTree (GF := GF) GoString Bool) :=
     l.map fun e => ⟨e.1, e.2, .str e.1, .bool e.2, iprop(emp)⟩
   have hR : (iprop([∗list] e ∈ l', e.R) : IProp GF) ⊣⊢ emp := by
-    clear hsz hl hp
+    clear hl hp
     induction l with
     | nil => exact BigSepL.bigSepL_nil
     | cons e l ih => exact BigSepL.bigSepL_cons.trans (emp_sep.trans ih)
   have hM := HoldsTree.map (GF := GF) (ro := reflect.flagRo (W64 32)) (M := go.MapType F go.bool)
     (Kt := F) (Vt := go.bool) go.GoStringLt 1 1 false m dq E l' (hro' _) KeyOrder.str
     (by rw [hub]; exact kindOf_bool)
-    (reflect.directIfaceN_of_kind (u := go.bool) 0 kindOf_bool (by omega) (by omega)) hsz
+    (reflect.directIfaceN_of_kind (u := go.bool) 0 kindOf_bool (by omega) (by omega))
     (by
       intro k v
       rw [← hl k v]

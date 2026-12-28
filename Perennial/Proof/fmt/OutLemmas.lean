@@ -29,6 +29,13 @@ def dirOutFn (zw : Option Nat) (v : w8) : Arg → GoString
   | .method _ => []
   | .tree t _ => t.text
 
+/-- What Go writes for the directive `%+v` of an argument without a method (`PlusOut`; nothing for
+the arguments `PlusOk` excludes). -/
+def plusOutFn : Arg → GoString
+  | .tree t _ => t.textV true
+  | .bytes _ _ => []
+  | a => dirOutFn none verb_v a
+
 /-- What Go writes for the directive `%.Pverb` of an integer (`PrecOut`; nothing for the other
 arguments, which `PrecOk` excludes). -/
 def precOutFn (p : Nat) (v : w8) : Arg → GoString
@@ -43,6 +50,8 @@ def render : List Piece → List Arg → GoString
   | .percent :: ps, args => W8 37 :: render ps args
   | .dir zw v :: ps, a :: args => dirOutFn zw v a ++ render ps args
   | .dir _ _ :: _, [] => []
+  | .plusv :: ps, a :: args => plusOutFn a ++ render ps args
+  | .plusv :: _, [] => []
   | .prec p v :: ps, a :: args => precOutFn p v a ++ render ps args
   | .prec _ _ :: _, [] => []
 
@@ -57,6 +66,10 @@ def Arg.NoMethod : Arg → Prop
 theorem DirOut.eq_dirOutFn {zw : Option Nat} {v : w8} {a : Arg} {o : GoString}
     (h : DirOut zw v a o) (hm : a.NoMethod) (hq : v ≠ verb_q) : o = dirOutFn zw v a := by
   cases h <;> simp_all [dirOutFn, Arg.NoMethod, verb_x, verb_v, verb_d, verb_s, verb_t]
+
+theorem PlusOut.eq_plusOutFn {v : w8} {a : Arg} {o : GoString} (h : PlusOut v a o)
+    (hm : a.NoMethod) : o = plusOutFn a := by
+  cases h <;> simp_all [plusOutFn, dirOutFn, Arg.NoMethod, verb_x, verb_v]
 
 theorem PrecOut.eq_precOutFn {p : Nat} {v : w8} {a : Arg} {o : GoString} (h : PrecOut p v a o) :
     o = precOutFn p v a := by
@@ -76,6 +89,9 @@ theorem Out.eq_render {ps : List Piece} {args : List Arg} {s : GoString} (h : Ou
     simp only [List.mem_cons, forall_eq_or_imp] at hm
     have hv : v ≠ verb_q := by rintro rfl; exact hq zw (List.mem_cons_self ..)
     simp [render, ih hm.2 hq.tail, hd.eq_dirOutFn hm.1 hv]
+  | plusv a o ps args out hd _ ih =>
+    simp only [List.mem_cons, forall_eq_or_imp] at hm
+    simp [render, ih hm.2 hq.tail, hd.eq_plusOutFn hm.1]
   | prec p v a o ps args out hd _ ih =>
     simp only [List.mem_cons, forall_eq_or_imp] at hm
     simp [render, ih hm.2 hq.tail, hd.eq_precOutFn]

@@ -120,6 +120,20 @@ theorem fmt.wp_Sprintf_walName [HasExt reflectExt] :
         ⌜r = fmt.hexPad 16 (uint.Z seq) ++ go!"-" ++ fmt.hexPad 16 (uint.Z index) ++ go!".wal"⌝ }} :=
   fmt.Sprintf_walName_of fmt.wp_Sprintf
 
+/-- `fmt.Sprintf(p + "%v", x)`, or `%+v` if `plus`, for `p` without a `%` and `x` a value of the type
+`T` that `fmt` prints by reflection as the tree `t` (`fmt.HoldsTree`): `p` and the tree's text. `R` is
+what the printing reads. -/
+theorem fmt.wp_Sprintf_tree [HasExt reflectExt] (plus : Bool)
+    (p format : GoString) (hp : W8 37 ∉ p) (hf : format = p ++ if plus then go!"%+v" else go!"%v")
+    {T : go.GoType} (X : fmt.GoVal (GF := GF) T) (t : fmt.Tree) (R : IProp GF) (sl : GoSlice)
+    (dq : DFrac) (hT : fmt.NoMethodType T)
+    (hi : go.isInterfaceType (_root_.Perennial.underlying T) = false)
+    (hat : t.At 0) (h : fmt.HoldsTree (W64 0) T X t R) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗ sl ↦*{dq} [interface.mkOk T #X.x] ∗ R }}
+      (App (App (Val (@! fmt.Sprintf)) (Val #format)) (Val #sl))
+    {{ RET #(p ++ t.textV plus); sl ↦*{dq} [interface.mkOk T #X.x] ∗ R }} :=
+  fmt.Sprintf_tree_of fmt.wp_Sprintf plus p format hp hf X t R sl dq hT hi hat h
+
 /-- `fmt.Sprintf(p + "%v", v)`, for `p` without a `%` and `v` an `atomic.Value` whose field is the
 interface `i`, a printable value `t` (`fmt.holds_stored`, for a map with string keys and boolean
 elements): `p` and `{t}`. -/
@@ -130,7 +144,7 @@ theorem fmt.wp_Sprintf_atomicValue [HasExt reflectExt] [sync.atomic.Assumptions]
     {{ isPkgInit (PROP := IProp GF) pkg_id.fmt ∗
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }}
       (App (App (Val (@! fmt.Sprintf)) (Val #format)) (Val #sl))
-    {{ RET #(p ++ (fmt.Tree.struct [t]).text);
+    {{ RET #(p ++ (fmt.Tree.struct [(go!"v", t)]).text);
         sl ↦*{dq} [interface.mkOk sync.atomic.Value.ty #(sync.atomic.Value.mk i)] ∗ R }} :=
   fmt.Sprintf_atomicValue_of fmt.wp_Sprintf p format hp hf i t R sl dq h
 

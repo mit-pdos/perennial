@@ -10,6 +10,7 @@ public import Perennial.Spec.reflect.Value__Type
 public import Perennial.Spec.reflect.rtype__Kind
 public import Perennial.Spec.slices.SortStableFunc
 public import Perennial.Proof.internal.fmtsort.SortLemmas
+public import Perennial.Golang.Theory.SliceBounds
 
 @[expose] public section
 
@@ -34,7 +35,7 @@ theorem internal.fmtsort.Sort.wp_proof
     (wp_SortStableFunc : slices.SortStableFunc.spec (GF := GF) (hG := hG)) :
     internal.fmtsort.Sort.spec (GF := GF) (hG := hG) := by
   intro K V _ _ _ _ _ _ _ M Kt Vt _ _ _ _ _ _ lt SWO kk kv nk nv dk dv mapValue m dq dqm E
-    hcmp hkk hkv hdk hdv hsize
+    hcmp hkk hkv hdk hdv
   have hmk : go.kindOf (go.MapType Kt Vt) = some 21 := rfl
   wp_start as ⟨Hv, Hm⟩
   ihave %hv := reflect.Value.holds_kind (u := go.MapType Kt Vt) hmk $$ Hv
@@ -106,6 +107,15 @@ theorem internal.fmtsort.Sort.wp_proof
   rw [show sint.nat n = es.length by word, List.take_length]
   -- (`wp_auto` makes no progress from here)
   wp_pures
+  -- the slice of the keys is owned, so it is shorter than the address space
+  have hcell : ∀ (l : Loc) (v : reflect.Value), typedPointsto (GF := GF) l v (DFrac.own 1) ⊢
+      (heapPointsto (structFieldRef reflect.Value go!"typ_" l) (DFrac.own 1) #v.typ_' : IProp GF) := by
+    intro l v
+    refine (typedPointsto_split l v _).trans ?_
+    simp only [TypedPointsto.typedPointstoDef]
+    exact sep_elim_left.trans (typedPointsto_split _ _ _)
+  icases ownSlice_length_lt_maxAddr_of_fields _ _ hcell ksl _ $$ Hks with %Hkb
+  rw [List.length_map] at Hkb
   imod internal.fmtsort.entries_persist _ _ _ _ _ es $$ Hes with ⟨Hes, #Hkeys⟩
   ihave %hinj := internal.fmtsort.keysHeld_inj Kt es $$ Hkeys
   wp_auto
@@ -117,7 +127,7 @@ theorem internal.fmtsort.Sort.wp_proof
   · iframe Hsl
     iframe #
     isplitr
-    · ipureintro; rw [List.length_map]; omega
+    · ipureintro; rw [List.length_map]; simp only [maxAddr] at Hkb; omega
     isplitl
     · unfold named slices.cmpImplementsOn
       iintro %x %y
