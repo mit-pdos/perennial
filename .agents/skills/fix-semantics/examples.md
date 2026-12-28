@@ -2223,7 +2223,7 @@ overwritten tree for the next one.
 **Why.** The user asked for the fix and its pull request after seeing the plan: a copy instead of overwriting,
 nothing else.
 
-## Case 69 — PROPOSED (awaiting a maintainer's decision) — goose: a package type goose renames is printed rooted (branch `goose-rooted-renamed-type`)
+## Case 69 — ACCEPTED — goose: a package type goose renames is printed rooted (branch `goose-rooted-renamed-type`, #783)
 
 **Symptom.** Translation wrong (refused by Lean, so incomplete, never unsound). A field `f`'s projection is
 `f'`, and a type goose renames (`Type`, `Int`, `Val`) is printed with a `'` too. In a structure with a field
@@ -2249,3 +2249,7 @@ every type of the package: no branch, but it changes nearly every translation.
 **Siblings.** None: a type goose does not rename has no `'`, and another package's type is rooted already.
 
 **Why.** The type's name alone decides how it is printed, and a projection cannot capture a rooted name.
+Reviewed and accepted by coordinator-E, 2026-12-28, at landing (trusted review of #783): the rule depends
+on the type's name alone, so it is uniform (criterion 12), and it roots exactly the names a projection can
+capture, since only a `ToIdent` renaming gives a type name a `'`; the only other translation that changes,
+`math/big`'s `Int'`, names the same declaration.
