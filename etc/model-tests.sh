@@ -9,9 +9,7 @@
 #
 # The tests left out are the ones a model fails by design (each MODEL: comment
 # says why):
-#   strings  TestSplit, ExampleSplit  an empty separator: Split's model is stuck
-#                                     there (gomodel.Stuck, which blocks in gc)
-#            TestBuilderGrow, TestBuilderAllocs, TestBuilderGrowSizeclasses,
+#   strings  TestBuilderGrow, TestBuilderAllocs, TestBuilderGrowSizeclasses,
 #            TestReplace              allocation counts: Builder.String's model
 #                                     copies the buffer, and copyCheck's stores
 #                                     b in b.addr, so b escapes; and
@@ -161,7 +159,7 @@ cp "$OUT/ovc/overlay.json" "$OUT/ovc/all.json"
 keep_real "$OUT/ovc/overlay.json"
 # go vet does not find the overlay-added internal/gomodel (it changes into the package's directory)
 run() { go test -vet=off -timeout 600s -overlay "$OUT/ov/overlay.json" -tags purego,goose "$@"; }
-run strings -skip '^(TestSplit|ExampleSplit|TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
+run strings -skip '^(TestBuilderGrow|TestBuilderAllocs|TestBuilderGrowSizeclasses|TestReplace|TestBuilderCopyPanic)$'
 run errors -skip '^TestIs$'
 run sync -skip '^(TestMutexMisuse|TestPool|TestPoolGC|TestPoolRelease|TestIssue40999|TestMapRangeNoAllocations)$'
 # the models' own tests (goose/model/overlaytests: Cond.Wait without a signal blocks, ...)

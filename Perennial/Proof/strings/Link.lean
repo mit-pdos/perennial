@@ -204,14 +204,14 @@ theorem strings.wp_Replace : strings.Replace.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_ReplaceAll : strings.ReplaceAll.spec (GF := GF) (hG := hG) :=
   strings.ReplaceAll.wp_proof strings.wp_Replace
 
-theorem strings.wp_Split : strings.Split.spec (GF := GF) (hG := hG) :=
-  strings.Split.wp_proof strings.wp_HasPrefix
-
 theorem strings.wp_explode : strings.explode.spec (GF := GF) (hG := hG) :=
   strings.explode.wp_proof unicode.utf8.wp_RuneCountInString unicode.utf8.wp_DecodeRuneInString
 
 theorem strings.wp_genSplit : strings.genSplit.spec (GF := GF) (hG := hG) :=
   strings.genSplit.wp_proof strings.wp_explode strings.wp_Count strings.wp_Index
+
+theorem strings.wp_Split : strings.Split.spec (GF := GF) (hG := hG) :=
+  strings.Split.wp_proof strings.wp_genSplit
 
 theorem strings.wp_SplitN : strings.SplitN.spec (GF := GF) (hG := hG) :=
   strings.SplitN.wp_proof strings.wp_genSplit

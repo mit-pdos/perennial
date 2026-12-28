@@ -37,11 +37,9 @@ translate_types = true
 # least Go's behaviours. `Builder.String` (`unsafe.String`, which aliases the buffer),
 # `Builder.copyCheck` (an `unsafe.Pointer` converted to `*Builder`, which the semantics has no rule
 # for) and `Builder.Reset` (which must not store to the `addr` that `copyCheck`'s model makes
-# read-only); `Split`. Goose translates the real `Split` (`genSplit`, `Count`, `Index`, `explode`,
-# all translated, `genSplit` with a spec that has no premise on the length of `s`: `len` gives at
-# most `maxAddr`, so `len(s)+1` does not overflow); the model is stuck on an empty `sep`. `IndexRune`
+# read-only). `IndexRune`
 # (its search for a non-ASCII rune is written with goto, which goose does not translate).
 # `EqualFold` (its ASCII loop leaves with a goto: the model breaks out with a flag).
 [model]
 dir = "goose/model/overlay/strings"
-replaces = ["Split", "Builder.copyCheck", "Builder.String", "Builder.Reset", "IndexRune", "EqualFold"]
+replaces = ["Builder.copyCheck", "Builder.String", "Builder.Reset", "IndexRune", "EqualFold"]

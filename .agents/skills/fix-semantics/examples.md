@@ -2277,3 +2277,26 @@ it goes too.
 
 **Why.** Closest case: 54 (translate the real code). The specs' pure functions are compared with Go's functions in
 `docs/design/strings-map`.
+
+## Case 71 — PROPOSED (awaiting a maintainer's decision) — `strings.Split` translated in place of its Go model (branch `strings-split`)
+
+**Symptom.** Incomplete. `strings.Split` was a Go model (`goose/model/overlay/strings`), a loop over `HasPrefix` that is
+stuck on an empty `sep`, where Go splits `s` into its UTF-8 sequences. The model was there because the real code's
+`len(s)+1` (in `genSplit`) could overflow in the semantics.
+
+**Witness.** `strings.Split("ab", "")` returns `["a", "b"]` in Go; the model was stuck.
+
+**Taken.** Translate the real code: `Split` leaves the overlay and its `replaces` list. It is `genSplit(s, sep, 0, -1)`,
+which was translated and proved already, for `SplitN`. The overflow is ruled out by the model of `len` (Case 51: a
+string is no longer than `maxAddr = 2^47`). Cost: one trusted Go model less; 0 goose branches, 0 semantics rules, 0
+negative tests. `Split`'s spec is unchanged; its proof is one call of `genSplit`'s spec. `TestSplit` and
+`ExampleSplit` are no longer left out of `etc/model-tests.sh`.
+
+**Not taken.** Extending `Split`'s spec to an empty `sep`: no caller needs it, and `SplitN`'s spec covers that case at
+`n = -1`.
+
+**Siblings.** The other models of the overlay (`IndexRune`, `EqualFold`, three methods of `Builder`) replace code goose
+does not translate or the semantics has no rule for; they stay.
+
+**Why.** Closest cases: 54 (translate the real code) and 70 (`ToLower`, the same outdated overflow). The specs' pure
+functions are compared with Go's in `docs/design/strings-split`, also `Split` with `SplitN` at `-1`.
