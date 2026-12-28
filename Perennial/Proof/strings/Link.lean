@@ -47,10 +47,12 @@ public import Perennial.Proof.strings.ReplaceAll
 public import Perennial.Proof.strings.Split
 public import Perennial.Proof.strings.SplitN
 public import Perennial.Proof.strings.ToUpper
+public import Perennial.Proof.strings.Trim
 public import Perennial.Proof.strings.TrimFunc
 public import Perennial.Proof.strings.TrimLeft
 public import Perennial.Proof.strings.TrimLeftFunc
 public import Perennial.Proof.strings.TrimPrefix
+public import Perennial.Proof.strings.TrimRight
 public import Perennial.Proof.strings.TrimRightFunc
 public import Perennial.Proof.strings.TrimSpace
 public import Perennial.Proof.strings.TrimSuffix
@@ -63,6 +65,8 @@ public import Perennial.Proof.strings.lastIndexFunc
 public import Perennial.Proof.strings.makeASCIISet
 public import Perennial.Proof.strings.trimLeftASCII
 public import Perennial.Proof.strings.trimLeftByte
+public import Perennial.Proof.strings.trimRightASCII
+public import Perennial.Proof.strings.trimRightByte
 public import Perennial.Proof.sync.Link
 public import Perennial.Proof.unicode.Link
 public import Perennial.Proof.unicode.utf8.Link
@@ -206,6 +210,21 @@ theorem strings.wp_SplitN : strings.SplitN.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_ToUpper : strings.ToUpper.spec (GF := GF) (hG := hG) :=
   strings.ToUpper.wp_proof strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteByte strings.Builder.wp_WriteString
 
+theorem strings.wp_trimRightByte : strings.trimRightByte.spec (GF := GF) (hG := hG) :=
+  strings.trimRightByte.wp_proof
+
+theorem strings.wp_trimLeftByte : strings.trimLeftByte.spec (GF := GF) (hG := hG) :=
+  strings.trimLeftByte.wp_proof
+
+theorem strings.wp_trimRightASCII : strings.trimRightASCII.spec (GF := GF) (hG := hG) :=
+  strings.trimRightASCII.wp_proof strings.asciiSet.wp_contains
+
+theorem strings.wp_trimLeftASCII : strings.trimLeftASCII.spec (GF := GF) (hG := hG) :=
+  strings.trimLeftASCII.wp_proof strings.asciiSet.wp_contains
+
+theorem strings.wp_Trim : strings.Trim.spec (GF := GF) (hG := hG) :=
+  strings.Trim.wp_proof strings.wp_trimRightByte strings.wp_trimLeftByte strings.wp_makeASCIISet strings.wp_trimRightASCII strings.wp_trimLeftASCII
+
 theorem strings.wp_TrimLeftFunc : strings.TrimLeftFunc.spec (GF := GF) (hG := hG) :=
   strings.TrimLeftFunc.wp_proof strings.wp_indexFunc
 
@@ -218,17 +237,14 @@ theorem strings.wp_TrimRightFunc : strings.TrimRightFunc.spec (GF := GF) (hG := 
 theorem strings.wp_TrimFunc : strings.TrimFunc.spec (GF := GF) (hG := hG) :=
   strings.TrimFunc.wp_proof strings.wp_TrimLeftFunc strings.wp_TrimRightFunc
 
-theorem strings.wp_trimLeftByte : strings.trimLeftByte.spec (GF := GF) (hG := hG) :=
-  strings.trimLeftByte.wp_proof
-
-theorem strings.wp_trimLeftASCII : strings.trimLeftASCII.spec (GF := GF) (hG := hG) :=
-  strings.trimLeftASCII.wp_proof strings.asciiSet.wp_contains
-
 theorem strings.wp_TrimLeft : strings.TrimLeft.spec (GF := GF) (hG := hG) :=
   strings.TrimLeft.wp_proof strings.wp_trimLeftByte strings.wp_makeASCIISet strings.wp_trimLeftASCII
 
 theorem strings.wp_TrimPrefix : strings.TrimPrefix.spec (GF := GF) (hG := hG) :=
   strings.TrimPrefix.wp_proof internal.stringslite.wp_TrimPrefix
+
+theorem strings.wp_TrimRight : strings.TrimRight.spec (GF := GF) (hG := hG) :=
+  strings.TrimRight.wp_proof strings.wp_trimRightByte strings.wp_makeASCIISet strings.wp_trimRightASCII
 
 theorem strings.wp_TrimSpace : strings.TrimSpace.spec (GF := GF) (hG := hG) :=
   strings.TrimSpace.wp_proof strings.wp_TrimFunc strings.wp_TrimRightFunc unicode.wp_IsSpace
