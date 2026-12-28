@@ -25,6 +25,12 @@ namespace crypto.sha256
 section code
 variable [GooseExts] [GoGlobalContext]
 
+/-- The streaming constructor returns a hash.Hash with dynamic type
+*crypto/internal/fips140/sha256.Digest in the non-BoringCrypto build.
+The FIPS implementation is untranslated. This name constrains the function
+table only and carries no assumption about the return value. -/
+opaque New.impl [GooseExts] [GoGlobalContext] : val
+
 /-- Type: func([]byte) [32]byte -/
 def Sum256.impl : val :=
   λ: "data", ExternalOp sha256ExtName "Sum" (Convert (go.SliceType go.byte) go.string "data")

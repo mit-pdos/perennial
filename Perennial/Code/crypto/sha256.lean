@@ -56,9 +56,11 @@ noncomputable def initialize' [GooseExts] [GoGlobalContext] : val :=
 
 class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFunctions] : Prop where
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
+  New_unfold : FuncUnfold New [] New.impl
   Sum256_unfold : FuncUnfold Sum256 [] Sum256.impl
 
 attribute [instance] Assumptions.«init.0_unfold»
+  Assumptions.New_unfold
   Assumptions.Sum256_unfold
 
 end crypto.sha256

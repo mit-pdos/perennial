@@ -5,4 +5,6 @@ imports = ["!*"]
 # its Go body runs the FIPS 140 implementation, which is not translated.
 # `init.0` registers `New224` and `New` with `crypto.RegisterHash`; `crypto` is not translated,
 # so nothing a translated program does reads the registration (TrustedCode/crypto/sha256.lean).
-trusted = ["init.0", "Sum256"]
+# New has an opaque body for the streaming API. Its concrete receiver's
+# two methods are in crypto/internal/fips140/sha256.toml.
+trusted = ["init.0", "New", "Sum256"]
