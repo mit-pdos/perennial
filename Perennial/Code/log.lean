@@ -340,6 +340,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   New_unfold : FuncUnfold New [] New.impl
   Default_unfold : FuncUnfold Default [] Default.impl
   «init.0_unfold» : FuncUnfold init.«0» [] init.«0».impl
+  Print_unfold : FuncUnfold Print [] Print.impl
   Printf_unfold : FuncUnfold Printf [] Printf.impl
   Println_unfold : FuncUnfold Println [] Println.impl
   import_io_Assumption : _root_.Perennial.io.Assumptions
@@ -350,6 +351,7 @@ attribute [instance] Assumptions.Logger_instance
   Assumptions.New_unfold
   Assumptions.Default_unfold
   Assumptions.«init.0_unfold»
+  Assumptions.Print_unfold
   Assumptions.Printf_unfold
   Assumptions.Println_unfold
   Assumptions.import_io_Assumption

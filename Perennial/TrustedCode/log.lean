@@ -18,6 +18,25 @@ variable [GooseExts] [GoGlobalContext]
 def Printf.impl : val :=
   λ: "format" "vs", #()
 
+/-- `Print(v ...any)` (`log/log.go`):
+
+```go
+func Print(v ...any) {
+	std.output(0, 2, func(b []byte) []byte {
+		return fmt.Append(b, v...)
+	})
+}
+```
+
+The model does nothing and returns, as `Println`'s. Go's `Print` formats the operands, writes one
+line to the standard logger's output and returns, whatever the write returned (`output`'s error is
+dropped). For operands that are strings (`log.Print("...")`, the call this model is for) no
+`String` or `Error` method runs, nothing can panic, and the line written is the only effect: the
+semantics does not model it. For other operands the model departs from Go as `Println`'s does: it
+reads no operand and runs no method of one (`docs/KNOWN_LIMITATIONS.md`, "log"). -/
+def Print.impl : val :=
+  λ: "vs", #()
+
 def Println.impl : val :=
   λ: "vs", #()
 
@@ -35,8 +54,8 @@ output, prefix and flags (`SetOutput` takes the logger's own new mutex): it cann
 has no effect beyond the new logger and the variable. Translating it would need `os.Stderr`,
 whose initializer (`NewFile(uintptr(syscall.Stderr), "/dev/stderr")`) wraps a file
 descriptor; `os` is not translated. The readers of `std` (`Default`, `Print*`, `SetOutput`, ...,
-and the closure that `init` stores) are not translated, and the models of `Printf` and
-`Println` above do not read it; a translated reader could not load the variable (nothing gives
+and the closure that `init` stores) are not translated, and the models of `Printf`,
+`Print` and `Println` above do not read it; a translated reader could not load the variable (nothing gives
 a points-to for it). -/
 def std.init : val :=
   λ: <>, #()

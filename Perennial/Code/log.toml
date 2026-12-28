@@ -18,7 +18,7 @@ translate = [
 # nothing about them). `Default` is `return std`, and `std` is trusted with no allocation, so a
 # translated `Default` would be stuck; the methods format with `fmt.Appendf`/`Appendln`
 # and write through `Logger.output`, which needs `time.Now` and `runtime.Caller`.
-trusted = ["Printf", "Println", "std", "init.0", "Default", "Logger.Printf", "Logger.Println"]
+trusted = ["Printf", "Print", "Println", "std", "init.0", "Default", "Logger.Printf", "Logger.Println"]
 
 imports = ["!*", "sync", "sync/atomic", "io"]
 
