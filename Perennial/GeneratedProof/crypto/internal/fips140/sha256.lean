@@ -2,7 +2,12 @@
 module
 
 public import Perennial.Proof.ProofPrelude
-public import Perennial.ManualProof.crypto.internal.fips140.sha256
+public import Perennial.GeneratedProof.bytes
+public import Perennial.GeneratedProof.crypto.internal.fips140
+public import Perennial.GeneratedProof.crypto.internal.fips140deps.byteorder
+public import Perennial.GeneratedProof.errors
+public import Perennial.GeneratedProof.hash
+public import Perennial.GeneratedProof.math.bits
 public import Perennial.Golang.Theory
 public import Perennial.Code.crypto.internal.fips140.sha256
 

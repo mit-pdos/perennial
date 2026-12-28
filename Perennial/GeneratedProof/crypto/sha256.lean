@@ -3,6 +3,9 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.ManualProof.crypto.sha256
+public import Perennial.GeneratedProof.crypto.internal.boring
+public import Perennial.GeneratedProof.crypto.internal.fips140.sha256
+public import Perennial.GeneratedProof.hash
 public import Perennial.Golang.Theory
 public import Perennial.Code.crypto.sha256
 

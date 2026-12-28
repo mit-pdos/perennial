@@ -205,6 +205,16 @@ noncomputable def NewSHA1.impl [GooseExts] [GoGlobalContext] : val :=
   (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0")))))
   (App (Val (GoInstruction (GoLoad _root_.Perennial.hash.Hash.ty))) (Var "$res0")))))
 
+/-- go: notboring.go:39:6 -/
+noncomputable def NewSHA256.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV BAnon
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc _root_.Perennial.hash.Hash.ty))) (App (Val (GoInstruction (GoZeroVal _root_.Perennial.hash.Hash.ty))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (App (Val doExecute)
+  (Let "$a0" (App (Val (GoInstruction (Convert go.string (go.GoType.InterfaceType [])))) (Val #(go!"boringcrypto: not available")))
+  (App (App (Val (GoInstruction (FuncResolve go.panic []))) (Val #())) (Var "$a0")))))
+  (App (Val (GoInstruction (GoLoad _root_.Perennial.hash.Hash.ty))) (Var "$res0")))))
+
 /-- go: notboring.go:43:6 -/
 noncomputable def SHA1.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV BAnon
@@ -469,6 +479,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   PrivateKeyECDH_instance : PrivateKeyECDH.TypeAssumptions
   Unreachable_unfold : FuncUnfold Unreachable [] Unreachable.impl
   NewSHA1_unfold : FuncUnfold NewSHA1 [] NewSHA1.impl
+  NewSHA256_unfold : FuncUnfold NewSHA256 [] NewSHA256.impl
   SHA1_unfold : FuncUnfold SHA1 [] SHA1.impl
   import_sig_Assumption : _root_.Perennial.crypto.internal.boring.sig.Assumptions
   import_hash_Assumption : _root_.Perennial.hash.Assumptions
@@ -483,6 +494,7 @@ attribute [instance] Assumptions.BigInt_instance
   Assumptions.PrivateKeyECDH_instance
   Assumptions.Unreachable_unfold
   Assumptions.NewSHA1_unfold
+  Assumptions.NewSHA256_unfold
   Assumptions.SHA1_unfold
   Assumptions.import_sig_Assumption
   Assumptions.import_hash_Assumption

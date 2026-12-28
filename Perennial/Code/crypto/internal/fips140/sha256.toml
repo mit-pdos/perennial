@@ -1,5 +1,4 @@
-# Method sets of the non-BoringCrypto digest, including methods whose bodies
-# are not translated. Write and Sum have opaque bodies for streaming clients.
-translate = ["!*", "Digest"]
-imports = ["!*"]
-trusted = ["Digest.Write", "Digest.Sum"]
+# The standard library translation uses purego, including blockGeneric.
+translate = ["*"]
+imports = ["!*", "bytes", "crypto/internal/fips140", "crypto/internal/fips140deps/byteorder",
+  "errors", "hash", "math/bits"]

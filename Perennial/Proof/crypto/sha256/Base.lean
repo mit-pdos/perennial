@@ -9,6 +9,9 @@ module
 public import Perennial.Proof.Sha256Prelude
 public import Perennial.Code.crypto.sha256
 public import Perennial.GeneratedProof.crypto.sha256
+public import Perennial.Proof.crypto.internal.boring.Base
+public import Perennial.Proof.crypto.internal.fips140.sha256.Base
+public import Perennial.Proof.hash.Base
 
 @[expose] public section
 

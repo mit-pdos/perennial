@@ -2,12 +2,16 @@
 # the `fips140` GODEBUG setting, which panics on an unknown value) and `CAST`, replaced by its Go
 # model (goose/model/overlay/crypto/internal/fips140, whose MODEL: comment says why it has at least
 # Go's behaviours). `fatal` (`go:linkname` to the runtime's `fatal`, no Go body) is not translated.
-translate = ["!*", "Enabled", "debug", "init.0", "CAST"]
+# The streaming SHA-256 implementation also calls RecordApproved, which checks
+# and updates the service indicator via the runtime.
+translate = ["!*", "Enabled", "debug", "init.0", "CAST", "RecordApproved",
+  "indicatorUnset", "indicatorTrue"]
 imports = ["!*", "crypto/internal/fips140deps/godebug", "strings"]
 
 # `stuck`, an addition of the model: a primitive stub, internal/gomodel.Stuck's model
 # (TrustedCode/crypto/internal/fips140.lean).
-trusted = ["stuck"]
+# The runtime provides these per-goroutine indicator operations through go:linkname.
+trusted = ["stuck", "getIndicator", "setIndicator"]
 
 [[skip]]
 names = ["failfipscast"]

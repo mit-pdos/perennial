@@ -1,5 +1,5 @@
-# What `crypto/sha1` reaches, of notboring.go (the build without `boringcrypto`).
-translate = ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1"]
+# What `crypto/sha1` and `crypto/sha256` reach, of notboring.go (the build without `boringcrypto`).
+translate = ["Enabled", "available", "Unreachable", "NewSHA1", "SHA1", "NewSHA256"]
 imports = ["!*", "crypto/internal/boring/sig", "hash"]
 
 # translate the definitions of all type declarations goose supports

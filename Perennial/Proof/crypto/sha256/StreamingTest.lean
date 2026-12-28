@@ -1,6 +1,6 @@
 /-
-The non-BoringCrypto snapshot client calls New, Write and Sum. Its io.Copy
-proof also needs to rule out ReadFrom and SyscallConn on the concrete digest.
+Streaming clients call New, Write and Sum. The generic io.Copy
+path also requires that the concrete digest lacks ReadFrom and SyscallConn.
 All five facts follow from the generated package assumptions.
 -/
 module
@@ -16,7 +16,7 @@ open crypto.internal.fips140.sha256
 
 variable [GooseExts] [GoGlobalContext] [GooseSemantics] [GooseInterp]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF] [go.Semantics]
-variable [crypto.sha256.Assumptions] [crypto.internal.fips140.sha256.Assumptions]
+variable [crypto.sha256.Assumptions]
 
 example : FuncUnfold crypto.sha256.New [] crypto.sha256.New.impl := inferInstance
 example : MethodUnfold (go.GoType.PointerType Digest.ty) go!"Write" Digest.Write.impl := inferInstance

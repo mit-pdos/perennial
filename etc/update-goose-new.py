@@ -367,6 +367,7 @@ def main():
             "crypto/internal/fips140",
             "crypto/internal/fips140/drbg",
             "crypto/internal/fips140/sha256",
+            "crypto/internal/fips140deps/byteorder",
             "crypto/internal/fips140deps/godebug",
             "crypto/internal/fips140only",
             "crypto/internal/rand",
