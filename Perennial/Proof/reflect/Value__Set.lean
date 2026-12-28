@@ -25,34 +25,6 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
-/-- The pure facts of a `valueOfRepr`: its token and its flag's bits. -/
-theorem reflect.valueOfRepr_facts {V : Type} [ZeroVal V] [TypedPointsto (GF := GF) V]
-    (xv : reflect.Value) (t : go.GoType) (k : Nat) (x : V) (hk : k < 27) (hk0 : 0 < k) :
-    reflect.valueOfRepr (GF := GF) xv t k x ⊢
-      ⌜xv.typ_' = go.tok t ∧ xv.flag' ≠ W64 0 ∧ xv.flag' &&& W64 31 = W64 k ∧
-        xv.flag' &&& W64 96 = W64 0 ∧ (xv.flag' = W64 k ∨ xv.flag' = W64 k ||| W64 128)⌝ ∗
-      reflect.valueOfRepr (GF := GF) xv t k x := by
-  have hb := internal.reflectlite.flag_bits k hk hk0
-  unfold reflect.valueOfRepr
-  iintro H
-  icases H with (⟨%hd, %hxv⟩ | ⟨%q, ⟨%hd, %hxv⟩, Hq⟩)
-  · subst hxv
-    isplitr
-    · ipureintro
-      exact ⟨rfl, hb.1, hb.2.2.1, hb.2.2.2.2.2.2.1, Or.inl rfl⟩
-    ileft
-    ipureintro
-    exact ⟨hd, rfl⟩
-  · subst hxv
-    isplitr
-    · ipureintro
-      exact ⟨rfl, hb.2.1, hb.2.2.2.1, hb.2.2.2.2.2.2.2.1, Or.inr rfl⟩
-    iright
-    iexists q
-    iframe
-    ipureintro
-    exact ⟨hd, rfl⟩
-
 theorem reflect.Value.Set.wp_proof
     (wp_flag_kind : reflect.flag.kind.spec (GF := GF) (hG := hG))
     (wp_assignTo : reflect.Value.assignTo.spec (GF := GF) (hG := hG))
@@ -60,7 +32,7 @@ theorem reflect.Value.Set.wp_proof
     (wp_Store : internal.reflectcore.Store.spec (GF := GF) (hG := hG)) :
     reflect.Value.Set.spec (GF := GF) (hG := hG) := by
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
-  intro V _ _ T uT _ _ _ kT l w y xv hkT hi hn hid
+  intro V _ _ T uT _ _ _ kT l w y xv dq hkT hi hn hid
   have hlt := reflect.kindOf_lt hkT
   have h20 := internal.reflectlite.kindOf_ne_20 hkT hi
   have hk20 : (W64 kT ||| W64 128 ||| W64 256) &&& W64 31 ≠ W64 20 := by
@@ -68,11 +40,14 @@ theorem reflect.Value.Set.wp_proof
       decide
     exact this kT hlt h20
   have hb := internal.reflectlite.flag_bits kT hlt (internal.reflectlite.kindOf_pos hkT)
-  wp_start as ⟨Hl, Hx⟩
-  ihave ⟨%hF, Hx⟩ := reflect.valueOfRepr_facts xv T kT y hlt (internal.reflectlite.kindOf_pos hkT) $$ Hx
-  have hf : xv.typ_' = go.tok T ∧ (xv.flag' = W64 kT ∨ xv.flag' = W64 kT ||| W64 128) :=
-    ⟨hF.1, hF.2.2.2.2⟩
-  have hxf : xv.flag' ≠ W64 0 ∧ xv.flag' &&& W64 96 = W64 0 := ⟨hF.2.1, hF.2.2.2.1⟩
+  wp_start as ⟨Hl, Hx, %hro⟩
+  ihave %hF := reflect.Value.holds_kind hkT $$ Hx
+  have hnz : xv.flag' ≠ W64 0 := by
+    intro h0
+    have h31 := hF.2.1
+    rw [h0] at h31
+    exact hb.1 (h31.symm.trans (show (W64 0 : w64) &&& W64 31 = W64 0 by decide))
+  have hxf : xv.flag' ≠ W64 0 ∧ xv.flag' &&& W64 96 = W64 0 := ⟨hnz, hro⟩
   try wp_auto
   wp_meth1
   iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
@@ -80,24 +55,39 @@ theorem reflect.Value.Set.wp_proof
   iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
   wp_meth1
   iterate 4 ((try dsimp only); (try simp only [hxf.1, hxf.2, hb.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.1, hb.2.2.2.2.2.2.2.2.2.2.1, hk20, decide_true, decide_false, Bool.not_true, Bool.not_false]); (try wp_auto); (try wp_apply wp_flag_kind))
-  wp_apply wp_assignTo kT xv _ _ hkT hid hf.1 hf.2 as %fl %hfl
-  unfold reflect.valueOfRepr
-  icases Hx with (⟨%hd, %hxv⟩ | ⟨%q, ⟨%hd, %hxv⟩, Hq⟩)
-  · subst hxv
-    have : fl &&& W64 128 = W64 0 := by rw [hfl]; exact hb.2.2.2.2.1
-    try simp only [this]
+  wp_apply wp_assignTo kT xv _ _ hkT hid hF.1 hF.2.2 hro as %fl %hfl
+  unfold reflect.Value.holds
+  icases Hx with ⟨%hv, (%hd | ⟨%q, %hq, Hq⟩)⟩
+  · have : fl &&& W64 128 = W64 0 := by rw [hfl]; exact hd.2.1
+    try simp only [this, hd.2.2]
     try wp_auto
     wp_apply wp_Store.1 l w y hi $$ [$Hl] as Hl
     iapply HΦ
-    iexact Hl
-  · subst hxv
-    have : fl &&& W64 128 = W64 128 := by rw [hfl]; exact hb.2.2.2.2.2.1
-    try simp only [this]
+    iframe Hl
+    isplitr
+    · ipureintro; exact hv
+    ileft; ipureintro; exact ⟨hd.1, hd.2.1, trivial⟩
+  · have h128 : xv.flag' &&& W64 128 = W64 128 := by
+      have h := hq.1
+      revert h
+      rw [show W64 128 = BitVec.twoPow 64 7 by decide, BitVec.and_twoPow]
+      split
+      · intro _; rfl
+      · intro h; exact absurd rfl h
+    have : fl &&& W64 128 = W64 128 := by rw [hfl]; exact h128
+    try simp only [this, hq.2]
     try wp_auto
-    wp_apply wp_Load.1 q (DFrac.own 1) y hi hn $$ [$Hq] as Hq
+    wp_apply wp_Load.1 q dq y hi hn $$ [$Hq] as Hq
     wp_apply wp_Store.1 l w y hi $$ [$Hl] as Hl
     iapply HΦ
-    iexact Hl
+    iframe Hl
+    isplitr
+    · ipureintro; exact hv
+    iright
+    iexists q
+    isplitr
+    · ipureintro; exact ⟨hq.1, rfl⟩
+    iexact Hq
 
 end proof
 

@@ -2254,7 +2254,7 @@ on the type's name alone, so it is uniform (criterion 12), and it roots exactly 
 capture, since only a `ToIdent` renaming gives a type name a `'`; the only other translation that changes,
 `math/big`'s `Int'`, names the same declaration.
 
-## Case 70 — PROPOSED (awaiting a maintainer's decision) — `strings.ToLower` translated in place of its opaque body (branch `strings-tolower`)
+## Case 70 — ACCEPTED (etcd-grove#102) — `strings.ToLower` translated in place of its opaque body (branch `strings-tolower`)
 
 **Symptom.** Incomplete. `strings.ToLower` was a trusted function with an `opaque` body, about which nothing can be
 proved. The reason given in `Code/strings.toml`: on a string that is not ASCII it calls `Map`, whose

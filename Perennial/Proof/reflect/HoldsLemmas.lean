@@ -138,6 +138,63 @@ theorem Value.holds_indirect {T u : go.GoType} [T ↓u u] [go.NotLayoutModelled 
     · ipureintro; exact hq
     iexact Hq
 
+/-- A `Value` as `ValueOf`, `Zero` and `MakeSlice` return it (`valueOfRepr`) holds its value, with
+the full fraction of its variable if it has one, and is not read-only. -/
+theorem valueOfRepr_holds {T : go.GoType} {k : Nat}
+    (hk : go.kindOf (_root_.Perennial.underlying T) = some k) (v : Value) (x : V) :
+    valueOfRepr (GF := GF) v T k x ⊢
+      ⌜v.flag' &&& W64 96 = W64 0⌝ ∗ v.holds T (DFrac.own 1) x := by
+  have hb : ∀ k : Nat, k < 27 →
+      W64 k &&& W64 31 = W64 k ∧ (W64 k ||| W64 128) &&& W64 31 = W64 k ∧
+      W64 k &&& W64 512 = W64 0 ∧ (W64 k ||| W64 128) &&& W64 512 = W64 0 ∧
+      W64 k &&& W64 128 = W64 0 ∧ (W64 k ||| W64 128) &&& W64 128 ≠ W64 0 ∧
+      W64 k &&& W64 96 = W64 0 ∧ (W64 k ||| W64 128) &&& W64 96 = W64 0 := by decide
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hb k (kindOf_lt hk)
+  unfold valueOfRepr Value.holds
+  iintro (⟨%hd, %hv⟩ | ⟨%q, ⟨%hd, %hv⟩, Hq⟩)
+  · subst hv
+    isplitr
+    · ipureintro; exact h7
+    isplitr
+    · ipureintro; exact ⟨rfl, ⟨k, hk, h1⟩, h3⟩
+    ileft; ipureintro
+    exact ⟨hd, h5, rfl⟩
+  · subst hv
+    isplitr
+    · ipureintro; exact h8
+    isplitr
+    · ipureintro; exact ⟨rfl, ⟨k, hk, h2⟩, h4⟩
+    iright
+    iexists q
+    isplitr
+    · ipureintro; exact ⟨h6, rfl⟩
+    iexact Hq
+
+/-- The addressable `Value` of a variable `p : *T` (`reflElem`, as `Elem()` and `Index` return)
+holds what the variable holds, and is not read-only. -/
+theorem reflElem_holds {T : go.GoType} {v : Value} {p : Loc} (h : reflElem v T p) (dq : DFrac)
+    (x : V) :
+    p ↦{dq} x ⊢ (⌜v.flag' &&& W64 96 = W64 0⌝ ∗ v.holds T dq x : IProp GF) := by
+  have hb : ∀ k : Nat, k < 27 →
+      (W64 k ||| W64 128 ||| W64 256) &&& W64 31 = W64 k ∧
+      (W64 k ||| W64 128 ||| W64 256) &&& W64 512 = W64 0 ∧
+      (W64 k ||| W64 128 ||| W64 256) &&& W64 128 ≠ W64 0 ∧
+      (W64 k ||| W64 128 ||| W64 256) &&& W64 96 = W64 0 := by decide
+  obtain ⟨k, hk, hv⟩ := h
+  obtain ⟨h1, h2, h3, h4⟩ := hb k (kindOf_lt hk)
+  subst hv
+  unfold Value.holds
+  iintro Hp
+  isplitr
+  · ipureintro; exact h4
+  isplitr
+  · ipureintro; exact ⟨rfl, ⟨k, hk, h1⟩, h2⟩
+  iright
+  iexists p
+  isplitr
+  · ipureintro; exact ⟨h3, rfl⟩
+  iexact Hp
+
 end holds
 
 end reflect

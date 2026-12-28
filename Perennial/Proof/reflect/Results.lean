@@ -5,6 +5,7 @@ the interface `reflect.Type` on a `reflType`.
 -/
 module
 
+public import Perennial.Proof.reflect.HoldsLemmas
 public import Perennial.Proof.reflect.Link
 public import Perennial.Proof.reflect.Values
 
@@ -432,10 +433,14 @@ theorem Value.wp_Set_reflElem_ptr [HasExt reflectExt] (v : Value) (T : go.GoType
       (by omega) (by omega)
   iintro %Φ ⟨#Hinit, Hq⟩ HΦ
   ihave Hx := hrepr
+  ihave ⟨%hro, Hx⟩ := valueOfRepr_holds (k := 22)
+    (by rw [show _root_.Perennial.underlying (go.PointerType T) = go.PointerType T from
+      go.is_underlying]; simp [go.kindOf]) x p $$ Hx
   wp_apply (reflect.Value.wp_Set : reflect.Value.Set.spec (GF := GF) (hG := hG))
-    (kT := 22) (l := q) (w := w) (y := p) (xv := x)
+    (kT := 22) (l := q) (w := w) (y := p) (xv := x) (dq := DFrac.own 1)
     (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil]) (Or.inl hT)
-    $$ [$Hinit $Hq $Hx] as Hq
+    $$ [$Hinit $Hq $Hx] as ⟨Hq, -⟩
+  · ipureintro; exact hro
   iapply HΦ
   iexact Hq
 
@@ -470,13 +475,17 @@ theorem Value.wp_Set_reflElem_slice [HasExt reflectExt] (v : Value) (E : go.GoTy
     ipureintro
     refine ⟨⟨1, ?_⟩, rfl⟩
     exact directIfaceN_of_kind (u := go.SliceType E) (k := 23) 0 hk (by omega) (by omega)
+  ihave ⟨%hro, Hx⟩ := valueOfRepr_holds (k := 23)
+    (by rw [show _root_.Perennial.underlying (go.SliceType E) = go.SliceType E from
+      go.is_underlying]; exact hk) _ s $$ Hx
   wp_apply (reflect.Value.wp_Set : reflect.Value.Set.spec (GF := GF) (hG := hG))
     (kT := 23) (l := q) (w := s0) (y := s)
     (xv := Value.mk (go.tok (go.SliceType E)) (interface.mkOk (go.PointerType (go.SliceType E)) #p)
-      (W64 23 ||| W64 128))
+      (W64 23 ||| W64 128)) (dq := DFrac.own 1)
     (by simp [go.kindOf]) (by simp [go.isInterfaceType]) (by simp [go.isUntypedNil])
     (Or.inr ⟨E, rfl, hE⟩)
-    $$ [$Hinit $Hq $Hx] as Hq
+    $$ [$Hinit $Hq $Hx] as ⟨Hq, -⟩
+  · ipureintro; exact hro
   iapply HΦ
   iexact Hq
 

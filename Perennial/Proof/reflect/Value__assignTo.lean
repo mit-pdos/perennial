@@ -6,6 +6,7 @@ module
 public import Perennial.Spec.reflect.Value__assignTo
 public import Perennial.Spec.reflect.directlyAssignable
 public import Perennial.Spec.internal.reflectcore.TypeKind
+public import Perennial.Proof.reflect.Holds
 public import Perennial.Proof.internal.reflectlite.Base
 
 @[expose] public section
@@ -28,15 +29,8 @@ theorem reflect.Value.assignTo.wp_proof
     (wp_TypeKind : internal.reflectcore.TypeKind.spec (GF := GF) (hG := hG)) :
     reflect.Value.assignTo.spec (GF := GF) (hG := hG) := by
   haveI : go.NotInterface go.uintptr := ⟨by simp [go.uintptr]⟩
-  intro T uT _ _ kT xv ctx target hkT hid htyp hf
+  intro T uT _ _ kT xv ctx target hkT hid htyp hm' hro
   have hlt := reflect.kindOf_lt hkT
-  have hm : ∀ k : Nat, k < 27 →
-      W64 k &&& W64 512 = W64 0 ∧ (W64 k ||| W64 128) &&& W64 512 = W64 0 := by
-    decide
-  have hm' : xv.flag' &&& W64 512 = W64 0 := by
-    rcases hf with h | h <;> rw [h]
-    · exact (hm kT hlt).1
-    · exact (hm kT hlt).2
   wp_start as #Hinit
   try wp_auto
   try simp only [hm', decide_true, decide_false, Bool.not_true, Bool.not_false]
@@ -46,20 +40,17 @@ theorem reflect.Value.assignTo.wp_proof
   wp_apply wp_directlyAssignable T hid
   try wp_auto
   wp_meths
-  have hb := internal.reflectlite.flag_bits kT hlt (internal.reflectlite.kindOf_pos hkT)
-  have hro : xv.flag' &&& W64 96 = W64 0 := by
-    rcases hf with h | h
-    · rw [h]; exact hb.2.2.2.2.2.2.1
-    · rw [h]; exact hb.2.2.2.2.2.2.2.1
   try simp only [hro, decide_true, Bool.not_true, Bool.not_false]
   try wp_auto
   try unfold go.tok
   wp_apply wp_TypeKind kT null hkT
   iapply HΦ
   ipureintro
-  rcases hf with hf | hf
-  · rw [hf]; exact (internal.reflectlite.assign_flag_bits kT hlt).1
-  · rw [hf]; exact (internal.reflectlite.assign_flag_bits kT hlt).2
+  have hb : ∀ k : Nat, k < 27 → W64 k &&& W64 128 = W64 0 := by decide
+  rw [reflect.and_or_or_and, hb kT hlt,
+    show (W64 256 ||| W64 128 : w64) &&& W64 128 = W64 128 by decide,
+    show (W64 0 : w64) &&& W64 128 = W64 0 by decide]
+  simp
 
 end proof
 
