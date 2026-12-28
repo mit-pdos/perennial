@@ -54,11 +54,14 @@ public import Perennial.Proof.reflect.copyVal
 public import Perennial.Proof.reflect.directlyAssignable
 public import Perennial.Proof.reflect.elem
 public import Perennial.Proof.reflect.flag__kind
+public import Perennial.Proof.reflect.implements
 public import Perennial.Proof.reflect.initialize
+public import Perennial.Proof.reflect.isDefined
 public import Perennial.Proof.reflect.isDirectIface
 public import Perennial.Proof.reflect.isExportedField
 public import Perennial.Proof.reflect.isZeroSize
 public import Perennial.Proof.reflect.newStaticInts
+public import Perennial.Proof.reflect.rtype__AssignableTo
 public import Perennial.Proof.reflect.rtype__Elem
 public import Perennial.Proof.reflect.rtype__Field
 public import Perennial.Proof.reflect.rtype__FieldByName
@@ -105,8 +108,11 @@ theorem reflect.Value.wp_Index [HasExt reflectExt] : reflect.Value.Index.spec (G
 theorem reflect.wp_tokIdent [HasExt reflectExt] : reflect.tokIdent.spec (GF := GF) (hG := hG) :=
   reflect.tokIdent.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying internal.reflectcore.wp_TypeElem
 
+theorem reflect.wp_isDefined [HasExt reflectExt] : reflect.isDefined.spec (GF := GF) (hG := hG) :=
+  reflect.isDefined.wp_proof internal.reflectcore.wp_TypeIdentByName internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem internal.reflectcore.wp_PtrTok
+
 theorem reflect.wp_directlyAssignable [HasExt reflectExt] : reflect.directlyAssignable.spec (GF := GF) (hG := hG) :=
-  reflect.directlyAssignable.wp_proof reflect.wp_tokIdent
+  reflect.directlyAssignable.wp_proof reflect.wp_tokIdent internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeUnderlying reflect.wp_isDefined
 
 theorem reflect.Value.wp_assignTo [HasExt reflectExt] : reflect.Value.assignTo.spec (GF := GF) (hG := hG) :=
   reflect.Value.assignTo.wp_proof reflect.wp_directlyAssignable internal.reflectcore.wp_TypeKind
@@ -255,11 +261,17 @@ theorem reflect.wp_Zero [HasExt reflectExt] : reflect.Zero.spec (GF := GF) (hG :
 theorem reflect.wp_elem [HasExt reflectExt] : reflect.elem.spec (GF := GF) (hG := hG) :=
   reflect.elem.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_TypeElem
 
+theorem reflect.wp_implements [HasExt reflectExt] : reflect.implements.spec (GF := GF) (hG := hG) :=
+  reflect.implements.wp_proof internal.reflectcore.wp_TypeKind internal.reflectcore.wp_Alloc internal.reflectcore.wp_Load internal.reflectcore.wp_AssertOk
+
 theorem reflect.wp_newStaticInts : reflect.newStaticInts.spec (GF := GF) (hG := hG) :=
   reflect.newStaticInts.wp_proof
 
 theorem reflect.wp_initialize' [HasExt reflectExt] : reflect.initialize'.spec (GF := GF) (hG := hG) :=
   reflect.initialize'.wp_proof reflect.wp_newStaticInts internal.gomodel.wp_initialize' internal.reflectcore.wp_initialize' iter.wp_initialize' strconv.wp_initialize' «unsafe».wp_initialize'
+
+theorem reflect.rtype.wp_AssignableTo [HasExt reflectExt] : reflect.rtype.AssignableTo.spec (GF := GF) (hG := hG) :=
+  reflect.rtype.AssignableTo.wp_proof reflect.wp_directlyAssignable reflect.wp_implements
 
 theorem reflect.rtype.wp_Elem [HasExt reflectExt] : reflect.rtype.Elem.spec (GF := GF) (hG := hG) :=
   reflect.rtype.Elem.wp_proof reflect.wp_elem reflect.wp_toType

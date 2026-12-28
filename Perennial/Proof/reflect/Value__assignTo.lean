@@ -37,7 +37,7 @@ theorem reflect.Value.assignTo.wp_proof
   try wp_auto
   wp_meths
   rw [htyp]
-  wp_apply wp_directlyAssignable T hid
+  wp_apply wp_directlyAssignable.1 T hid
   try wp_auto
   wp_meths
   try simp only [hro, decide_true, Bool.not_true, Bool.not_false]

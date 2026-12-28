@@ -307,11 +307,6 @@ func (t rtype) Implements(u Type) bool {
 	panic("unreachable")
 }
 
-func (t rtype) AssignableTo(u Type) bool {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) ConvertibleTo(u Type) bool {
 	gomodel.Stuck()
 	panic("unreachable")
