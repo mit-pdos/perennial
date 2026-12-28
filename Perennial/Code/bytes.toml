@@ -7,6 +7,9 @@ translate = [
   "Compare",
   "Equal",
   "HasPrefix",
+  # `Map` over utf8's `DecodeRune` and `AppendRune`; `ToLower`, whose non-ASCII path is `Map` over unicode's `ToLower`
+  "Map",
+  "ToLower",
   # over internal/bytealg's, translated from its Go model
   "IndexByte",
   "ErrTooLarge",
@@ -31,7 +34,7 @@ translate = [
   "opInvalid",
   "opRead",
 ]
-imports = ["!*", "errors", "internal/bytealg", "io"]
+imports = ["!*", "errors", "internal/bytealg", "io", "unicode", "unicode/utf8"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

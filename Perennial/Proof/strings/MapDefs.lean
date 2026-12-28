@@ -115,6 +115,17 @@ theorem mapRunes_split (f : w32 → w32) (s : GoString) (j k : Nat) (r : w32) (h
   rw [h5, go.runesFrom_cons s k h2, List.flatMap_cons, h3]
   simp
 
+/-- `mapRunes f` of a non-empty string: the image of its first rune, then the rest mapped. -/
+theorem mapRunes_cons (f : w32 → w32) (s : GoString) (hs : s ≠ []) :
+    mapRunes f s = go.runeString (sint.Z (f (go.decodeRune s 0).1)) ++ mapRunes f (s.drop (go.decodeRune s 0).2) := by
+  have hl : 0 < s.length := List.length_pos_iff.2 hs
+  have h0 : (go.runes s)[0]? = some (0, (go.decodeRune s 0).1) := by
+    show (go.runesFrom s (s.length - 0) 0)[0]? = _
+    rw [go.runesFrom_cons s 0 hl]; rfl
+  have h := (mapRunes_split f s 0 0 _ h0 (by simp)).2.2
+  rw [List.take_zero, List.nil_append] at h
+  exact h
+
 /-- `mapRunes f` of a string that `f` does not change. -/
 theorem mapRunes_kept (f : w32 → w32) (s : GoString) (hkept : ∀ e ∈ go.runes s, runeKept f s e) : mapRunes f s = s := by
   suffices ∀ n k, s.length - k = n → k ≤ s.length → (∀ e ∈ go.runesFrom s (s.length - k) k, runeKept f s e) →
