@@ -10,6 +10,7 @@ module
 
 public import Perennial.Proof.context.CancelCtxCells
 public import Perennial.Proof.context.CtxValue
+public import Perennial.Proof.context.ValueCtxContext
 public import Perennial.Spec.context.cancelCtx__Done
 public import Perennial.Spec.context.cancelCtx__Err
 public import Perennial.Spec.context.cancelCtx__Value
@@ -37,6 +38,19 @@ variable [package_sem : context.Assumptions]
 
 open ContextDesc
 
+/-- `c.Done()` for a `*cancelCtx` whose errors are context errors (`isCancelCtxOf`). -/
+theorem wp_cancelCtx_Done_any_of
+    (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
+    (c : Loc) (γ : ContextNames) (P : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P }}
+      (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"Done" #c)) (Val #()))
+    {{ (ch : GoChan) (γch : ChanNames), RET #ch; isContextDone (cdesc γ P) ch γch ∗
+        doneFresh γ P ch }} := by
+  iintro %Φ ⟨#Hpkg, #Hc⟩ HΦ
+  iunfold isCancelCtxOf at Hc
+  icases Hc with ⟨%X, #Hc, -⟩
+  iapply wp_cancelCtx_Done c γ P X $$ [$Hpkg $Hc] HΦ
+
 /-- `parentCancelCtx(p)` for a `*cancelCtx` `p` whose Done channel `ch` (once determined, e.g.
 by an earlier `p.Done()`) is not `closedchan`: it returns `p`. -/
 theorem wp_parentCancelCtx_self_of
@@ -51,6 +65,7 @@ theorem wp_parentCancelCtx_self_of
         (Val #(interface.ok (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #p))))
     {{ RET (PairV #p #true); True }} := by
   have wp_done_Load_known := wp_done_Load_known_of wp_VLoad
+  have wp_cancelCtx_Done := wp_cancelCtx_Done_any_of wp_cancelCtx_Done
   wp_start as ⟨#Hp, #Hd, #Hcch⟩
   wp_auto
   wp_apply wp_cancelCtx_Done p _ _ $$ [$Hp] as %ch' %γch' ⟨#Hd', -⟩
@@ -79,24 +94,63 @@ theorem wp_cancelCtx_Err_any_of
         (if e = interface.nil then iprop(True)
          else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ)) }} := by
   iintro %Φ ⟨#Hpkg, #Hc, Hcl⟩ HΦ
-  icases isCancelCtxOf_A _ _ _ $$ Hc with ⟨%A, #HcA⟩
-  iapply wp_cancelCtx_Err c γ P A cl $$ [$Hpkg $HcA $Hcl]
+  iunfold isCancelCtxOf at Hc
+  icases Hc with ⟨%X, #Hc, #Hs⟩
+  iapply wp_cancelCtx_Err c γ P X cl $$ [$Hpkg $Hc $Hcl]
+  inext
+  iintro %e ⟨%hcl, He⟩
+  iapply HΦ
+  isplitl []
+  · ipureintro; exact hcl
+  iapply errPost_std $$ Hs He
+
+/-- `c.Err()` for a `*cancelCtx` with the context errors `A` allows (`isCancelCtxOfA`). -/
+theorem wp_cancelCtx_ErrA_of
+    (wp_cancelCtx_Err : context.cancelCtx.Err.spec (GF := GF) (hG := hG))
+    (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) (cl : Bool) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P A ∗
+        (if cl then ContextClosed γ else iprop(True)) }}
+      (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"Err" #c)) (Val #()))
+    {{ (e : GoInterface), RET #e; ⌜cl = true → e ≠ interface.nil⌝ ∗
+        (if e = interface.nil then iprop(True)
+         else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ ∗ ⌜A e⌝)) }} := by
+  iintro %Φ ⟨#Hpkg, #Hc, Hcl⟩ HΦ
+  iapply wp_cancelCtx_Err c γ P (CtxErrs.std A) cl $$ [$Hpkg $Hc $Hcl]
   inext
   iintro %e ⟨%hcl, He⟩
   iapply HΦ
   isplitl []
   · ipureintro; exact hcl
   by_cases he : e = interface.nil
-  · subst he
-    iclear He
-    rw [ite_eq_left rfl]
-    itrivial
-  · simp only [he, ↓reduceIte]
-    icases He with ⟨%ht, #Hce, #Hp, #Hcl', -⟩
+  · simp only [he, ↓reduceIte]; itrivial
+  · simp only [he, ↓reduceIte, CtxErrs.std_err]
+    icases He with ⟨%ht, ⟨#Hce, %hA⟩, #Hp, #Hcl'⟩
     isplitl []; · ipureintro; exact ht
     isplitl []; · iexact Hce
     isplitl []; · imodintro; iexact Hp
-    iexact Hcl'
+    isplitl []; · iexact Hcl'
+    ipureintro; exact hA
+
+/-- `c.cancel(rm, err, cause)` for a `*cancelCtx` with the context errors `A` allows
+(`isCancelCtxOfA`), any cause. -/
+theorem wp_cancelCtx_cancelA_of
+    (wp_cancelCtx_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG))
+    (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop) (rm : Bool)
+    (err cause : GoInterface) (herr : isTypedErr err) (hA : A err) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P A ∗ isCtxErr err ∗ □ P ∗
+        (if rm then iprop(∃ parent : GoInterfaceOk,
+            structFieldRef context.cancelCtx go!"Context" c ↦□ (interface.ok parent : GoInterface) ∗
+            isParentCtx parent)
+         else iprop(True)) }}
+      (App (App (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"cancel" #c))
+        (Val #rm)) (Val #err)) (Val #cause))
+    {{ RET #(); ContextClosed γ }} := by
+  iintro %Φ ⟨#Hpkg, #Hc, #Hce, #Hp, Hrm⟩ HΦ
+  iapply wp_cancelCtx_cancel c γ P (CtxErrs.std A) rm err cause herr $$ [Hrm] HΦ
+  simp only [CtxErrs.std_err, CtxErrs.std_cause]
+  iframe Hrm
+  iframe #
+  ipureintro; exact hA
 
 /-- `c.cancel(rm, err, cause)` for a `*cancelCtx` that any context error may cancel
 (`isCancelCtxOfA c γ P (fun _ => True)`): `context.cancelCtx.cancel.spec` with nothing to show of
@@ -114,7 +168,7 @@ theorem wp_cancelCtx_cancel_any_of
       (App (App (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"cancel" #c))
         (Val #rm)) (Val #err)) (Val #cause))
     {{ RET #(); ContextClosed γ }} :=
-  wp_cancelCtx_cancel c γ P (fun _ => True) rm err cause herr trivial
+  wp_cancelCtx_cancelA_of wp_cancelCtx_cancel c γ P (fun _ => True) rm err cause herr trivial
 
 /-- The `childCancelSpec` of a `*cancelCtx` child whose Done proposition follows from the
 parent's. -/
@@ -137,123 +191,111 @@ theorem childCancelSpec_cancelCtx_of
     · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
   inext; iintro -; iexact HΦ
 
-/-- A `*cancelCtx` `c` (names `γ`, Done proposition `P`) whose parent has the deadline
-`s.Deadline` is a context described by `s`. -/
-theorem isContext_cancelCtx_of
+/-- `childCancelSpec_cancelCtx_of` for a `*cancelCtx` child with any errors `Y`, which has the
+parent's. -/
+theorem childCancelSpecX_cancelCtx_of
+    (wp_cancelCtx_cancel : context.cancelCtx.cancel.spec (GF := GF) (hG := hG))
+    (X Y : CtxErrs GF) (c : Loc) (γ : ContextNames) (P Q : IProp GF) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfX c γ P Y ∗ CtxErrs.sub X Y ∗
+        □ (Q -∗ P) ⊢
+      childCancelSpecX X Q (interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) := by
+  iintro ⟨#Hpkg, #Hc, #Hs, #HQ⟩
+  simp only [childCancelSpecX]
+  isplitl []
+  · ipureintro; first | trivial | simp
+  imodintro
+  iintro %err %cause %Φ %herr #He #Hca #Hq HΦ
+  ihave #He' := CtxErrs.sub_err _ _ _ $$ Hs He
+  ihave #Hca' := CtxErrs.sub_cause _ _ _ $$ Hs Hca
+  iapply wp_cancelCtx_cancel c γ P Y false err cause herr $$ [$Hpkg $Hc $He' $Hca']
+  · isplitl []
+    · imodintro; iapply HQ $$ Hq
+    · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
+  inext; iintro -; iexact HΦ
+
+/-- **A `*cancelCtx` `c` with the errors `X`** (names `γ`, Done proposition `P`) whose parent has the
+deadline `s.Deadline` is a context described by `s` with these errors. -/
+theorem isContextX_cancelCtx_of
     (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
     (wp_cancelCtx_Err : context.cancelCtx.Err.spec (GF := GF) (hG := hG))
-    (wp_cancelCtx_Value : context.cancelCtx.Value.spec (GF := GF) (hG := hG))
-    (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
-    (c : Loc) (γ : ContextNames) (P : IProp GF) (parent : GoInterfaceOk)
+    (X : CtxErrs GF) (c : Loc) (γ : ContextNames) (P : IProp GF) (parent : GoInterfaceOk)
     (s : ContextDesc (IProp GF)) (hγ : s.Done_gn = γ) (hP : s.PDone = P) :
-    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P ∗
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfX c γ P X ∗
         ctxField c ↦□ (interface.ok parent : GoInterface) ∗ deadlineSpec parent s.Deadline ⊢
-      isContext (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c) s := by
-  have wp_parentCancelCtx_self := wp_parentCancelCtx_self_of wp_cancelCtx_Done wp_cancelCtx_Value
-      wp_VLoad
-  have wp_cancelCtx_Err := wp_cancelCtx_Err_any_of wp_cancelCtx_Err
+      isContextX X (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c) s := by
   iintro ⟨#Hpkg, #Hc, #Hf, #Hdl⟩
-  unfold isContext isContextDef
+  subst hγ hP
+  unfold isContextX isParentX
   isplitl []
   · imodintro
     iintro %Φ - HΦ
-    wp_method_call
+    iapply wp_cancelCtx_Err c _ _ X false $$ [$Hpkg $Hc]
+    · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
+    inext
+    iintro %e ⟨-, He⟩
+    iapply HΦ $$ He
+  isplitl []
+  · unfold deadlineSpec
+    imodintro
+    iintro %Φ - HΦ
+    rw [method_unfold (t := go.GoType.PointerType context.cancelCtx.ty) (m := go!"Deadline")]
     wp_auto
-    unfold deadlineSpec
     iapply Hdl
     · itrivial
-    iexact HΦ
+    inext; iexact HΦ
   isplitl []
-  · imodintro
+  · unfold doneSpec
+    imodintro
     iintro %Φ - HΦ
     iapply wp_cancelCtx_Done $$ [$Hpkg $Hc]
     inext
     iintro %ch %γch ⟨#Hd, -⟩
     iapply HΦ
     iapply isContextDone_congr $$ Hd
-    · unfold cdesc; simp [hγ]
-    · unfold cdesc; simp [hP]
-  isplitl []
-  · iintro %cl
-    imodintro
-    iintro %Φ Hpre HΦ
-    subst hγ hP
-    dsimp only
-    cases cl
-    case Done =>
-      iapply wp_cancelCtx_Err c _ _ true $$ [$Hpkg $Hc Hpre]
-      · simp only [↓reduceIte]; iexact Hpre
-      inext
-      iintro %e ⟨%hne, He⟩
-      have hne := hne rfl
-      rw [ite_eq_right hne] at *
-      icases He with ⟨-, #Hce, -⟩
-      iapply HΦ
-      · ipureintro; exact hne
-      · rw [ite_eq_right hne]; iexact Hce
-    all_goals
-      iapply wp_cancelCtx_Err c _ _ false $$ [$Hpkg $Hc]
-      · simp only [Bool.false_eq_true, ↓reduceIte]; itrivial
-      inext
-      iintro %e ⟨-, He⟩
-      by_cases he : e = interface.nil
-      · subst he
-        iapply HΦ
-        · dsimp only; simp only [ite_true]; itrivial
-        · simp only [ite_true]; itrivial
-      · rw [ite_eq_right he] at *
-        icases He with ⟨-, #Hce, #Hp, #Hcl⟩
-        iapply HΦ
-        · dsimp only; rw [ite_eq_right he]; iframe #
-        · rw [ite_eq_right he]; iexact Hce
+    · unfold cdesc; simp
+    · unfold cdesc; simp
   isplitl []
   · imodintro
-    iintro %Φ - HΦ
-    iapply wp_cancelCtx_Value $$ [$Hpkg $Hc]
-    inext
-    iintro -
-    iapply HΦ
-    simp only [isCancelCtxAny, ↓reduceIte]
-    iexists c
-    isplitl []
-    · ipureintro; rfl
-    · unfold isCancelCtx; iexists γ, P; iexact Hc
-  subst hγ hP
-  isplitl []
-  · imodintro
-    iintro %Φ #Hcl HΦ
-    iapply wp_cancelCtx_Err c _ _ true $$ [$Hpkg $Hc]
+    iintro %Φ #Hcl HT HΦ
+    iapply wp_cancelCtx_Err c _ _ X true $$ [$Hpkg $Hc]
     · simp only [↓reduceIte]; iexact Hcl
     inext
     iintro %e ⟨%hne, He⟩
     have hne := hne rfl
     rw [ite_eq_right hne]
-    icases He with ⟨%ht, #Hce, #Hp, -⟩
-    iapply HΦ
-    · ipureintro; exact ht
-    · iexact Hce
-    · iexact Hp
+    icases He with ⟨%ht, #Hce, -, -⟩
+    iapply HΦ $$ %e %ht Hce HT
   isplitl []
-  · imodintro
-    iintro %ch #Hd
-    iapply cancelCtx_doneFresh $$ Hc Hd
-  isplitl []
-  · isplitl []
-    · ipureintro; exact ptrCancelCtx_ne_stopCtx
-    · imodintro
-      iintro %ch %cch %Φ #Hd #Hcch %hne HΦ
-      iapply wp_parentCancelCtx_self c _ _ ch cch hne $$ [$Hpkg $Hc $Hd $Hcch]
-      inext; iintro -
-      iapply HΦ $$ Hc
-      imodintro; iintro #Hp; iexact Hp
-  isplitl []
-  · iapply isCancelCtxOf_closedchan $$ Hc
-  unfold innerCancelCtx
-  iexists c, s.PDone
-  isplitl []
-  · iapply ctxValue_cancel_key
-  iframe #
+  · ipureintro; exact ptrCancelCtx_ne_stopCtx
+  unfold innerCancelCtxX
+  iexists c, s.PDone, X
+  isplitl []; · iapply ctxValue_cancel_key
+  isplitl []; · iexact Hc
+  isplitl []; · iapply CtxErrs.sub_refl
   imodintro; iintro #Hp; iexact Hp
+
+/-- A `*cancelCtx` `c` (names `γ`, Done proposition `P`) whose parent has the deadline
+`s.Deadline` is a context described by `s`. -/
+theorem isContext_cancelCtx_of
+    (wp_cancelCtx_Done : context.cancelCtx.Done.spec (GF := GF) (hG := hG))
+    (wp_cancelCtx_Err : context.cancelCtx.Err.spec (GF := GF) (hG := hG))
+    (_wp_cancelCtx_Value : context.cancelCtx.Value.spec (GF := GF) (hG := hG))
+    (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
+    (c : Loc) (γ : ContextNames) (P : IProp GF) (parent : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) (hγ : s.Done_gn = γ) (hP : s.PDone = P) :
+    isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P ∗
+        ctxField c ↦□ (interface.ok parent : GoInterface) ∗ deadlineSpec parent s.Deadline ⊢
+      isContext (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c) s := by
+  iintro ⟨#Hpkg, #Hc, #Hf, #Hdl⟩
+  iunfold isCancelCtxOf at Hc
+  icases Hc with ⟨%X, #Hc, #Hs⟩
+  ihave #HX := isContextX_cancelCtx_of wp_cancelCtx_Done wp_cancelCtx_Err X c γ P parent s hγ hP $$
+    [$Hpkg $Hc $Hf $Hdl]
+  iapply isContext_isContextX_of wp_VLoad
+  isplitl []; · iexact Hpkg
+  ihave #Hid : □ (s.PDone -∗ s.PDone) $$ []
+  · imodintro; iintro H; iexact H
+  iapply isContextX_mono X _ _ s s.PDone $$ Hs Hid HX
 
 end wps
 

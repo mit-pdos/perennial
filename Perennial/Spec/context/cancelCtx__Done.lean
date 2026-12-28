@@ -20,9 +20,10 @@ variable {GF : BundledGFunctors} [hG : HeapGS HasLC.hasLC GF]
 variable [sem : go.Semantics]
 variable [package_sem : context.Assumptions]
 
+/-- `c.Done()` for a `*cancelCtx` with any errors `X` (`isCancelCtxOfX`). -/
 abbrev context.cancelCtx.Done.spec : Prop :=
-  ∀ (c : Loc) (γ : ContextNames) (P : IProp GF),
-    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P }}
+  ∀ (c : Loc) (γ : ContextNames) (P : IProp GF) (X : CtxErrs GF),
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfX c γ P X }}
       (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"Done" #c)) (Val #()))
     {{ (ch : GoChan) (γch : ChanNames), RET #ch; isContextDone (cdesc γ P) ch γch ∗
         doneFresh γ P ch }}

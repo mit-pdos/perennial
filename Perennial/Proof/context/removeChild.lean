@@ -34,7 +34,7 @@ theorem context.removeChild.wp_proof
   fun parent child [SafeMapKey (GF := GF) context.canceler.ty child] => by
   wp_start as #Hpar
   unfold isParentCtx
-  icases Hpar with (#Hnd | ⟨%s, #Hctx⟩)
+  icases Hpar with (#Hnd | ⟨%X, %T, %s, #Hctx⟩)
   · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hnd]
     · unfold nilDoneCtx
       icases Hnd with ⟨%h, -⟩
@@ -45,33 +45,33 @@ theorem context.removeChild.wp_proof
     wp_apply wp_parentCancelCtx_nilDone parent $$ [$Hnd]
     iapply HΦ; itrivial
   · ihave %hne : ⌜parent.ty ≠ context.stopCtx.ty⌝ $$ [Hctx]
-    · unfold isContext isContextDef
-      iNamed Hctx
-      icases HParentCC with ⟨%h, -⟩
+    · unfold isParentX
+      icases Hctx with ⟨-, -, -, %h, -⟩
       ipureintro; exact h
     wp_auto
     simp only [hne, ↓reduceIte, _root_.decide_false]
     wp_auto
-    wp_apply wp_parentCancelCtx parent s $$ [$Hctx] as %p %ok Hp
+    wp_apply wp_parentCancelCtx X T parent s $$ [$Hctx] as %p %ok Hp
     cases ok
     · wp_auto
       iapply HΦ; itrivial
     · simp only [↓reduceIte]
-      iunfold isCancelCtx at Hp
-      icases Hp with ⟨%γp, %Pp, #Hp⟩
-      iunfold isCancelCtxOf at Hp
+      icases Hp with ⟨%Pp, %Xp, #Hp, -, -⟩
+      iunfold isCancelCtxOfX at Hp
+      icases Hp with ⟨%R, #Hp⟩
+      iunfold isCancelCtxOfRX at Hp
       iNamed Hp
       wp_auto
       icases Hmu with ⟨%γm, #Hmu⟩
       wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
       unfold cancelCtxLockInv
-      icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
+      icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, #Hcau, Hcl, Hod, HR⟩
       wp_auto
       by_cases hnil : children = map.nil
       · rw [show decide (children = map.nil) = true from decide_eq_true hnil]
         wp_auto
         wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hod HR]
-        · inext; iexists children, cause, od, closed; iframe
+        · inext; iexists children, cause, od, closed; iframe; iframe #
         iapply HΦ; itrivial
       · rw [show decide (children = map.nil) = false from decide_eq_false hnil]
         cases closed
@@ -86,6 +86,7 @@ theorem context.removeChild.wp_proof
           · inext; iexists children, cause, od, false; simp only [Bool.false_eq_true, ↓reduceIte]
             iframe
             simp only [named]
+            iframe Hcau
             iframe Hcg
             iright
             iexists _

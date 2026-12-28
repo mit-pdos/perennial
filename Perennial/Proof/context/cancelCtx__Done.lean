@@ -32,12 +32,14 @@ theorem context.cancelCtx.Done.wp_proof
     (wp_Unlock : sync.Mutex.Unlock.spec (GF := GF) (hG := hG))
     (wp_VLoad : sync.atomic.Value.Load.spec (GF := GF) (hG := hG))
     (wp_VStore : sync.atomic.Value.Store.spec (GF := GF) (hG := hG)) :
-    context.cancelCtx.Done.spec (GF := GF) (hG := hG) := fun c γ P => by
-  have wp_done_Load := wp_done_Load_of wp_VLoad
-  have wp_done_Load_frag := wp_done_Load_frag_of wp_VLoad
+    context.cancelCtx.Done.spec (GF := GF) (hG := hG) := fun c γ P X => by
+  have wp_done_Load := wp_done_LoadX_of wp_VLoad
+  have wp_done_Load_frag := wp_done_Load_fragX_of wp_VLoad
   wp_start as #Hc
   ihave #Hc' := Hc
-  iunfold isCancelCtxOf at Hc'
+  iunfold isCancelCtxOfX at Hc'
+  icases Hc' with ⟨%R, #Hc'⟩
+  iunfold isCancelCtxOfRX at Hc'
   iNamed Hc'
   wp_auto
   wp_apply wp_with_defer as %defer Hdefer
@@ -54,11 +56,11 @@ theorem context.cancelCtx.Done.wp_proof
     icases Hmu with ⟨%γm, #Hmu⟩
     wp_apply wp_Lock $$ [$Hmu] as ⟨Hlocked, Hlk⟩
     unfold cancelCtxLockInv
-    icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, Hcl, Hod, HR⟩
+    icases Hlk with ⟨%children, %cause, %od, %closed, Hchildren, Hcause, #Hcau, Hcl, Hod, HR⟩
     cases od with
     | some ch =>
       icases Hod with ⟨#Hdg, Hpend⟩
-      wp_apply wp_done_Load_frag c γ P (some ch) $$ [$Hc Hdg] as ⟨-, Hd⟩
+      wp_apply wp_done_Load_frag c γ P X (some ch) $$ [$Hc Hdg] as ⟨-, Hd⟩
       · unfold doneFrag; iexact Hdg
       icases Hd with ⟨%γch, #Hd, #Hfr⟩
       wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hpend HR]
@@ -67,7 +69,7 @@ theorem context.cancelCtx.Done.wp_proof
       iapply HΦ; iframe #
     | none =>
       icases Hod with ⟨Hdg, %hcl⟩
-      wp_apply wp_done_Load_frag c γ P none $$ [$Hc Hdg] as ⟨Hdg, -⟩
+      wp_apply wp_done_Load_frag c γ P X none $$ [$Hc Hdg] as ⟨Hdg, -⟩
       · unfold doneFrag; iexact Hdg
       unfold doneFrag
       dsimp only [doneAny]
@@ -118,7 +120,7 @@ theorem context.cancelCtx.Done.wp_proof
         subst hcl
         wp_apply wp_Unlock $$ [$Hmu $Hlocked Hchildren Hcause Hcl Hbc HR]
         · inext; iexists children, cause, some ch, false; dsimp only; simp only [named]
-          iframe; iframe #; simp only [Bool.false_eq_true, ↓reduceIte]; iexists γch; iframe
+          iframe; iframe #; simp only [Bool.false_eq_true, ↓reduceIte]; iframe #; iexists γch; iframe
         iapply HΦ
         isplitl []
         · iapply isContextDone_of_broadcast $$ Hdg Hbcu

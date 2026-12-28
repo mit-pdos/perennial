@@ -10,7 +10,9 @@ three cases of `propagateCancel`'s spec (`wp_propagateCancel_nilDone`, `_backgro
 `wp_parentCancelCtx_timer`, `wp_parentCancelCtx_inner`), the `atomic.Value` cells (`wp_done_Load`,
 ...) and the `isContext`s of `*cancelCtx`, `*timerCtx` and `*valueCtx` (`isContext_valueCtx`,
 `isContext_valueCtx_notIntPtr`, and `WithValue`'s corollary `wp_WithValue_ctx`): each the shared
-`_of` lemma applied to the linked results.
+`_of` lemma applied to the linked results. The constructors and `Cause` for parents with any errors
+(`isParentX`) are at the end: `wp_WithCancelX`, `wp_WithDeadlineCauseX`, `wp_WithDeadlineX`,
+`wp_WithTimeoutX`, `wp_CauseX`, `wp_Cause_closed`.
 -/
 module
 
@@ -19,7 +21,10 @@ public import Perennial.Proof.context.CancelCtxCells
 public import Perennial.Proof.context.CancelCtxContext
 public import Perennial.Proof.context.TimerCtx
 public import Perennial.Proof.context.PropagateCancel
+public import Perennial.Proof.context.CauseX
+public import Perennial.Proof.context.WithCancelX
 public import Perennial.Proof.context.WithCancelGen
+public import Perennial.Proof.context.WithDeadlineX
 public import Perennial.Proof.context.WithDeadlineBackground
 public import Perennial.Proof.context.ValueCtxContext
 
@@ -44,25 +49,60 @@ variable [package_sem : context.Assumptions]
 
 open ContextDesc
 
-/-- `cancelCtx.wp_Done` under its old name. -/
-theorem wp_cancelCtx_Done : cancelCtx.Done.spec (GF := GF) (hG := hG) :=
-  cancelCtx.wp_Done
+/-! ### Methods of `*cancelCtx` and `*timerCtx` whose errors are context errors -/
 
-/-- `cancelCtx.wp_Err` under its old name. -/
-theorem wp_cancelCtx_Err : cancelCtx.Err.spec (GF := GF) (hG := hG) :=
-  cancelCtx.wp_Err
+/-- `c.Done()` for a `*cancelCtx` whose errors are context errors (`cancelCtx.wp_Done`: any errors). -/
+theorem wp_cancelCtx_Done (c : Loc) (γ : ContextNames) (P : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOf c γ P }}
+      (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"Done" #c)) (Val #()))
+    {{ (ch : GoChan) (γch : ChanNames), RET #ch; isContextDone (cdesc γ P) ch γch ∗
+        doneFresh γ P ch }} :=
+  wp_cancelCtx_Done_any_of cancelCtx.wp_Done c γ P
+
+/-- `c.Err()` for a `*cancelCtx` with the context errors `A` allows (`isCancelCtxOfA`): `nil`, or
+(always, given `ContextClosed γ`) a typed error that is `Canceled`'s or `DeadlineExceeded`'s value
+(`isCtxErr`), one `A` allows, with `□ P` and `ContextClosed γ` (`cancelCtx.wp_Err`: any errors). -/
+theorem wp_cancelCtx_Err (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop)
+    (cl : Bool) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P A ∗
+        (if cl then ContextClosed γ else iprop(True)) }}
+      (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"Err" #c)) (Val #()))
+    {{ (e : GoInterface), RET #e; ⌜cl = true → e ≠ interface.nil⌝ ∗
+        (if e = interface.nil then iprop(True)
+         else iprop(⌜isTypedErr e⌝ ∗ isCtxErr e ∗ □ P ∗ ContextClosed γ ∗ ⌜A e⌝)) }} :=
+  wp_cancelCtx_ErrA_of cancelCtx.wp_Err c γ P A cl
 
 /-- `cancelCtx.wp_Value` under its old name. -/
 theorem wp_cancelCtx_Value : cancelCtx.Value.spec (GF := GF) (hG := hG) :=
   cancelCtx.wp_Value
 
-/-- `cancelCtx.wp_cancel` under its old name. -/
-theorem wp_cancelCtx_cancel : cancelCtx.cancel.spec (GF := GF) (hG := hG) :=
-  cancelCtx.wp_cancel
+/-- `c.cancel(rm, err, cause)` for a `*cancelCtx` with the context errors `A` allows, any cause
+(`cancelCtx.wp_cancel`: any errors). -/
+theorem wp_cancelCtx_cancel (c : Loc) (γ : ContextNames) (P : IProp GF) (A : GoInterface → Prop)
+    (rm : Bool) (err cause : GoInterface) (herr : isTypedErr err) (hA : A err) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isCancelCtxOfA c γ P A ∗ isCtxErr err ∗ □ P ∗
+        (if rm then iprop(∃ parent : GoInterfaceOk,
+            structFieldRef context.cancelCtx go!"Context" c ↦□ (interface.ok parent : GoInterface) ∗
+            isParentCtx parent)
+         else iprop(True)) }}
+      (App (App (App (Val #(methods (go.GoType.PointerType context.cancelCtx.ty) go!"cancel" #c))
+        (Val #rm)) (Val #err)) (Val #cause))
+    {{ RET #(); ContextClosed γ }} :=
+  wp_cancelCtx_cancelA_of cancelCtx.wp_cancel c γ P A rm err cause herr hA
 
-/-- `timerCtx.wp_cancel` under its old name. -/
-theorem wp_timerCtx_cancel : timerCtx.cancel.spec (GF := GF) (hG := hG) :=
-  timerCtx.wp_cancel
+/-- `c.cancel(rm, err, cause)` for a `*timerCtx` that any context error may cancel, any cause
+(`timerCtx.wp_cancel`: any errors). -/
+theorem wp_timerCtx_cancel (c : Loc) (γ : ContextNames) (rm : Bool) (err cause : GoInterface)
+    (herr : isTypedErr err) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗
+        isCancelCtxOfR (tcc c) γ iprop(True) (timerR c) ∗ isCtxErr err ∗
+        (if rm then iprop(∃ parent : GoInterfaceOk,
+            ctxField (tcc c) ↦□ (interface.ok parent : GoInterface) ∗ isParentCtx parent)
+         else iprop(True)) }}
+      (App (App (App (Val #(methods (go.GoType.PointerType context.timerCtx.ty) go!"cancel" #c))
+        (Val #rm)) (Val #err)) (Val #cause))
+    {{ RET #(); ContextClosed γ }} :=
+  wp_timerCtx_cancel_any_of timerCtx.wp_cancel c γ rm err cause herr
 
 /-- `c.done.Load()` without the lock: `nil`, or a determined Done channel. -/
 theorem wp_done_Load (c : Loc) (γ : ContextNames) (P : IProp GF) :
@@ -191,8 +231,11 @@ theorem wp_propagateCancel_cancelCtx (c : Loc) (γ : ContextNames) (P : IProp GF
       (App (App (Val (c @!! go.GoType.PointerType context.cancelCtx.ty @!! go!"propagateCancel"))
         (Val #(interface.ok parent)))
         (Val #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c)))
-    {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} :=
-  wp_propagateCancel_cancelCtx_of cancelCtx.wp_propagateCancel c γ P parent s
+    {{ RET #(); ctxField c ↦ (interface.ok parent : GoInterface) }} := by
+  iintro %Φ ⟨#Hpkg, #Hc, Hf, #Hctx, -, #HPP⟩ HΦ
+  ihave #Hk := childCancelSpec_cancelCtx c γ P s.PDone $$ [$Hpkg $Hc $HPP]
+  iapply wp_propagateCancel_ctx_of cancelCtx.wp_propagateCancel c parent s _ $$
+    [$Hpkg $Hf $Hctx $Hk] HΦ
 
 /-- `c.propagateCancel(parent, child)` for any context `parent` (`isContext`, described by `s`)
 and a child whose `cancel(false, err, cause)` needs a typed error and `□ s.PDone`
@@ -461,8 +504,9 @@ theorem wp_WithDeadlineCause_Background [ExtSemantics clockExt] [ClockSemOk] [Ha
         isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
           innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithDeadlineCause_Background_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
-    sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc cancelCtx.wp_Done cancelCtx.wp_Err
-    cancelCtx.wp_Value cancelCtx.wp_propagateCancel timerCtx.wp_cancel d cause
+    sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err
+    cancelCtx.wp_cancel cancelCtx.wp_propagateCancel timerCtx.wp_cancel d cause
 
 /-- `WithDeadline(Background(), d)` (see `wp_WithDeadlineCause_Background`). -/
 theorem wp_WithDeadline_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt] (d : time.Time) :
@@ -475,8 +519,9 @@ theorem wp_WithDeadline_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt 
         isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
           innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithDeadline_Background_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
-    sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc cancelCtx.wp_Done cancelCtx.wp_Err
-    cancelCtx.wp_Value cancelCtx.wp_propagateCancel timerCtx.wp_cancel d
+    sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err
+    cancelCtx.wp_cancel cancelCtx.wp_propagateCancel timerCtx.wp_cancel d
 
 /-- `WithTimeout(Background(), tmo)` (see `wp_WithDeadlineCause_Background`): the deadline is
 `time.Now().Add(tmo)`, some time `d`. -/
@@ -491,8 +536,8 @@ theorem wp_WithTimeout_Background [ExtSemantics clockExt] [ClockSemOk] [HasExt c
         isContext ctx' (bgDeadlineDesc d γ') ∗ ctxValueFrom backgroundCtxVal ctx' ∗
           innerCancelCtx ctx' (bgDeadlineDesc d γ') }} :=
   wp_WithTimeout_Background_of time.Time.wp_Add time.wp_Now sync.Mutex.wp_Lock
-    sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.wp_Until time.wp_AfterFunc
-    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_Value cancelCtx.wp_propagateCancel
+    sync.Mutex.wp_Unlock sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
     timerCtx.wp_cancel tmo
 
 /-- `wp_parentCancelCtx_inner_of` applied to the linked results: `parentCancelCtx(x)` returns
@@ -555,6 +600,117 @@ theorem wp_WithValue_ctx [HasExt reflectExt] (parent key : GoInterfaceOk) (v : G
     [$Hpkg $Hctx $Hf $Hk $Hv]
   iapply HΦ
   iframe #
+
+/-! ### The constructors and `Cause` for parents with any errors (`isParentX`) -/
+
+/-- **`Cause(ctx)` at any time**, for a context whose `Err()` returns `nil` or an error of `X`
+(`wp_CauseX_of` applied to the linked results; see there). -/
+theorem wp_CauseX (X : CtxErrs GF) (T : IProp GF) (ctx : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ errSpecX X T ctx ∗ innerCancelCtxX X ctx s ∗ T }}
+      (App (Val (@! context.Cause)) (Val #(interface.ok ctx)))
+    {{ (e : GoInterface), RET #e; (⌜e = interface.nil⌝ ∨ X.err e ∨ X.cause e) ∗ T }} :=
+  wp_CauseX_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock X T ctx s
+
+/-- **`Cause(ctx)` once `ctx` is done**: one of `X`'s causes (`wp_Cause_closed_of`). -/
+theorem wp_Cause_closed (X : CtxErrs GF) (T : IProp GF) (ctx : GoInterfaceOk)
+    (s : ContextDesc (IProp GF)) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isParentX X T ctx s ∗
+        ContextClosed s.Done_gn ∗ T }}
+      (App (Val (@! context.Cause)) (Val #(interface.ok ctx)))
+    {{ (e : GoInterface), RET #e; ⌜e ≠ interface.nil⌝ ∗ X.cause e ∗ T }} :=
+  wp_Cause_closed_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock X T ctx s
+
+/-- **`WithCancel(parent)` for a parent with the errors `X`** (`isParentX`, whose `Err()` borrows `T`
+from the caller; `isContextX_isParentX` for a context), any proposition `PDone'` and errors `Y` for the
+new context, which have the parent's and `Canceled`: the new context is a `*cancelCtx` with the
+parent's deadline and the errors `Y`, whose Done proposition is `s.PDone ∨ PDone'` (it is done because
+its parent is, or because its cancel function ran, which needs `□ PDone'`). -/
+theorem wp_WithCancelX
+    (X Y : CtxErrs GF) (T : IProp GF) (parent : GoInterfaceOk) (s : ContextDesc (IProp GF))
+    (PDone' : IProp GF) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ isParentX X T parent s ∗ CtxErrs.sub X Y ∗
+        CtxErrs.hasCanceled Y ∗ T }}
+      (App (Val (@! context.WithCancel)) (Val #(interface.ok parent)))
+    {{ (c : Loc) (γ' : ContextNames) (cancel : GoFunc),
+        RET (PairV #(interface.mkOk (go.GoType.PointerType context.cancelCtx.ty) #c) #cancel);
+        cancelSpec cancel γ' PDone' ∗ isCancelCtxOfX c γ' iprop(s.PDone ∨ PDone') Y ∗
+        ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        isContextX Y (interface.mk (go.GoType.PointerType context.cancelCtx.ty) #c)
+          { s with PDone := iprop(s.PDone ∨ PDone'), Done_gn := γ' } ∗ T }} :=
+  wp_WithCancelX_of cancelCtx.wp_cancel cancelCtx.wp_propagateCancel cancelCtx.wp_Done
+    cancelCtx.wp_Err X Y T parent s PDone'
+
+/-- **`WithDeadlineCause(parent, d, cause)`** for a parent with any errors or one that is never done
+(`deadlineParent`), and errors `Y` for the new context, which have the parent's, `Canceled`, and what
+the timer stores: `DeadlineExceeded`, with `cause` (or `DeadlineExceeded` if it is `nil`). The new
+context's deadline is `d`, or the parent's if that is earlier; it has fresh ghost names, the errors `Y`
+and the Done proposition `True` (its cancel function needs nothing). -/
+theorem wp_WithDeadlineCauseX [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]
+    (X Y : CtxErrs GF) (T : IProp GF) (vs : GMap GoInterface GoInterface) (parent : GoInterfaceOk)
+    (dl : Option time.Time) (d : time.Time) (cause : GoError) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ deadlineParent X T Y parent dl ∗
+        CtxErrs.hasCanceled Y ∗ CtxErrs.hasDeadline Y cause ∗ T }}
+      (App (App (App (Val (@! context.WithDeadlineCause)) (Val #(interface.ok parent))) (Val #d))
+        (Val #cause))
+    {{ (ctx' : GoInterfaceOk) (c : Loc) (γ' : ContextNames) (cancel : GoFunc) (d' : time.Time),
+        RET (PairV #(interface.ok ctx') #cancel);
+        ⌜d' = d ∨ dl = some d'⌝ ∗
+        □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
+          WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
+        ⌜isDeadlineCtx ctx' c⌝ ∗ ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        (∃ P : IProp GF, isCancelCtxOfX c γ' P Y) ∗
+        isContextX Y ctx'
+          { Values := vs, Deadline := some d', Done_gn := γ', PDone := iprop(True) } ∗
+        T }} :=
+  wp_WithDeadlineCauseX_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
+    sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
+    timerCtx.wp_cancel X Y T vs parent dl d cause
+
+/-- **`WithDeadline(parent, d)`** (see `wp_WithDeadlineCauseX_of`): `WithDeadlineCause(parent, d, nil)`. -/
+theorem wp_WithDeadlineX [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]
+    (X Y : CtxErrs GF) (T : IProp GF) (vs : GMap GoInterface GoInterface) (parent : GoInterfaceOk)
+    (dl : Option time.Time) (d : time.Time) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ deadlineParent X T Y parent dl ∗
+        CtxErrs.hasCanceled Y ∗ CtxErrs.hasDeadline Y interface.nil ∗ T }}
+      (App (App (Val (@! context.WithDeadline)) (Val #(interface.ok parent))) (Val #d))
+    {{ (ctx' : GoInterfaceOk) (c : Loc) (γ' : ContextNames) (cancel : GoFunc) (d' : time.Time),
+        RET (PairV #(interface.ok ctx') #cancel);
+        ⌜d' = d ∨ dl = some d'⌝ ∗
+        □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
+          WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
+        ⌜isDeadlineCtx ctx' c⌝ ∗ ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        (∃ P : IProp GF, isCancelCtxOfX c γ' P Y) ∗
+        isContextX Y ctx'
+          { Values := vs, Deadline := some d', Done_gn := γ', PDone := iprop(True) } ∗
+        T }} :=
+  wp_WithDeadlineX_of sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
+    sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
+    timerCtx.wp_cancel X Y T vs parent dl d
+
+/-- **`WithTimeout(parent, timeout)`** (see `wp_WithDeadlineCauseX_of`):
+`WithDeadline(parent, time.Now().Add(timeout))`, some deadline `d'`. -/
+theorem wp_WithTimeoutX [ExtSemantics clockExt] [ClockSemOk] [HasExt clockExt]
+    (X Y : CtxErrs GF) (T : IProp GF) (vs : GMap GoInterface GoInterface) (parent : GoInterfaceOk)
+    (dl : Option time.Time) (timeout : time.Duration) :
+    {{ isPkgInit (PROP := IProp GF) pkg_id.context ∗ deadlineParent X T Y parent dl ∗
+        CtxErrs.hasCanceled Y ∗ CtxErrs.hasDeadline Y interface.nil ∗ T }}
+      (App (App (Val (@! context.WithTimeout)) (Val #(interface.ok parent))) (Val #(timeout)))
+    {{ (ctx' : GoInterfaceOk) (c : Loc) (γ' : ContextNames) (cancel : GoFunc) (d' : time.Time),
+        RET (PairV #(interface.ok ctx') #cancel);
+        □ (∀ Φ : val → IProp GF, True -∗ ▷ (True -∗ Φ #()) -∗
+          WP (App (Val #cancel) (Val #())) {{ Φ }}) ∗
+        ⌜isDeadlineCtx ctx' c⌝ ∗ ctxField c ↦□ (interface.ok parent : GoInterface) ∗
+        (∃ P : IProp GF, isCancelCtxOfX c γ' P Y) ∗
+        isContextX Y ctx'
+          { Values := vs, Deadline := some d', Done_gn := γ', PDone := iprop(True) } ∗
+        T }} :=
+  wp_WithTimeoutX_of time.Time.wp_Add time.wp_Now sync.Mutex.wp_Lock sync.Mutex.wp_Unlock
+    sync.atomic.Value.wp_Load time.Time.wp_Before time.wp_Until time.wp_AfterFunc
+    cancelCtx.wp_Done cancelCtx.wp_Err cancelCtx.wp_cancel cancelCtx.wp_propagateCancel
+    timerCtx.wp_cancel X Y T vs parent dl timeout
 
 end results
 
