@@ -2385,7 +2385,7 @@ it. The model agrees or is stuck.
 
 **Not taken.** `Implements` and `ConvertibleTo`, the siblings still unmodelled: no program here needs them.
 
-## Case 76 — PROPOSED — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
+## Case 76 — ACCEPTED (reviewed, etcd-grove#102 8164703597) — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
 
 **Symptom.** Unsound, in the model; no proved triple is known to be wrong (below). `doPrintf`, the printer of the Go models of
 `Fprintf`, `Errorf` and `Printf`, collected the output of the directives it formats in a string and appended it to the

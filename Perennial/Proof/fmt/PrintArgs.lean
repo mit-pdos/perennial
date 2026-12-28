@@ -45,6 +45,24 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : fmt.Assumptions]
 
+/-- `writeSpec` for the byte strings of `ok` only: the method `Write` of `ii`, called once with `P` and
+a slice of bytes `bs` with `ok bs`. What a function whose output is known to be of `ok` needs of its
+writer, so that a `Write` that asks something of the bytes it is given has it. -/
+def writeSpecOf (ok : GoString → Prop) (ii : GoInterfaceOk) (P : IProp GF)
+    (Q : GoString → w64 → GoInterface → IProp GF) : IProp GF :=
+  iprop(∀ (sl : GoSlice) (bs : GoString) (Φ : val → IProp GF),
+    ⌜ok bs⌝ -∗ P -∗ sl ↦* bs -∗
+    ▷ (∀ (n : w64) (err : GoInterface), sl ↦* bs -∗ Q bs n err -∗ Φ (PairV #n #err)) -∗
+    WP (App (Val #(methods ii.ty go!"Write" ii.v)) (Val #sl)) {{ Φ }})
+
+/-- A `Write` of any bytes is one of the bytes of `ok`. -/
+theorem writeSpecOf_of_writeSpec (ok : GoString → Prop) (ii : GoInterfaceOk) (P : IProp GF)
+    (Q : GoString → w64 → GoInterface → IProp GF) :
+    writeSpec (GF := GF) ii P Q ⊢ writeSpecOf ok ii P Q := by
+  unfold writeSpec writeSpecOf
+  iintro HW %sl %bs %Φ - HP Hsl HΦ
+  iapply HW $$ HP Hsl HΦ
+
 /-- Method `m` of the interface value `ii`, called with no arguments, given `R`, returns some string
 and gives `R` back (persistently: the spec may be used for several calls). `stringMethodSpec` is the
 case `R = True` (`stringMethodSpecR_of_stringMethodSpec`). -/

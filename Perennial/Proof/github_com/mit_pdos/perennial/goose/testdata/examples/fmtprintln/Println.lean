@@ -97,8 +97,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.fmtprintln.Println
     iframe «$r0»
     iexists _
     isplitr; · ipureintro; rfl
-    unfold fmt.writeSpec
-    iintro %sl' %bs %Φ' HP Hsl HΦ
+    unfold fmt.writeSpecOf
+    iintro %sl' %bs %Φ' - HP Hsl HΦ
     iapply wp_record_Write «$r0_ptr» _ sl' bs $$ [$HP $Hsl]
     inext
     iintro ⟨HP, Hsl⟩

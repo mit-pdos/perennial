@@ -147,8 +147,9 @@ theorem fmt.Fprintln.wp_proof
   icases Hb with ⟨%sl, Hb, Hbs, Hcap⟩
   wp_auto
   wp_bind (App (Val #(methods ii.ty go!"Write" ii.v)) (Val #sl))
-  iunfold fmt.writeSpec at HW
-  iapply HW $$ HP Hbs
+  iunfold fmt.writeSpecOf at HW
+  iapply HW $$ [] HP Hbs
+  · ipureintro; exact Hs
   inext
   iintro %n %err Hbs HQ
   wp_auto
