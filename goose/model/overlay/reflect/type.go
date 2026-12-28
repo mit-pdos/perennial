@@ -514,6 +514,15 @@ func isZeroSize(t any) bool {
 	return false
 }
 
+func (t rtype) AssignableTo(u Type) bool {
+	if u == nil {
+		panic("reflect: nil type passed to Type.AssignableTo")
+	}
+	uu := u.tok()
+	tt := t.t
+	return directlyAssignable(uu, tt) || implements(uu, tt)
+}
+
 // implements reports whether the type V implements the interface type T.
 //
 // MODEL: for a V that is not an interface type, whether the type assertion

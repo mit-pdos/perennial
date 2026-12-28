@@ -3,7 +3,7 @@
 // license that can be found in the LICENSE file.
 
 // Struct fields of a type, from reflect/type.go, go1.26.11 lines 772-778,
-// 1080-1110 and 1183-1222.
+// 1080-1110, 1183-1222 and 1361-1392.
 
 package reflect
 
@@ -73,4 +73,32 @@ func (t rtype) Field(i int) StructField {
 		f.Index = []int{i}
 	}
 	return f
+}
+
+// FieldByName returns the struct field with the given name
+// and a boolean to indicate if the field was found.
+//
+// MODEL: structType.FieldByName, inlined. The search of the embedded structs, FieldByNameFunc,
+// is not modelled: it decides both which promoted field is found and that none is.
+func (t rtype) FieldByName(name string) (f StructField, present bool) {
+	if t.Kind() != Struct {
+		panic("reflect: FieldByName of non-struct type " + stringFor(t.t))
+	}
+	// Quick check for top-level name, or struct without embedded fields.
+	hasEmbeds := false
+	if name != "" {
+		for i := 0; i < reflectcore.TypeNumField(t.t); i++ {
+			if reflectcore.TypeFieldName(t.t, i) == name {
+				return t.Field(i), true
+			}
+			if reflectcore.TypeFieldEmbedded(t.t, i) {
+				hasEmbeds = true
+			}
+		}
+	}
+	if !hasEmbeds {
+		return
+	}
+	gomodel.Stuck()
+	panic("unreachable")
 }

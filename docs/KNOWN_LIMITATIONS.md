@@ -347,6 +347,16 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
   _, ok := e.(*interface{ Error() string }) // Go: false; the model: true
   _ = reflect.TypeOf((*error)(nil)) == reflect.TypeOf((*interface{ Error() string })(nil)) // Go: false; the model: true
   ```
+  A method signature is compared the same way, so a type whose method returns
+  `interface{ Error() string }` implements an interface whose method returns `error`, in a type
+  assertion and in `reflect`'s `implements` (`Type.AssignableTo`, `Value.Set`):
+  ```go
+  type I interface{ M() error }
+  type T struct{}
+  func (T) M() interface{ Error() string } { return nil }
+  _, ok := any(T{}).(I)                                   // Go: false; the model: true
+  _ = reflect.TypeFor[T]().AssignableTo(reflect.TypeFor[I]()) // Go: false; the model: true
+  ```
   Conversions inherit it: a composite type that names `error` is the same Lean type as the one
   that names `interface{ Error() string }` there, so `convert_same`, `is_convert_underlying_same`,
   `convert_pointer_same_underlying` and the channel rules convert between them, which

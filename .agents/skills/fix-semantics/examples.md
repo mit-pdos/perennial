@@ -2347,7 +2347,45 @@ not change.
 the key check, don't document the gap". A branch for blank fields, which gc skips: they always hold their zero value
 (Case 14), which passes.
 
-## Case 74 — PROPOSED — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
+## Case 74 — ACCEPTED (reviewed, etcd-grove#102 8163765202) — reflect: a struct's own field by name (branch `reflect-fieldbyname`)
+
+**Symptom.** Incomplete. `Value.FieldByName`, `Value.FieldByIndex` and `rtype.FieldByName` were unmodelled (stuck).
+
+**Witness.** `reflect.ValueOf(struct{ A int }{1}).FieldByName("A")` returns the field in Go; the model was stuck.
+
+**Taken.** Go's code, over the model's `Field`: `FieldByName` returns the struct's first own field of that name, and
+"not found" for `""` or if the struct has no embedded field. Go then searches the embedded structs
+(`FieldByNameFunc`); the model is stuck there, also where Go would answer "not found". `FieldByIndex` is Go's body.
+A field promoted from an embedded struct never hides one of the struct's own, so the first loop's answer is final.
+Cost: 3 methods of the Go model, 0 primitives, 0 goose changes, 0 semantics rules.
+
+**Tests.** `fieldbyname_test.go`, against the real `reflect`: every field name of a corpus of structs, `""`, `"_"`,
+missing names; shadowed, promoted (by value, by pointer, through a nil pointer), ambiguous and unexported fields; other
+kinds of values. The model agrees or is stuck.
+
+**Not taken.** The search through embedded structs (`FieldByNameFunc`: a breadth-first search with counts of
+ambiguous names).
+
+## Case 75 — ACCEPTED (reviewed, etcd-grove#102 8163765202) — reflect: `Type.AssignableTo` (branch `reflect-fieldbyname`)
+
+**Symptom.** Incomplete. `rtype.AssignableTo` was unmodelled (stuck) in `reflect`'s model; `reflectlite`'s has it.
+
+**Witness.** `reflect.TypeOf(x).AssignableTo(reflect.TypeOf(y))` for two values of one defined type is `true` in Go; the
+model was stuck.
+
+**Taken.** Go's method, over the model's `directlyAssignable` and `implements`, which `Value.assignTo` already uses:
+the same body as `reflectlite`'s. A `nil` argument panics, as in Go. Cost: 1 method of the Go model, 0 primitives, 0 goose
+changes, 0 semantics rules. The two functions stay stuck where they were: identical or same-kind unnamed types they do not
+decide (channels, functions, structs, a defined type and its unnamed underlying type), and an interface assigned to
+another interface.
+
+**Tests.** `assignableto_test.go`, against the real `reflect`: every pair of a corpus of types, a `nil` argument, and the
+pairs the rules single out (named and unnamed, channel directions, interface targets), each with whether the model decides
+it. The model agrees or is stuck.
+
+**Not taken.** `Implements` and `ConvertibleTo`, the siblings still unmodelled: no program here needs them.
+
+## Case 76 — PROPOSED — the model printer of `fmt` appends in the pieces Go appends (branch `fmt-doprintf-pieces`)
 
 **Symptom.** Unsound, in the model; no proved triple is known to be wrong (below). `doPrintf`, the printer of the Go models of
 `Fprintf`, `Errorf` and `Printf`, collected the output of the directives it formats in a string and appended it to the
