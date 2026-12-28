@@ -420,7 +420,7 @@ noncomputable def Cond.Broadcast.impl [GooseExts] [GoGlobalContext] : val :=
     it (mapCheckKey), and looks it up in the list it loaded, which no one
     writes: it takes effect at the load of head.
 
-    go: map.go:130:15 -/
+    go: map.go:127:15 -/
 noncomputable def Map.Load.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -474,7 +474,7 @@ noncomputable def Map.Load.impl [GooseExts] [GoGlobalContext] : val :=
     retry without bound under an unfair scheduler (a divergence in termination
     only: partial correctness).
 
-    go: map.go:147:15 -/
+    go: map.go:144:15 -/
 noncomputable def Map.Store.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -518,7 +518,7 @@ noncomputable def Map.Store.impl [GooseExts] [GoGlobalContext] : val :=
     replaces); the model stores a new empty root. A copy of m that shared the
     old root keeps it, as in Go.
 
-    go: map.go:161:15 -/
+    go: map.go:158:15 -/
 noncomputable def Map.Clear.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam BAnon
@@ -536,7 +536,7 @@ noncomputable def Map.Clear.impl [GooseExts] [GoGlobalContext] : val :=
     otherwise pushes the entry by compare-and-swap (taking effect there), retried
     as Store's.
 
-    go: map.go:171:15 -/
+    go: map.go:168:15 -/
 noncomputable def Map.LoadOrStore.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -628,7 +628,7 @@ noncomputable def Map.LoadOrStore.impl [GooseExts] [GoGlobalContext] : val :=
     and otherwise pushes a deletion by compare-and-swap (taking effect there),
     retried as Store's.
 
-    go: map.go:192:15 -/
+    go: map.go:189:15 -/
 noncomputable def Map.LoadAndDelete.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -717,7 +717,7 @@ noncomputable def Map.LoadAndDelete.impl [GooseExts] [GoGlobalContext] : val :=
     value, which leaves an absent key absent: the same contents. It takes effect
     at the successful compare-and-swap, retried as Store's.
 
-    go: map.go:213:15 -/
+    go: map.go:210:15 -/
 noncomputable def Map.Delete.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -760,7 +760,7 @@ noncomputable def Map.Delete.impl [GooseExts] [GoGlobalContext] : val :=
     what it looked up if the compare-and-swap succeeds (head unchanged since the
     load, so the lookup is of the list it replaced: it takes effect there).
 
-    go: map.go:228:15 -/
+    go: map.go:225:15 -/
 noncomputable def Map.Swap.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -843,7 +843,7 @@ noncomputable def Map.Swap.impl [GooseExts] [GoGlobalContext] : val :=
     pushes the entry by compare-and-swap (taking effect there), retried as
     Store's.
 
-    go: map.go:252:15 -/
+    go: map.go:249:15 -/
 noncomputable def Map.CompareAndSwap.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -925,7 +925,7 @@ noncomputable def Map.CompareAndSwap.impl [GooseExts] [GoGlobalContext] : val :=
     is removed (entry.compareAndDelete compares with valEqual). The model pushes
     a deletion in place of the new entry.
 
-    go: map.go:272:15 -/
+    go: map.go:269:15 -/
 noncomputable def Map.CompareAndDelete.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "key"
@@ -1034,7 +1034,7 @@ noncomputable def Map.CompareAndDelete.impl [GooseExts] [GoGlobalContext] : val 
     entry. In Go (gomodel.Choose false, gomodel.ChooseUint64 0) it visits the keys of h0
     not deleted during the call, with their values at the start.
 
-    go: map.go:321:15 -/
+    go: map.go:318:15 -/
 noncomputable def Map.Range.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "m"
   (Lam "f"
@@ -2991,14 +2991,11 @@ noncomputable def mapGetRoot.impl [GooseExts] [GoGlobalContext] : val :=
     or empty map would check the key with mapKeyError instead, whose panic
     value differs, map.go:893), so in gc the model's panic is Go's. The map is
     the call's own, so no other access races the assignment. In GooseLang the
-    assignment first compares the key with itself (map.insert's
-    InternalMapCheckKey), which panics on such a key, with one exception
-    inherited from that rule: == stops at the first unequal field, so a struct
-    key whose earlier field is a NaN and whose later field holds an unhashable
-    dynamic value (struct{ F float64; X any }{NaN, []int{}}) passes the check,
-    where Go's hash panics (as for a plain map[any]any assignment).
+    assignment first checks the key (map.insert's InternalMapCheckKey), which
+    panics on the same keys: it visits every part of the key, as gc's hasher
+    does.
 
-    go: map.go:99:6 -/
+    go: map.go:96:6 -/
 noncomputable def mapCheckKey.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "key"
   (Seq (App (Val exceptionDo)
@@ -3019,7 +3016,7 @@ noncomputable def mapCheckKey.impl [GooseExts] [GoGlobalContext] : val :=
     internal/sync/hashtriemap.go:579-587), after their hashes: a key NaN is ==
     to no key in both, -0 and +0 are == (and hash alike) in both.
 
-    go: map.go:109:6 -/
+    go: map.go:106:6 -/
 noncomputable def mapLookup.impl [GooseExts] [GoGlobalContext] : val :=
   (LamV "e"
   (Lam "key"

@@ -105,6 +105,9 @@ public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examp
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectAssign
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectDefine
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testLoopVarSelectNested
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing
+public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralStructKey
 public import Perennial.Proof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMaxUint64
@@ -545,6 +548,15 @@ variable [go_gctx : GoGlobalContext]
 variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.Assumptions]
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyBlankField : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyBlankField.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyMissing : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyMissing.wp_proof
+
+theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapKeyParts : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts.spec (GF := GF) (hG := hG) :=
+  github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapKeyParts.wp_proof
 
 theorem github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_testMapLiteralEvalOrder : github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.spec (GF := GF) (hG := hG) :=
   github_com.mit_pdos.perennial.goose.testdata.examples.semantics.testMapLiteralEvalOrder.wp_proof github_com.mit_pdos.perennial.goose.testdata.examples.semantics.wp_mapLitOrderStep

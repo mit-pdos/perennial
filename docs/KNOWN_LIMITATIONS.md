@@ -99,25 +99,6 @@ Each entry: what goes wrong, a Go witness, and where in the model it comes from.
 
 ## Maps
 
-- **A key that `==` cannot test fully is accepted (unsound).** Go hashes every component
-  of a map key before comparing, so a key with an incomparable component panics on every
-  map operation. The model checks a key with `k == k` (`internal_map_check_key_step`,
-  `Golang/Defn/Map.lean`), and struct `==` stops at the first unequal field, so a NaN
-  field before the incomparable one hides it.
-
-  ```go
-  type S struct{ F float64; A any }
-  k := S{math.NaN(), []int{}}
-  m := map[S]int{}
-  m[k] = 1 // Go: panic "hash of unhashable type []int"; the model inserts the entry
-  ```
-
-  The same holds for lookup and delete (on a nil, empty or non-empty map) and for the key
-  inside an interface (`map[any]int` with key `any(k)`). With the fields the other way
-  round (`struct{ A any; F float64 }`) the model is stuck, which is sound. Fix: a key
-  check that tests every component's comparability, without short-circuiting.
-  Found 2026-10-26 by the trusted-base review of the map change (`f10733083`).
-
 - **Entries added during `range` are not produced (unsound).** Go may or may not produce
   an entry added while ranging over a map. The model produces one only if it gets the id
   of an entry not yet reached (a key deleted and re-added, for value-equality keys), and

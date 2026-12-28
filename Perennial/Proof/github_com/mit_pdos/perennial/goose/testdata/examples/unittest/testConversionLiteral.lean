@@ -43,7 +43,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.unittest.testConve
       · rw [decide_eq_true (rfl : (interface.nil : GoInterface) = interface.nil)]
         iintro H; wp_auto; iapply H
       · rw [decide_eq_false hne]
-        iintro H; wp_auto; iapply H⟩
+        iintro H; wp_auto; iapply H,
+     fun _ _ _ => by iintro HΦ; wp_auto; iapply HΦ⟩
   wp_apply wp_mapInsert $$ Hm with Hm
   wp_apply wp_mapInsert $$ Hm with Hm
   have hs : SafeMapKey (GF := GF) go.any
@@ -53,7 +54,8 @@ theorem github_com.mit_pdos.perennial.goose.testdata.examples.unittest.testConve
       · rw [decide_eq_false (Ne.symm hne)]
         iintro H; wp_auto; iapply H
       · rw [decide_eq_true rfl]
-        iintro H; wp_auto; iapply H⟩
+        iintro H; wp_auto; iapply H,
+     fun _ _ _ => by iintro HΦ; wp_auto; iapply HΦ⟩
   wp_apply wp_mapInsert $$ Hm with Hm
   wp_apply wp_map_lookup1 $$ Hm with Hm
   wp_apply wp_map_lookup1 $$ Hm with Hm

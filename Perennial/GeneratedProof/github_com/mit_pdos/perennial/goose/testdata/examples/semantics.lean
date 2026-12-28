@@ -12,6 +12,7 @@ public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.testd
 public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk2
 public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk3
 public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk4
+public import Perennial.GeneratedProof.github_com.mit_pdos.perennial.goose.testdata.examples.semantics.chunk5
 
 @[expose] public section
 

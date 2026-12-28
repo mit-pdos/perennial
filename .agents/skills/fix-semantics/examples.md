@@ -2128,7 +2128,7 @@ with a general `==` and no `CheckComparable` rule, gets one. Cost: 3 rules chang
 **Not taken.** The first line alone: sound, but `==` gets stuck on interfaces that hold any generated struct.
 
 **Left out.** `==` of arrays has no rule (incomplete); a map key's check, `k == k`, can still miss an
-uncomparable component behind a NaN field (`docs/KNOWN_LIMITATIONS.md`).
+uncomparable component behind a NaN field (Case 73).
 
 **Why.** Siblings with one defect are fixed together (Case 9). The user approved the plan, to be prototyped
 and sent as a pull request.
@@ -2300,3 +2300,30 @@ does not translate or the semantics has no rule for; they stay.
 
 **Why.** Closest cases: 54 (translate the real code) and 70 (`ToLower`, the same outdated overflow). The specs' pure
 functions are compared with Go's in `docs/design/strings-split`, also `Split` with `SplitN` at `-1`.
+
+## Case 73 — ACCEPTED (plan, etcd-grove#102) — a map key's check visits every part of the key (branch `go-map-key-check`)
+
+**Symptom.** Unsound. A map operation checked its key `k` by running `k == k` and dropping the result. `==` of structs
+stops at the first field that differs, and a `NaN` differs from itself, so the check never reached an unhashable part
+after one. (`==` of arrays, Case 72, would have had the same gap.)
+
+**Witness.**
+
+```go
+type S struct{ f float64; v any }
+m := map[S]int{}
+m[S{math.NaN(), []int{}}] = 1 // Go: panic "hash of unhashable type []int"; the model inserted the entry
+```
+
+The same for a lookup or a delete, also in a nil or an empty map, and for the key in an interface.
+
+**Taken.** The check follows gc's (`mapKeyError2` and `typehash`), which recurses on three kinds of types and does not
+stop early: an interface's dynamic type must be comparable and its value is checked; every field of a struct is
+checked; every element of an array is checked. The other comparable kinds are listed (`IsFlatKey`) and pass. The type
+is checked apart from the value: `any([0][]int{})` panics. Cost: 1 rule replaced by 4, 1 class, 0 goose changes.
+`SafeMapKey` says in addition that the key can be hashed (proved by stepping the check, by default); the map specs do
+not change.
+
+**Not taken.** Documenting the gap for arrays as it was for structs (`docs/KNOWN_LIMITATIONS.md`). coordinator-E: "fix
+the key check, don't document the gap". A branch for blank fields, which gc skips: they always hold their zero value
+(Case 14), which passes.

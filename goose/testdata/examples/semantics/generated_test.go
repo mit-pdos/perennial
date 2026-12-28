@@ -695,6 +695,18 @@ func (suite *GoTestSuite) TestLoopVarSelectNested() {
 	suite.Equal(true, testLoopVarSelectNested())
 }
 
+func (suite *GoTestSuite) TestMapKeyParts() {
+	suite.Equal(true, testMapKeyParts())
+}
+
+func (suite *GoTestSuite) TestMapKeyMissing() {
+	suite.Equal(true, testMapKeyMissing())
+}
+
+func (suite *GoTestSuite) TestMapKeyBlankField() {
+	suite.Equal(true, testMapKeyBlankField())
+}
+
 func (suite *GoTestSuite) TestIterateMap() {
 	suite.Equal(true, testIterateMap())
 }
