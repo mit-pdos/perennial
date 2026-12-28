@@ -647,13 +647,13 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
 
 ## log
 
-- **`log.Printf` and `log.Println` do nothing: they read no operand and run no method of one
+- **`log.Printf`, `log.Print` and `log.Println` do nothing: they read no operand and run no method of one
   (unsound, accepted).** Go's `log.Printf(format, v...)` formats its operands with
   `fmt.Appendf` before writing the line (`log/log.go`), and `fmt` reads each operand, through
   pointers and into struct fields and slice elements at the verbs' depth, and calls an
   operand's `Error`, `String`, `Format` or `GoString` method when it has one. The models
-  (`TrustedCode/log.lean`, `Printf.impl`, `Println.impl`) are `λ: "format" "vs", #()` and
-  `λ: "vs", #()`, so a proof over them needs no ownership of the printed values and never runs
+  (`TrustedCode/log.lean`, `Printf.impl`, `Print.impl`, `Println.impl`) are
+  `λ: "format" "vs", #()` and `λ: "vs", #()` (the last two), so a proof over them needs no ownership of the printed values and never runs
   those methods. A data race between a print and a write to a printed value, or a `String`
   method that blocks or has an effect, can verify while Go races, blocks or does the effect
   (a panic in such a method `fmt` recovers and prints as `%!v(PANIC=...)`):

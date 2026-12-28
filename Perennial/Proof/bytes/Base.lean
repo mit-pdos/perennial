@@ -8,6 +8,8 @@ public import Perennial.Proof.ProofPrelude
 public import Perennial.Proof.errors.Base
 public import Perennial.Proof.io.Base
 public import Perennial.Proof.internal.bytealg.Base
+public import Perennial.Proof.unicode.Base
+public import Perennial.Proof.unicode.utf8.Base
 public import Perennial.Code.bytes
 public import Perennial.GeneratedProof.bytes
 
