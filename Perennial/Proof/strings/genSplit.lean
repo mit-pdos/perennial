@@ -34,7 +34,7 @@ theorem strings.genSplit.wp_proof
     (wp_Count : strings.Count.spec (GF := GF) (hG := hG))
     (wp_Index : strings.Index.spec (GF := GF) (hG := hG)) :
     strings.genSplit.spec (GF := GF) (hG := hG) := by
-  intro s sep ss n Hss0 Hss Hlen
+  intro s sep ss n Hss0 Hss
   wp_start as #Hinit
   wp_auto
   wp_if_destruct
@@ -56,7 +56,6 @@ theorem strings.genSplit.wp_proof
     iframe
     ipureintro; exact fun h => absurd h hn0
   have hsep : sep ≠ [] := Hif
-  have hlen := Hlen hn0 hsep
   have hocc := strings.countOcc_le sep hsep _ s (Nat.le_refl _)
   have hcount : strings.count s sep = strings.countOcc s sep := by
     unfold strings.count; rw [ite_eq_right hsep]
@@ -69,13 +68,14 @@ theorem strings.genSplit.wp_proof
     intro k k' h h'
     rw [strings.cutAux_all sep hsep _ k s h, strings.cutAux_all sep hsep _ k' s h']
   have h0 : sint.Z (W64 0) = 0 := rfl
-  have hl1 : sint.Z (W64 (s.length : Int) + W64 1) = s.length + 1 := by word
   -- the three ways to the number `N` of pieces allocated: `Count(s, sep)+1`, `len(s)+1` or `n`
   wp_if_destruct
   focus
     have hneg : sint.Z n < 0 := Hif
     wp_apply wp_Count
-    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len as %-
+    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len_maxAddr as %hlen
+    have hlen : s.length < 2 ^ 63 - 1 := by unfold maxAddr at hlen; omega
+    have hl1 : sint.Z (W64 (s.length : Int) + W64 1) = s.length + 1 := by word
     rw [hcount]
     have hN : 1 ≤ sint.Z (W64 (strings.countOcc s sep : Int) + W64 1) ∧
         sint.Z (W64 (strings.countOcc s sep : Int) + W64 1) ≤ s.length + 1 ∧
@@ -95,7 +95,9 @@ theorem strings.genSplit.wp_proof
     have hnn : 0 < sint.Z n := by
       have : ¬ sint.Z n < 0 := Hif
       zomega
-    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len as %-
+    wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len_maxAddr as %hlen
+    have hlen : s.length < 2 ^ 63 - 1 := by unfold maxAddr at hlen; omega
+    have hl1 : sint.Z (W64 (s.length : Int) + W64 1) = s.length + 1 := by word
     wp_if_destruct
     focus
       wp_apply github_com.mit_pdos.perennial.goose.model.strings.wp_string_len as %-

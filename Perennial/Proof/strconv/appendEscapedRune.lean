@@ -33,6 +33,13 @@ private theorem appendEscapedRune.undo_comp {P Q R : IProp GF} :
   iapply H1
   iexact HP
 
+/-- `AppendRune`'s undo wand, for a slice held fully. -/
+private theorem appendEscapedRune.undo_own {P Q : IProp GF} :
+    (True ∗ P -∗ Q) ⊢ (P -∗ Q) := by
+  iintro H HP
+  iapply H
+  iframe HP
+
 set_option maxHeartbeats 2000000 in
 theorem strconv.appendEscapedRune.wp_proof
     (wp_IsPrint : strconv.IsPrint.spec (GF := GF) (hG := hG))
@@ -68,7 +75,9 @@ theorem strconv.appendEscapedRune.wp_proof
        ihave Hundo := appendEscapedRune.undo_comp $$ Hu Hundo)
     | (wp_apply wp_IsPrint as %ip -)
     | (wp_apply wp_ValidRune as %vr %Hvr)
-    | (wp_apply wp_AppendRune $$ [$Hb $Hcap] as %b' ⟨%q, Hb, Hcap, Hu⟩
+    | (wp_apply wp_AppendRune $$ [$Hb $Hcap] as %b' ⟨Hb, Hcap, Hu⟩
+       · ipureintro; exact DFrac.valid_own_one
+       ihave Hu := appendEscapedRune.undo_own $$ Hu
        ihave Hundo := appendEscapedRune.undo_comp $$ Hu Hundo))
   all_goals try (try simp only [List.append_assoc]
                  iapply HΦ; iexists _; iframe; done)

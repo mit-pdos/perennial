@@ -24,11 +24,11 @@ variable [package_sem : strings.Assumptions]
 theorem strings.SplitN.wp_proof
     (wp_genSplit : strings.genSplit.spec (GF := GF) (hG := hG)) :
     strings.SplitN.spec (GF := GF) (hG := hG) := by
-  intro s sep n Hlen
+  intro s sep n
   wp_start as #Hinit
   wp_auto
   wp_apply wp_genSplit s sep (W64 0) n (by decide)
-    (by rw [show sint.Z (W64 0) = 0 from rfl]; omega) Hlen as %sl ⟨Hsl, Hcap, %Hnil⟩
+    (by rw [show sint.Z (W64 0) = 0 from rfl]; omega) as %sl ⟨Hsl, Hcap, %Hnil⟩
   iapply HΦ
   unfold strings.splitN
   iframe

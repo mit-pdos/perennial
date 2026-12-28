@@ -23,14 +23,9 @@ variable [package_sem : strings.Assumptions]
 /-- `strings.SplitN(s, sep, n)`, for every `n` and every `sep` (`splitN s sep n`): the substrings of
 `s` between the instances of `sep`, at most `n` for an `n > 0` (the last one is then the unsplit
 remainder), all for an `n < 0`, in a new slice; for an empty `sep`, the UTF-8 sequences of `s`,
-bounded the same way; for `n = 0`, the nil slice.
-
-The premise excludes the one length at which Go's code would not do this: `genSplit` computes
-`len(s)+1`, which overflows at `len(s) = 2^63-1` (it would then panic in `make`). The semantics does
-not bound a string's length further than `2^63-1`; gc cannot allocate such a string. -/
+bounded the same way; for `n = 0`, the nil slice. -/
 abbrev strings.SplitN.spec : Prop :=
   ∀ (s sep : GoString) (n : w64),
-  (n ≠ W64 0 → sep ≠ [] → s.length < 2 ^ 63 - 1) →
     {{ isPkgInit (PROP := IProp GF) pkg_id.strings }}
       (App (App (App (Val (@! SplitN)) (Val #s)) (Val #sep)) (Val #n))
     {{ (sl : GoSlice), RET #sl;
