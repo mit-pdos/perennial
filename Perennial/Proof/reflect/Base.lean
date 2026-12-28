@@ -1,6 +1,6 @@
 /-
-Shared definitions of the proofs of the Go `reflect` package: its `isPkgInit` (the table
-`kindNames`).
+Shared definitions of the proofs of the Go `reflect` package: its `isPkgInit` (the tables
+`kindNames` and `staticInts`).
 -/
 module
 
@@ -30,6 +30,9 @@ def kindNamesVal : List GoString :=
    go!"complex64", go!"complex128", go!"array", go!"chan", go!"func", go!"interface", go!"map",
    go!"ptr", go!"slice", go!"string", go!"struct", go!"unsafe.Pointer"]
 
+/-- The table `staticInts` (`structfield.go`): 0, 1, ..., 255. -/
+def staticIntsVal : List w64 := (List.range 256).map fun i : Nat => W64 i
+
 section defs
 variable [GooseExts] [GooseSemantics] [GooseInterp]
 variable [go_gctx : GoGlobalContext]
@@ -37,10 +40,12 @@ variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
 variable [sem : go.Semantics]
 variable [package_sem : reflect.Assumptions]
 
-/-- The package-initialized state (persistent: the package never writes `kindNames` after
-initialization): `kindNames` holds `kindNamesVal`, which `Kind.String` reads. -/
+/-- The package-initialized state (persistent: the package writes neither table after
+initialization): `kindNames` holds `kindNamesVal`, which `Kind.String` reads, and `staticInts`
+holds `staticIntsVal`, into which `Type.Field` points a field's `Index`. -/
 abbrev isInit : IProp GF :=
-  iprop(∃ sl : GoSlice, globalAddr kindNames ↦□ sl ∗ sl ↦*□ kindNamesVal)
+  iprop((∃ sl : GoSlice, globalAddr kindNames ↦□ sl ∗ sl ↦*□ kindNamesVal) ∗
+    ∃ sl : GoSlice, globalAddr staticInts ↦□ sl ∗ sl ↦*□ staticIntsVal)
 
 instance isPkgInit_inst : IsPkgInit (IProp GF) pkg_id.reflect :=
   define_is_pkg_init isInit

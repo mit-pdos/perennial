@@ -22,6 +22,148 @@ open Iris Iris.BI
 noncomputable section
 namespace reflect
 
+namespace StructField
+section def_
+
+variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
+variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
+variable [sem : go.Semantics]
+variable [package_sem' : reflect.Assumptions]
+
+noncomputable instance StructField_typed_pointsto :
+    TypedPointsto (GF := GF) reflect.StructField where
+  typedPointstoDef l v dq := iprop(
+    "Name" ∷ typedPointsto (structFieldRef reflect.StructField go!"Name" l) v.Name' dq ∗
+    "PkgPath" ∷ typedPointsto (structFieldRef reflect.StructField go!"PkgPath" l) v.PkgPath' dq ∗
+    "Type'" ∷ typedPointsto (structFieldRef reflect.StructField go!"Type" l) v.Type' dq ∗
+    "Tag" ∷ typedPointsto (structFieldRef reflect.StructField go!"Tag" l) v.Tag' dq ∗
+    "Offset" ∷ typedPointsto (structFieldRef reflect.StructField go!"Offset" l) v.Offset' dq ∗
+    "Index" ∷ typedPointsto (structFieldRef reflect.StructField go!"Index" l) v.Index' dq ∗
+    "Anonymous" ∷ typedPointsto (structFieldRef reflect.StructField go!"Anonymous" l) v.Anonymous' dq ∗
+    "_" ∷ True)
+  typedPointstoDef_dfractional := by solve_typed_pointsto_dfractional
+  typedPointstoDef_timeless := by solve_typed_pointsto_timeless
+  typedPointsto_agree := by solve_typed_pointsto_agree
+
+noncomputable instance StructField_into_val_typed :
+    IntoValTypedUnderlying (GF := GF) reflect.StructField reflect.StructField.underlying := by
+  solve_into_val_typed_struct
+
+noncomputable instance StructField_access_load_Name (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Name" l) v.Name' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Name" l) v.Name' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Name (l : Loc) (v : reflect.StructField) (Name' : GoString) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Name" l) v.Name' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Name" l) Name' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Name' := Name' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_PkgPath (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"PkgPath" l) v.PkgPath' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"PkgPath" l) v.PkgPath' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_PkgPath (l : Loc) (v : reflect.StructField) (PkgPath' : GoString) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"PkgPath" l) v.PkgPath' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"PkgPath" l) PkgPath' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with PkgPath' := PkgPath' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_Type (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Type" l) v.Type' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Type" l) v.Type' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Type (l : Loc) (v : reflect.StructField) (Type' : reflect.Type') :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Type" l) v.Type' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Type" l) Type' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Type' := Type' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_Tag (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Tag" l) v.Tag' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Tag" l) v.Tag' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Tag (l : Loc) (v : reflect.StructField) (Tag' : reflect.StructTag) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Tag" l) v.Tag' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Tag" l) Tag' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Tag' := Tag' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_Offset (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Offset" l) v.Offset' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Offset" l) v.Offset' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Offset (l : Loc) (v : reflect.StructField) (Offset' : w64) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Offset" l) v.Offset' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Offset" l) Offset' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Offset' := Offset' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_Index (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Index" l) v.Index' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Index" l) v.Index' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Index (l : Loc) (v : reflect.StructField) (Index' : GoSlice) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Index" l) v.Index' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Index" l) Index' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Index' := Index' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_load_Anonymous (l : Loc) (v : reflect.StructField) (dq : DFrac) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Anonymous" l) v.Anonymous' dq)
+      (typedPointsto (structFieldRef reflect.StructField go!"Anonymous" l) v.Anonymous' dq)
+      (typedPointsto l v dq) (typedPointsto l v dq) :=
+ by
+  solve_pointsto_access_struct
+
+noncomputable instance StructField_access_store_Anonymous (l : Loc) (v : reflect.StructField) (Anonymous' : Bool) :
+    AccessStrict (PROP := IProp GF)
+      (typedPointsto (structFieldRef reflect.StructField go!"Anonymous" l) v.Anonymous' (DFrac.own 1))
+      (typedPointsto (structFieldRef reflect.StructField go!"Anonymous" l) Anonymous' (DFrac.own 1))
+      (typedPointsto l v (DFrac.own 1)) (typedPointsto l ({ v with Anonymous' := Anonymous' } : reflect.StructField) (DFrac.own 1)) :=
+ by
+  solve_pointsto_access_struct
+
+end def_
+end StructField
+
 namespace rtype
 section def_
 
@@ -99,44 +241,6 @@ noncomputable instance Method_into_val_typed :
 
 end def_
 end Method
-
-namespace StructField
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : reflect.Assumptions]
-
-noncomputable instance StructField_typed_pointsto :
-    TypedPointsto (GF := GF) reflect.StructField :=
-  sorry -- axiomatized type
-
-noncomputable instance StructField_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) reflect.StructField reflect.StructField.underlying :=
-  sorry -- axiomatized type
-
-end def_
-end StructField
-
-namespace StructTag
-section def_
-
-variable [GooseExts] [GooseSemantics] [GooseInterp] [go_gctx : GoGlobalContext]
-variable {hlc : HasLC} {GF : BundledGFunctors} [hG : HeapGS hlc GF]
-variable [sem : go.Semantics]
-variable [package_sem' : reflect.Assumptions]
-
-noncomputable instance StructTag_typed_pointsto :
-    TypedPointsto (GF := GF) reflect.StructTag :=
-  sorry -- axiomatized type
-
-noncomputable instance StructTag_into_val_typed :
-    IntoValTypedUnderlying (GF := GF) reflect.StructTag reflect.StructTag.underlying :=
-  sorry -- axiomatized type
-
-end def_
-end StructTag
 
 namespace StringHeader
 section def_
