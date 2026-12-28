@@ -2223,7 +2223,7 @@ overwritten tree for the next one.
 **Why.** The user asked for the fix and its pull request after seeing the plan: a copy instead of overwriting,
 nothing else.
 
-## Case 69 — ACCEPTED (plan, by etcd-grove's coordinator; for the user's look with the pull request) — goose: a package type goose renames is printed rooted (branch `goose-rooted-renamed-type`)
+## Case 69 — PROPOSED (awaiting a maintainer's decision) — goose: a package type goose renames is printed rooted (branch `goose-rooted-renamed-type`)
 
 **Symptom.** Translation wrong (refused by Lean, so incomplete, never unsound). A field `f`'s projection is
 `f'`, and a type goose renames (`Type`, `Int`, `Val`) is printed with a `'` too. In a structure with a field
