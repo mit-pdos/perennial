@@ -20,3 +20,8 @@ func Stuck() {
 
 // StartRead does nothing, as in the overlay's Go body.
 func StartRead[T any](p *T) {}
+
+// ChooseString is "", as in the overlay's Go body.
+func ChooseString() string {
+	return ""
+}

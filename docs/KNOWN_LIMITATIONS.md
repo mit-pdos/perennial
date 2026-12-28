@@ -536,6 +536,9 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
     on two non-nil channels, on complex numbers, on arrays, on two
     non-nil interface values, and on structs in which it reaches such a field, an unexported or a
     blank one, or any field if the struct is held directly (`struct{ P *int }`). So `Sort` is stuck on most maps of two or more such keys.
+  - `Type.Field` gives a field's name, type, index and whether it is embedded, exported or not. The
+    package path of an unexported field, the tag and the offset are arbitrary. It is stuck on a name
+    whose first byte is not ASCII, and on a type that is not a struct (whose panic names the type).
   - `Type.String` is names-only, so `Type.Elem` of a type with no element (real: `panic("reflect:
     Elem of invalid type " + t.String())`) does not reach its panic.
   - `valueMethodName` is names-only (real's walks the stack with `runtime.Callers`; `reflect`

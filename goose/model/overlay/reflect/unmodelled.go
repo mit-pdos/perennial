@@ -187,11 +187,6 @@ func (t rtype) ChanDir() ChanDir {
 	panic("unreachable")
 }
 
-func (t rtype) Field(i int) StructField {
-	gomodel.Stuck()
-	panic("unreachable")
-}
-
 func (t rtype) FieldByIndex(index []int) StructField {
 	gomodel.Stuck()
 	panic("unreachable")
@@ -292,28 +287,10 @@ func (t rtype) Outs() iter.Seq[Type] {
 	panic("unreachable")
 }
 
-type StructField struct {
-	// Name is the field name.
-	Name string
-
-	// PkgPath is the package path that qualifies a lower case (unexported)
-	// field name. It is empty for upper case (exported) field names.
-	// See https://golang.org/ref/spec#Uniqueness_of_identifiers
-	PkgPath string
-
-	Type      Type      // field type
-	Tag       StructTag // field tag string
-	Offset    uintptr   // offset within struct, in bytes
-	Index     []int     // index sequence for Type.FieldByIndex
-	Anonymous bool      // is an embedded field
-}
-
 func (f StructField) IsExported() bool {
 	gomodel.Stuck()
 	panic("unreachable")
 }
-
-type StructTag string
 
 func (tag StructTag) Get(key string) string {
 	gomodel.Stuck()

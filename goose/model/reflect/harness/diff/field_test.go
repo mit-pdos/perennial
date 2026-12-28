@@ -164,3 +164,69 @@ func TestFieldStuck(t *testing.T) {
 	}
 	r.finish()
 }
+
+// TestTypeField: Type.Field agrees with Go on the name, the embedded bit, the index and the type,
+// exported or not, on the types of the corpus and of its fields, and on the panic for an index out of
+// range. The package path (of an unexported field), the tag and the offset are arbitrary in the
+// model: only an exported field's empty package path is compared. The model is stuck on
+// a name whose first byte is not ASCII, and on a type that is not a struct (Go's panic names the
+// type).
+func TestTypeField(t *testing.T) {
+	r := newReport(t)
+	var check func(name string, g reflect.Type, m rm.Type, stuck func(string) bool)
+	check = func(name string, g reflect.Type, m rm.Type, stuck func(string) bool) {
+		if g.Kind() != reflect.Struct {
+			if mO := run(func() any { return m.Field(0) }); !mO.stuck {
+				t.Errorf("%s.Field(0): model %s, want it stuck", name, desc(mO))
+			}
+			return
+		}
+		if reflectcore.LayoutModelled(g) {
+			return
+		}
+		for i := -1; i <= g.NumField(); i++ {
+			fn := fmt.Sprintf("%s.Field(%d)", name, i)
+			gO, mO := run(func() any { return g.Field(i) }), run(func() any { return m.Field(i) })
+			if gO.panicked {
+				r.cmp(fn, gO, mO)
+				continue
+			}
+			gf := gO.val.(reflect.StructField)
+			if stuck(gf.Name) {
+				if !mO.stuck {
+					t.Errorf("%s: model %s, want it stuck", fn, desc(mO))
+				}
+				continue
+			}
+			if mO.panicked {
+				r.cmp(fn, gO, mO)
+				continue
+			}
+			mf := mO.val.(rm.StructField)
+			r.cmp(fn+".Name", outcome{val: gf.Name}, outcome{val: mf.Name})
+			r.cmp(fn+".Anonymous", outcome{val: gf.Anonymous}, outcome{val: mf.Anonymous})
+			r.cmp(fn+".Index", outcome{val: fmt.Sprint(gf.Index)}, outcome{val: fmt.Sprint(mf.Index)})
+			if gf.IsExported() {
+				r.cmp(fn+".PkgPath", outcome{val: gf.PkgPath}, outcome{val: mf.PkgPath})
+			}
+			if want := rm.ValueOf(reflect.Zero(reflect.PointerTo(gf.Type)).Interface()).Type().Elem(); mf.Type != want {
+				t.Errorf("%s.Type: not the type of the field, %v", fn, gf.Type)
+			}
+			if gf.Type.Kind() == reflect.Struct {
+				check(fn+".Type", gf.Type, mf.Type, stuck)
+			}
+		}
+	}
+	none := func(string) bool { return false }
+	for _, c := range append(values(), e("fieldRec", fieldRec{}), e("inner", inner{}),
+		e("G", G[string]{}), e("empty", struct{}{}), e("direct", direct{}), e("directZ", directZ{})) {
+		if c.x == nil {
+			continue
+		}
+		check("TypeOf("+c.name+")", reflect.TypeOf(c.x), rm.TypeOf(c.x), none)
+	}
+	odd := func(name string) bool { return name[0] >= 0x80 }
+	check("TypeOf(withBlank)", reflect.TypeOf(withBlank{}), rm.TypeOf(withBlank{}), none)
+	check("TypeOf(nonASCII)", reflect.TypeOf(nonASCII{}), rm.TypeOf(nonASCII{}), odd)
+	r.finish()
+}

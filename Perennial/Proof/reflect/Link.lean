@@ -55,6 +55,7 @@ public import Perennial.Proof.reflect.isDirectIface
 public import Perennial.Proof.reflect.isExportedField
 public import Perennial.Proof.reflect.isZeroSize
 public import Perennial.Proof.reflect.rtype__Elem
+public import Perennial.Proof.reflect.rtype__Field
 public import Perennial.Proof.reflect.rtype__Kind
 public import Perennial.Proof.reflect.toRType
 public import Perennial.Proof.reflect.toType
@@ -235,6 +236,9 @@ theorem reflect.wp_toType : reflect.toType.spec (GF := GF) (hG := hG) :=
 
 theorem reflect.rtype.wp_Elem [HasExt reflectExt] : reflect.rtype.Elem.spec (GF := GF) (hG := hG) :=
   reflect.rtype.Elem.wp_proof reflect.wp_elem reflect.wp_toType
+
+theorem reflect.rtype.wp_Field [HasExt reflectExt] : reflect.rtype.Field.spec (GF := GF) (hG := hG) :=
+  reflect.rtype.Field.wp_proof reflect.rtype.wp_Kind internal.reflectcore.wp_TypeNumField internal.reflectcore.wp_TypeFieldType reflect.wp_toType internal.reflectcore.wp_TypeFieldName internal.reflectcore.wp_TypeFieldEmbedded reflect.wp_isExportedField internal.gomodel.wp_ChooseString internal.gomodel.wp_ChooseUint64 internal.gomodel.wp_StartRead
 
 end link
 
