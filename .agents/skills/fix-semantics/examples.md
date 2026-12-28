@@ -2278,7 +2278,7 @@ it goes too.
 **Why.** Closest case: 54 (translate the real code). The specs' pure functions are compared with Go's functions in
 `docs/design/strings-map`.
 
-## Case 71 — PROPOSED (awaiting a maintainer's decision) — `strings.Split` translated in place of its Go model (branch `strings-split`)
+## Case 71 — ACCEPTED (plan, etcd-grove#102) — `strings.Split` translated in place of its Go model (branch `strings-split`)
 
 **Symptom.** Incomplete. `strings.Split` was a Go model (`goose/model/overlay/strings`), a loop over `HasPrefix` that is
 stuck on an empty `sep`, where Go splits `s` into its UTF-8 sequences. The model was there because the real code's
