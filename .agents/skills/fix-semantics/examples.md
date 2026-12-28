@@ -2253,3 +2253,27 @@ Reviewed and accepted by coordinator-E, 2026-12-28, at landing (trusted review o
 on the type's name alone, so it is uniform (criterion 12), and it roots exactly the names a projection can
 capture, since only a `ToIdent` renaming gives a type name a `'`; the only other translation that changes,
 `math/big`'s `Int'`, names the same declaration.
+
+## Case 70 — PROPOSED (awaiting a maintainer's decision) — `strings.ToLower` translated in place of its opaque body (branch `strings-tolower`)
+
+**Symptom.** Incomplete. `strings.ToLower` was a trusted function with an `opaque` body, about which nothing can be
+proved. The reason given in `Code/strings.toml`: on a string that is not ASCII it calls `Map`, whose
+`b.Grow(len(s)+utf8.UTFMax)` overflows for `len(s) > 2^63-5`, so a spec without a bound on the length would be false of
+the translation.
+
+**Witness.** `strings.ToLower("Ab")` returns `"ab"` in Go; in the model its result was unknown.
+
+**Taken.** Translate the real code: `strings.ToLower` and `unicode.ToLower` move into their `translate` lists (`Map`,
+`unicode.To` and `to` were translated already, for `ToUpper`), `TrustedCode/strings.lean` is deleted, and the outdated
+comment goes, also where it excused `ToUpper`. The overflow is ruled out by the model of `len`: a string is no longer
+than `maxAddr = 2^47` (Case 51, `wp_string_len_maxAddr`), so `len(s)+4` is at most `2^47+4`. Cost: one trusted model
+less; 0 goose branches, 0 semantics rules, 0 negative tests.
+
+**Not taken.** Keeping the opaque body with an axiom about it in each client; a bound on `s.length` as a premise of the
+spec, which a caller with an arbitrary string cannot meet.
+
+**Siblings.** `strings` has no other trusted function. `SplitN`'s spec had a premise on the length for the same reason;
+it goes too.
+
+**Why.** Closest case: 54 (translate the real code). The specs' pure functions are compared with Go's functions in
+`docs/design/strings-map`.

@@ -758,6 +758,40 @@ noncomputable def ToUpper.impl [GooseExts] [GoGlobalContext] : val :=
   (Val #()))))))
   (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0")))))
 
+/-- ToLower maps the rune to lower case.
+
+    go: letter.go:279:6 -/
+noncomputable def ToLower.impl [GooseExts] [GoGlobalContext] : val :=
+  (LamV "r"
+  (Let "$res0" (App (Val (GoInstruction (GoAlloc go.rune))) (App (Val (GoInstruction (GoZeroVal go.rune))) (Val #())))
+  (Seq (App (Val exceptionDo)
+  (Let "r" (App (Val (GoInstruction (GoAlloc go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (Let "$a0" (App (Val (GoInstruction (Convert go.untypedInt go.int))) (Val LowerCase))
+  (Let "$a1" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (App (Val (GoInstruction (FuncResolve To []))) (Val #())) (Var "$a0")) (Var "$a1"))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (App (Val (GoInstruction (Convert go.untypedRune go.rune))) (Val MaxASCII)))))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (Let "$r0" (App (Val (GoInstruction (GoLoad go.rune))) (Var "r"))
+  (App (App (Val exceptionSeq) (Lam BAnon
+  (App (Val doReturn)
+  (Val #()))))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "$res0") (Var "$r0"))))))))
+  (If (App (Val (GoInstruction (Convert go.untypedBool go.bool))) (If (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (Val #(W32 65)) (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")))) (App (Val (GoInstruction (GoOp GoLe go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (Val #(W32 90)))) (Val #false)))
+  (App (Val doExecute)
+  (App (Val (GoInstruction (GoStore go.rune))) (Pair (Var "r") (App (Val (GoInstruction (GoOp GoPlus go.rune))) (Pair (App (Val (GoInstruction (GoLoad go.rune))) (Var "r")) (Val #(W32 32)))))))
+  (App (Val doExecute)
+  (Val #()))))
+  (App (Val doExecute)
+  (Val #()))))))
+  (App (Val (GoInstruction (GoLoad go.rune))) (Var "$res0")))))
+
 /-- SimpleFold iterates over Unicode code points equivalent under
     the Unicode-defined simple case folding. Among the code points
     equivalent to rune (including rune itself), SimpleFold returns the
@@ -5767,6 +5801,7 @@ class Assumptions [GooseExts] [GoGlobalContext] [GoLocalContext] [GoSemanticsFun
   to_unfold : FuncUnfold to [] to.impl
   To_unfold : FuncUnfold To [] To.impl
   ToUpper_unfold : FuncUnfold ToUpper [] ToUpper.impl
+  ToLower_unfold : FuncUnfold ToLower [] ToLower.impl
   SimpleFold_unfold : FuncUnfold SimpleFold [] SimpleFold.impl
 
 attribute [instance] Assumptions.RangeTable_instance
@@ -5785,6 +5820,7 @@ attribute [instance] Assumptions.RangeTable_instance
   Assumptions.to_unfold
   Assumptions.To_unfold
   Assumptions.ToUpper_unfold
+  Assumptions.ToLower_unfold
   Assumptions.SimpleFold_unfold
 
 end unicode

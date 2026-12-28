@@ -10,6 +10,7 @@ public import Perennial.Proof.unicode.utf8.DecodeLastRuneInString
 public import Perennial.Proof.unicode.utf8.DecodeRuneInString
 public import Perennial.Proof.unicode.utf8.RuneCount
 public import Perennial.Proof.unicode.utf8.RuneCountInString
+public import Perennial.Proof.unicode.utf8.RuneLen
 public import Perennial.Proof.unicode.utf8.RuneStart
 public import Perennial.Proof.unicode.utf8.ValidRune
 public import Perennial.Proof.unicode.utf8.appendRuneNonASCII
@@ -53,6 +54,9 @@ theorem unicode.utf8.wp_RuneCount : unicode.utf8.RuneCount.spec (GF := GF) (hG :
 
 theorem unicode.utf8.wp_RuneCountInString : unicode.utf8.RuneCountInString.spec (GF := GF) (hG := hG) :=
   unicode.utf8.RuneCountInString.wp_proof
+
+theorem unicode.utf8.wp_RuneLen : unicode.utf8.RuneLen.spec (GF := GF) (hG := hG) :=
+  unicode.utf8.RuneLen.wp_proof
 
 theorem unicode.utf8.wp_ValidRune : unicode.utf8.ValidRune.spec (GF := GF) (hG := hG) :=
   unicode.utf8.ValidRune.wp_proof

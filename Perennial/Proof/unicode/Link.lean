@@ -7,11 +7,14 @@ module
 
 public import Perennial.Proof.unicode.IsSpace
 public import Perennial.Proof.unicode.SimpleFold
+public import Perennial.Proof.unicode.ToLower
+public import Perennial.Proof.unicode.To_
 public import Perennial.Proof.unicode.convertCase
 public import Perennial.Proof.unicode.initialize
 public import Perennial.Proof.unicode.is16
 public import Perennial.Proof.unicode.isExcludingLatin
 public import Perennial.Proof.unicode.lookupCaseRange
+public import Perennial.Proof.unicode.to
 
 @[expose] public section
 
@@ -43,6 +46,15 @@ theorem unicode.wp_convertCase : unicode.convertCase.spec (GF := GF) (hG := hG) 
 
 theorem unicode.wp_SimpleFold : unicode.SimpleFold.spec (GF := GF) (hG := hG) :=
   unicode.SimpleFold.wp_proof unicode.wp_lookupCaseRange unicode.wp_convertCase
+
+theorem unicode.wp_to : unicode.to.spec (GF := GF) (hG := hG) :=
+  unicode.to.wp_proof unicode.wp_lookupCaseRange unicode.wp_convertCase
+
+theorem unicode.wp_To : unicode.To.spec (GF := GF) (hG := hG) :=
+  unicode.To.wp_proof unicode.wp_to
+
+theorem unicode.wp_ToLower : unicode.ToLower.spec (GF := GF) (hG := hG) :=
+  unicode.ToLower.wp_proof unicode.wp_To
 
 theorem unicode.wp_initialize' : unicode.initialize'.spec (GF := GF) (hG := hG) :=
   unicode.initialize'.wp_proof

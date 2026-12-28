@@ -12,8 +12,8 @@
 # `Fields` and `FieldsFunc` (its non-ASCII path, `FieldsFunc(s, unicode.IsSpace)`, over a range loop
 # and unicode's `IsSpace`).
 # `IndexFunc` and `indexFunc` (a range loop); `SplitN`, over `genSplit` and `explode`.
-# `ToUpper`, with the path of a string that is not ASCII, `Map` (`Map`'s `Grow(len(s)+utf8.UTFMax)`
-# overflows for `len(s) > 2^63-5`: `ToUpper`'s spec is of ASCII strings).
+# `ToUpper` and `ToLower`, with the path of a string that is not ASCII, `Map` (over `unicode`'s `ToUpper`
+# and `ToLower`).
 # `TrimSpace` (over `asciiSpace`; its non-ASCII paths over unicode's `IsSpace`), `TrimFunc`,
 # `TrimLeftFunc` (over `indexFunc`), `TrimRightFunc` and `lastIndexFunc` (over utf8's
 # `DecodeLastRuneInString`).
@@ -25,16 +25,10 @@ translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Bu
   "EqualFold", "Fields", "FieldsFunc",
   "CutPrefix", "trimLeftUnicode", "ContainsRune",
   "IndexFunc", "indexFunc", "SplitN", "genSplit", "explode",
-  "ToUpper", "Map",
+  "ToUpper", "ToLower", "Map",
   "Replace", "ReplaceAll",
   "TrimSpace", "TrimFunc", "TrimLeftFunc", "TrimRightFunc", "lastIndexFunc"]
 imports = ["!*", "internal/stringslite", "sync", "io", "internal/bytealg", "unicode/utf8", "unicode", "internal/gomodel"]
-
-# An opaque body (TrustedCode/strings.lean, etcd-grove#94): Perennial claims nothing about it; the pin
-# makes an axiom about the function name one fixed body. `ToLower`: goose translates it with `Map` and
-# `unicode.ToLower`/`To`/`to`, but its non-ASCII path, `Map`, calls `b.Grow(len(s)+utf8.UTFMax)`, which
-# overflows for `len(s) > 2^63-5`, so an axiom that it does not panic would be false of the translation.
-trusted = ["ToLower"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true

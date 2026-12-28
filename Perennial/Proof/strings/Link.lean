@@ -17,6 +17,7 @@ public import Perennial.Proof.strings.Builder__Reset
 public import Perennial.Proof.strings.Builder__String
 public import Perennial.Proof.strings.Builder__Write
 public import Perennial.Proof.strings.Builder__WriteByte
+public import Perennial.Proof.strings.Builder__WriteRune
 public import Perennial.Proof.strings.Builder__WriteString
 public import Perennial.Proof.strings.Builder__copyCheck
 public import Perennial.Proof.strings.Builder__grow_
@@ -38,6 +39,7 @@ public import Perennial.Proof.strings.IndexRune
 public import Perennial.Proof.strings.Join
 public import Perennial.Proof.strings.LastIndex
 public import Perennial.Proof.strings.LastIndexByte
+public import Perennial.Proof.strings.Map
 public import Perennial.Proof.strings.NewReader
 public import Perennial.Proof.strings.NewReplacer
 public import Perennial.Proof.strings.Reader__ReadByte
@@ -46,6 +48,7 @@ public import Perennial.Proof.strings.Replace
 public import Perennial.Proof.strings.ReplaceAll
 public import Perennial.Proof.strings.Split
 public import Perennial.Proof.strings.SplitN
+public import Perennial.Proof.strings.ToLower
 public import Perennial.Proof.strings.ToUpper
 public import Perennial.Proof.strings.Trim
 public import Perennial.Proof.strings.TrimFunc
@@ -110,6 +113,9 @@ theorem strings.Builder.wp_Write : strings.Builder.Write.spec (GF := GF) (hG := 
 
 theorem strings.Builder.wp_WriteByte : strings.Builder.WriteByte.spec (GF := GF) (hG := hG) :=
   strings.Builder.WriteByte.wp_proof strings.Builder.wp_copyCheck
+
+theorem strings.Builder.wp_WriteRune : strings.Builder.WriteRune.spec (GF := GF) (hG := hG) :=
+  strings.Builder.WriteRune.wp_proof strings.Builder.wp_copyCheck unicode.utf8.wp_AppendRune
 
 theorem strings.Builder.wp_WriteString : strings.Builder.WriteString.spec (GF := GF) (hG := hG) :=
   strings.Builder.WriteString.wp_proof strings.Builder.wp_copyCheck
@@ -177,6 +183,9 @@ theorem strings.wp_LastIndex : strings.LastIndex.spec (GF := GF) (hG := hG) :=
 theorem strings.wp_LastIndexByte : strings.LastIndexByte.spec (GF := GF) (hG := hG) :=
   strings.LastIndexByte.wp_proof internal.bytealg.wp_LastIndexByteString
 
+theorem strings.wp_Map : strings.Map.spec (GF := GF) (hG := hG) :=
+  strings.Map.wp_proof strings.Builder.wp_Cap strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteByte strings.Builder.wp_WriteRune strings.Builder.wp_WriteString unicode.utf8.wp_DecodeRuneInString unicode.utf8.wp_RuneLen
+
 theorem strings.wp_NewReader : strings.NewReader.spec (GF := GF) (hG := hG) :=
   strings.NewReader.wp_proof
 
@@ -206,6 +215,9 @@ theorem strings.wp_genSplit : strings.genSplit.spec (GF := GF) (hG := hG) :=
 
 theorem strings.wp_SplitN : strings.SplitN.spec (GF := GF) (hG := hG) :=
   strings.SplitN.wp_proof strings.wp_genSplit
+
+theorem strings.wp_ToLower : strings.ToLower.spec (GF := GF) (hG := hG) :=
+  strings.ToLower.wp_proof strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteByte strings.Builder.wp_WriteString strings.wp_Map unicode.wp_ToLower
 
 theorem strings.wp_ToUpper : strings.ToUpper.spec (GF := GF) (hG := hG) :=
   strings.ToUpper.wp_proof strings.Builder.wp_Grow strings.Builder.wp_String strings.Builder.wp_WriteByte strings.Builder.wp_WriteString

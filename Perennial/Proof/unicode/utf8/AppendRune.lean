@@ -5,6 +5,8 @@ module
 
 public import Perennial.Spec.unicode.utf8.AppendRune
 public import Perennial.Spec.unicode.utf8.appendRuneNonASCII
+public import Perennial.Proof.unicode.utf8.Append
+public import Perennial.Proof.unicode.utf8.Encode
 
 @[expose] public section
 
@@ -26,8 +28,8 @@ attribute [-instance] go.SliceSemantics.composite_literal_slice
 theorem unicode.utf8.AppendRune.wp_proof
     (wp_appendRuneNonASCII : unicode.utf8.appendRuneNonASCII.spec (GF := GF) (hG := hG)) :
     unicode.utf8.AppendRune.spec (GF := GF) (hG := hG) := by
-  intro p bs r
-  wp_start as ⟨Hp, Hcap⟩
+  intro p bs dq r
+  wp_start as ⟨Hp, Hcap, %Hdq⟩
   wp_auto
   wp_if_destruct
   · wp_apply wp_slice_literal
@@ -35,12 +37,20 @@ theorem unicode.utf8.AppendRune.wp_proof
     · ipureintro; rfl
     iintro %sl ⟨Hsl, -⟩
     wp_auto
-    wp_apply wp_slice_append_undo (V := w8) (t := go.byte) p bs _ _ _ $$ [$Hp $Hcap $Hsl]
-      as %p' ⟨Hp', Hcap', -, Hundo⟩
+    have he : go.runeString (sint.Z r) = [W8 (sint.Z r)] := by
+      rw [unicode.utf8.runeString_eq]
+      unfold unicode.utf8.encodeNat
+      rw [ite_eq_left (by word)]
+      congr 1
+      word
+    wp_apply unicode.utf8.wp_append_bytes p bs dq _ _ _ $$ [Hp Hcap Hsl] as %p' ⟨Hp', Hcap', Hundo⟩
+    · iframe; ipureintro; exact Hdq
+    rw [he]
+    wp_auto
     iapply HΦ
-    iexists _
     iframe
-  · wp_apply wp_appendRuneNonASCII $$ [$Hp $Hcap] as %p' Hp'
+  · wp_apply wp_appendRuneNonASCII p bs dq r (by word) $$ [Hp Hcap] as %p' Hp'
+    · iframe; ipureintro; exact Hdq
     iapply HΦ
     iexact Hp'
 
