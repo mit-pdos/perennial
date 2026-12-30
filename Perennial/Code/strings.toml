@@ -1,4 +1,5 @@
-# The real Go is translated: Builder (but three methods, modelled), Join (over Builder), Compare
+# The real Go is translated: Reader's `Read`, `ReadByte` and `UnreadByte` (`Read` over the builtin
+# `copy` and io's `EOF`), Builder (but three methods, modelled), Join (over Builder), Compare
 # (over `bytealg.CompareString`, modelled in its package), HasPrefix and TrimPrefix (over
 # internal/stringslite's), and the rest of `translate`. `grow`'s `bytealg.MakeNoZero` is a Go
 # model in its package. `TrimLeft` with its ASCII helpers (`trimLeftByte`, `makeASCIISet`,
@@ -17,7 +18,7 @@
 # `TrimSpace` (over `asciiSpace`; its non-ASCII paths over unicode's `IsSpace`), `TrimFunc`,
 # `TrimLeftFunc` (over `indexFunc`), `TrimRightFunc` and `lastIndexFunc` (over utf8's
 # `DecodeLastRuneInString`).
-translate = ["NewReader", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
+translate = ["NewReader", "Reader.Read", "Reader.ReadByte", "Reader.UnreadByte", "Builder", "Builder.*", "asciiSpace", "Compare", "HasPrefix", "HasSuffix", "Join", "maxInt", "TrimPrefix", "TrimSuffix", "NewReplacer",
   "LastIndex", "LastIndexByte", "IndexByte", "Cut",
   "TrimLeft", "trimLeftByte", "trimLeftASCII", "makeASCIISet", "asciiSet.contains",
   "Trim", "TrimRight", "trimRightByte", "trimRightASCII", "trimRightUnicode",
