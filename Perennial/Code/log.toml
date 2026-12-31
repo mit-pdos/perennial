@@ -10,6 +10,10 @@ translate = [
   "Logger.SetOutput",
   "Logger.SetPrefix",
   "Logger.SetFlags",
+  # Go models (goose/model/overlay/log, [model] below)
+  "Fatal",
+  "Fatalf",
+  "Fatalln",
 ]
 
 # `std` needs `os.Stderr` and `init.0` writes `log/internal`'s variable
@@ -20,7 +24,14 @@ translate = [
 # and write through `Logger.output`, which needs `time.Now` and `runtime.Caller`.
 trusted = ["Printf", "Print", "Println", "std", "init.0", "Default", "Logger.Printf", "Logger.Println"]
 
-imports = ["!*", "sync", "sync/atomic", "io"]
+imports = ["!*", "sync", "sync/atomic", "io", "internal/gomodel"]
 
 # translate the definitions of all type declarations goose supports
 translate_types = true
+
+# `Fatal`, `Fatalf` and `Fatalln` write the line to `std` (trusted with no allocation, above) and
+# call `os.Exit(1)`: Go models that leave out the output, as `Print`'s, and exit through
+# `internal/gomodel.Exit` (documented in the model).
+[model]
+dir = "goose/model/overlay/log"
+replaces = ["Fatal", "Fatalf", "Fatalln"]

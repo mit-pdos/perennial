@@ -3,6 +3,7 @@ module
 
 public import Perennial.Proof.ProofPrelude
 public import Perennial.ManualProof.log
+public import Perennial.GeneratedProof.internal.gomodel
 public import Perennial.GeneratedProof.io
 public import Perennial.GeneratedProof.sync
 public import Perennial.GeneratedProof.sync.atomic

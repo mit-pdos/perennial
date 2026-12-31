@@ -657,13 +657,16 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
 
 ## log
 
-- **`log.Printf`, `log.Print` and `log.Println` do nothing: they read no operand and run no method of one
-  (unsound, accepted).** Go's `log.Printf(format, v...)` formats its operands with
+- **`log.Printf`, `log.Print` and `log.Println` do nothing, and `log.Fatal`, `log.Fatalf` and
+  `log.Fatalln` only exit: they read no operand and run no method of one (unsound, accepted).**
+  Go's `log.Printf(format, v...)` formats its operands with
   `fmt.Appendf` before writing the line (`log/log.go`), and `fmt` reads each operand, through
   pointers and into struct fields and slice elements at the verbs' depth, and calls an
-  operand's `Error`, `String`, `Format` or `GoString` method when it has one. The models
+  operand's `Error`, `String`, `Format` or `GoString` method when it has one; the `Fatal`
+  functions do the same (`fmt.Append`, `Appendf`, `Appendln`) before `os.Exit(1)`. The models
   (`TrustedCode/log.lean`, `Printf.impl`, `Print.impl`, `Println.impl`) are
-  `λ: "format" "vs", #()` and `λ: "vs", #()` (the last two), so a proof over them needs no ownership of the printed values and never runs
+  `λ: "format" "vs", #()` and `λ: "vs", #()` (the last two), and those of the `Fatal` functions
+  (Go models, `goose/model/overlay/log`) are `gomodel.Exit(1)`, so a proof over them needs no ownership of the printed values and never runs
   those methods. A data race between a print and a write to a printed value, or a `String`
   method that blocks or has an effect, can verify while Go races, blocks or does the effect:
   ```go
@@ -680,7 +683,8 @@ the operations of the reflection extension `GooseLang/Ext/Reflect/Impl.lean`).
   func (T) String() string { panic(T{}) }
   func main() { log.Println(T{}); println("done") } // Go: fatal error: panic while printing panic value: type main.T (exit status 2); the model: prints "done"
   ```
-  The same with `log.Print` and `log.Printf`, and with an `Error` method (`Println` and `Printf`
+  The same with `log.Print`, `log.Printf` and the `Fatal` functions (where Go dies of the panic
+  instead of exiting with status 1; `Fatalln` tested on go1.26.11), and with an `Error` method (`Println` and `Printf`
   tested on go1.26.11 and go1.27.3). (Not so for `fmt` itself: its model printer, of `Fprintf`
   and `Errorf`, is stuck when an operand's method panics, `TestMethodPanicNested` in
   `goose/model/fmt`, and `Sprintf` is Go's own printer, translated, `catchPanic` included.)
